@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795875450;
-	b=ikKJLvbZ1qXDn0n1fgrTlgUKVlkvxTboDAirpTXL3qRAU+Ookpan8YWe3RZpfEPOhDmF
-	 FkG7s78PCgdbJDr1M9dBPE4Khuk++8p2CQya5xxvnmQ4xkx0A3TzI0MnEE9Yys4bikRqh
-	 ZzbZhSQUGcoI1GAUNhE+PzD01Yl+scq8/t2vvugnSdl8Ft2Q+H8u3bMhCfYbAJZIBA/Iy
-	 RcjCKu68Zu6+sl/8HaE4787FbEYpXCZe54nJPIlAly071FUYAgEKR5njq+ZiQuxSAUvtL
-	 pec0242iyKdZ7skVZko1v05wdJr/KFdaZ1O8YBgz9RQEInQcHeslSVbFexW4hoHyRrw==
+	t=1795961893;
+	b=FUPtxckKaVM9KzzI6E6A5wA5NvUw+kIg1yg8EfyBVkD0vMMuPsiiRjV4x9eia61KCCiz
+	 AimyCFtY6vuwTFE6J3KBMIxHkH9MUpTHWLni1qXCQBu+o13ZDK6c6EIYzPmLy8Mf3XbYM
+	 KY/hbrMmUlQR0GC0eYHz3Wexz47Oh8FYxkh3CVo7ws614QD56rfxQYGoyy/H75xZzjQP/
+	 hj2qlhHuaH+BWPHIM7FIefnMnqpQG+LarWK8ZTTll2ZCDdtqWqJNKHpZ4NqnKfUVpNIjP
+	 WaxzuDQUSorzcvOhBJsbNDoAit48icv0bAh4zyozoIkoVu8kY9HVYh70FTvYQAJLTVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795875450;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=2ilhmvCAVbp/eUrqzVbl3GUCjgPoYhCWQ1J7BbOXpiw=;
-	b=JIWzAmUZygCKUDjcMwubYwKCBnrKpzO/abD8b7knRlEzSp2hiPeYEPUv3hRNJpEogqL4
-	 nVb1zJYaCyuPL6QGanAptSwcgQ7k47XT0MX2KpYh1/yKDXP15vSIhkAK0nGfP9xuqstVs
-	 SRazuUdOgFWlE+AhTM1KIHXKXhNmMzojTmPUtJWvjYIGB5h9S++ezwoLkquePiMBLnYcN
-	 9BAnJHii96F75VPf5gIq0xzw+Q8GD3NXzgZ1Dd5k2uJdvKANAB0gNySFrmdHaioU8o638
-	 MLs89qInrXYAg9uOfGHm2QyonUgmPWBKYiC7jDEIDPjLNy86ev8RAwxxgG6PBdgKc0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795961893;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=ksTUsk6ZPJh/lVMujr5J+YSZVUoXI0arP1HjXecSiQI=;
+	b=4z6EAu+0Z1Q+HSGAcKbg1dqEu53k/TZS2WRnDwqksj+uI+i+LD1FKgUkPHEHTlcNu99X
+	 UpAGwKL6OtOp7m/afJMCeWQSK8eusmM0CqY8lwRRURfYS5sOAhqs6kmOyzc6aQUpo+MGl
+	 LyFP/nLVGCR2eVstyxwvm+PUi8N7Y2m3g3lw6p4i3/3QSXfeF7LyxuhkwU8G7z4kn2iGP
+	 KndqqUfzYa3A0ziSjvbF/SxFjBwxRPhGBG2oxH8NCR9pntkRET3wu3weQ5P1lqHldlfTQ
+	 Hbhz61rnOVvCTU187maw8MZWE5TeBEO7Tmk8j/hqq8MewoM867txmzOfrUzZfGFUOYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z6/KP+IL";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNvu9nb4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18ABC606A324
-	for <linux-next@vger.kernel.org>; Sat, 28 Nov 2026 14:17:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD55606A325;
+	Sun, 29 Nov 2026 14:18:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6/KP+IL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AB811F000C1;
-	Sat, 28 Nov 2026 14:17:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNvu9nb4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38BA91F00897;
+	Sun, 29 Nov 2026 14:18:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795875449;
-	bh=2ilhmvCAVbp/eUrqzVbl3GUCjgPoYhCWQ1J7BbOXpiw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Z6/KP+ILYSlsxoesOa6nrdnK/oLz4fEDZV1hg1k1frccuXB/RW+vMQMomBjiqACRL
-	 h4K2yxfqtavLQvdk0vLa2uj1i0t4iToBHMXJBobTP/inruHZqwQ9OY93wXU+GK7OXT
-	 DnIXGyELEzoRmkR4SCnPhMjwzofaLTNAgYSQyJACb4LOGZGVBVxbMbCzZxVkD6M6aL
-	 lszpGUEc3RXrOdrRVyek10cQVN6CdGf7Q3MKG5J01MwrHa54xD1/vxEgxwvB/gIAxT
-	 Ric4sc3Eos1FkVDgOtIxyH1pg0ScRLw6tnhI5M/lJSn4qxFUNi9rJOD+4D4DkFk22L
-	 kuygJwZa5XdJQ==
-Date: Sat, 28 Nov 2026 14:17:25 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-next@vger.kernel.org, Alexey Kardashevskiy <aik@amd.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Subject: Re: Please add tsm to linux-next
-Message-ID: <e384bf61-6efe-41e5-aaea-7d0842e26017@sirena.org.uk>
-References: <20261127172316.GP114472@nvidia.com>
+	s=k20260515; t=1795961892;
+	bh=ksTUsk6ZPJh/lVMujr5J+YSZVUoXI0arP1HjXecSiQI=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=jNvu9nb43PH8bbD9zf0jjvWJzz4TESvcfuM6UbyCTtIS6OZZculuFRBe3it9pEdJZ
+	 5ljeAezO4eXOtjeKbb3Cyxue6PTNWJkSrqQJbUBb2Mcm9hzTT55GIoTfKzf0nsxt0C
+	 70K7Ns1sMUcp9sXTANipbTrmMcFWZLLjWMiHARPEp3Ls9J5jdIpH1gAuEiq5PwclcK
+	 p1HgC+gKxyGlLfyTA4qCGLlfOCpQHOq1eV6PVt319eU+JlD8iSPFHZBnk06M+Exf2r
+	 ipBbqIGiziXm1EqAmTJUAQpfsxbZvjsBvmyL+6E9Bqq50rNEq081PIxzmODtADIISl
+	 aN8IQ3nj15KUg==
+Date: Sun, 29 Nov 2026 15:18:09 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+cc: Benjamin Tissoires <benjamin.tissoires@redhat.com>, 
+    Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+    Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
+    Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: Re: linux-next: build failure after merge of the hid tree
+In-Reply-To: <awmTvGNur_ENfpxT@sirena.org.uk>
+Message-ID: <927q1450-20s4-q884-0o0o-238402p05rs1@xreary.bet>
+References: <awmTvGNur_ENfpxT@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -57,69 +59,31 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="LJ3q5nDWcSLwl7/X"
-Content-Disposition: inline
-In-Reply-To: <20261127172316.GP114472@nvidia.com>
-X-Cookie: I'm a Lisp variable -- bind me!
+Content-Type: text/plain; charset=US-ASCII
 
+On Fri, 27 Nov 2026, Mark Brown wrote:
 
---LJ3q5nDWcSLwl7/X
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+> Hi all,
+> 
+> After merging the hid tree, today's linux-next build (arm64 defconfig)
+> failed like this:
+> 
+> In file included from /tmp/next/build/drivers/hid/hid-core.c:37:
+> /tmp/next/build/drivers/hid/hidraw.h:30:37: error: 'HIDRAW_BUFFER_SIZE' undeclared here (not in a function); did you mean 'HID_MAX_BUFFER_SIZE'?
+>    30 |         struct hidraw_report buffer[HIDRAW_BUFFER_SIZE];
+>       |                                     ^~~~~~~~~~~~~~~~~~
+>       |                                     HID_MAX_BUFFER_SIZE
+> 
+> 
+> Caused by commit
+> 
+>    bed04b3b8a67d (HID: hidraw: Make hidraw.h private to HID subsystem)
 
-On Fri, Nov 27, 2026 at 01:23:16PM -0400, Jason Gunthorpe wrote:
-> Hi Mark,
->=20
-> Can you add the two git branchs for the TSM tree from:
->=20
-> TRUSTED EXECUTION ENVIRONMENT SECURITY MANAGER (TSM)
-> T:      git git://git.kernel.org/pub/scm/linux/kernel/git/tsm/linux.git
->=20
-> This would replace the tree that DanW had under
->=20
-> https://git.kernel.org/pub/scm/linux/kernel/git/devsec/tsm.git/
->=20
-> The two branches to pull are for-rc and for-next
+That was my mismerge of two conflicting branches into for-next.
 
-Done, they should appear from Monday.  The existing trees have an
-extensive list of contacts, I've added you so that's now:
+Shoudl be fixed now, thanks.
 
-Jason Gunthorpe <jgg@nvidia.com>, <sathyanarayanan.kuppuswamy@linux.intel.c=
-om>, <yilun.xu@intel.com>, <sameo@rivosinc.com>, <aik@amd.com>, <suzuki.pou=
-lose@arm.com>, <steven.price@arm.com>, <lukas@wunner.de>
+-- 
+Jiri Kosina
+SUSE Labs
 
-Thanks for adding your subsystem tree as a participant of linux-next.  As
-you may know, this is not a judgement of your code.  The purpose of
-linux-next is for integration testing and to lower the impact of
-conflicts between subsystems in the next merge window.
-
-You will need to ensure that the patches/commits in your tree/series have
-been:
-     * submitted under GPL v2 (or later) and include the Contributor's
-        Signed-off-by,
-     * posted to the relevant mailing list,
-     * reviewed by you (or another maintainer of your subsystem tree),
-     * successfully unit tested, and
-     * destined for the current or next Linux merge window.
-
-Basically, this should be just what you would send to Linus (or ask him
-to fetch).  It is allowed to be rebased if you deem it necessary.
-
---LJ3q5nDWcSLwl7/X
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsK4nEACgkQJNaLcl1U
-h9B+bgf/dykxuBaROGvzP7P7+akfZWSnNswAgqdLPhq0ml6eJGHga3gic2R1PHk7
-Wn78SrhuZTAz0M8mevnJUm2K9gPWmzvP1bltT8I0UBwSsPd7P9eq6ORZ/yGNF7GE
-zrJPXm0J93NcTrt9/tAS33Z0/9MzRwEr+fJbVlPAXYfLSe1m1NIfkvtTiieRVuX+
-tv0qFEPZd1sbYM4wP73HpmPnovGpTzxx7UjHFQ1rIJE1b7z6elPBD3CNKZ/cmZXG
-j+Y885EOaxCHfAwJ+kg1tyU59IWQYpH3aEad/scZpeXwha/YX4vVcgkrjmgcdwd8
-sGNv0jc8UVMoji+NusRLaAtt+veEaA==
-=/w6n
------END PGP SIGNATURE-----
-
---LJ3q5nDWcSLwl7/X--
