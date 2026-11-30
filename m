@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796067857;
-	b=Xw2j+P0zdRWHV69Taj5T/EgzP1SPRavnMTU33WHoL9qSg4kmSdaekj96WhyRf77RCEso
-	 r5iFa9OOoOJ/kLA3Uz6suA++hD6jZmCZGYPViuf/iGzVRzmvs3ZJ46yPhOYduwCtyuw/I
-	 QyazogMtfSUy9eMRHAvFksD6KRcpBto92Ac0Qh3aCAV8KND42nN0qSAsPekTHmbZaDY1B
-	 ZUBOsf8rlkS+KOpJJIurL4BVQ8vYhYR1BgZGbXgsg6SARxtMqnmqocd+yc8h3gEfGDMEE
-	 KLNjaN7SKW0+9KZ4VfBOHyJ3GRgD6bHmWlteZImbC9JoOoMy5FRq/xv54lx5opIQDRw==
+	t=1796067881;
+	b=4Osv1I3Gp1nALKjEw3mIltpoDWeIx1tDrGxxTwB5riHvnKQtJ2dy6vIjN8+T/dgkggiQ
+	 5R8BU36tuJTudQXOM7lZM6VM1C5iXsuhdSQYjwC6AnOJcyHxEsVfvA25mlmeJX8EUKp/x
+	 ImPz3DxALDw9OtCaSLWeDN3vA/VbLOVvKBotusGhMIDc2L96RDYlvEW1CgAksn9FfGz37
+	 FL8sS5H0skS5MKgLljlbAXl+ulUj/zghyMAqttF5eDTUVpxU6ISgnDH36SPZWaZURZ/Mj
+	 KUYtGcTC6KSi11YFu1tJziLC2xtA3yLRKKVoR6e7eOrhsIXFWdwkfDu+KXXLG4ty3Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796067857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796067881;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 X-Cookie;
-	bh=GzjMCjnQgO9KEfAa5KCVQ5TLGanFwug1e+MTtme7ENA=;
-	b=oTxDV3XiNhquCArh3JShFT0opQvfNYS3br/XVW0qh7fNUjMSNFKw9rFcWyhUIVdQHwIC
-	 iC4x5/SV2qcRySzS5lbGkHTIUvBgByukTxy67Id17/fTEIx+nvRdJBWnR3O8xQrZV8pji
-	 Lw6Mfbx2ZBW9os1qtJF1aF2zrOq6yYsfaYT3OIiTrF5vEKBMfx+Xm3VfaFgHIdwtVF3Ix
-	 Y9HuA9TeCySaj4xCf8bqF5QoYKCEKYht3ROfjpFCjunH/1XulQf/72WL2Yl0rfGxMB5c6
-	 Wz+SvsnNe07PZU7NU8Nl+V11tdIxAFBFRcRg6Ei7J035GP3IgBcMflc+BgPoswcbsww==
+	bh=gYopIIvaiZdh2LSkDzSVCw4h5KfG++S8HHokZhHbMWo=;
+	b=n0iTKrDOtDwzoiAYjEsk9i+lvx2DWivsmR3UPYTK+A7bsh86VHhzUgesM+tunDhQkxXB
+	 FDJjdJDsam76CtGPfwSLt8AmxGTXMzQVKc2jgeSffxuNwQuhu3wGcBzYadBlLZZoESf6t
+	 B0/nj4BiUjbXqqO+0sFbucHKusqKtydMKdVbzZ9fK0IR9cH12lRn6CDCVXw2I+BC5/Ov4
+	 UOidH42pFWHzMaU8NWOm6I26vfCluoX/DXM60y2WqFZ7YtKZAcwk8PRjcBPdBtmyn/1H3
+	 Qve5vSnB/Pa+IwZx9lx9aKFgAbd8YnB7Tw9hE4ORU0kIxNu3oSUzkrX5GVgCY+Z4yDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgcEEbix;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nxLcA8vz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FD7B606A320;
-	Mon, 30 Nov 2026 19:44:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 812A7606A320;
+	Mon, 30 Nov 2026 19:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgcEEbix
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C21221F00896;
-	Mon, 30 Nov 2026 19:44:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nxLcA8vz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0033D1F00897;
+	Mon, 30 Nov 2026 19:44:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796067856;
-	bh=GzjMCjnQgO9KEfAa5KCVQ5TLGanFwug1e+MTtme7ENA=;
+	s=k20260515; t=1796067881;
+	bh=gYopIIvaiZdh2LSkDzSVCw4h5KfG++S8HHokZhHbMWo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hgcEEbixnLe3SHYDRX4Fcy6rFRK4APQo1hBey6Ro2huUWrHwAP2UM5oRR0FluBbkE
-	 plTe4HBQJ8jeu+fI5ey6ybvZhmZApawx3BgVKB2O4HkvT911iCwAU4nMnbOqLA5d53
-	 gq2q6gbyxxNcsMsRldGBbnYG2T6Nh3+NKZ+fTc3ZKHg2MIYx+snITbTVHT96mUy0cL
-	 qjCWSxdEQS9a6iC+SxnIHL4WNGuhDfBI6+lr46aABQ/8pFtxJnGRM7kccvjPJEVvy/
-	 +HTiSH8Faqd6Tm7+daqKmzkkI+bG6lfWeN3y12DF4+P+qSQ4xzIRcz3OIteL3cxZUB
-	 CmYXFA77lPcCg==
-Date: Mon, 30 Nov 2026 19:44:12 +0000
+	b=nxLcA8vzdbwK8ku81LBQtFzG/24OQN63GTESdaW952GwK2fHpUyVv5JkLEsjnt89G
+	 KywS7Wha4MBeg+7vDS8ACeVTmyZiDaNtOum6tDuw2QUS8xNGln5/T1b31abVcciGFW
+	 PsyQ5y6nkVz2+/jAlVLEnP+PPo/dD1F2jXmXajI+djCt9WqlmUKKYAyYAxWs1Z1QPC
+	 0iFzYfXrH9ah0Yk2dkv3LyVpZHg7/2twGBEoDYSb1XvYlIQIPW3JDH15XDb7Az+F0S
+	 vY+tnZU4i+P0Oegq/KMDbWv88Hp3vUv3WeVxx3vaip0RgUYOFZ6HfnM0Mid1StjZ0s
+	 YqZY+1Q610HDw==
+Date: Mon, 30 Nov 2026 19:44:37 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Boris Brezillon <boris.brezillon@collabora.com>
+To: Ulf Hansson <ulfh@kernel.org>
 Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
-Subject: Re: Missing signoff in the mtd-fixes tree
-Message-ID: <3d645707-3e5a-4267-bc45-37bbf5d5dd45@sirena.org.uk>
-References: <awRG9EV0a4XI43IF@sirena.org.uk>
+Subject: Re: Missing signoff in the pmdomain tree
+Message-ID: <f1e66350-b2dd-4b6e-9133-5f397086a56c@sirena.org.uk>
+References: <awg6ABOt_8dO_WHU@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -57,44 +57,43 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="sCBnHnuIm4/KJ3MM"
+	protocol="application/pgp-signature"; boundary="RRa78HRpRdy5MGC3"
 Content-Disposition: inline
-In-Reply-To: <awRG9EV0a4XI43IF@sirena.org.uk>
+In-Reply-To: <awg6ABOt_8dO_WHU@sirena.org.uk>
 X-Cookie: The Moral Majority is neither.
 
 
---sCBnHnuIm4/KJ3MM
+--RRa78HRpRdy5MGC3
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 23, 2026 at 02:00:20PM +0000, Mark Brown wrote:
+On Thu, Nov 26, 2026 at 01:54:08PM +0000, Mark Brown wrote:
 > Commits
 >=20
->   e21e7d66b4ef8 ("mtd: cfi_cmdset_0002: also clamp the write buffer of an=
- x16 part strapped to x8")
->   50ac56fbcb843 ("mtd: rawnand: samsung: fix pages_per_eraseblock calcula=
-tion")
->   09c1dd5c11927 ("mtd: spinand: Do not re-enable continuous reads vetoed =
-during variant selection")
+>   070c5d79917e5 ("pmdomain: core: Remove unused generic_pm_domain_data.da=
+ta")
+>   050f9c1b2717f ("pmdomain: ti: omap_prm: Remove dummy generic_pm_domain_=
+data handling")
+>   38bf1aeea3bbb ("pmdomain: ti: omap_prm: Use pm_clk_no_clocks()")
 >=20
 > are missing a Signed-off-by from their committers
 
 This issue is still present today.
 
---sCBnHnuIm4/KJ3MM
+--RRa78HRpRdy5MGC3
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsN0gwACgkQJNaLcl1U
-h9AzEQf/fMgwCSGkKRwKc7wcE8T5UNPhCEz1tqTrhy6Aj3w6JvdNvXdcql/4Od6T
-bPMDYd8Ajgcqk1EwMFJOeXAvbAezWZyXnt/iKxW1FnbfPiWbCmzyy76HOe4tbakZ
-dGzehR+MZVAC945Xbj6hwAOmQPLDBTGfKdAHGFVe2Xbo0B10nJVU4bDqvuROT4cp
-bSOY3JpCDvuz6SfcV/ztkitW6bOgbeLdrmq35Qj0Cynm/01gud8hUJEHdJYLUUt7
-hOWhIPE8vlmM+R7j/AgtwO7F2vMI5oYHm9dPEKR2smJxrp791etW+++DDN/oHB1n
-AJjrPngKbWqS49GpKB0mT+h+55CxUw==
-=NhKo
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsN0iQACgkQJNaLcl1U
+h9CrlAf9GIp0S9k6DQJ9bPMLM3WkKY6uMt0Q3Nisje+yG4+xTTr71kSD+6ZXyVPn
+RgD1lQetkwg9aBm/lCc46LxsKycxd28SZjqb+2W/87y9Cc/HBU7ivqKvMMiCaQ6B
+C7OfIHOEdw4xDY8+ZSdByzvhst3mqp8UV4g2Rvha9VOU/RiLlExVultVJbFatKl+
+5Ybx8z0OOVZ8AZNhMGh6N164k9HIFB8E9aqrX0HZUrR0tL0BCZB/+UbCKDtPEF6d
+6PPizA10NEg9GUevgNaG2Iee8bX6yi623oBXo7pE5SbONuf9FD1maU/HQ5d+528g
+Xozc2iDu3KBaaAoy21HeLI8sqgkMBg==
+=vQwH
 -----END PGP SIGNATURE-----
 
---sCBnHnuIm4/KJ3MM--
+--RRa78HRpRdy5MGC3--
