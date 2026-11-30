@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795961893;
-	b=FUPtxckKaVM9KzzI6E6A5wA5NvUw+kIg1yg8EfyBVkD0vMMuPsiiRjV4x9eia61KCCiz
-	 AimyCFtY6vuwTFE6J3KBMIxHkH9MUpTHWLni1qXCQBu+o13ZDK6c6EIYzPmLy8Mf3XbYM
-	 KY/hbrMmUlQR0GC0eYHz3Wexz47Oh8FYxkh3CVo7ws614QD56rfxQYGoyy/H75xZzjQP/
-	 hj2qlhHuaH+BWPHIM7FIefnMnqpQG+LarWK8ZTTll2ZCDdtqWqJNKHpZ4NqnKfUVpNIjP
-	 WaxzuDQUSorzcvOhBJsbNDoAit48icv0bAh4zyozoIkoVu8kY9HVYh70FTvYQAJLTVg==
+	t=1796044685;
+	b=s7hcB6I3h3nGVRVoO1s6VGu4mqBYf5y0cLKp8lpij1WEnovDidrb/OtKqm6ZJ0MX+3Cs
+	 8t2jswLSFAsLhPWCoM8PoOFjuLecDOHdR4hCdixdBOKbERcN+i6/yOeNRM5AUyUSyuD+D
+	 Hnh7rtqOYTKS4o79ejF/1ovio4oq2/1U/wXf3bIq/1eTxGsZ9+3c9u4k5Zmhogis62GBQ
+	 uhI6YVpgFNFUyoKw+0P+QDTlwSR7HXqgiluTN/mXv3q3afyh1fBiUtCyK/8r3Rm9oqfJt
+	 Xxh6froXVGfK0F2NBAqsOjk9PO0Lt6+fMg/Swo0RSwgYezMSQgFUi8g8O6q/FRTGxkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795961893;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=ksTUsk6ZPJh/lVMujr5J+YSZVUoXI0arP1HjXecSiQI=;
-	b=4z6EAu+0Z1Q+HSGAcKbg1dqEu53k/TZS2WRnDwqksj+uI+i+LD1FKgUkPHEHTlcNu99X
-	 UpAGwKL6OtOp7m/afJMCeWQSK8eusmM0CqY8lwRRURfYS5sOAhqs6kmOyzc6aQUpo+MGl
-	 LyFP/nLVGCR2eVstyxwvm+PUi8N7Y2m3g3lw6p4i3/3QSXfeF7LyxuhkwU8G7z4kn2iGP
-	 KndqqUfzYa3A0ziSjvbF/SxFjBwxRPhGBG2oxH8NCR9pntkRET3wu3weQ5P1lqHldlfTQ
-	 Hbhz61rnOVvCTU187maw8MZWE5TeBEO7Tmk8j/hqq8MewoM867txmzOfrUzZfGFUOYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044685;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=Ahr2z2iS//i1JiEnFB5Pg0RbIS1sg8gLK1+nkhLVDt8=;
+	b=scRS0zf83RoIGxs9XwOq5rJu2ZUmE9OYlZ/FNPKE1Ypbdc+M8WxV7xtY24X+o0BGS2gx
+	 w3BAiq/4KOw6hcnXevDPyY55+3GDE3p0Wvz6AcPOZhoZ/oZoaSDQc+lrNJ8/glYHq7zSZ
+	 Wp3mVQ5Eq98418p3DZ4oi/wgrEIR0f7kgc35Hn6QblvbrRc5FnVv2/QWK6ZT8IXoqkyKM
+	 Dw0Wl4DMhEMW1BsxAoYQiE1TiPycxpP6/vjnr78XegOowmkTuZDWtii6NREeHSalOgmsL
+	 1OZmzTYEjABz8hfFSgMB+Hsf8DgyLRo7uDD7Lso8AnMi6WAAt61mmgtu21S/3p5rfnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNvu9nb4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1xW7182;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD55606A325;
-	Sun, 29 Nov 2026 14:18:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FD2C606A31C;
+	Mon, 30 Nov 2026 13:18:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNvu9nb4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38BA91F00897;
-	Sun, 29 Nov 2026 14:18:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1xW7182
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94D121F0089C;
+	Mon, 30 Nov 2026 13:18:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795961892;
-	bh=ksTUsk6ZPJh/lVMujr5J+YSZVUoXI0arP1HjXecSiQI=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=jNvu9nb43PH8bbD9zf0jjvWJzz4TESvcfuM6UbyCTtIS6OZZculuFRBe3it9pEdJZ
-	 5ljeAezO4eXOtjeKbb3Cyxue6PTNWJkSrqQJbUBb2Mcm9hzTT55GIoTfKzf0nsxt0C
-	 70K7Ns1sMUcp9sXTANipbTrmMcFWZLLjWMiHARPEp3Ls9J5jdIpH1gAuEiq5PwclcK
-	 p1HgC+gKxyGlLfyTA4qCGLlfOCpQHOq1eV6PVt319eU+JlD8iSPFHZBnk06M+Exf2r
-	 ipBbqIGiziXm1EqAmTJUAQpfsxbZvjsBvmyL+6E9Bqq50rNEq081PIxzmODtADIISl
-	 aN8IQ3nj15KUg==
-Date: Sun, 29 Nov 2026 15:18:09 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: Mark Brown <broonie@kernel.org>
-cc: Benjamin Tissoires <benjamin.tissoires@redhat.com>, 
-    Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-    Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
-    Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: Re: linux-next: build failure after merge of the hid tree
-In-Reply-To: <awmTvGNur_ENfpxT@sirena.org.uk>
-Message-ID: <927q1450-20s4-q884-0o0o-238402p05rs1@xreary.bet>
-References: <awmTvGNur_ENfpxT@sirena.org.uk>
+	s=k20260515; t=1796044684;
+	bh=Ahr2z2iS//i1JiEnFB5Pg0RbIS1sg8gLK1+nkhLVDt8=;
+	h=Date:From:To:Cc:Subject;
+	b=S1xW7182Sy2I1sAgjFc8mPhzBSHJPWfIUwVy3/aW6hRmbYAVPOvSFxKCGDY9aWDD1
+	 ayY5fV2ZRLpxaip0NyiX6JV1jEQ8J5KEXUF2C3eN04SP+4kjAz04AfjZ/HF5PYkZEK
+	 kF9UdJOjWHvPs/H5GOz6RiW0vb2H/fwnO7i7HHkFzCK/POPuN4V+U8w6IKnLK3HY44
+	 9HUnBCnPmvv20BLN3ynOKumA0p0Nj0WnyZbJwXtBoSLsLiTHZvIISLOU4QwWSn1Ogy
+	 6ZuE9NFeVsJLYCYN1BJW+P34dkNfS8ilBfXG8hk/tEb6b+PXBzYKVq6OArqLOIEj0t
+	 VBm1Gx1XSFCTA==
+Date: Mon, 30 Nov 2026 13:18:00 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <benjamin.tissoires@redhat.com>
+Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+Subject: Missing signoff in the hid tree
+Message-ID: <aw13iNLdNgERMTe5@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -59,31 +55,36 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3vRQT5nKgzV8qBX1"
+Content-Disposition: inline
 
-On Fri, 27 Nov 2026, Mark Brown wrote:
 
-> Hi all,
-> 
-> After merging the hid tree, today's linux-next build (arm64 defconfig)
-> failed like this:
-> 
-> In file included from /tmp/next/build/drivers/hid/hid-core.c:37:
-> /tmp/next/build/drivers/hid/hidraw.h:30:37: error: 'HIDRAW_BUFFER_SIZE' undeclared here (not in a function); did you mean 'HID_MAX_BUFFER_SIZE'?
->    30 |         struct hidraw_report buffer[HIDRAW_BUFFER_SIZE];
->       |                                     ^~~~~~~~~~~~~~~~~~
->       |                                     HID_MAX_BUFFER_SIZE
-> 
-> 
-> Caused by commit
-> 
->    bed04b3b8a67d (HID: hidraw: Make hidraw.h private to HID subsystem)
+--3vRQT5nKgzV8qBX1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-That was my mismerge of two conflicting branches into for-next.
+Commits
 
-Shoudl be fixed now, thanks.
+  2fd9dcb0aeb85 ("HID: spi-hid: add device tree support for HID over SPI")
+  5650fa1193f20 ("HID: Add BUS_SPI support and define HID_SPI_DEVICE macro")
+  13e66e46f131f ("Documentation: Correction in HID output_report callback description.")
 
--- 
-Jiri Kosina
-SUSE Labs
+are missing a Signed-off-by from their authors
 
+--3vRQT5nKgzV8qBX1
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNd4cACgkQJNaLcl1U
+h9C0Ywf/T73frlFiNrHPVHYWxHOGFpOZ1iaSGTDBVPPKH9ScQUXHyeQ3s/vM+mrP
+0pWPQK1C9wr4LTr4hvLqHHpZ1kuY+HyYEQNnXdJfNv9gwShiaSKx65oI3zkB7wkr
+vjS2Z8kGaauFosKJGaNPJ1WK+QJKsuIcoYPE9jyHfISNVWUVcPZLQeNs8fa7ZsMY
+zXlplEWFhmEX+fgxdL7LCOOh+UXak1X8Yedk1xR7eArYByPVjkYdk4poj2hdfL7t
+aGsdypDN5lZZu28BlTSYIA4wXIcSc3n1VRH4IiM7rLYEn6TIw8VSuB7nslPUxx+k
+qlCYTeVsoKwFYtsc/3kqorA3sXj+2Q==
+=y0Ls
+-----END PGP SIGNATURE-----
+
+--3vRQT5nKgzV8qBX1--
