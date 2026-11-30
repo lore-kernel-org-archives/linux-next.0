@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052668;
-	b=FRVVXNTvLPzNfG+vvbVAh6qk9oZDJdnDCaWlobwdtkCcJSHy781Z1gD6w/Ed7v2cIKBf
-	 p/g0BAmgNKN++2nYGSKt0RhGIF/GCHaiZm5KAR2hXc+EQVDLF/Bc+jMJXJ1Tivdeo9KuE
-	 KtfsPH+p1Pdm+Xbz4pDj4vdjbHOPGsqi/0/8aqgfT6TBx5Fo+8HyIZ7M7zex1Z4T6Su5Q
-	 4uTneW4fx6DergcUOAetnf+A0WZZhdtsbxBMkWdFeBG4966pajYuUJHqi4Gz9cNYdK9nz
-	 FPvAG4G9O/NGIGPhLbK8HnzQ6tO9EUxdBmF9ccqzCh+62/oirqsH5kW7udSDvqyYXOA==
+	t=1796053285;
+	b=iRIum0M1O/SMcM3rYzpYvyKOqzQTnQ7mYwi4euQvsyYshBRyZ0vQ5UPshQNCYGPMKVwr
+	 5T0JhFuv4p3DviB/7/qgXquFASRB/7TQKLco1QkGRNJ+LB0GOG22gBdMOKxzbbmZM5QX0
+	 M1EgGt+6I2QdGta3MmQOGJm1698WZ92FbVZja9etCmQ+zqM43CuqlDbAGA59zVX91u+Z/
+	 UURi6RTeCv3A3EDt8O2mU0/YQl/Ph1rwk4qH5ytcOWMEhkn5EY/tTP1em+lvKdMmqbVOZ
+	 X2msszMRsJWm5ZTTDUFlRpS4RINZdArsXXXyFlTbvYM00yrXn96qrf5fqmujJmw09mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=fzZNOcMm5R10veQY7blAAkd5SbT0JZ8Gfuo2V2OIIwY=;
-	b=jRUGA2CRfN14sTSuAbxs4pE3y4cBFKTe36mDpjQ2jRp3RYqVmzGUjzeV00ySg4UBoCjj
-	 Xp/lCFuxb9GAVmn0/d1/TW9AEdCXw8jgmYp7ascl01ArWOKNWwk+U3yrC/TbJs5e0XT3B
-	 kUOwm/yBp8YSpLeuCGrFPkjIU8JmPteiYt1mK122+2J3I+hm+Zb+6uewm8VBJlcG7T35a
-	 5G+tgTCSIjtu9uiAMZT1H9dZ9w/iist6+1DlabWCyLld6IA+ZzloFZc3T2AHKS5stapLq
-	 EZ+0eAZHD5t8p9ad3iQzLkAcp84M/ma/mJYTo2jFgh5HdByf7we7pfpAv6I1Z9eXFbw==
+	bh=9ZNDKBZlw9bz1NStBivadp81PPd8VfS1+WzzV9JZC2A=;
+	b=CmTUn1hqn8QTs8xQndHLkKfgjgZE9ZNVYWidLzact5eNKkBXWIfHLcSgq4OxjmVpBvCV
+	 iq44vQEtrqQk4nOF4dyAMwiE+HdL4MuCEKjS7GwSEhSoLI2X5IbAXnBhKJUNZ/MSfjAgw
+	 0n385xhGAg1tbZBregvsYnPWVZLC4wTzDZp3TsXBjRXnsMCSqQTdvgdD7k0rQsDcOLLK2
+	 Ie0YbBQmTxLPwnifaL36aSjCObHlUgtyUQgjK2PKjaYAF2G/0PydaAjJTVckj8LCZJpV6
+	 Luydips1LAp9Vl4e1QY9eMH+XvBK2td+eCUTDUAb2UTuE/vujKwSFwQqU8iXS5SVenQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGFB8QCA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HaEPs0ZK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF91606A31C;
-	Mon, 30 Nov 2026 15:31:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88195606A32F;
+	Mon, 30 Nov 2026 15:41:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGFB8QCA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CBFD1F0089C;
-	Mon, 30 Nov 2026 15:31:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HaEPs0ZK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E2F11F00925;
+	Mon, 30 Nov 2026 15:41:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796052667;
-	bh=fzZNOcMm5R10veQY7blAAkd5SbT0JZ8Gfuo2V2OIIwY=;
+	s=k20260515; t=1796053285;
+	bh=9ZNDKBZlw9bz1NStBivadp81PPd8VfS1+WzzV9JZC2A=;
 	h=Date:From:To:Cc:Subject;
-	b=aGFB8QCAk9cSqNpf2wsm49x3W1xvlCZNOU2VVxA77ZAlCmqLWstPjQ0i94vF8NBDm
-	 x4ONyI5MXmsrt8BsNeLC0ajUkuVzwEWoxhtx8ebl47X5hu0RBLm4sRXkaYldd/4IRj
-	 bePFFncsLWWpH/2989MZRpbBaLFLvr0V0mYPhfU7fb1AKL/90Pcu7TjS9LjMRhwIZy
-	 2AJ9aX1Nn3FLXn4SC9mYjPfT5TdiMJmGLdNCgCE6h5vCX6XgFnxGx1Q/bscGYOzFmL
-	 YpnbjN/2GQ6vjsB893obY6+H2709aSEg1jIIO9LCL5FIZ463IDGxDt2nxzGad6J6OQ
-	 b2Rhviyqr8ZKQ==
-Date: Mon, 30 Nov 2026 15:31:03 +0000
+	b=HaEPs0ZK47UZiPjFaxSVw8k7CCDLuuHU4ldRtHWAYQLl502O+YTi8jsW/zex2Mlgo
+	 zYMM53+5NjFsjri4MLvYW4Xg9u7+N2Ujs9sPZ6x2/nLV44158lWFvicpUvsyWXHKeA
+	 8fz5GpNzpug0wCp88Ztnw+SWmDDBeiydoxqwim7YgmECDSo+LVZIQaK83O0LSu6+EK
+	 gZOgGoh0s39KUJdliZmg/bQ1pO6tH4Dl/gMH3hVQHOssfwB68m4voUwLnwXvQ+qcUF
+	 HgfGeadmn4OJRQoNOVW7nkwqolfmSuJaQFZ0U6ieFRMwxKTWZcJNdcWkGwgR4mdk8+
+	 aEGSTOeftCW6g==
+Date: Mon, 30 Nov 2026 15:41:20 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Bryan O'Donoghue <bod@kernel.org>, Kees Cook <kees@kernel.org>,
-	Kees Cook <kees+treewide@kernel.org>,
+To: Jason Gunthorpe <jgg@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>
+Cc: Akiva Goldberger <agoldberger@nvidia.com>,
+	Edward Srouji <edwards@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-Subject: linux-next: manual merge of the v4l-dvb tree with the origin tree
-Message-ID: <aw2Wt9D1Ck8Sd029@sirena.org.uk>
+	Shay Drory <shayd@nvidia.com>
+Subject: linux-next: manual merge of the rdma tree with the origin tree
+Message-ID: <aw2ZIBy1yfvSJVmr@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -58,33 +59,24 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="QH3V/zvDpUSpxyR8"
-Content-Disposition: inline
-
-
---QH3V/zvDpUSpxyR8
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the v4l-dvb tree got a conflict in:
+Today's linux-next merge of the rdma tree got a conflict in:
 
-  drivers/media/platform/qcom/camss/camss.c
+  drivers/infiniband/hw/mlx5/ib_rep.c
 
 between commit:
 
-  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
-oc_obj() family")
+  da0c7b9ba5e91 ("RDMA/mlx5: Add missing error flow in mlx5_ib_set_vport_rep")
 
-=66rom the origin tree and commit:
+from the origin tree and commit:
 
-  86bb3fa45b272 ("media: qcom: camss: Skip TPG if its registers are not des=
-cribed")
+  147f90e88ca22 ("RDMA/mlx5: Enforce dev/mdev naming for device pointers")
 
-=66rom the v4l-dvb tree.
+from the rdma tree.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -93,40 +85,3 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --cc drivers/media/platform/qcom/camss/camss.c
-index f8e5cf9f3ff09,0404f95a35fe6..0000000000000
---- a/drivers/media/platform/qcom/camss/camss.c
-+++ b/drivers/media/platform/qcom/camss/camss.c
-@@@ -5432,9 -6026,12 +6024,12 @@@ static int camss_probe(struct platform_
-  	if (!camss->csiphy)
-  		return -ENOMEM;
- =20
-- 	if (camss->res->tpg_num > 0) {
-+ 	/* TPG register spaces may be not described in old device trees */
-+ 	if (camss->res->tpg_num > 0 &&
-+ 	    platform_get_resource_byname(pdev, IORESOURCE_MEM,
-+ 					 camss->res->tpg_res[0].reg[0])) {
- -		camss->tpg =3D devm_kcalloc(dev, camss->res->tpg_num,
- -					  sizeof(*camss->tpg), GFP_KERNEL);
- +		camss->tpg =3D devm_kzalloc_objs(dev, *camss->tpg,
- +					       camss->res->tpg_num);
-  		if (!camss->tpg)
-  			return -ENOMEM;
-  	}
-
---QH3V/zvDpUSpxyR8
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNlrYACgkQJNaLcl1U
-h9CzIQf/cMzZC8b3xQYOH1CKFVutsWasnnB7jpqXji834gJbKl69Fz1hD1iQpWpj
-5jwRK7TZoPFSd3BIldaq8OGy8+JwBkNzGwORRwq/oWI61dxHqfJc6L2ap0cU1Vyq
-4emzw+5wibdoZxz9DGfo34bLZLcU1KqV5jg0tpLInkpzlb5nIzcwZ7JSwv+TyB33
-MK5gmoTwUStw1YEsh01ZOoCdYPJGqmYhm0PVpBez6hA3lUyV4jbm3X0/PY8qS3jS
-lttVlZY/C4bRjNV+Rs6D9dwLtf+IKThvb37QhOb0LlI3XNvi3oP5QGWXYjl0REs8
-SHGRMwoDTyxpW3HrJutQycBBwIfLEQ==
-=4yYW
------END PGP SIGNATURE-----
-
---QH3V/zvDpUSpxyR8--
