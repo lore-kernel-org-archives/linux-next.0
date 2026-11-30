@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051394;
-	b=sSPXHD0NaIUFrh75pd+ivb9RzyZMY+xHd0Jkrpblj09jAhHXbceYZFgg6fzWM4C3P4ey
-	 vtSqND0M4cgy3s0UcqimOlT+j7XQLdVr9CmFrJDdDH5O8wQ6HNVwUT9p6grrH/F5dmy7k
-	 MyKFo3M9jkIErlFcskkN+ekwL7XPW2DpwYrC+Jf5eTzeEKuzQgb/AyrQ8bbhnuT2V9xTV
-	 FjD59ROYr0LmoA2mLxnKpXsoUAdA+bhKww+gkCkSNs08Jxxr497/c5ApW+El8Pfxqcdpv
-	 nJHQzcrhJmWjUsKIvN6wzikTTnOlfjjN5mKkgJlSnF6/bDVKxaWwuJJptnXpfH3o0sA==
+	t=1796052520;
+	b=zGJQLw57I9QRYGQ2cA4Xvsx13k2ErK+bixl3bxXpPcGFVFxOz08OOiDp1WK9cuvQY/sX
+	 Yg7KKdMFEJpteVUfjesudvR6PFTPX/xRDAVzDnwOpoaT6BV6aeerPVyvV1DgtsAdNoTIX
+	 chZsw6tetMBEp4zvEh47FwFAI0evhoWK7o2z7qIULWJyPpBiJOY8qX3bNXQiHTDwJR2+i
+	 LaWHFDhixm1XzDJS3STrrcuFAQEsYE+OjvHzVAwj85GYtfDMEVrxuD7Gbw+ju4AkHbP9M
+	 QdZrYNEB5+Aoo9pZ7K47jCmxBWG3u/ZhNusKx/VZl7Eku3R3Cqlds8zRBpaTrcx20NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052520;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=boK2XKuAPnivxN6mtQepvagOUQ07cCPMlR2zHaK8h5U=;
-	b=nzMUqNqJW8ebZm3yYwl1f4DE2ARureENb5N2A++O4UWYITuMDpzJBTy3J6FlLmMEpnis
-	 h5Y9teDb527yGloNDPYlXdNxh0RVFnn9LXclM/ku7YxHeChxgCug7YLmAwQewMcQrcqQS
-	 ZHLLte782VGIaYch1sewy11lLmrUixo1Hdbm/VN7B/PI+gyXFLB5zKz3ur+/M0tBJ5WU0
-	 3WFyEOZAVmHRiqAhvUa3XXl2RXmQTrbrmYz1SKeJwVXLH+Mppt6oPbRCzzYBquX/ZZQ7e
-	 Zl9PPKhALSeM11Uv9D6q5wTMKIcznPFSB0znd21jVnt+wLNY2I8QF3U8uq4AbAn1I2g==
+	bh=jW6PQr0dq0J0TvSTA95Pm++TXma4YOOwc31USpEpXik=;
+	b=Sl/QbXRrsANFeDUvlY+n/KLqLL44VyzcdfACucLDKVMdmWo8Lmv+MEPw1betKTsSejRG
+	 u0rDSexcwV72iNkjuwOqZOw0KRPnvR4+J5zornUkU0AN5lKx3qsvnJAR99XzlA05JAFPT
+	 LXlKOYt47NS7ONBG4zlO0ktrDO6TBhleITfmwCGd4H3PTsNZq8OTO98q2KEIDJmDMfTT1
+	 17YLU89bJDcZevj9bbWU2vv+rYEzfRKgHF9NlrvcOJBPOFrBvvMIB8Zc5X9XD8LOafl5f
+	 eWm6GkCevWga2J45yQ4t9VAMKmG14ljpN7qoQd4hFCgGenvgT6gfVxdWmdqW5qaGlog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JGBT4qlS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOmHSVGM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60409606A31C;
-	Mon, 30 Nov 2026 15:09:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AE48606A325;
+	Mon, 30 Nov 2026 15:28:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JGBT4qlS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B10D1F00919;
-	Mon, 30 Nov 2026 15:09:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOmHSVGM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EB711F00936;
+	Mon, 30 Nov 2026 15:28:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796051394;
-	bh=boK2XKuAPnivxN6mtQepvagOUQ07cCPMlR2zHaK8h5U=;
+	s=k20260515; t=1796052520;
+	bh=jW6PQr0dq0J0TvSTA95Pm++TXma4YOOwc31USpEpXik=;
 	h=Date:From:To:Cc:Subject;
-	b=JGBT4qlSjSthHUWu2Auef0csuyq9ya+EpYJgGhaBPn8ZwOfMPbUVaC2WR99Aelc6q
-	 LtKXzR7mEmoKyk4xxITonPE7IAuzWZFaapS8XTAOrPy80inGRqfvQgt5C9eeUxeepq
-	 lnZ5GFGv9lYQ24f3fQb+A557gG4vYbjG3A/gpaW6USjsndHvxwjl83EFs8o8nXrR+j
-	 662Q+5ir6U2iQwSo1ZUyTS7MApn2drrrkL5jaiOm49flJgt33y83Hj3FANX3yeSLfK
-	 rylG5Ju9NemcLHQRuzaGMG/BwuxBLMcL7Ovwo0QGh5mwRkRLIcnud5lMU2Z/XzMAdN
-	 mXr53YruYDnmw==
-Date: Mon, 30 Nov 2026 15:09:50 +0000
+	b=BOmHSVGMbiodZl+w2ZY5iEXBSj8pLpxTr8fBaV+AwP/4Op1FGJ6ua2AmOkg6EeHFs
+	 9/Fk7+h/IMm1zLonXhdXV9hGzjQFmaF4nXZEb9luAm1f8Hp9e0FPibZItVWzKcRm74
+	 Mz11kw5Z06WPWaTYTOpjYDmLflgq6Uq1/kuCobxf8VhJCqjkvQ9G04gCdZ/TbST3Es
+	 Z4HxA9H1QJZyaJgszgiOKDm8zP34mdLqwGEyCBSSW3jDqUpZICFYOgWgdYYdBxdToj
+	 +HmqqnxyRQNk2A+EWH3smQZQOeyl4vFYQmUbodJvDmbe5XCuMRZtzK3CHcVimlVxVS
+	 BhgFLNCLII1JQ==
+Date: Mon, 30 Nov 2026 15:28:35 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Marc Zyngier <maz@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: build failure after merge of the arm64 tree
-Message-ID: <aw2RvlzRomXViNR0@sirena.org.uk>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Brian Masney <bmasney@redhat.com>,
+	Changhuang Liang <changhuang.liang@starfivetech.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	William Qiu <william.qiu@starfivetech.com>
+Subject: linux-next: manual merge of the hwmon-staging tree with the clk tree
+Message-ID: <aw2WI5FF5UDvKTjL@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -58,47 +61,79 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="JNQd3vmAWR5uqQ0u"
+	protocol="application/pgp-signature"; boundary="WMvfZ3jKc5YHK7vj"
 Content-Disposition: inline
 
 
---JNQd3vmAWR5uqQ0u
+--WMvfZ3jKc5YHK7vj
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-After merging the arm64 tree, today's linux-next build (x86_64
-allmodconfig) failed like this:
+Today's linux-next merge of the hwmon-staging tree got a conflict in:
 
-/tmp/next/build/include/clocksource/arm_arch_timer.h:113:13: error: unused =
-function 'read_sched_clock_is_arch_counter' [-Werror,-Wunused-function]
-  113 | static bool read_sched_clock_is_arch_counter(const struct clock_rea=
-d_data *crd)
-      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  MAINTAINERS
 
-Caused by commit
+between commit:
 
-   71c11e8be95d2 (clocksource/drivers/arm_arch_timer: Add read_sched_clock_=
-is_arch_counter() predicate)
+  d856a10191b8d ("reset: starfive: Add StarFive JHB100 System-0 reset drive=
+r")
 
-(it's missing an inline on the new stub function).  I have used the tree
-=66rom next-20261127 instead.
+=66rom the clk tree and commit:
 
---JNQd3vmAWR5uqQ0u
+  cab350c3d7eab ("hwmon: (starfive-pwm-fan) Add PWM fan driver for StarFive=
+ JHB100")
+
+=66rom the hwmon-staging tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc MAINTAINERS
+index 9732a928ff25f,4dfc57b944e43..0000000000000
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@@ -26910,12 -26912,14 +26933,20 @@@ S:	Maintaine
+  F:	Documentation/devicetree/bindings/pinctrl/starfive,jhb1*.yaml
+  F:	drivers/pinctrl/starfive/pinctrl-starfive-jhb1*
+ =20
++ STARFIVE JHB100 PWM FAN DRIVER
++ M:	Changhuang Liang <changhuang.liang@starfivetech.com>
++ L:	linux-hwmon@vger.kernel.org
++ S:	Supported
++ F:	Documentation/devicetree/bindings/hwmon/starfive,jhb100-pwm-fan.yaml
++ F:	Documentation/hwmon/starfive-pwm-fan.rst
++ F:	drivers/hwmon/starfive-pwm-fan.c
++=20
+ +STARFIVE JHB100 RESET CONTROLLER DRIVERS
+ +M:	Changhuang Liang <changhuang.liang@starfivetech.com>
+ +S:	Supported
+ +F:	drivers/reset/starfive/reset-starfive-jhb1*
+ +F:	include/dt-bindings/reset/starfive,jhb1*.h
+ +
+  STATIC BRANCH/CALL
+  M:	Peter Zijlstra <peterz@infradead.org>
+  M:	Josh Poimboeuf <jpoimboe@kernel.org>
+
+--WMvfZ3jKc5YHK7vj
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNkb0ACgkQJNaLcl1U
-h9CS4Af8CM8XcBHqD44HO4CuEHifpUlISoKRv7QC764GYFp1jL81mN/0RUDh+Shi
-TkuyDo44Y9Ah3FitfcVVYOYFuNOX+KuXm9PPKdjDrWZF0TjBmnXRRqf0U6HNtZ5A
-6ludY/OLUEIM3bP7PRmDOFKKIQ9BmSFFOlAmDXbucaW0D4KeZrW/UKhZPPGdjPAT
-cOKDXGNvBuUby1sBpWQ/edUhFb0Wr4JSJlnLemw6rQbN8iNbdAeFXTDaOGNw0PSI
-k+yUuJ9LF6EZpu5tJfxyaDROwo0IvZazk3Dje90fyHd6VlANQrcsjJJwoOxVBDUt
-47qy9fRugTHPY/5o7aGEgQ76cZ6EsA==
-=y4lW
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNliIACgkQJNaLcl1U
+h9B1Vwf/fvtpnD+qCvVrndUpnyVBk4DGD0i3TKVqlH+l7wfDNvwJKpEcA7wzFKVw
+z9XvLave0Nk4gcJITN0pqkEj+IjeLs48u6FL8+b25OfXcOieFygZUfIwoJnKOHR5
+Zz1i0KdtLnAx66jYikdlnZuUSrnUgJKu31MBRJuPaL3pc6qole65KLcrUt2os7u1
+kE5X9eGmd0f7evaW7qctc9dtHAmfujtenfbPp7E2nCcTYDxI2sHmB5uo84LoGqGf
+lDbQuLH3WOKiBLDryUADEnecvKRHz3In85Jbdb+reJpfsTFPiR4pU1YtHUnjB0Ha
+mtnRqblJAm1DG6JRBEfdrHpNp0a1GA==
+=DwC3
 -----END PGP SIGNATURE-----
 
---JNQd3vmAWR5uqQ0u--
+--WMvfZ3jKc5YHK7vj--
