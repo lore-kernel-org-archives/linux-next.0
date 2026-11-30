@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052520;
-	b=zGJQLw57I9QRYGQ2cA4Xvsx13k2ErK+bixl3bxXpPcGFVFxOz08OOiDp1WK9cuvQY/sX
-	 Yg7KKdMFEJpteVUfjesudvR6PFTPX/xRDAVzDnwOpoaT6BV6aeerPVyvV1DgtsAdNoTIX
-	 chZsw6tetMBEp4zvEh47FwFAI0evhoWK7o2z7qIULWJyPpBiJOY8qX3bNXQiHTDwJR2+i
-	 LaWHFDhixm1XzDJS3STrrcuFAQEsYE+OjvHzVAwj85GYtfDMEVrxuD7Gbw+ju4AkHbP9M
-	 QdZrYNEB5+Aoo9pZ7K47jCmxBWG3u/ZhNusKx/VZl7Eku3R3Cqlds8zRBpaTrcx20NA==
+	t=1796052668;
+	b=FRVVXNTvLPzNfG+vvbVAh6qk9oZDJdnDCaWlobwdtkCcJSHy781Z1gD6w/Ed7v2cIKBf
+	 p/g0BAmgNKN++2nYGSKt0RhGIF/GCHaiZm5KAR2hXc+EQVDLF/Bc+jMJXJ1Tivdeo9KuE
+	 KtfsPH+p1Pdm+Xbz4pDj4vdjbHOPGsqi/0/8aqgfT6TBx5Fo+8HyIZ7M7zex1Z4T6Su5Q
+	 4uTneW4fx6DergcUOAetnf+A0WZZhdtsbxBMkWdFeBG4966pajYuUJHqi4Gz9cNYdK9nz
+	 FPvAG4G9O/NGIGPhLbK8HnzQ6tO9EUxdBmF9ccqzCh+62/oirqsH5kW7udSDvqyYXOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052668;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=jW6PQr0dq0J0TvSTA95Pm++TXma4YOOwc31USpEpXik=;
-	b=Sl/QbXRrsANFeDUvlY+n/KLqLL44VyzcdfACucLDKVMdmWo8Lmv+MEPw1betKTsSejRG
-	 u0rDSexcwV72iNkjuwOqZOw0KRPnvR4+J5zornUkU0AN5lKx3qsvnJAR99XzlA05JAFPT
-	 LXlKOYt47NS7ONBG4zlO0ktrDO6TBhleITfmwCGd4H3PTsNZq8OTO98q2KEIDJmDMfTT1
-	 17YLU89bJDcZevj9bbWU2vv+rYEzfRKgHF9NlrvcOJBPOFrBvvMIB8Zc5X9XD8LOafl5f
-	 eWm6GkCevWga2J45yQ4t9VAMKmG14ljpN7qoQd4hFCgGenvgT6gfVxdWmdqW5qaGlog==
+	bh=fzZNOcMm5R10veQY7blAAkd5SbT0JZ8Gfuo2V2OIIwY=;
+	b=jRUGA2CRfN14sTSuAbxs4pE3y4cBFKTe36mDpjQ2jRp3RYqVmzGUjzeV00ySg4UBoCjj
+	 Xp/lCFuxb9GAVmn0/d1/TW9AEdCXw8jgmYp7ascl01ArWOKNWwk+U3yrC/TbJs5e0XT3B
+	 kUOwm/yBp8YSpLeuCGrFPkjIU8JmPteiYt1mK122+2J3I+hm+Zb+6uewm8VBJlcG7T35a
+	 5G+tgTCSIjtu9uiAMZT1H9dZ9w/iist6+1DlabWCyLld6IA+ZzloFZc3T2AHKS5stapLq
+	 EZ+0eAZHD5t8p9ad3iQzLkAcp84M/ma/mJYTo2jFgh5HdByf7we7pfpAv6I1Z9eXFbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOmHSVGM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGFB8QCA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AE48606A325;
-	Mon, 30 Nov 2026 15:28:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF91606A31C;
+	Mon, 30 Nov 2026 15:31:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOmHSVGM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EB711F00936;
-	Mon, 30 Nov 2026 15:28:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGFB8QCA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CBFD1F0089C;
+	Mon, 30 Nov 2026 15:31:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796052520;
-	bh=jW6PQr0dq0J0TvSTA95Pm++TXma4YOOwc31USpEpXik=;
+	s=k20260515; t=1796052667;
+	bh=fzZNOcMm5R10veQY7blAAkd5SbT0JZ8Gfuo2V2OIIwY=;
 	h=Date:From:To:Cc:Subject;
-	b=BOmHSVGMbiodZl+w2ZY5iEXBSj8pLpxTr8fBaV+AwP/4Op1FGJ6ua2AmOkg6EeHFs
-	 9/Fk7+h/IMm1zLonXhdXV9hGzjQFmaF4nXZEb9luAm1f8Hp9e0FPibZItVWzKcRm74
-	 Mz11kw5Z06WPWaTYTOpjYDmLflgq6Uq1/kuCobxf8VhJCqjkvQ9G04gCdZ/TbST3Es
-	 Z4HxA9H1QJZyaJgszgiOKDm8zP34mdLqwGEyCBSSW3jDqUpZICFYOgWgdYYdBxdToj
-	 +HmqqnxyRQNk2A+EWH3smQZQOeyl4vFYQmUbodJvDmbe5XCuMRZtzK3CHcVimlVxVS
-	 BhgFLNCLII1JQ==
-Date: Mon, 30 Nov 2026 15:28:35 +0000
+	b=aGFB8QCAk9cSqNpf2wsm49x3W1xvlCZNOU2VVxA77ZAlCmqLWstPjQ0i94vF8NBDm
+	 x4ONyI5MXmsrt8BsNeLC0ajUkuVzwEWoxhtx8ebl47X5hu0RBLm4sRXkaYldd/4IRj
+	 bePFFncsLWWpH/2989MZRpbBaLFLvr0V0mYPhfU7fb1AKL/90Pcu7TjS9LjMRhwIZy
+	 2AJ9aX1Nn3FLXn4SC9mYjPfT5TdiMJmGLdNCgCE6h5vCX6XgFnxGx1Q/bscGYOzFmL
+	 YpnbjN/2GQ6vjsB893obY6+H2709aSEg1jIIO9LCL5FIZ463IDGxDt2nxzGad6J6OQ
+	 b2Rhviyqr8ZKQ==
+Date: Mon, 30 Nov 2026 15:31:03 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Brian Masney <bmasney@redhat.com>,
-	Changhuang Liang <changhuang.liang@starfivetech.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Bryan O'Donoghue <bod@kernel.org>, Kees Cook <kees@kernel.org>,
+	Kees Cook <kees+treewide@kernel.org>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	William Qiu <william.qiu@starfivetech.com>
-Subject: linux-next: manual merge of the hwmon-staging tree with the clk tree
-Message-ID: <aw2WI5FF5UDvKTjL@sirena.org.uk>
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Subject: linux-next: manual merge of the v4l-dvb tree with the origin tree
+Message-ID: <aw2Wt9D1Ck8Sd029@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -61,32 +59,32 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="WMvfZ3jKc5YHK7vj"
+	protocol="application/pgp-signature"; boundary="QH3V/zvDpUSpxyR8"
 Content-Disposition: inline
 
 
---WMvfZ3jKc5YHK7vj
+--QH3V/zvDpUSpxyR8
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the hwmon-staging tree got a conflict in:
+Today's linux-next merge of the v4l-dvb tree got a conflict in:
 
-  MAINTAINERS
+  drivers/media/platform/qcom/camss/camss.c
 
 between commit:
 
-  d856a10191b8d ("reset: starfive: Add StarFive JHB100 System-0 reset drive=
-r")
+  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
+oc_obj() family")
 
-=66rom the clk tree and commit:
+=66rom the origin tree and commit:
 
-  cab350c3d7eab ("hwmon: (starfive-pwm-fan) Add PWM fan driver for StarFive=
- JHB100")
+  86bb3fa45b272 ("media: qcom: camss: Skip TPG if its registers are not des=
+cribed")
 
-=66rom the hwmon-staging tree.
+=66rom the v4l-dvb tree.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -95,45 +93,40 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --cc MAINTAINERS
-index 9732a928ff25f,4dfc57b944e43..0000000000000
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@@ -26910,12 -26912,14 +26933,20 @@@ S:	Maintaine
-  F:	Documentation/devicetree/bindings/pinctrl/starfive,jhb1*.yaml
-  F:	drivers/pinctrl/starfive/pinctrl-starfive-jhb1*
+diff --cc drivers/media/platform/qcom/camss/camss.c
+index f8e5cf9f3ff09,0404f95a35fe6..0000000000000
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@@ -5432,9 -6026,12 +6024,12 @@@ static int camss_probe(struct platform_
+  	if (!camss->csiphy)
+  		return -ENOMEM;
  =20
-+ STARFIVE JHB100 PWM FAN DRIVER
-+ M:	Changhuang Liang <changhuang.liang@starfivetech.com>
-+ L:	linux-hwmon@vger.kernel.org
-+ S:	Supported
-+ F:	Documentation/devicetree/bindings/hwmon/starfive,jhb100-pwm-fan.yaml
-+ F:	Documentation/hwmon/starfive-pwm-fan.rst
-+ F:	drivers/hwmon/starfive-pwm-fan.c
-+=20
- +STARFIVE JHB100 RESET CONTROLLER DRIVERS
- +M:	Changhuang Liang <changhuang.liang@starfivetech.com>
- +S:	Supported
- +F:	drivers/reset/starfive/reset-starfive-jhb1*
- +F:	include/dt-bindings/reset/starfive,jhb1*.h
- +
-  STATIC BRANCH/CALL
-  M:	Peter Zijlstra <peterz@infradead.org>
-  M:	Josh Poimboeuf <jpoimboe@kernel.org>
+- 	if (camss->res->tpg_num > 0) {
++ 	/* TPG register spaces may be not described in old device trees */
++ 	if (camss->res->tpg_num > 0 &&
++ 	    platform_get_resource_byname(pdev, IORESOURCE_MEM,
++ 					 camss->res->tpg_res[0].reg[0])) {
+ -		camss->tpg =3D devm_kcalloc(dev, camss->res->tpg_num,
+ -					  sizeof(*camss->tpg), GFP_KERNEL);
+ +		camss->tpg =3D devm_kzalloc_objs(dev, *camss->tpg,
+ +					       camss->res->tpg_num);
+  		if (!camss->tpg)
+  			return -ENOMEM;
+  	}
 
---WMvfZ3jKc5YHK7vj
+--QH3V/zvDpUSpxyR8
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNliIACgkQJNaLcl1U
-h9B1Vwf/fvtpnD+qCvVrndUpnyVBk4DGD0i3TKVqlH+l7wfDNvwJKpEcA7wzFKVw
-z9XvLave0Nk4gcJITN0pqkEj+IjeLs48u6FL8+b25OfXcOieFygZUfIwoJnKOHR5
-Zz1i0KdtLnAx66jYikdlnZuUSrnUgJKu31MBRJuPaL3pc6qole65KLcrUt2os7u1
-kE5X9eGmd0f7evaW7qctc9dtHAmfujtenfbPp7E2nCcTYDxI2sHmB5uo84LoGqGf
-lDbQuLH3WOKiBLDryUADEnecvKRHz3In85Jbdb+reJpfsTFPiR4pU1YtHUnjB0Ha
-mtnRqblJAm1DG6JRBEfdrHpNp0a1GA==
-=DwC3
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNlrYACgkQJNaLcl1U
+h9CzIQf/cMzZC8b3xQYOH1CKFVutsWasnnB7jpqXji834gJbKl69Fz1hD1iQpWpj
+5jwRK7TZoPFSd3BIldaq8OGy8+JwBkNzGwORRwq/oWI61dxHqfJc6L2ap0cU1Vyq
+4emzw+5wibdoZxz9DGfo34bLZLcU1KqV5jg0tpLInkpzlb5nIzcwZ7JSwv+TyB33
+MK5gmoTwUStw1YEsh01ZOoCdYPJGqmYhm0PVpBez6hA3lUyV4jbm3X0/PY8qS3jS
+lttVlZY/C4bRjNV+Rs6D9dwLtf+IKThvb37QhOb0LlI3XNvi3oP5QGWXYjl0REs8
+SHGRMwoDTyxpW3HrJutQycBBwIfLEQ==
+=4yYW
 -----END PGP SIGNATURE-----
 
---WMvfZ3jKc5YHK7vj--
+--QH3V/zvDpUSpxyR8--
