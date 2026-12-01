@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128801;
-	b=JUIpz3nVYMjEDFv53ILPOWbBgoG5CKCugnKfqueF5JHShwJjTvzjwQyCM2A7XUZGbB0H
-	 II8CCtm2TjHoXCon418W/zLso+EP/sjXj7/E+XNREchlWWCINl3TSx7qQHNxbI5enyFj8
-	 D6lE6Z3Xhfd+X29DG6gVO1OjUDgYA5ukVOI1LAU49UeeAOKL9x23N7CeFZGDcluO5ixLC
-	 rbahg1dil7zlZLGvmX8G9SnTR5/kxrxMgxpZfenwTiZ7FIh1Wk5OXXSSkUdhXORwwUZxw
-	 rPt10oeUcG4EtYEExUCELr4zmxSlaXLzD1Z/e8HBWYopUrRuC0aQ+WhPfuPuWCcum+g==
+	t=1796133916;
+	b=PvYXOaY2Sjwgr3ksAJsXuWGFIKYrpkvLXJgXEZUNpWiHLdPLCMioxM2I8vAGOR1saEIH
+	 OOnT3VQ5QC6wWGPkIfMjEJuX7g6GsqAwHWIMJD43U0Hv/hDhGnL5tTiFxIaqQJVlmEz9o
+	 2pgJMeQ9CqFPOru+Jbj0iP7prem2B6yBmD+9UUYkABm/vtO11WoAH5aiAhqeagp24t3ku
+	 B6uC5YbUMEYhACfSjOtw09C5BmM9KxNpIHpCTrQ0nm/zSfoMUJWoVXownFmNXqvmtvT7I
+	 x79uNF+vv+s3edqU/mKxHmInJ4WatDAOm0W7WsWNx9tkn/0VRQKL1yHITYKPNFGd85g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133916;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=5BjW8jaop7/w4WEfxa063w6kCCizGqgmbR0+QUAZXt4=;
-	b=RQiupP5hsJ+zFffkzEYXbCWG8zRE+ICnIYGh24tFG4weVvQ+aJ+QLWyJ793Qv58SV2ec
-	 svm+H1ouQ6cKPHTOcIoqFxPWMGYUtAAbd3e7Bmv2dpD1UcQO8gIYAU9YpF34uQAM/ptSQ
-	 zDH4fjuiioZqo9peOI/RiSDBfXHsew0d7rIsjy7VfUZp9nB44nLmw5ZhP1dFbrrPfhbvf
-	 E0hRpCZk0PH1LuTb/94h2siEesK7yrZ8oLnVJbVRg+doLbjCGLMiKcmuCAnpOZS6kULAN
-	 KT1YYLvPuhRtyIoKQqK0p3DqvTvk2oCCj8M3LUmlCMlHcyVCkSP3zoeh4K9sgGXq87Q==
+	bh=Y0N8UDZonSz6MX0lVfwTJ8t7N/ARKRVgokplGQDg/yo=;
+	b=ATk5amTUUrtPYw0qzvXmgXJUgHynS1VA9t6VXBAf+qWMzenevpPkuN0GU3Q78bVAXjlE
+	 hmGIxFeSIw9u5Aj6r4LcaZqN6Sm42gmDGPHP8vkKqFRR/nguiJuDOgp36IadwhoHA+i+M
+	 b3yVL3zZGH6QvydaWEbVygt3sYacdye+8z0rSng5F9eZUYXDhvhha7ROXy8hWOn6mCFrR
+	 ZOjqNt19LnWaNDmJrXzGA1qslCrnz5ddaZwHbVJpKdkJaZ01EiBwVNNWJtvcAn8RVIcUI
+	 lKICIm5GE8oX/wTRcXqnPrmhFHw+19VZUp+jJWoY4JICKURyvruvmSgaf66EIWhoVcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTUytoJX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuAPfR6u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB48606A325;
-	Tue,  1 Dec 2026 12:40:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 013D6606A31A;
+	Tue,  1 Dec 2026 14:05:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTUytoJX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EFD71F00897;
-	Tue,  1 Dec 2026 12:40:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuAPfR6u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB7C71F000C1;
+	Tue,  1 Dec 2026 14:05:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796128801;
-	bh=5BjW8jaop7/w4WEfxa063w6kCCizGqgmbR0+QUAZXt4=;
+	s=k20260515; t=1796133915;
+	bh=Y0N8UDZonSz6MX0lVfwTJ8t7N/ARKRVgokplGQDg/yo=;
 	h=Date:From:To:Cc:Subject;
-	b=FTUytoJXfBsCZQjGI62W6P6wMoxvhK9jmhNNraP7b5ATWZKVYm91KqlE78N7drjqX
-	 WwMf+CD+D6A9wYy3W5Sm3oEFmWXQcQAf/Ea5cRNJHbhLfJsVivl6Xzwsz3/wJJMErS
-	 ULCOo3WQ7XDkWNH8ynoKFtY3oG81z3rXNKgHrgYWjGXdkCySCDwO9xZkfO8vNRPdhE
-	 a5LcVJ6n3ENR2DjnE43FGMB2QXZ7A1TnSpsT81u685HMV6Vw1LFZtzznXd6socz/KN
-	 McrSSlKm6dcpNIXleGzMhu3U7mFn5zFDFKY6rNTMdARe7pC7lssNnEWcmnImOhjizD
-	 UZYvgkR8xFZlw==
-Date: Tue, 1 Dec 2026 12:39:57 +0000
+	b=UuAPfR6uGWF1etaSP9yVzB5pxoFwk2w4ErelpXrToYfJurfp3y/pHObuj7zJoZTZd
+	 c3U0x/+lTbxVC2A/46kQ9esItIYSHbrH8ru6qpRNXu71HoJ98rO9yQy2kKqVQg7uOa
+	 vd7T7mkKmOYlW2y1fwKbpI8DNFqgihpskrrQo9Ie4KeOvNQueyv+L/2LHw8/6xR+zF
+	 EuuZl7mWb223ZAPYJE9NGiGHcO1eAH3Vv6jO0TcD8b2ezk9ZCsQYx9CeXvj9nSlyJZ
+	 N88Kbr+pk43aThML8GYpaH3xXQp/CJ/wcIDAzFtGlsjEPM3vznim4+N5bVIpfshjM7
+	 EyleLH1tUp/Kw==
+Date: Tue, 1 Dec 2026 14:05:11 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Andreas Gruenbacher <agruenba@redhat.com>,
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Kees Cook <kees@kernel.org>, Kees Cook <kees+treewide@kernel.org>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Steven Whitehouse <swhiteho@redhat.com>
-Subject: linux-next: manual merge of the vfs-brauner tree with the gfs2 tree
-Message-ID: <aw7AHRp8MVmtotK2@sirena.org.uk>
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>
+Subject: linux-next: manual merge of the v4l-dvb tree with the origin tree
+Message-ID: <aw7UF_B-0o-fahDE@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -58,31 +60,31 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="EIeqPvG9/jcgj0G6"
+	protocol="application/pgp-signature"; boundary="l5U2ab3COyuMgwNQ"
 Content-Disposition: inline
 
 
---EIeqPvG9/jcgj0G6
+--l5U2ab3COyuMgwNQ
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the vfs-brauner tree got a conflict in:
+Today's linux-next merge of the v4l-dvb tree got a conflict in:
 
-  fs/gfs2/util.c
+  drivers/media/platform/verisilicon/hantro_drv.c
 
 between commit:
 
-  2e177e272b59c ("gfs2: fix withdraw after SDF_JOURNAL_LIVE clearing")
+  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
+oc_obj() family")
 
-=66rom the gfs2 tree and commit:
+=66rom the origin tree and commit:
 
-  cb9a7305d280c ("gfs2: wait for a pending withdraw before remounting read-=
-only")
+  bab651b8635cb ("media: verisilicon: Remove useless internal fields")
 
-=66rom the vfs-brauner tree.
+=66rom the v4l-dvb tree.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -91,37 +93,58 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --cc fs/gfs2/util.c
-index c20d84100b99e,e720f73b7b24e..0000000000000
---- a/fs/gfs2/util.c
-+++ b/fs/gfs2/util.c
-@@@ -117,7 -117,11 +117,7 @@@ void gfs2_freeze_unlock(struct gfs2_sb
-  static void do_withdraw(struct gfs2_sbd *sdp)
+diff --cc drivers/media/platform/verisilicon/hantro_drv.c
+index 3734ea701145a,5c962847fdf5e..0000000000000
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@@ -1073,10 -1101,9 +1101,9 @@@ static int hantro_probe(struct platform
   {
-  	down_write(&sdp->sd_log_flush_lock);
-- 	clear_bit(SDF_JOURNAL_LIVE, &sdp->sd_flags);
- -	if (!test_bit(SDF_JOURNAL_LIVE, &sdp->sd_flags)) {
- -		up_write(&sdp->sd_log_flush_lock);
- -		return;
- -	}
-+ 	clear_and_wake_up_bit(SDF_JOURNAL_LIVE, &sdp->sd_flags);
-  	gfs2_ail_drain(sdp); /* frees all transactions */
-  	up_write(&sdp->sd_log_flush_lock);
+  	const struct of_device_id *match;
+  	struct hantro_dev *vpu;
+- 	int num_bases;
+  	int i, ret;
+ =20
+ -	vpu =3D devm_kzalloc(&pdev->dev, sizeof(*vpu), GFP_KERNEL);
+ +	vpu =3D devm_kzalloc_obj(&pdev->dev, *vpu);
+  	if (!vpu)
+  		return -ENOMEM;
+ =20
+@@@ -1092,19 -1119,10 +1119,10 @@@
+  	if (ret)
+  		return ret;
+ =20
+- 	/*
+- 	 * Support for nxp,imx8mq-vpu is kept for backwards compatibility
+- 	 * but it's deprecated. Please update your DTS file to use
+- 	 * nxp,imx8mq-vpu-g1 or nxp,imx8mq-vpu-g2 instead.
+- 	 */
+- 	if (of_device_is_compatible(pdev->dev.of_node, "nxp,imx8mq-vpu"))
+- 		dev_warn(&pdev->dev, "%s compatible is deprecated\n",
+- 			 match->compatible);
+-=20
+  	INIT_DELAYED_WORK(&vpu->watchdog_work, hantro_watchdog);
+ =20
+ -	vpu->clocks =3D devm_kcalloc(&pdev->dev, vpu->variant->num_clocks,
+ -				   sizeof(*vpu->clocks), GFP_KERNEL);
+ +	vpu->clocks =3D devm_kzalloc_objs(&pdev->dev, *vpu->clocks,
+ +					vpu->variant->num_clocks);
+  	if (!vpu->clocks)
+  		return -ENOMEM;
  =20
 
---EIeqPvG9/jcgj0G6
+--l5U2ab3COyuMgwNQ
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsOwBwACgkQJNaLcl1U
-h9Cs6Qf/WVMOLnLj8JqIUs7fNMnwiplRYiEP6jzLdaE8dSiCJBoUm8Vs/3+rpaDs
-iC3hb/be7B24H8/gytnRLbqyIFNDNhL1EIh8ZMl5MXKKZ2JjZT8q7bhc2xDIDVBA
-EfaRtyJZk1QgmuccL7Ay8RGUO5/Eu33FfDEZ8voYpFbbskD/D5u03jvaewOliRbi
-aeyasbUkHGBV+wVDLjS1NNREQx+60gGQ8uJ78yBjo51jAa9Mnu3v4oeYCBlT7kva
-PnBWO/9cxlizdmDNIQ2ra2AsOFMlUnaLhx5Q3UW30pYdyI0MAAeKJSyMpe6cs6A+
-SYUDtD8q21/T1DDvoA9eSzMb7I/sfw==
-=+Q9f
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsO1BYACgkQJNaLcl1U
+h9AEoQf7BU1/GEY8E9h7KCdphN4xcJkFGOgwtoTub8FajwQi6DIN3fR1+gVB5YGK
+IyrZp+nvcL/Ea6iMLBmV7wPwclZ1mGQfIeB9OhBq06w1x4LQElhgMX4UASGysESc
+0Uuh7GW4QnvtleDBFp4CwKG5fSZznKPXDVXIELe5z2HOyJstqiWa5WNaEHfnpnLK
+H+ckiH8EcBHX7xH5HnqyV2sHUbix5h3Alr+vZQVrx2lBtVKTVf9PpiabeIbHTdny
+NHOCse2lvZ+Zu49kVDhWC1libY9/lykCyWUbP6+9RgnMdj9d1H6mJG98DF3mCwXD
+Un7EqG882N+A4LvkLssXGlNjLJ1bZw==
+=qHft
 -----END PGP SIGNATURE-----
 
---EIeqPvG9/jcgj0G6--
+--l5U2ab3COyuMgwNQ--
