@@ -1,50 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.157.23.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796139667;
-	b=YJiT5+F82Kq1aBis1Q0B8dln6lJtUKE8ieIk0HDQArf4MK4jGUBOWAv++0EcTQgdEGXk
-	 NxcAddPsJHDN8bXxPPSITKuLEtJyomzbUFe1PBj79Xy6ORv9hxfCYhJ0DfuIJzA77rRP0
-	 7RqEyK9m5ls7dKqPI/M7UhMSLeANBZ0KxDlvTtPVrgqcbL14BaFWnsoe3qtNmxcUr1heQ
-	 0bRkn7IopbOw2Wwcjtq01bF5UXa1eHC/yNh4JHMaKB2mv75p9pRs/p8Ll//WrWkQ5zena
-	 mYb5uX/KdN2052q3D5tow8fimEzL7fthWzhbC95YeMTcsdS1jZAYBNs2q59uvFWvXlw==
+	t=1796140577;
+	b=zLmnAqj8ZLJGfS5p34kgtoqQHWacWODNpgxxZ9/pU+vhXBLIQg1uhyaLgE3/mArafgMX
+	 PkEAvfvo26qmczl+DYkGE0Jq8tNY5gOeuas0iLHFyexjv9ZeFxA+yAxgsiPai8GJ52N8A
+	 Ff8fWhwrv2XFWRz3OPRYkdtT8HkyASpgJgaKdY900FOXtOiCakPfIqD0WgtY2tbYSNwxJ
+	 CywK99NQThNY57VD0JaMHWlrcK6B+LfoyLFhAy/Vwtqm4/n9WcBJGUIdkuIgVIS5Iy9Jg
+	 dAphednrLAedIuTfvadNK/SYDzIuzFk7XwKULERwTAdlpAfmBfNuRJE3vowQe4SxoXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139667;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=vIV4ka9eI0+Fm7I6w22umRyUJTa1g0lZA1DF/vJOWxo=;
-	b=o6xejv9frZVvOHP85MWWTc779p3lGJA46Gmv9t5ttiqelqmNB8qXLDVoP4hDeXwKHJL9
-	 y/JEAgyjvR7EL+mnXCmyh4DvOy+CrxR7NreRTLdmpX6ptKST3VVP3cIYg8OgJf3a0OxGV
-	 jhoLgSza3b3jRyHkOQSGdRlhwANpmPbyR219ZeDm2lO/41l5EGDJhqGmNMNjAJS9DdgXc
-	 ddZLu6e/mvzIhuGQeI89M5npdekLCbuG6ly3iZ+CMYbgJ+Yn+buMblXdt1f6sw7XfIqJf
-	 j6EdV8rFtRk4k2ea9aAPLQevhD2Kf+VW5rqP8zAm190JQNFq6un0FijKo8uzAvx/w9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796140577;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=VrAIGbXEE6EfQAfMjhMQH5cBJ0gdWx2HrZtbewMz6Bg=;
+	b=3pbhEm8n1QsPaYK6f/+R/+7jA0qXbf0euQ4L3ZQyftc3EYCBr8mH/7YZ+2Dl0GRLy4n3
+	 qa3uKi/njtxpM3RUqEABtDTQ6dcvZ7OHLuzpw5LUXQ1pfLrrK/ElI2rqIvrc8e6DadH5O
+	 XmBVEjxtE07LbZTbAvQv2svxnqBc4Xzp6lO/syOap1kiRxodvIGjtG4q12HmJIQJZQyYP
+	 pR1kwp5bTixU11MVSNcG9EgY8dCQAb8ZLeTLbnDf8bApTkv69CiJv4vC9p88VYReSao96
+	 e6XgG1Y/qpgRKa6z2chqJI8CfQycvZqPHAQ7MjPs9FisxQb07pIU8sZ+IBDQn5fei7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bwt6RFHY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=paragon-software.com;
+	spf=pass smtp.mailfrom=paragon-software.com;
+	dkim=pass header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=J1szxxZz;
+	arc=none smtp.remote-ip=35.157.23.187
+Received: from relayaws-01.paragon-software.com (relayaws-01.paragon-software.com [35.157.23.187])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED27606A31A;
-	Tue,  1 Dec 2026 15:41:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F9E606A31A;
+	Tue,  1 Dec 2026 15:56:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05F9E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=paragon-software.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paragon-software.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bwt6RFHY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C69E1F000C1;
-	Tue,  1 Dec 2026 15:41:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796139667;
-	bh=vIV4ka9eI0+Fm7I6w22umRyUJTa1g0lZA1DF/vJOWxo=;
-	h=Date:From:To:Cc:Subject;
-	b=Bwt6RFHYOSXxxoPdUi5AQZ+DRZTl2pAzKz9CxwLy5VLXZng7tytMf3RV8NyUKCp3E
-	 uwzRI/lqMqEDQiAz7Q74BhBAJUefaZOT8lx48b2oVhmVpcSLrjeCr2DA+7dC06cCof
-	 jGoSGYyvTcN+ikalYX4vlDcYtbnt5Nf3XpzpKXyB5oOM/ECCJip3s1YHqT05myOG46
-	 C6qd4BinxzEw1CX6E1DpXfe0RXKkR5rcNhX20maTcR627WXlZL3Lc1PB8HqTXrTFDQ
-	 aVUbMo9WWFg4FzzjVFD8NTZ+fbAot9TBArUvPFHhrGJp0U5OJL6TbOv0T3NCHYpAja
-	 Ecb3mLOuxTxCQ==
-Date: Tue, 1 Dec 2026 15:41:03 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Linux Next Mailing List <linux-next@vger.kernel.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
-Subject: linux-next: Tree for Dec 1
-Message-ID: <aw7qjxz4AdfaLHnv@sirena.org.uk>
+	dkim=pass (1024-bit key, unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=J1szxxZz
+Received: from relayfre-01.paragon-software.com (relayfre-01.paragon-software.com [176.12.100.13])
+	by relayaws-01.paragon-software.com (Postfix) with ESMTPS id 93ACD1D09;
+	Tue,  1 Dec 2026 15:56:49 +0000 (UTC)
+Authentication-Results: relayaws-01.paragon-software.com;
+	dkim=pass (1024-bit key; unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.b=J1szxxZz;
+	dkim-atps=neutral
+Received: from dlg2.mail.paragon-software.com (vdlg-exch-02.paragon-software.com [172.30.1.105])
+	by relayfre-01.paragon-software.com (Postfix) with ESMTPS id BF5392114;
+	Tue,  1 Dec 2026 15:56:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=paragon-software.com; s=mail; t=1796140568;
+	bh=VrAIGbXEE6EfQAfMjhMQH5cBJ0gdWx2HrZtbewMz6Bg=;
+	h=Date:Subject:To:CC:References:From:In-Reply-To;
+	b=J1szxxZz4VTS5pwJp1KoSyaDE69DL7qDR/vlvd8lKDcUjp4i2Ti+X9yG5wmqsF+7H
+	 +ejoNTu9XT1cux83SKLXavYXTCZIYXr6lQFn4QJ5njtIgTKwdfRpOL4D5XmyWibrpC
+	 qQ875q3vKW0DGN7wkyeMOizQkwIm741WxbO+eoCQ=
+Received: from [192.168.95.128] (172.30.20.179) by
+ vdlg-exch-02.paragon-software.com (172.30.1.105) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2375.7; Tue, 1 Dec 2026 18:56:07 +0300
+Message-ID: <94c90b7e-f83b-4fe2-b994-5fe18f0d791e@paragon-software.com>
+Date: Tue, 1 Dec 2026 16:56:06 +0100
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -54,76 +64,29 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="icWkHJ6fG9hhDeEc"
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: Missing signoff in the ntfs3 tree
+To: Mark Brown <broonie@kernel.org>
+CC: <linux-kernel@vger.kernel.org>, <linux-next@vger.kernel.org>
+References: <awmTLWPbE1LXJJJp@sirena.org.uk>
+ <fa83c834-52a7-4266-91dd-76abe4a2ebbe@sirena.org.uk>
+Content-Language: en-US
+From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+In-Reply-To: <fa83c834-52a7-4266-91dd-76abe4a2ebbe@sirena.org.uk>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: vobn-exch-01.paragon-software.com (172.30.72.13) To
+ vdlg-exch-02.paragon-software.com (172.30.1.105)
 
+On 11/30/26 20:43, Mark Brown wrote:
 
---icWkHJ6fG9hhDeEc
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+> On Fri, Nov 27, 2026 at 02:26:53PM +0000, Mark Brown wrote:
+>> Commit
+>>
+>>    bb27f0622d946 ("fs/ntfs3: refresh iomap before writeback submission")
+>>
+>> is missing a Signed-off-by from its author
+> This issue is still present today.
 
-Hi all,
+Thanks for pointing it out, fixed it.
 
-Changes since 20261130:
-
-The vfs-brauner tree acquired a conflict with the gfs2 tree.
-
-The v4l-dvb tree acquired a conflict with the origin tree.
-
-The v4l-dvb tree acquired a conflict with the hwmon-staging and clk trees.
-
-The net-next tree acquired a conflict with the net tree.
-
-The mfd tree lost it's build failure.
-
-Non-merge commits (relative to Linus' tree): 12386
-
-
-----------------------------------------------------------------------------
-
-I have created today's linux-next tree at
-https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-(patches at https://www.kernel.org/pub/linux/kernel/next/ ).  If you
-are tracking the linux-next tree using git, you should not use "git pull"
-to do so as that will try to merge the new linux-next release with the
-old one.  You should use "git fetch" and checkout or reset to the new
-master.
-
-You can see which trees have been included by looking in the Next/Trees
-file in the source.  There is also the merge.log file in the Next
-directory.  Between each merge, the tree was built with a defconfig
-for arm64, an allmodconfig for x86_64, a multi_v7_defconfig for arm,
-an arm64 build of various kselftests, a KUnit build and run on arm64,
-and a native build of tools/perf.  After the final fixups (if any), I do
-an x86_64 modules_install followed by builds for x86_64 allnoconfig,
-arm64 allyesconfig, powerpc allnoconfig (32 and 64 bit),
-ppc44x_defconfig and pseries_le_defconfig and i386, s390, sparc and
-sparc64 defconfig and htmldocs.
-
-Below is a summary of the state of the merge.
-
-I am currently merging 438 trees (counting Linus' and 135 trees of bug
-fix patches pending for the current release).
-
-Stats about the size of the tree over time can be seen at
-http://neuling.org/linux-next-size.html .
-
-Thanks to Paul Gortmaker for triage and bug fixes.
-
---icWkHJ6fG9hhDeEc
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsO6o8ACgkQJNaLcl1U
-h9C3TQf+O4FQiLrS6itXDctolSYkmwVrxw1Bru2cZCakxA6qs/LE+idyZhJkC+wJ
-6ko2WpQW+YNFj7SaiY67S69fdKGEtZUBxi+I9yiwTaNVvfWOWLTIPD7klf2gGho6
-j9BBSKdeHXDDStAlf9GEzZP9eqkbUd+kbYy94OVMRDB13FzogdC9adGZnDbkhfUJ
-xukOSils3oqFMSe8OEdK7a2JlmSS6JBQ/EdEcvUd4FGh8S5kIBi1ztKAFdop++EF
-SipwoNT4RsVXG2a+Rzr1FW+wL3WRIxf6wukHA9UgLLbOWo48frT9F68h6nvwjfb5
-e4WA8srCpFqAb0hzuiMQhI/dhQckMg==
-=2rWl
------END PGP SIGNATURE-----
-
---icWkHJ6fG9hhDeEc--
