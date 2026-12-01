@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133916;
-	b=PvYXOaY2Sjwgr3ksAJsXuWGFIKYrpkvLXJgXEZUNpWiHLdPLCMioxM2I8vAGOR1saEIH
-	 OOnT3VQ5QC6wWGPkIfMjEJuX7g6GsqAwHWIMJD43U0Hv/hDhGnL5tTiFxIaqQJVlmEz9o
-	 2pgJMeQ9CqFPOru+Jbj0iP7prem2B6yBmD+9UUYkABm/vtO11WoAH5aiAhqeagp24t3ku
-	 B6uC5YbUMEYhACfSjOtw09C5BmM9KxNpIHpCTrQ0nm/zSfoMUJWoVXownFmNXqvmtvT7I
-	 x79uNF+vv+s3edqU/mKxHmInJ4WatDAOm0W7WsWNx9tkn/0VRQKL1yHITYKPNFGd85g==
+	t=1796134987;
+	b=oQvJbvo8bzawFSLwlCWgSPPEE9kj3Rx3YaGbsBCVfrbHJ4joJXc5YNnyhuFWCZH6/5M3
+	 kO9bV4REWX9jKA3bbIHIhpcUWkHPLBV6KmwEI4/W99tsTtcyRKjTjk2JN88wJVZSoifoD
+	 DcB+rcP+cS13PG+Ro6+zdwH9KggSp3HN/koKC6J/aExTzBufD5la7n207TJRPktt/FIyO
+	 nx29JiFqoyOaxKJNgOK1LprsKqBq8AFti+L4TUD3/hwSGCuvNhNp4XxCErwpnAFGPqyG7
+	 TSr5tntrGIFf3f11FLCUVjpx040LoMTWzIiBr/zs+RaJE68EpNiPQY9ylBIXZopOdng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133916;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134987;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=Y0N8UDZonSz6MX0lVfwTJ8t7N/ARKRVgokplGQDg/yo=;
-	b=ATk5amTUUrtPYw0qzvXmgXJUgHynS1VA9t6VXBAf+qWMzenevpPkuN0GU3Q78bVAXjlE
-	 hmGIxFeSIw9u5Aj6r4LcaZqN6Sm42gmDGPHP8vkKqFRR/nguiJuDOgp36IadwhoHA+i+M
-	 b3yVL3zZGH6QvydaWEbVygt3sYacdye+8z0rSng5F9eZUYXDhvhha7ROXy8hWOn6mCFrR
-	 ZOjqNt19LnWaNDmJrXzGA1qslCrnz5ddaZwHbVJpKdkJaZ01EiBwVNNWJtvcAn8RVIcUI
-	 lKICIm5GE8oX/wTRcXqnPrmhFHw+19VZUp+jJWoY4JICKURyvruvmSgaf66EIWhoVcw==
+	bh=PPgCAfYGbcdeOx6wy6QnFlaydD2YYBsRGBhTZUURwBw=;
+	b=QBOQki9sfteE6qa9/3nOv19ESwvWFpacWmhFXhQOyosarJz2p27mZQICEqAnhlB1nxqO
+	 Vq649KQIbMilGcQ9gevaNNHJ+Amk+svUV+DRnuu3mXYV+TFj/85L1RzDzYWoy7+CQ/gKr
+	 N4hrB57xHL9HHne4yf7x+nYQSHODdi6WHprr7f75m+ugI6mI7PM6kxZY+0yDZGbo3zIJo
+	 df0tP6BIEjAgKfcnhujzuyNW8l8NvGJ+kKRvmDG4CCNtnqSvh358AWImUzAcPAh07X2V+
+	 0yklpBrq69M0YcbmYRR1JVvuI8L02PHwHWw1rDlLYzpqcjunHkH/4xlahVbFxLh4E6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuAPfR6u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kl7hsjrU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 013D6606A31A;
-	Tue,  1 Dec 2026 14:05:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99AB6606A322;
+	Tue,  1 Dec 2026 14:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuAPfR6u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB7C71F000C1;
-	Tue,  1 Dec 2026 14:05:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kl7hsjrU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 862A01F00898;
+	Tue,  1 Dec 2026 14:23:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796133915;
-	bh=Y0N8UDZonSz6MX0lVfwTJ8t7N/ARKRVgokplGQDg/yo=;
+	s=k20260515; t=1796134987;
+	bh=PPgCAfYGbcdeOx6wy6QnFlaydD2YYBsRGBhTZUURwBw=;
 	h=Date:From:To:Cc:Subject;
-	b=UuAPfR6uGWF1etaSP9yVzB5pxoFwk2w4ErelpXrToYfJurfp3y/pHObuj7zJoZTZd
-	 c3U0x/+lTbxVC2A/46kQ9esItIYSHbrH8ru6qpRNXu71HoJ98rO9yQy2kKqVQg7uOa
-	 vd7T7mkKmOYlW2y1fwKbpI8DNFqgihpskrrQo9Ie4KeOvNQueyv+L/2LHw8/6xR+zF
-	 EuuZl7mWb223ZAPYJE9NGiGHcO1eAH3Vv6jO0TcD8b2ezk9ZCsQYx9CeXvj9nSlyJZ
-	 N88Kbr+pk43aThML8GYpaH3xXQp/CJ/wcIDAzFtGlsjEPM3vznim4+N5bVIpfshjM7
-	 EyleLH1tUp/Kw==
-Date: Tue, 1 Dec 2026 14:05:11 +0000
+	b=kl7hsjrUKyUr1hTgvfQ57rR9mg3eb2vkVG8dZyMlYUaXA70tCcqEeIw98UXTd07nE
+	 XpZN94Ocz4tbX/cBC/7WDaDRk+eP+/dCNcl2dOy4FWQZ9jcFTkKpyI4n6gdOiUrjbW
+	 BR909TLyJ2FWpzGVL0qxHbirNCDAWe7avMzD01pTLcZt1aIRwQsMSdr+uodfMWdwyL
+	 k/Cf5XGPi3d4PYjH+LcjeEk+0CmY8jgUDG+kx8pwDt8n9+QardhrYx0gLY6ChaCvJo
+	 jjcNz98KJ7xw+ehf+i9fHLPwTCUjBeYfYOHQYVqR2QRiYFu8ejdd34jnVqPU0+j2uI
+	 L3oFIFgCIh3lw==
+Date: Tue, 1 Dec 2026 14:23:02 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Kees Cook <kees@kernel.org>, Kees Cook <kees+treewide@kernel.org>,
+To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Networking <netdev@vger.kernel.org>
+Cc: David Hildenbrand <david@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>
-Subject: linux-next: manual merge of the v4l-dvb tree with the origin tree
-Message-ID: <aw7UF_B-0o-fahDE@sirena.org.uk>
+	Willem de Bruijn <willemb@google.com>
+Subject: linux-next: manual merge of the net-next tree with the net tree
+Message-ID: <aw7YRjd4dTVSQlih@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -60,31 +61,35 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="l5U2ab3COyuMgwNQ"
+	protocol="application/pgp-signature"; boundary="YXDlHgnfK38Qb6hC"
 Content-Disposition: inline
 
 
---l5U2ab3COyuMgwNQ
+--YXDlHgnfK38Qb6hC
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the v4l-dvb tree got a conflict in:
+Today's linux-next merge of the net-next tree got a conflict in:
 
-  drivers/media/platform/verisilicon/hantro_drv.c
+  net/core/skbuff.c
 
-between commit:
+between commits:
 
-  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
-oc_obj() family")
+  c4c0e59c6b75b ("net: skbuff: limit folio refcount when rearranging skb fr=
+ags")
+  ee5c8fcd02634 ("net: skbuff: limit folio refcount when copying skb frag r=
+eferences")
 
-=66rom the origin tree and commit:
+=66rom the net tree and commits:
 
-  bab651b8635cb ("media: verisilicon: Remove useless internal fields")
+  b242a00c2bc3b ("net: skbuff: make skb_try_coalesce()'s len unsigned")
+  86cc1a8a942b1 ("net: skbuff: let skb_zerocopy() copy a short skb without =
+head_frag")
 
-=66rom the v4l-dvb tree.
+=66rom the net-next tree.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -93,58 +98,85 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --cc drivers/media/platform/verisilicon/hantro_drv.c
-index 3734ea701145a,5c962847fdf5e..0000000000000
---- a/drivers/media/platform/verisilicon/hantro_drv.c
-+++ b/drivers/media/platform/verisilicon/hantro_drv.c
-@@@ -1073,10 -1101,9 +1101,9 @@@ static int hantro_probe(struct platform
+diff --cc net/core/skbuff.c
+index 6c496e881b3df,4a47ee762cd0e..0000000000000
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@@ -3919,10 -4173,11 +4184,12 @@@ EXPORT_SYMBOL_GPL(skb_zerocopy_headlen)
+   *
+   *	Return value:
+   *	0: everything is OK
+ - *	-ENOMEM: couldn't orphan frags of @from due to lack of memory
+ + *	-ENOMEM: couldn't orphan frags of @from due to lack of memory, or
+ + *	couldn't take additional references to the frags of @from
+-  *	-EFAULT: skb_copy_bits() found some problem with skb geometry, or read=
+able head
+-  *      payload would be mixed with unreadable frags.
++  *	-EFAULT: skb_copy_bits() found some problem with skb geometry, @from h=
+as
++  *	no head_frag and @hlen is 0 while @len doesn't fit in @to's tailroom,
++  *	or readable head payload would be mixed with unreadable frags.
++  *	-EINVAL: @len or @hlen is negative
+   */
+  int
+  skb_zerocopy(struct sk_buff *to, struct sk_buff *from, int len, int hlen)
+@@@ -6324,8 -6612,8 +6639,9 @@@ bool skb_try_coalesce(struct sk_buff *t
+  		      bool *fragstolen, int *delta_truesize)
   {
-  	const struct of_device_id *match;
-  	struct hantro_dev *vpu;
-- 	int num_bases;
-  	int i, ret;
+  	struct skb_shared_info *to_shinfo, *from_shinfo;
+- 	int delta, len =3D from->len;
++ 	unsigned int len =3D from->len;
+ -	int i, delta;
+ +	bool cloned;
+++	int delta;
  =20
- -	vpu =3D devm_kzalloc(&pdev->dev, sizeof(*vpu), GFP_KERNEL);
- +	vpu =3D devm_kzalloc_obj(&pdev->dev, *vpu);
-  	if (!vpu)
-  		return -ENOMEM;
+  	*fragstolen =3D false;
  =20
-@@@ -1092,19 -1119,10 +1119,10 @@@
-  	if (ret)
-  		return ret;
+@@@ -6396,17 -6674,20 +6702,29 @@@
+  		delta =3D from->truesize - SKB_TRUESIZE(skb_end_offset(from));
+  	}
  =20
-- 	/*
-- 	 * Support for nxp,imx8mq-vpu is kept for backwards compatibility
-- 	 * but it's deprecated. Please update your DTS file to use
-- 	 * nxp,imx8mq-vpu-g1 or nxp,imx8mq-vpu-g2 instead.
-- 	 */
-- 	if (of_device_is_compatible(pdev->dev.of_node, "nxp,imx8mq-vpu"))
-- 		dev_warn(&pdev->dev, "%s compatible is deprecated\n",
-- 			 match->compatible);
--=20
-  	INIT_DELAYED_WORK(&vpu->watchdog_work, hantro_watchdog);
+- 	WARN_ON_ONCE(delta < len);
++ 	/* @from claims more data than it has memory for.  Leave @to alone. */
++ 	if (WARN_ON_ONCE(delta < 0 || delta < len))
++ 		return false;
++=20
++ 	if (skb_headlen(from) !=3D 0) {
++ 		struct page *page =3D virt_to_head_page(from->head);
++ 		unsigned int offset;
++=20
++ 		offset =3D from->data - (unsigned char *)page_address(page);
++ 		skb_fill_page_desc(to, to_shinfo->nr_frags,
++ 				   page, offset, skb_headlen(from));
++ 		*fragstolen =3D true;
++ 	}
  =20
- -	vpu->clocks =3D devm_kcalloc(&pdev->dev, vpu->variant->num_clocks,
- -				   sizeof(*vpu->clocks), GFP_KERNEL);
- +	vpu->clocks =3D devm_kzalloc_objs(&pdev->dev, *vpu->clocks,
- +					vpu->variant->num_clocks);
-  	if (!vpu->clocks)
-  		return -ENOMEM;
- =20
+ +	/*
+ +	 * A clone keeps referencing its frags, so we need our own references.
+ +	 * Nothing was added to @to yet: we only steal the head of @from above
+ +	 * if it is not locked, and the head of a clone is always locked.
+ +	 */
+ +	cloned =3D skb_cloned(from);
+ +	if (cloned && !skb_frags_try_ref(from))
+ +		return false;
+ +
+  	memcpy(to_shinfo->frags + to_shinfo->nr_frags,
+  	       from_shinfo->frags,
+  	       from_shinfo->nr_frags * sizeof(skb_frag_t));
 
---l5U2ab3COyuMgwNQ
+--YXDlHgnfK38Qb6hC
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsO1BYACgkQJNaLcl1U
-h9AEoQf7BU1/GEY8E9h7KCdphN4xcJkFGOgwtoTub8FajwQi6DIN3fR1+gVB5YGK
-IyrZp+nvcL/Ea6iMLBmV7wPwclZ1mGQfIeB9OhBq06w1x4LQElhgMX4UASGysESc
-0Uuh7GW4QnvtleDBFp4CwKG5fSZznKPXDVXIELe5z2HOyJstqiWa5WNaEHfnpnLK
-H+ckiH8EcBHX7xH5HnqyV2sHUbix5h3Alr+vZQVrx2lBtVKTVf9PpiabeIbHTdny
-NHOCse2lvZ+Zu49kVDhWC1libY9/lykCyWUbP6+9RgnMdj9d1H6mJG98DF3mCwXD
-Un7EqG882N+A4LvkLssXGlNjLJ1bZw==
-=qHft
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsO2EYACgkQJNaLcl1U
+h9CWFgf9G/aBoDxRvwF4aaoKQIHOFeazAwgi2tq7BrYZo/brUywRRCWcWJQtPOql
+i2wppTLfr5/gJPKrrOwOUzw8aGUkzCfMVSRvCKdaoU8OrUfU4dKFUO82fKFgvoU/
+tq8ocUBKA414t+NCiH3bERKxLgMpJD1gBpRh+Et1eXlazvDDZ132Q3piPXUG3egH
+3GdRvfqVxRJkJXpZ+5/PrDjLQnlzeiLgw85cPQZxqyEniIqOQP3suQHo0pUrPjSE
+vQ4M9JUpaczOp9/fmeT3c6rD4Eftejl4M5QSJses5AGKn2TOlkQ7q+Ln6BzIe0MF
+rtzxvH0IEQCM+K44hKJHqg3ggvRHdw==
+=QGmw
 -----END PGP SIGNATURE-----
 
---l5U2ab3COyuMgwNQ--
+--YXDlHgnfK38Qb6hC--
