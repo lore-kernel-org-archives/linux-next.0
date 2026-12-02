@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796216412;
-	b=u6UFb8PDDxCOm4Q5tPWMPE6i++C8DqP6a5aX6qWsJJv8uuzfKD/f+cFBSNQ2c7MpaQ9Z
-	 P1HgnksLX56noBOcDBVouZmSF2pNaxX5gxa1s/fPuRY26RSKSDhtTloo9nEXYTqcrs1JU
-	 q3tcbyuSZFi3BS3YpoZnC2IGn2BEq1K/5Pj8+mYAgE0lPmqjJLSUuOGwcP4sxTRMhJqu9
-	 rFQiDLUJ4PKTLMOobzK8OzoMXD4ImfYGHS5vFi1h6qXlhuOKwBbDV7rWod+SYczqDWp3D
-	 CYkpnp0BCidDUH2ume3ISIsG4D8BKEoQVPYp71sSE8S/qhGanVPzfBEu6Mo7mjXyT+g==
+	t=1796216854;
+	b=MCG22vBpjx98OGnbWfvAtCzdFhx2i6gPhXl1OmPKFB7Iw6JSOv1F04+MkELxLTGPZXm8
+	 7z4eOyX0orIOBSocvk5evLytduOOX+pgp/B9NlB2E9jkxmVT/K3pikVDkOa4lyTia1OZN
+	 ugw9oZfyh61HZ0trbqqqOXAvpjPlQKKT/CdqJKcX64a/AkfRGnNdIML6JZUp6tHY8JRLp
+	 aZwNzqaU5fFd7G+DyR1Xi5cc/+A79NP8roJbX13xtle9AGXvbeQ3DnZ9aFYADofHxrJW8
+	 Nh43WyHzzIPKMnM5fdJQoS694n2jQBRMhV7MXdGA/dNGzXXgRy5i5u4B4t9wUjJHiGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796216412;
-	h=Received:DKIM-Signature:Date:From:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Disposition;
-	bh=vUNB6kvifOIFknBQ9uBXuH7nRLZLiYv3oFNhfy7tOf0=;
-	b=STnCd5DihnmFIwk/KqVumsS2UzjI6rBbez+CZ2qQS8YLtE4Pad9jgA8QeXiBIlR5Jl/v
-	 3nsc0NE9sMpeJ0sanzUiNOGKlrWVciMcfu2+azqFC5qkMbGFtCpQAZZm13zqq5gQsN2VE
-	 zV+brpNjmhDDrzZVMKJLugon/gOIcSF5DsrQSIOj96mEhbzyAzk1oRWMb8EqqpYoKmm3G
-	 wtvc4n3UIGE3KXsMSJjq5yma7nuJVCPzvwveZZ6HFvgsNCQutd0HqTINEUefhRUIQkc4E
-	 RSGVwiuI3UopYt066itptWtR/NG3XsN3l2EOjdOfUAQr8ZPiYEBlJFmgf+r/7pYzzmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216854;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=n0MObJ5P913cfpixKHXBE3JNay7xnFg5Kex+XHFJ+Po=;
+	b=mW9Chhfo3esXYnX9vVxQuFVEU4lCvML/ojgSkP62xabCJKxjsv+GYRpfS2sWEjkL7hrd
+	 cfv7VCoiVAwAlZeZWcrPbGyAF41YeQZPpIB3Rii7T8fQDfcTJqjF2PfzE4BSwi5DAhuUT
+	 uFuBT0UOrGXhAeevQ9Wa+w7eh+2uggt1exwcwA+Ma1iCzxrpoyf9OFDhxNXixkAHcXejv
+	 f8LndPfmbAEE16BwoQsGbVJ36ZeG2ep3GKOB4CNaqFfhNUkgkFglNS3k8VfhhdbpDUILm
+	 /aGsYC9kLVKyKH42XzE2TOGW8Y/PGvUj2qLx7adUbSc40t7jjuktlXR6nXuZqfqz//Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsxbUyRW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWf8mE4L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1066C606A327;
-	Wed,  2 Dec 2026 13:00:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28939606A322
+	for <linux-next@vger.kernel.org>; Wed,  2 Dec 2026 13:07:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsxbUyRW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF9291F00893;
-	Wed,  2 Dec 2026 13:00:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWf8mE4L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C64FF1F00899
+	for <linux-next@vger.kernel.org>; Wed,  2 Dec 2026 13:07:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796216411;
-	bh=vUNB6kvifOIFknBQ9uBXuH7nRLZLiYv3oFNhfy7tOf0=;
-	h=Date:From:Cc:Subject;
-	b=HsxbUyRWczB9BGWs3rc7vs25yDk5LtQLvL3DyGLSeGxCbp7cK0o8G5cP0RLR9VneG
-	 XnJq4FC5WjTlotLk4jcyLBHoTi9mLYC5/6G3G14SVxbjaizA4sItpxsXq2tFq8CifB
-	 wKRshsrY5jMtcv+4rinrXEA929kiaWOtIC7qdgYSB080ToVUUF98WdCn9wgvro8xXE
-	 rJr+lazlkZej7WAZJEaf20mil8sPdd27OGLW1qfAhFX8ZVxIuDkTubM4iIlq95+k06
-	 YXb/m3aKb00o8TvtfWjHqW3bou/P5h4Lmt8XbVxAIPNcP8f+KrS0Mm8YyOOazmM+Oe
-	 2jgvNxIABK5mw==
-Date: Wed, 2 Dec 2026 13:00:07 +0000
-From: Mark Brown <broonie@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Christian Brauner <brauner@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Tejun Heo <tj@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>
-Subject: linux-next: manual merge of the fs-next tree with the mm tree
-Message-ID: <axAWVwYB_NkDYXFa@sirena.org.uk>
+	s=k20260515; t=1796216853;
+	bh=n0MObJ5P913cfpixKHXBE3JNay7xnFg5Kex+XHFJ+Po=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=JWf8mE4LW49o0tusn9vit+Yoq7KJrdLTlJuyO7NqHIxi3Snss6jVL9E38f3PS3FCK
+	 apOD6K4jqViz2YbAUtvl2K+e52XRUFScCErAvAVQf9R5WWHmJRHKbcTmzaPKOK69wL
+	 xfvYm2rtbcTFrt0qSTxkz/zHWCSAu8li+sEFWxORs+fpEFjqoRG11DOyijnwISIpCs
+	 3xS//cva3t7ql81BcEClRSM1YyJLUFbiiWVhoKiNXTAnfdmhyhiKEbdPj4m95gjMcV
+	 RT/3Yw0STLddO/AzWw/CzPdOqvao+TaFJriiOCWzekZgx/sV/8ghU8GA7sGgjvYFTo
+	 J5+b8d0+lQrVw==
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c51a14bd405so1016304166b.2
+        for <linux-next@vger.kernel.org>; Wed, 02 Dec 2026 05:07:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFG11VuUFkV8lwUHSM1j/yPnqBOg57vkdX4UVURBeu6674JsTn0wODExOsN5txaL88WfJFoYuCqFgOh@vger.kernel.org
+X-Gm-Message-State: APuU4Z9n3K9YXUfr8zy78Hx5A29k0to+UUGRaML1cquX2IfwPKAvCydy
+	3V9kZHJMmxtq9qVOaSJAKL3YJulkK2EPKmSXSTQiFBmg9dp+iQGM/mNfl6fp2gWLO4dH+Uh2VAa
+	hgN3aQrCHbeukoRrYc1HA6tzzgrsaeAo=
+X-Received: by 2002:a17:907:c641:10b0:c42:e6c8:e494 with SMTP id
+ a640c23a62f3a-c513ab47855mr2256432266b.37.1796216852416; Wed, 02 Dec 2026
+ 05:07:32 -0800 (PST)
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -59,95 +59,26 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="FPEb5svXmXFOcnnx"
-Content-Disposition: inline
-
-
---FPEb5svXmXFOcnnx
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <axAEsAP5SCZhWqJI@sirena.org.uk>
+In-Reply-To: <axAEsAP5SCZhWqJI@sirena.org.uk>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Wed, 2 Dec 2026 22:07:20 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd8UbOXit7wgYKC0nc30ecBQm2D2NqJspLcVbiab0kPDrA@mail.gmail.com>
+X-Gm-Features: Aa3M54oU5ql-zXxxXl2-rCuGPH3URtzu6wtEosqb2Crsch3OZZqFUWQrat7uhlE
+Message-ID: <CAKYAXd8UbOXit7wgYKC0nc30ecBQm2D2NqJspLcVbiab0kPDrA@mail.gmail.com>
+Subject: Re: Missing signoff in the ksmbd tree
+To: Mark Brown <broonie@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi all,
-
-Today's linux-next merge of the fs-next tree got a conflict in:
-
-  fs/super.c
-
-between commit:
-
-  7dae269d04637 ("mm/vmscan: fix legacy memcg reclaim deadlock against file=
-system freeze")
-
-=66rom the mm tree and commit:
-
-  e4344c5966aec ("quota: really wait for the thaw in quotactl_block()")
-
-=66rom the fs-next tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc fs/super.c
-index 74d3be78ee961,4e68e7cac3426..0000000000000
---- a/fs/super.c
-+++ b/fs/super.c
-@@@ -2251,11 -2552,13 +2556,14 @@@ retry
- =20
-  	/* All writers are done so after syncing there won't be dirty data */
-  	ret =3D sync_filesystem(sb);
-+ 	/* An error while we waited for the writers means nothing was synced. */
-+ 	if (!ret && sb_emergency_ro(sb))
-+ 		ret =3D -EROFS;
-  	if (ret) {
-  		sb->s_writers.frozen =3D SB_UNFROZEN;
- +		atomic_dec(&sb_nr_freezing);
-  		sb_freeze_unlock(sb, SB_FREEZE_PAGEFAULT);
-- 		wake_up_var(&sb->s_writers.frozen);
-+ 		sb_freeze_wake(sb);
-  		deactivate_locked_super(sb);
-  		return ret;
-  	}
-@@@ -2270,9 -2573,8 +2578,9 @@@
-  			printk(KERN_ERR
-  				"VFS:Filesystem freeze failed\n");
-  			sb->s_writers.frozen =3D SB_UNFROZEN;
- +			atomic_dec(&sb_nr_freezing);
-  			sb_freeze_unlock(sb, SB_FREEZE_FS);
-- 			wake_up_var(&sb->s_writers.frozen);
-+ 			sb_freeze_wake(sb);
-  			deactivate_locked_super(sb);
-  			return ret;
-  		}
-@@@ -2284,8 -2586,7 +2592,8 @@@
-  	WARN_ON_ONCE(freeze_inc(sb, who) > 1);
-  	sb->s_writers.freeze_owner =3D freeze_owner;
-  	sb->s_writers.frozen =3D SB_FREEZE_COMPLETE;
- +	atomic_dec(&sb_nr_freezing);
-- 	wake_up_var(&sb->s_writers.frozen);
-+ 	sb_freeze_wake(sb);
-  	lockdep_sb_freeze_release(sb);
-  	super_unlock_excl(sb);
-  	return 0;
-
---FPEb5svXmXFOcnnx
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQFlYACgkQJNaLcl1U
-h9DLwgf/bQkwQ+lZ4taMQioVnluNvJsGE0OitfSYHQRukLJs0sZ3J7hjK165/pex
-QA6XCHDHKqVN2NJ4fun73U106IntOvQKoHGwm7R5NQrNt7EKOCkrtd8q6QQoTpv3
-Lgy5ufs2eryov7A3gp2eFTKl7zuTHWN5Lpv03wkaJGJMVYrfxLCS0BO+IgKT6sBX
-v8x0JLGCmi2yWtTAPRGNoUbzLn9hCHLJJcxNbzZ0Yrw/oGrgxqOMynSnFKq4fc8M
-w6v1tM5+SEeWUrZbdM9oq9+OwYgUh4Gm55vWyNThf+IepVGsXixVqYNUzuNBGTgc
-WX3RLpcdFtBuivFs40v08kZQ9+xpsw==
-=eU2x
------END PGP SIGNATURE-----
-
---FPEb5svXmXFOcnnx--
+On Wed, Dec 2, 2026 at 8:44=E2=80=AFPM Mark Brown <broonie@kernel.org> wrot=
+e:
+>
+> Commit
+>
+>   9bedc53d7438a ("ksmbd: reject a short NTLMv2 key instead of truncating =
+it")
+>
+> is missing a Signed-off-by from its committer
+Fixed it:) Thanks!
