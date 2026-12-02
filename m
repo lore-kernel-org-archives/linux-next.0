@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220077;
-	b=YkzzdJBzaWHbidWC+dmVt+mjM6iIkdH3xOQlOfkk88XKGI5CrMbiGrHkVaZlleiTN6cV
-	 LTn9zN9HX+fpGE1XLDZcfzxMr17+GCJzVfOYT0YSz1eWBUwzyLYv12rn40oJchAyYzDXE
-	 3Knch/0vdGJhDJsyAarQjEipjbY4p7kadXPF45/P1Xf7C+8U385SjDiN6rN1kJUbRMIrF
-	 s75yjFXsS8nwI0lOf0MVrgoGvQvC1XfELtQpWGI3SVwXS0D8a4XNPkV2++djBzCwJ7zal
-	 KUG9M2a3X87Rsytl+8Bo3y5UAnmI/+BHuaEueA1ePQejwM/Y33GpSCudsC98cZs9/eQ==
+	t=1796220750;
+	b=S3Q/77gCllhdAAAXyj1mmZnZIovTKpA/seTYk0O/v0uoA2EBe+cOlay9vq/i5GTEyMJW
+	 i2gzUZNc6kmAL/c8ZW8D9xiOKhF7Sw8fq3nX9bEEWp/HC5urmJnBFPcKvPTS3ReVMz6zB
+	 tX6CkFY2CSD5Tg2uMwJyBACNUNp6AZnTc3FchTOb19V6F5lzaT0MWwl6Wdn4zMOyDWhc3
+	 TWcexMIcaNWB9QfozEmZP5GZikw4zcIktdf+deUGPJgAAukJYnnV0ETuylNpyIYRjuFk/
+	 cMGOSLQbTiPf29gyFd5+iAW4OncjZ0vkbIBNUDeV8ouQ6O2nCwRfSiAa23Yyk+eDm8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220750;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=N+HBDrl1UU0AGq86n4dWMkLRszATeoVLPOpaPAafC/M=;
-	b=AKmRFLPzffIO4AWvwmUBvjn0RjrwtJ78KXXHbdso3j0BEprQa8LGUOdKOVM96NQ4Ssyy
-	 PGlREA7+ZJDiU26YoWbFkQ1uuex7wCy5cHl1xWShxLYUsmc+HEuHSt6HZYuzQfGNGuDlv
-	 fgoyvdZa1RZg5QaesOMhmJgJkrBAYkxn4YoD+Q1Q8mrhiTdw46Rm6IvNc42fJMbJaT1L3
-	 bYo0KqsgY8/Bsxe2a9z4dObCcpiUjSmhF1v2GIkGUwXFBEdLEE/2L8Ne3h/lsEQF156+M
-	 sdEgobggc0IggbVodIbMZ+jsarYx1Gpk5Pg5+6KLfcuLv3s/DHlYCCAyVOnl2xa8WfQ==
+	bh=czy5R3hi+8nCkelr+n+r4zLvAKgQ86MYDeC+5LmNeow=;
+	b=BsdotcIt4fhuU3flw4iCd8c1TX9U4RfQ4nTLTFp9+3nCwzSaQMtGchg0eVqOBmrrBOl3
+	 Re6QiRu+cEK1QrPB4XXq8kXnvxkiFZaC6xfOplDKxpqlc4l3rxtQ4pcmN/1uRraKPnZ4m
+	 dp0XthW8TkUBtDHw90U19z8k5aKQlYqqtRmsgQFmy5jPKj0BBYZ419LhikfAEjkwY9an7
+	 pF3+/ao7U7CRLkHupQLurZGLOW1jBY5ajF6k2CKygY0UwGEE1VXbEt/ajy9rglVnWSIVL
+	 2BcW7OK2lHqr3KyuN+nny8Uinv4dlVkAtBB/mTNXYtn21EoD2kIMouzEDu3cI+cYDgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jkvukp8/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bp9g8n8q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1504606A31A;
-	Wed,  2 Dec 2026 14:01:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB53606A31A;
+	Wed,  2 Dec 2026 14:12:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkvukp8/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF0E61F00893;
-	Wed,  2 Dec 2026 14:01:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bp9g8n8q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F5171F00926;
+	Wed,  2 Dec 2026 14:12:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796220077;
-	bh=N+HBDrl1UU0AGq86n4dWMkLRszATeoVLPOpaPAafC/M=;
+	s=k20260515; t=1796220749;
+	bh=czy5R3hi+8nCkelr+n+r4zLvAKgQ86MYDeC+5LmNeow=;
 	h=Date:From:To:Cc:Subject;
-	b=jkvukp8/8UhbDk+L4U+vjBTuGbDeySwdIMQvVnKHK8hANcyomYChw4PvF38RIUS6E
-	 kLpnPmawIL8Dyo6jb2j920n+N+78hbU1MW3C3jsUTeUjTTDmCtdXiVchqyEvj55gqB
-	 0kZkNFf8M/FMjFQqjty6ubb5pvcNcQMpMgeeNUc+Zwv1d36609TY684QirKHlfX/ew
-	 C8DHRX7mvQRx9EBJnGtbuyQl+pGZG6/9ZCC24nJb6zdIxyfPUWTL5ZS7gNxc1uv8Iy
-	 uDyrG7Bsgv2avOtR4AONTx4vWe10Ha2IyAHKlP1KHxWKueezXHnS2bsTdw4GaosxUX
-	 HQwEvETuAvXkw==
-Date: Wed, 2 Dec 2026 14:01:13 +0000
+	b=Bp9g8n8q9FEMGnYLnDpZopQcq9YOKbW5s9/ElNJf0nT4qs54GSU5dFChNCxjV7BED
+	 6fehBlMc0LJJQtB5jw3y433Xf2p82bdFde4SycxwMThWHsDC73jK57DEWICXbvxMcD
+	 az8PgUVg8ZAOL8tPX3ZMnpwwoiXQ2aJkahJyAbqJcWEIaugqmvt5GDiMuCbqNQQ3d6
+	 gvEv3LIY4LfirIQ4F8EbzUaKSKakyKSxfY6HiFRuWeQlnySMpSKjpc21MlRH8l5vLd
+	 MdqIMzrNX15lJxvZzwQai/a/ciVqtY8o63usYmFskCaOZ29+53Kj7miMr9TqrZ3K2A
+	 da2/n6elyRCPg==
+Date: Wed, 2 Dec 2026 14:12:25 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Kees Cook <kees@kernel.org>, Kees Cook <kees+treewide@kernel.org>,
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: manual merge of the nvmem tree with the origin tree
-Message-ID: <axAkqae_LOoKRJjO@sirena.org.uk>
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Will Deacon <will@kernel.org>
+Subject: linux-next: manual merge of the efi tree with the arm64-fixes tree
+Message-ID: <axAnSTrDp7DS62lO@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -58,31 +58,31 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="2taV2H/u9kiN7mNg"
+	protocol="application/pgp-signature"; boundary="yPM5HHPW8zgf3L7k"
 Content-Disposition: inline
 
 
---2taV2H/u9kiN7mNg
+--yPM5HHPW8zgf3L7k
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the nvmem tree got a conflict in:
+Today's linux-next merge of the efi tree got a conflict in:
 
-  drivers/nvmem/core.c
+  arch/arm64/kernel/image-vars.h
 
 between commit:
 
-  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
-oc_obj() family")
+  caf9636865a8d ("arm64: Fix transient negative image size observed by the =
+linker")
 
-=66rom the origin tree and commit:
+=66rom the arm64-fixes tree and commit:
 
-  96139b973a2a5 ("nvmem: don't use devres in subsystem code")
+  5b18619a53353 ("efi/libstub: arm64: Drop zboot code_size hack")
 
-=66rom the nvmem tree.
+=66rom the efi tree.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -91,209 +91,50 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --combined drivers/nvmem/core.c
-index fe9b8a3a5ea02,b5af34e523b67..0000000000000
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@@ -184,24 -184,25 +184,25 @@@ static struct lock_class_key eeprom_loc
-  #endif
+diff --cc arch/arm64/kernel/image-vars.h
+index 7fc1417aab142,ca634cedcf632..0000000000000
+--- a/arch/arm64/kernel/image-vars.h
++++ b/arch/arm64/kernel/image-vars.h
+@@@ -150,10 -140,17 +140,6 @@@ KVM_NVHE_ALIAS(kvm_protected_mode_initi
  =20
-  static ssize_t type_show(struct device *dev,
-- 			 struct device_attribute *attr, char *buf)
-+ 			 const struct device_attribute *attr, char *buf)
-  {
-  	struct nvmem_device *nvmem =3D to_nvmem_device(dev);
+  #endif /* CONFIG_KVM */
  =20
-  	return sysfs_emit(buf, "%s\n", nvmem_type_str[nvmem->type]);
-  }
+- #ifdef CONFIG_EFI_ZBOOT
+- _kernel_codesize =3D ABSOLUTE(__inittext_end - _text);
+- #endif
+ -/*
+ - * LLD will occasionally error out with a '__init_end does not converge' =
+error
+ - * if INIT_IDMAP_DIR_SIZE is defined in terms of _end, as this results in=
+ a
+ - * circular dependency. Counter this by dimensioning the initial IDMAP pa=
+ge
+ - * tables based on kimage_limit, which is defined such that its value sho=
+uld
+ - * not change as a result of the initdata segment being pushed over a 64k
+ - * segment boundary due to changes in INIT_IDMAP_DIR_SIZE, provided that =
+its
+ - * value doesn't change by more than 2M between linker passes.
+ - */
+ -kimage_limit =3D ALIGN(ABSOLUTE(_end + SZ_64K), SZ_2M);
+--
+  #undef ASSERT
  =20
-- static DEVICE_ATTR_RO(type);
-+ static const DEVICE_ATTR_RO(type);
- =20
-- static ssize_t force_ro_show(struct device *dev, struct device_attribute =
-*attr,
-- 			     char *buf)
-+ static ssize_t force_ro_show(struct device *dev,
-+ 			     const struct device_attribute *attr, char *buf)
-  {
-  	struct nvmem_device *nvmem =3D to_nvmem_device(dev);
- =20
-  	return sysfs_emit(buf, "%d\n", nvmem->read_only);
-  }
- =20
-- static ssize_t force_ro_store(struct device *dev, struct device_attribute=
- *attr,
-+ static ssize_t force_ro_store(struct device *dev,
-+ 			      const struct device_attribute *attr,
-  			      const char *buf, size_t count)
-  {
-  	struct nvmem_device *nvmem =3D to_nvmem_device(dev);
-@@@ -213,9 -214,9 +214,9 @@@
-  	return count;
-  }
- =20
-- static DEVICE_ATTR_RW(force_ro);
-+ static const DEVICE_ATTR_RW(force_ro);
- =20
-- static struct attribute *nvmem_attrs[] =3D {
-+ static const struct attribute *const nvmem_attrs[] =3D {
-  	&dev_attr_force_ro.attr,
-  	&dev_attr_type.attr,
-  	NULL,
-@@@ -334,7 -335,7 +335,7 @@@ static size_t nvmem_bin_attr_size(struc
-  }
- =20
-  static umode_t nvmem_attr_is_visible(struct kobject *kobj,
-- 				     struct attribute *attr, int i)
-+ 				     const struct attribute *attr, int i)
-  {
-  	struct device *dev =3D kobj_to_dev(kobj);
-  	struct nvmem_device *nvmem =3D to_nvmem_device(dev);
-@@@ -412,10 -413,10 +413,10 @@@ static const struct bin_attribute *cons
- =20
-  static const struct attribute_group nvmem_bin_group =3D {
-  	.bin_attrs	=3D nvmem_bin_attributes,
-- 	.attrs		=3D nvmem_attrs,
-+ 	.attrs_const	=3D nvmem_attrs,
-  	.is_bin_visible =3D nvmem_bin_attr_is_visible,
-  	.bin_size	=3D nvmem_bin_attr_size,
-- 	.is_visible	=3D nvmem_attr_is_visible,
-+ 	.is_visible_const =3D nvmem_attr_is_visible,
-  };
- =20
-  static const struct attribute_group *nvmem_dev_groups[] =3D {
-@@@ -478,12 -479,7 +479,7 @@@ static void nvmem_sysfs_remove_compat(s
- =20
-  static int nvmem_populate_sysfs_cells(struct nvmem_device *nvmem)
-  {
-- 	struct attribute_group group =3D {
-- 		.name	=3D "cells",
-- 	};
-  	struct nvmem_cell_entry *entry;
-- 	const struct bin_attribute **pattrs;
-- 	struct bin_attribute *attrs;
-  	unsigned int ncells =3D 0, i =3D 0;
-  	int ret;
- =20
-@@@ -494,43 -490,72 +490,72 @@@
- =20
-  	/* Allocate an array of attributes with a sentinel */
-  	ncells =3D list_count_nodes(&nvmem->cells);
-- 	pattrs =3D devm_kzalloc_objs(&nvmem->dev, *pattrs, ncells + 1);
-+=20
-+ 	const struct bin_attribute **pattrs __free(kfree) =3D kzalloc_objs(*patt=
-rs, ncells + 1);
-  	if (!pattrs)
-  		return -ENOMEM;
- =20
-- 	attrs =3D devm_kzalloc_objs(&nvmem->dev, struct bin_attribute, ncells);
-+ 	struct bin_attribute *attrs __free(kfree) =3D kzalloc_objs(*attrs, ncell=
-s);
-  	if (!attrs)
-  		return -ENOMEM;
- =20
-  	/* Initialize each attribute to take the name and size of the cell */
-  	list_for_each_entry(entry, &nvmem->cells, node) {
-  		sysfs_bin_attr_init(&attrs[i]);
-- 		attrs[i].attr.name =3D devm_kasprintf(&nvmem->dev, GFP_KERNEL,
-- 						    "%s@%x,%x", entry->name,
-- 						    entry->offset,
-- 						    entry->bit_offset);
-+ 		attrs[i].attr.name =3D kasprintf(GFP_KERNEL, "%s@%x,%x", entry->name,
-+ 					       entry->offset, entry->bit_offset);
-+ 		if (!attrs[i].attr.name) {
-+ 			list_for_each_entry_continue_reverse(entry, &nvmem->cells, node)
-+ 				kfree(attrs[--i].attr.name);
-+ 			return -ENOMEM;
-+ 		}
-+=20
-  		attrs[i].attr.mode =3D 0444 & nvmem_bin_attr_get_umode(nvmem);
-  		attrs[i].size =3D entry->bytes;
-  		attrs[i].read =3D &nvmem_cell_attr_read;
-  		attrs[i].private =3D entry;
-- 		if (!attrs[i].attr.name)
-- 			return -ENOMEM;
- =20
-  		pattrs[i] =3D &attrs[i];
-  		i++;
-  	}
- =20
-- 	group.bin_attrs =3D pattrs;
-+ 	memset(&nvmem->sysfs_group, 0, sizeof(nvmem->sysfs_group));
-+ 	nvmem->sysfs_group.name =3D "cells";
-+ 	nvmem->sysfs_group.bin_attrs =3D pattrs;
- =20
-- 	ret =3D device_add_group(&nvmem->dev, &group);
-- 	if (ret)
-+ 	ret =3D device_add_group(&nvmem->dev, &nvmem->sysfs_group);
-+ 	if (ret) {
-+ 		i =3D 0;
-+ 		list_for_each_entry(entry, &nvmem->cells, node)
-+ 			kfree(attrs[i++].attr.name);
-  		return ret;
-+ 	}
- =20
-  	nvmem->sysfs_cells_populated =3D true;
-+ 	nvmem->sysfs_attrs =3D no_free_ptr(attrs);
-+ 	nvmem->sysfs_pattrs =3D no_free_ptr(pattrs);
- =20
-  	return ret;
-  }
- =20
-+ static void nvmem_sysfs_remove_cells(struct nvmem_device *nvmem)
-+ {
-+ 	int i;
-+=20
-+ 	if (!nvmem->sysfs_cells_populated)
-+ 		return;
-+=20
-+ 	device_remove_group(&nvmem->dev, &nvmem->sysfs_group);
-+=20
-+ 	for (i =3D 0; nvmem->sysfs_pattrs[i]; i++)
-+ 		kfree(nvmem->sysfs_pattrs[i]->attr.name);
-+=20
-+ 	kfree(nvmem->sysfs_attrs);
-+ 	kfree(nvmem->sysfs_pattrs);
-+=20
-+ 	nvmem->sysfs_cells_populated =3D false;
-+ }
-+=20
-  #else /* CONFIG_NVMEM_SYSFS */
- =20
-  static int nvmem_sysfs_setup_compat(struct nvmem_device *nvmem,
-@@@ -541,6 -566,9 +566,9 @@@
-  static void nvmem_sysfs_remove_compat(struct nvmem_device *nvmem)
-  {
-  }
-+ static void nvmem_sysfs_remove_cells(struct nvmem_device *nvmem)
-+ {
-+ }
- =20
-  #endif /* CONFIG_NVMEM_SYSFS */
- =20
-@@@ -1115,6 -1143,8 +1143,8 @@@ void nvmem_unregister(struct nvmem_devi
- =20
-  	nvmem_sysfs_remove_compat(nvmem);
-  	nvmem_destroy_layout(nvmem);
-+ 	nvmem_sysfs_remove_cells(nvmem);
-+ 	kfree(ops);
- =20
-  	device_unregister(&nvmem->dev);
-  }
+  #endif /* __ARM64_KERNEL_IMAGE_VARS_H */
 
---2taV2H/u9kiN7mNg
+--yPM5HHPW8zgf3L7k
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQJKgACgkQJNaLcl1U
-h9AGpgf/XP2ROsheXRNRuh+sGUMl650TlLQ9Z95D7hu/CWnWsPVVE1omSh39Ichf
-j/5Ra6Br4m0GDvNrYe8UD9xyh5kdGBOoU0EAT172uwO/VBv+IKcX3seClaTBbO+5
-oONKAth0NdWv3MA/Gng0exTBaQ1SQcxHmLzLuDrMgbtVdiZO5PM5kZ3ikuWMYGSm
-0CzlkBelbsVlrX5onKukvThBn3t032Pucg2CS7s5FR2ZKs1rNx/CioxKkeHuEv7i
-Cw6uaDWVmkZumUY+t+laa0KoohJHyfOFnwJLe49/QDuYTOk2BOhvGcI/g7UvfByz
-4tWNdDov/0oi7gAGtv8ID2RnBiubRA==
-=A2yj
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQJ0gACgkQJNaLcl1U
+h9AySgf+LZA2zJQ9KsOVZyCuaqTrRw3j6Oj2LAlMt02muxhYsYigwsXdw8H3owCU
+hHGCtk5hVceEjAooRrKw/V6aKE2DOpuxDMqPDiqCeNpXkc+AUY61TXOyIaHU2jCC
+5zMgM7vEpkldEEGAhex5Av2WZIykm7elxEYVFldrnfuXjWIFnprcInR/QeQnJI33
+2dJu13s8xz2lAMEnNYVqkdQlalb/wAH/W3ddA0hL4ZuXq1m78kvHM2g3arFsvZ/C
+4eJuq9plwgS/I2PJJjV+KYRSpuwp3bUzBnWQWc9AzVVxYKdQAZBvV+XwSW9w3Ld7
+45Zrch/CwXwscQgPbJb69UMhPGOO4w==
+=nrtr
 -----END PGP SIGNATURE-----
 
---2taV2H/u9kiN7mNg--
+--yPM5HHPW8zgf3L7k--
