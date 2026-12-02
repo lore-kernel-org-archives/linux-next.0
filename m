@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217422;
-	b=NWJgNM59nr7SRNgCoqzqjBvVIzIacClv+aLOqHMqb5WjCkgebCjEc6TytB2EnK4WFmiP
-	 lD6OkOj2fHs4RQg5Vkcqta/ufVRti1qG3c1Sku9b5p2TlUbi7gZTsUoGVmVF3APo7LQ/j
-	 DTakYIC0NdWp+SWRzjhoND/+3UvMFYCkHh/rE7japi1/2KqqZKmodOiLPfJcsHI8zI/iA
-	 BZngTW+OPOWUf55zrL1NIEee3ZNenEpRDO1JyHvK0XiDI0igZLdu8HAt6pXSZ/NCY8YAP
-	 k9de/R0q1wMBx2sAUsnWgmivPmysCDHVonjrN2vfwAWmP4HiSeuKSQkc1fs/UkmkFZQ==
+	t=1796217775;
+	b=KxqDbQP5lZ6FhpgWcJKS/icKLDRouRM3ys/XI9Cn5JTgTrfurYXzPVxipZRvywqjFZl2
+	 rw1NGdsmDEE2p0wB8OBFispkMPSILmw3f0zP2ftd7Sh/iUUEpFAkmP95uJKbOmAFfUMJM
+	 QWfmTHXjZK1E8WCbOSk3gSOE3AkBo0gWSLjk9lCIeFU68npscKtQU53olwXuzA9YdWAHf
+	 upeenz+otPddhs+T2I0T8NxFkqn5KDupDZ6hQjKsTzhBVF6s9ZZjTh4yhB0QfVEzb+IN4
+	 gd7t8k5hvceMyWRdXI/PrSEpis00gBGjK1BWZjlm5HREU8mS6x0at72MBU2sUMHMyGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217775;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=OvU0eglD0yQGQca3FiwSlOWOhnAqN5d+RgTaoZgEl0M=;
-	b=AclS95pVPpP0pGROIFdU8pAUpOXMeegSd5MrjUHHeNS9neyU5v6Soy1KXl2sMYRg9Tie
-	 lacmkOyGlygDSKhH2XqcHLXFY+QXikT0r6avEmVZTw7Xi5m7CjHjxVIj5DhkAqZN3cnMT
-	 UONNx06Qldv67/X6xQ1AUyoSjwszOaMDvM3HczVPW51WM0/lb+6aSOGbGwXhIQ6nNfH2l
-	 sw8zlYJ4FjVP1Ec5x2LuBEUMgsaSWV18vBuy2VJ+Wk6ecbPjmKzb+18cDdPJAP3tRGYDu
-	 p9dEUWGSy6e7B32ceJ83uqpxgHNjzYua70a5TXCuQ8w6UoZkxcvMMMIEKI4M/Q6BcWw==
+	bh=6NqNy2zqAdnBB1zBUiGCieEkpzdRkKR+c/6bpWMf5xQ=;
+	b=LBXhUq1s/DQhF+5hSdNNw9Y3rB95XLjrD1MZ5NopnGIjfOV94JmaTrl9yX7tyzTswqBU
+	 5gm1+9INrzjB2qAc23lEd5BKx6cTXZew52rkhLPSr/umPfsCVzk5F9Jp37N301PjXlxGd
+	 OGn+EhOSMjJUkAAg9tDcmhv4XFhmwGKPyvHZmfzJmSKYLrrDHhXbZx4fAT4CkjBtP+8/i
+	 6ILN66nb1nhNg5X7qHeCRsntdcAb9mWXWz2u+a2Cz1q0PLTFuPpjDwIPs1kx2QrAGebYT
+	 x5Q35B3MT46iUlrAemqA7qDDK45mPeVwO/dL3JqQ84jsaU67an3SUGWqYNPvjhdWZdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGpfS0Kx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ns0vuMSm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91669606A31A;
-	Wed,  2 Dec 2026 13:17:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF2A606A31A;
+	Wed,  2 Dec 2026 13:22:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGpfS0Kx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FE721F00896;
-	Wed,  2 Dec 2026 13:17:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ns0vuMSm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5BBB1F000C1;
+	Wed,  2 Dec 2026 13:22:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796217422;
-	bh=OvU0eglD0yQGQca3FiwSlOWOhnAqN5d+RgTaoZgEl0M=;
+	s=k20260515; t=1796217775;
+	bh=6NqNy2zqAdnBB1zBUiGCieEkpzdRkKR+c/6bpWMf5xQ=;
 	h=Date:From:To:Cc:Subject;
-	b=XGpfS0KxWs5wy+hr/4gBKaZj1g/fMuM4OFngM35UAMhnEYMz36nfOpdtuxOydiZX5
-	 8sc/d+GfbFKuJq+EQy4CefvwqzwVkdhrnvVW6tkyd11BKuZF9G0AsEpPm00TCPTIB3
-	 pzu3PNmsWwt867jIs+lZ8FQb1tUUD5+3yYWdrH0F4gnMoFmlOc2VC95oVwz+AtffXi
-	 3Ijn8mq25Y0ZLA/2cszdyeGl2ZDI3xFsYFgOMqLUkt1/TKN9AKaIgq1FBHX5pgX2hq
-	 /0apOml6AL7k3sSxn9ymd2an4dP8EmzqbvQKtUpTVGwj0x5IQBSbuB8IWliCYGajHm
-	 /7msfo5/r1qqg==
-Date: Wed, 2 Dec 2026 13:16:58 +0000
+	b=ns0vuMSmjW2Nhgzseu1XLFyqc2JlzDcs2Ux4GHGUWUMMB+mJTVh7Q1LMOk3DkJ7oK
+	 LoatxNkNlqbBkqWt5GhPbWkh9/SneDIcGrL1S9KAbHf46m1qSOiImSMjX5YsS0qy2e
+	 r1BXEJ+KSGhaVfoIMjjOtZjEoLckUWfGom4hSAG+cq0JiGPzsLU4qYBb7KWUtJU8jt
+	 gM3Kh0iW+NFvvpEn+4yiPky1WDuJx354jMCzXG55x1259GJ+1ENCmZU3OxbxATEF14
+	 ISKOYnrLVZDexbO+NKYTN6fPJAuFG/QAvV+098XLsQBum51iN8OiHuT3GbqOVK3wui
+	 HnbCYixVpWfUw==
+Date: Wed, 2 Dec 2026 13:22:49 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Dave Airlie <airlied@redhat.com>, DRI <dri-devel@lists.freedesktop.org>
-Cc: Intel Graphics <intel-gfx@lists.freedesktop.org>,
+To: Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>
+Cc: Alexandre Courbot <acourbot@nvidia.com>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Osama Abdelkader <osama.abdelkader@gmail.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>,
-	Stefan Ghetu <stefan.ghetu@nxp.com>
-Subject: linux-next: manual merge of the drm tree with the drm-misc-fixes tree
-Message-ID: <axAaSgBp9AknfglS@sirena.org.uk>
+	Miguel Ojeda <ojeda@kernel.org>
+Subject: linux-next: manual merge of the drm-rust tree with the rust tree
+Message-ID: <axAbqV0pePZWqctY@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -61,31 +59,32 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Mf0MDIPFFHpR9K7G"
+	protocol="application/pgp-signature"; boundary="6JgSxeepB2x+4CKB"
 Content-Disposition: inline
 
 
---Mf0MDIPFFHpR9K7G
+--6JgSxeepB2x+4CKB
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the drm tree got a conflict in:
+Today's linux-next merge of the drm-rust tree got a conflict in:
 
-  drivers/gpu/drm/panel/panel-raydium-rm68200.c
+  drivers/gpu/drm/tyr/regs.rs
 
 between commit:
 
-  69623df21da0b ("drm/panel: raydium-rm68200: Set prepare_prev_first")
+  b34220a599aab ("rust: bitfield: add conversions to Bounded of matching wi=
+dth")
 
-=66rom the drm-misc-fixes tree and commit:
+=66rom the rust tree and commit:
 
-  9ebe0565cf49d ("drm/panel: Use managed helpers in Novatek and Raydium pan=
-els")
+  63be871b54a4f ("drm/tyr: replace lossless `as` casts with From and FromSa=
+feCast")
 
-=66rom the drm tree.
+=66rom the drm-rust tree.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -94,43 +93,313 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --cc drivers/gpu/drm/panel/panel-raydium-rm68200.c
-index cc87f587ca78f,07de94ee45606..0000000000000
---- a/drivers/gpu/drm/panel/panel-raydium-rm68200.c
-+++ b/drivers/gpu/drm/panel/panel-raydium-rm68200.c
-@@@ -360,14 -343,13 +343,15 @@@ static int rm68200_probe(struct mipi_ds
-  	if (ret)
-  		return ret;
+diff --combined drivers/gpu/drm/tyr/regs.rs
+index 0392869adc5ab,76892a9112275..0000000000000
+--- a/drivers/gpu/drm/tyr/regs.rs
++++ b/drivers/gpu/drm/tyr/regs.rs
+@@@ -32,6 -32,18 +32,18 @@@ pub(crate) fn join_u64(lo: u32, hi: u32
+      (u64::from(lo)) | ((u64::from(hi)) << 32)
+  }
  =20
- +	ctx->panel.prepare_prev_first =3D true;
- +
-- 	drm_panel_add(&ctx->panel);
-+ 	ret =3D devm_drm_panel_add(dev, &ctx->panel);
-+ 	if (ret)
-+ 		return ret;
++ /// Split a 64-bit value into its low and high 32-bit halves.
++ pub(crate) fn split_u64(value: u64) -> (u32, u32) {
++     // CAST: The upper 32 bits are dropped on purpose. They are returned =
+in `hi`.
++     #[expect(clippy::as_conversions)]
++     let lo =3D value as u32;
++     // CAST: After the shift, the value fits in 32 bits.
++     #[expect(clippy::as_conversions)]
++     let hi =3D (value >> 32) as u32;
++=20
++     (lo, hi)
++ }
++=20
+  /// Read a logical 64-bit value from split 32-bit registers without teari=
+ng.
+  pub(crate) fn read_u64_no_tearing(lo_read: impl Fn() -> u32, hi_read: imp=
+l Fn() -> u32) -> u64 {
+      loop {
+@@@ -251,7 -263,9 +263,9 @@@ pub(crate) mod gpu_control=20
+      }
  =20
-- 	ret =3D mipi_dsi_attach(dsi);
-+ 	ret =3D devm_mipi_dsi_attach(dev, dsi);
-  	if (ret < 0) {
-  		dev_err(dev, "mipi_dsi_attach() failed: %d\n", ret);
-- 		drm_panel_remove(&ctx->panel);
-  		return ret;
-  	}
+      impl From<GpuCommand> for Bounded<u32, 8> {
++         #[expect(clippy::as_conversions)]
+          fn from(cmd: GpuCommand) -> Self {
++             // CAST: `GpuCommand` is `#[repr(u8)]`, so the cast is lossle=
+ss.
+              (cmd as u8).into()
+          }
+      }
+@@@ -279,7 -293,9 +293,9 @@@
+      }
  =20
+      impl From<ResetMode> for Bounded<u32, 4> {
++         #[expect(clippy::as_conversions)]
+          fn from(mode: ResetMode) -> Self {
++             // CAST: `ResetMode` is `#[repr(u8)]`, so the cast is lossles=
+s.
+              Bounded::try_new(mode as u32).unwrap()
+          }
+      }
+@@@ -313,7 -329,9 +329,9 @@@
+      }
+ =20
+      impl From<FlushMode> for Bounded<u32, 4> {
++         #[expect(clippy::as_conversions)]
+          fn from(mode: FlushMode) -> Self {
++             // CAST: `FlushMode` is `#[repr(u8)]`, so the cast is lossles=
+s.
+              Bounded::try_new(mode as u32).unwrap()
+          }
+      }
+@@@ -434,7 -452,9 +452,9 @@@
+      }
+ =20
+      impl From<ExceptionType> for Bounded<u32, 8> {
++         #[expect(clippy::as_conversions)]
+          fn from(exc: ExceptionType) -> Self {
++             // CAST: `ExceptionType` is `#[repr(u8)]`, so the cast is los=
+sless.
+              (exc as u8).into()
+          }
+      }
+@@@ -465,7 -485,9 +485,9 @@@
+      }
+ =20
+      impl From<AccessType> for Bounded<u32, 2> {
++         #[expect(clippy::as_conversions)]
+          fn from(access: AccessType) -> Self {
++             // CAST: `AccessType` is `#[repr(u8)]`, so the cast is lossle=
+ss.
+              Bounded::try_new(access as u32).unwrap()
+          }
+      }
+@@@ -751,11 -773,11 +773,11 @@@
+      #[repr(u8)]
+      pub(crate) enum CoherencyMode {
+          /// ACE-Lite coherency protocol.
+-         AceLite =3D uapi::drm_panthor_gpu_coherency_DRM_PANTHOR_GPU_COHER=
+ENCY_ACE_LITE as u8,
++         AceLite =3D cv!(uapi::drm_panthor_gpu_coherency_DRM_PANTHOR_GPU_C=
+OHERENCY_ACE_LITE =3D> u8),
+          /// ACE coherency protocol.
+-         Ace =3D uapi::drm_panthor_gpu_coherency_DRM_PANTHOR_GPU_COHERENCY=
+_ACE as u8,
++         Ace =3D cv!(uapi::drm_panthor_gpu_coherency_DRM_PANTHOR_GPU_COHER=
+ENCY_ACE =3D> u8),
+          /// No coherency protocol.
+-         None =3D uapi::drm_panthor_gpu_coherency_DRM_PANTHOR_GPU_COHERENC=
+Y_NONE as u8,
++         None =3D cv!(uapi::drm_panthor_gpu_coherency_DRM_PANTHOR_GPU_COHE=
+RENCY_NONE =3D> u8),
+      }
+ =20
+      impl TryFrom<Bounded<u32, 32>> for CoherencyMode {
+@@@ -772,7 -794,9 +794,9 @@@
+      }
+ =20
+      impl From<CoherencyMode> for Bounded<u32, 32> {
++         #[expect(clippy::as_conversions)]
+          fn from(mode: CoherencyMode) -> Self {
++             // CAST: `CoherencyMode` is `#[repr(u8)]`, so the cast is los=
+sless.
+              (mode as u8).into()
+          }
+      }
+@@@ -814,7 -838,9 +838,9 @@@
+      }
+ =20
+      impl From<McuControlMode> for Bounded<u32, 2> {
++         #[expect(clippy::as_conversions)]
+          fn from(mode: McuControlMode) -> Self {
++             // CAST: `McuControlMode` is `#[repr(u8)]`, so the cast is lo=
+ssless.
+              Bounded::try_new(mode as u32).unwrap()
+          }
+      }
+@@@ -857,7 -883,9 +883,9 @@@
+      }
+ =20
+      impl From<McuStatus> for Bounded<u32, 2> {
++         #[expect(clippy::as_conversions)]
+          fn from(status: McuStatus) -> Self {
++             // CAST: `McuStatus` is `#[repr(u8)]`, so the cast is lossles=
+s.
+              Bounded::try_new(status as u32).unwrap()
+          }
+      }
+@@@ -1050,7 -1078,9 +1078,9 @@@ pub(crate) mod mmu_control=20
+          }
+ =20
+          impl From<AllocPolicySelect> for Bounded<u8, 2> {
++             #[expect(clippy::as_conversions)]
+              fn from(val: AllocPolicySelect) -> Self {
++                 // CAST: `AllocPolicySelect` is `#[repr(u8)]`, so the cas=
+t is lossless.
+                  Bounded::try_new(val as u8).unwrap()
+              }
+          }
+@@@ -1095,7 -1125,9 +1125,9 @@@
+          }
+ =20
+          impl From<Coherency> for Bounded<u8, 2> {
++             #[expect(clippy::as_conversions)]
+              fn from(val: Coherency) -> Self {
++                 // CAST: `Coherency` is `#[repr(u8)]`, so the cast is los=
+sless.
+                  Bounded::try_new(val as u8).unwrap()
+              }
+          }
+@@@ -1126,7 -1158,9 +1158,9 @@@
+          }
+ =20
+          impl From<MemoryType> for Bounded<u8, 2> {
++             #[expect(clippy::as_conversions)]
+              fn from(val: MemoryType) -> Self {
++                 // CAST: `MemoryType` is `#[repr(u8)]`, so the cast is lo=
+ssless.
+                  Bounded::try_new(val as u8).unwrap()
+              }
+          }
+@@@ -1150,6 -1184,20 +1184,6 @@@
+              }
+          }
+ =20
+ -        impl TryFrom<Bounded<u64, 8>> for MMU_MEMATTR_STAGE1 {
+ -            type Error =3D Error;
+ -
+ -            fn try_from(val: Bounded<u64, 8>) -> Result<Self, Self::Error=
+> {
+ -                Ok(Self::from_raw(u8::from(val)))
+ -            }
+ -        }
+ -
+ -        impl From<MMU_MEMATTR_STAGE1> for Bounded<u64, 8> {
+ -            fn from(val: MMU_MEMATTR_STAGE1) -> Self {
+ -                Bounded::try_new(u64::from(val.into_raw())).unwrap()
+ -            }
+ -        }
+ -
+          register! {
+              base: TyrRegisters;
+ =20
+@@@ -1158,14 -1206,14 +1192,14 @@@
+              /// Each address space can configure up to 8 different memory=
+ attribute profiles.
+              /// Each attribute profile follows the MMU_MEMATTR_STAGE1 lay=
+out.
+              pub(crate) MEMATTR(u64)[MAX_AS, stride =3D STRIDE] @ 0x2408 {
+ -                7:0     attribute0 ?=3D> MMU_MEMATTR_STAGE1;
+ -                15:8    attribute1 ?=3D> MMU_MEMATTR_STAGE1;
+ -                23:16   attribute2 ?=3D> MMU_MEMATTR_STAGE1;
+ -                31:24   attribute3 ?=3D> MMU_MEMATTR_STAGE1;
+ -                39:32   attribute4 ?=3D> MMU_MEMATTR_STAGE1;
+ -                47:40   attribute5 ?=3D> MMU_MEMATTR_STAGE1;
+ -                55:48   attribute6 ?=3D> MMU_MEMATTR_STAGE1;
+ -                63:56   attribute7 ?=3D> MMU_MEMATTR_STAGE1;
+ +                7:0     attribute0 =3D> MMU_MEMATTR_STAGE1;
+ +                15:8    attribute1 =3D> MMU_MEMATTR_STAGE1;
+ +                23:16   attribute2 =3D> MMU_MEMATTR_STAGE1;
+ +                31:24   attribute3 =3D> MMU_MEMATTR_STAGE1;
+ +                39:32   attribute4 =3D> MMU_MEMATTR_STAGE1;
+ +                47:40   attribute5 =3D> MMU_MEMATTR_STAGE1;
+ +                55:48   attribute6 =3D> MMU_MEMATTR_STAGE1;
+ +                63:56   attribute7 =3D> MMU_MEMATTR_STAGE1;
+              }
+ =20
+              // MEMATTR is a logical 64-bit register, but it is laid out i=
+n hardware as two
+@@@ -1365,7 -1413,9 +1399,9 @@@
+          }
+ =20
+          impl From<MmuCommand> for Bounded<u32, 8> {
++             #[expect(clippy::as_conversions)]
+              fn from(cmd: MmuCommand) -> Self {
++                 // CAST: `MmuCommand` is `#[repr(u8)]`, so the cast is lo=
+ssless.
+                  (cmd as u8).into()
+              }
+          }
+@@@ -1462,7 -1512,9 +1498,9 @@@
+          }
+ =20
+          impl From<MmuExceptionType> for Bounded<u32, 8> {
++             #[expect(clippy::as_conversions)]
+              fn from(exc: MmuExceptionType) -> Self {
++                 // CAST: `MmuExceptionType` is `#[repr(u8)]`, so the cast=
+ is lossless.
+                  (exc as u8).into()
+              }
+          }
+@@@ -1494,7 -1546,9 +1532,9 @@@
+          }
+ =20
+          impl From<MmuAccessType> for Bounded<u32, 2> {
++             #[expect(clippy::as_conversions)]
+              fn from(access: MmuAccessType) -> Self {
++                 // CAST: `MmuAccessType` is `#[repr(u8)]`, so the cast is=
+ lossless.
+                  Bounded::try_new(access as u32).unwrap()
+              }
+          }
+@@@ -1561,7 -1615,9 +1601,9 @@@
+          }
+ =20
+          impl From<AddressSpaceMode> for Bounded<u64, 4> {
++             #[expect(clippy::as_conversions)]
+              fn from(mode: AddressSpaceMode) -> Self {
++                 // CAST: `AddressSpaceMode` is `#[repr(u8)]`, so the cast=
+ is lossless.
+                  Bounded::try_new(mode as u64).unwrap()
+              }
+          }
+@@@ -1658,7 -1714,9 +1700,9 @@@
+          }
+ =20
+          impl From<InaBits> for Bounded<u64, 5> {
++             #[expect(clippy::as_conversions)]
+              fn from(bits: InaBits) -> Self {
++                 // CAST: `InaBits` is `#[repr(u8)]`, so the cast is lossl=
+ess.
+                  Bounded::try_new(bits as u64).unwrap()
+              }
+          }
+@@@ -1689,7 -1747,9 +1733,9 @@@
+          }
+ =20
+          impl From<PtwMemattr> for Bounded<u64, 2> {
++             #[expect(clippy::as_conversions)]
+              fn from(attr: PtwMemattr) -> Self {
++                 // CAST: `PtwMemattr` is `#[repr(u8)]`, so the cast is lo=
+ssless.
+                  Bounded::try_new(attr as u64).unwrap()
+              }
+          }
+@@@ -1721,7 -1781,9 +1767,9 @@@
+          }
+ =20
+          impl From<PtwShareability> for Bounded<u64, 2> {
++             #[expect(clippy::as_conversions)]
+              fn from(sh: PtwShareability) -> Self {
++                 // CAST: `PtwShareability` is `#[repr(u8)]`, so the cast =
+is lossless.
+                  Bounded::try_new(sh as u64).unwrap()
+              }
+          }
 
---Mf0MDIPFFHpR9K7G
+--6JgSxeepB2x+4CKB
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQGkkACgkQJNaLcl1U
-h9AXIAf+PIOHFUK36epYyphjqvZlP9+YywDcwqNF8hSd4Nh+Rb68EpQLM3k0yCUt
-LcsLwyVO+f3JyEFAsqZrMeJ6Y0ec/YR8Sepfd3iTHgwbd7aj+bHS3GbgKzcTScWM
-vYctkP46t31smooeoDqkkLFmsSM8ErlRwvXsboPdjbdtegtbaylqcVFZ5CIElbWW
-wzQjyJ1905u7pjy5TFLWhKYUgxTazXgNQxNwbhuxReCsvHCh3axuebQCBLdTLIJ3
-zF+jaqjtI3Neg6kHv1uMATtFmW+2XoINNM3q14hUvqK3TJBl30XuDgInyzJfhvuH
-XuivdX2sQ6eObehoTDH+y2mNS3J0uQ==
-=YLGm
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQG6gACgkQJNaLcl1U
+h9BB0wf/d1JWKvyCl8vaQIXUipqb5LP3doES0Cl/3XOhUZ3O+Jm/7UvWsjhFAMAc
+P06SNdn6OnnwLMPAxZ9biOSkEl7GISRpvRwVHOANGFbahl0QRtNYIAd3o1KUzfMv
+qqr5/Cq7I+mP9vHGV3+RaniNNcj5S+R765B52wsew3e4U1+8+X/EnHbl5agrB92D
+w/rjVso9NyNxQLIETtUZlWx0vDElDnE6kJZCc5Lm0VYkW36fVbWiJ+GYrylRaHMt
+7V7WEeMgNSKx1fN6AAMd6gJAkuet64zLNEED0KgjJckUGvNzKO3OFJ20oo+yf/Uj
+0tPtqXENQVtbKOmL8H8RTa8UoUo3oA==
+=hyWy
 -----END PGP SIGNATURE-----
 
---Mf0MDIPFFHpR9K7G--
+--6JgSxeepB2x+4CKB--
