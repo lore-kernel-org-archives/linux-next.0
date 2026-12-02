@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220750;
-	b=S3Q/77gCllhdAAAXyj1mmZnZIovTKpA/seTYk0O/v0uoA2EBe+cOlay9vq/i5GTEyMJW
-	 i2gzUZNc6kmAL/c8ZW8D9xiOKhF7Sw8fq3nX9bEEWp/HC5urmJnBFPcKvPTS3ReVMz6zB
-	 tX6CkFY2CSD5Tg2uMwJyBACNUNp6AZnTc3FchTOb19V6F5lzaT0MWwl6Wdn4zMOyDWhc3
-	 TWcexMIcaNWB9QfozEmZP5GZikw4zcIktdf+deUGPJgAAukJYnnV0ETuylNpyIYRjuFk/
-	 cMGOSLQbTiPf29gyFd5+iAW4OncjZ0vkbIBNUDeV8ouQ6O2nCwRfSiAa23Yyk+eDm8w==
+	t=1796224096;
+	b=BYBjxMYZu8uNquF3gm1XNUIDTApaWYCF5qCmjkrIjzHwBl6IR+HDleW6GCog7jRIw6V1
+	 Dk1ftYVNTSqhxQGc3UsX9yCVn5rm2EoeqVYoA+dKK+x19Zx5qFPcfeC/SjrXKIil4/gC9
+	 bTR4tLgukO5Xy6zhULJpE4/4N4iJaD0VqkWfZtmv/req4MjcJ3GevKwLtCmzIc4P8y0jG
+	 yEJ1xVinqa81FRKbbj+af6zG6gy2NTcC/FR4hnmhLOe8MCr4Jc07+m41ZSptcbeVhBVb5
+	 SPenKFPD2WDiukG9E4CUWK/HhHVCkz5oIlK9N1tDkaJPEjw2UIiAjENAvhIaOHqY7Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224096;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=czy5R3hi+8nCkelr+n+r4zLvAKgQ86MYDeC+5LmNeow=;
-	b=BsdotcIt4fhuU3flw4iCd8c1TX9U4RfQ4nTLTFp9+3nCwzSaQMtGchg0eVqOBmrrBOl3
-	 Re6QiRu+cEK1QrPB4XXq8kXnvxkiFZaC6xfOplDKxpqlc4l3rxtQ4pcmN/1uRraKPnZ4m
-	 dp0XthW8TkUBtDHw90U19z8k5aKQlYqqtRmsgQFmy5jPKj0BBYZ419LhikfAEjkwY9an7
-	 pF3+/ao7U7CRLkHupQLurZGLOW1jBY5ajF6k2CKygY0UwGEE1VXbEt/ajy9rglVnWSIVL
-	 2BcW7OK2lHqr3KyuN+nny8Uinv4dlVkAtBB/mTNXYtn21EoD2kIMouzEDu3cI+cYDgw==
+	bh=kW9iDUE0aOOiBgcv2PlzQjftQzMKlF2PgAIKiXhict0=;
+	b=LOb1e7NeojFS73AB4vGLE1l8+tlziu55iKhSRXb7yMLknHkuAgTeuAOB2EN6dQoOD03c
+	 vQwY7bRDmWnUfLyx+t9iizy94Og4OXyONTyIUB+S5DO5oWzk7nCBcSknzm1nUejr7wera
+	 /da3MzWDdslnkH/p+3OHtf0o006gFy6mKkL9V7+eYyOYJxxHfr13lmjWrRM3z151bqGqQ
+	 ZS37WgWhdwAAumlP3+kE+5wUkXN6fvdS/jbDg+YK3zTXvpvc33aEXtsH90l1T9MPo5d6V
+	 kKUe65oiXKIM8KUE9fQF5IKkPn8qmi9AYDYWnd8syNYj/d8t8heNc4zGfTgNrKz2pIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bp9g8n8q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEOtF4dQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB53606A31A;
-	Wed,  2 Dec 2026 14:12:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ADD1606A31A;
+	Wed,  2 Dec 2026 15:08:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bp9g8n8q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F5171F00926;
-	Wed,  2 Dec 2026 14:12:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEOtF4dQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 445AA1F00897;
+	Wed,  2 Dec 2026 15:08:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796220749;
-	bh=czy5R3hi+8nCkelr+n+r4zLvAKgQ86MYDeC+5LmNeow=;
+	s=k20260515; t=1796224095;
+	bh=kW9iDUE0aOOiBgcv2PlzQjftQzMKlF2PgAIKiXhict0=;
 	h=Date:From:To:Cc:Subject;
-	b=Bp9g8n8q9FEMGnYLnDpZopQcq9YOKbW5s9/ElNJf0nT4qs54GSU5dFChNCxjV7BED
-	 6fehBlMc0LJJQtB5jw3y433Xf2p82bdFde4SycxwMThWHsDC73jK57DEWICXbvxMcD
-	 az8PgUVg8ZAOL8tPX3ZMnpwwoiXQ2aJkahJyAbqJcWEIaugqmvt5GDiMuCbqNQQ3d6
-	 gvEv3LIY4LfirIQ4F8EbzUaKSKakyKSxfY6HiFRuWeQlnySMpSKjpc21MlRH8l5vLd
-	 MdqIMzrNX15lJxvZzwQai/a/ciVqtY8o63usYmFskCaOZ29+53Kj7miMr9TqrZ3K2A
-	 da2/n6elyRCPg==
-Date: Wed, 2 Dec 2026 14:12:25 +0000
+	b=iEOtF4dQh+55ijQiPyY7AhkrJ+/U/XJNEs9NodfGncWHk8VzeiYbR0K4urGu6tt/M
+	 1VSnNy6ydQcqT2IqeltdzM+iZtKIU3B4nEZUp/rXbviVOn1KhJ+hVl5FjfGFmsFStW
+	 1mor632GMzXP3Yk5NzWsXvncxBIwkhcJvMPPyo1RB2aL2xCYHj1avkBZtrhL71M13T
+	 USy53+ou2Q7lwPOpXygfxH8SAwLbObStvSVcgR4v5TJdLk2FNWbW2TYYnXqnEIX0Oh
+	 cH5jQINuca6t7SobMJGDnbMvybho5ecArVESP+SKB1ZMKanG3AfyXTMpYsW14z5eQE
+	 6aydE9rX7sZsw==
+Date: Wed, 2 Dec 2026 15:08:12 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Will Deacon <will@kernel.org>
-Subject: linux-next: manual merge of the efi tree with the arm64-fixes tree
-Message-ID: <axAnSTrDp7DS62lO@sirena.org.uk>
+To: Linux Next Mailing List <linux-next@vger.kernel.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
+Subject: linux-next: Tree for Dec 2
+Message-ID: <axA0XHUmE7I8PUEA@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -58,83 +55,85 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="yPM5HHPW8zgf3L7k"
+	protocol="application/pgp-signature"; boundary="M0arPTC+fArutQPZ"
 Content-Disposition: inline
 
 
---yPM5HHPW8zgf3L7k
+--M0arPTC+fArutQPZ
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the efi tree got a conflict in:
+-next releases will be spotty at best during the last two weeks of the
+year due to holidays.
 
-  arch/arm64/kernel/image-vars.h
+Changes since 20261201:
 
-between commit:
+The vfs-brauner tree acquired multiple conflicts with the
+vfs-brauner-fixes tree.
 
-  caf9636865a8d ("arm64: Fix transient negative image size observed by the =
-linker")
+The arm64 tree lost it's build failure.
 
-=66rom the arm64-fixes tree and commit:
+The vfs-brauner tree acquired a conflict with the mm tree.
 
-  5b18619a53353 ("efi/libstub: arm64: Drop zboot code_size hack")
+The drm tree acquired a conflict with the drm-misc-fixes tree.
 
-=66rom the efi tree.
+The drm-rust tree acquired a conflict with the rust tree.
 
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
+The driver-core tree acquired a conflict with the drm-rust tree.
 
-diff --cc arch/arm64/kernel/image-vars.h
-index 7fc1417aab142,ca634cedcf632..0000000000000
---- a/arch/arm64/kernel/image-vars.h
-+++ b/arch/arm64/kernel/image-vars.h
-@@@ -150,10 -140,17 +140,6 @@@ KVM_NVHE_ALIAS(kvm_protected_mode_initi
- =20
-  #endif /* CONFIG_KVM */
- =20
-- #ifdef CONFIG_EFI_ZBOOT
-- _kernel_codesize =3D ABSOLUTE(__inittext_end - _text);
-- #endif
- -/*
- - * LLD will occasionally error out with a '__init_end does not converge' =
-error
- - * if INIT_IDMAP_DIR_SIZE is defined in terms of _end, as this results in=
- a
- - * circular dependency. Counter this by dimensioning the initial IDMAP pa=
-ge
- - * tables based on kimage_limit, which is defined such that its value sho=
-uld
- - * not change as a result of the initdata segment being pushed over a 64k
- - * segment boundary due to changes in INIT_IDMAP_DIR_SIZE, provided that =
-its
- - * value doesn't change by more than 2M between linker passes.
- - */
- -kimage_limit =3D ALIGN(ABSOLUTE(_end + SZ_64K), SZ_2M);
---
-  #undef ASSERT
- =20
-  #endif /* __ARM64_KERNEL_IMAGE_VARS_H */
+The nvmem tree acquired a conflict with the origin tree.
 
---yPM5HHPW8zgf3L7k
+The efi tree acquired a conflict with the arm64-fixes tree.
+
+Non-merge commits (relative to Linus' tree): 12784
+
+
+----------------------------------------------------------------------------
+
+I have created today's linux-next tree at
+https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+(patches at https://www.kernel.org/pub/linux/kernel/next/ ).  If you
+are tracking the linux-next tree using git, you should not use "git pull"
+to do so as that will try to merge the new linux-next release with the
+old one.  You should use "git fetch" and checkout or reset to the new
+master.
+
+You can see which trees have been included by looking in the Next/Trees
+file in the source.  There is also the merge.log file in the Next
+directory.  Between each merge, the tree was built with a defconfig
+for arm64, an allmodconfig for x86_64, a multi_v7_defconfig for arm,
+an arm64 build of various kselftests, a KUnit build and run on arm64,
+and a native build of tools/perf.  After the final fixups (if any), I do
+an x86_64 modules_install followed by builds for x86_64 allnoconfig,
+arm64 allyesconfig, powerpc allnoconfig (32 and 64 bit),
+ppc44x_defconfig and pseries_le_defconfig and i386, s390, sparc and
+sparc64 defconfig and htmldocs.
+
+Below is a summary of the state of the merge.
+
+I am currently merging 438 trees (counting Linus' and 135 trees of bug
+fix patches pending for the current release).
+
+Stats about the size of the tree over time can be seen at
+http://neuling.org/linux-next-size.html .
+
+Thanks to Paul Gortmaker for triage and bug fixes.
+
+--M0arPTC+fArutQPZ
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQJ0gACgkQJNaLcl1U
-h9AySgf+LZA2zJQ9KsOVZyCuaqTrRw3j6Oj2LAlMt02muxhYsYigwsXdw8H3owCU
-hHGCtk5hVceEjAooRrKw/V6aKE2DOpuxDMqPDiqCeNpXkc+AUY61TXOyIaHU2jCC
-5zMgM7vEpkldEEGAhex5Av2WZIykm7elxEYVFldrnfuXjWIFnprcInR/QeQnJI33
-2dJu13s8xz2lAMEnNYVqkdQlalb/wAH/W3ddA0hL4ZuXq1m78kvHM2g3arFsvZ/C
-4eJuq9plwgS/I2PJJjV+KYRSpuwp3bUzBnWQWc9AzVVxYKdQAZBvV+XwSW9w3Ld7
-45Zrch/CwXwscQgPbJb69UMhPGOO4w==
-=nrtr
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQNFsACgkQJNaLcl1U
+h9AgyQf7BUW6+DQBwZXCGD96tsWENKwoy2aeE7NHiI7s+ZcSdlPO9lcZqqlt15bb
+Gqoc2g18P8eLQDrHZcCcMWYWenLmyKK/qy6EuM4gIMNzTIEIPiyAy7vDy2nGitMp
+cQvXg4r+pAOp7sbeHnlmfYFunpf0KFJoJhR4b+ZatnI30yO7+B6KI3UR8xfg1hAi
+qB9g1nl89DdVC6GUv85viLJXexz3JYtu847kN3LnWXz55/XVR7b+lefBihQJnx4/
+0JUcuVUIjdK6WP28r800SxdNnSO9kroIhLwyKw5b1ugfdynDEWBoI2JuW5Saof58
+/S+rxyy/GWU9v/Oxurc15hI5hFI33g==
+=TRdZ
 -----END PGP SIGNATURE-----
 
---yPM5HHPW8zgf3L7k--
+--M0arPTC+fArutQPZ--
