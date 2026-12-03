@@ -1,58 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309670;
-	b=wz3kq6CxHx+HlvC0rE7xq3qcWtPxFOeHt++EpeO2CuTy98mteBqbXjKfO0n7RS3sTPfS
-	 ddYlcVH0wy08sfUMrMqYEsDYxeBrrcPquiPtVC76emkufsSaqEATKqUlh1leg5YztMg4R
-	 1j3PdKBvv8d0N12KdOfPq8G18JQfLiVJdZn8YI5hWRYT1kkMAnW6FpojKk3UFwqL/Nluc
-	 ILgO+Sle3LatqLdzYJm2FQWesscDScmMAtPQHVT9bPW8EkrNndo+PFfr0wjyzoSw8ZMp2
-	 JFuPXLKxKAo+mdNYvnEYOUH4NQ4/bR8Qg/4CwOzfQlopBc1OQq+cLbe9vfN8UOp9Erw==
+	t=1796310977;
+	b=1riC/d+pUwW9svIoLwIaCdVFvWnBnIfB+ZtZDNnOwUhXaUBlEi9YxpweRhDTKJoqbDW/
+	 9Cj6Pa1QYBg3+Yh2dZanEoMTEhtoIB5pWXhuD+kR565wSKuTFJKC2aU5cdFMNmaFcEoLq
+	 HmU1J7WlGQZeIoyQ24A1tgmy10t69x2OrRoVXoCV6eVcPF46/6D0tiGf+D3EaiZYvXevl
+	 wa9dlHj2qDyxd4kVo8zaQzGZmE7hFWQENAUCgfU6v9DC3n2ORk/GLnoAefrykX+QeM20J
+	 mji1pK5BlkoYZolGCS7gGsQ6vWq9PZR1Jhazn4GwNrCFTt3HXgQw0jLJeNTswN5CULg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309670;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310977;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=6RndK8bLOgcI9dmWpX5DEwwYi7n6TLcNhJ/eILkJZfI=;
-	b=Jxr6D4j9Jp8JH0ux7Lno4jifBm9PhQRDc77KKcd+0SZEFO6vRuOHFMaC7ein9cBPYYXL
-	 4VbB35QkF7X7whRBQKZ5vcb2GbSUyMnCxFHvgQM2X4yicXMZJh8Pf0Qe1RFp8bXfWXtEc
-	 QZ6jckR/OKEn3+nysPykg8bW1aLcCqAz9/3SOyqBhGpQ75tg/bFxyykXr1fDGZGsbeCz1
-	 MPqRvBxg7vxtwHXWt3R/diAZw2CCMcznh1TvBTCfNKtckweM5WnaCkRTwETgfd11hQHRS
-	 fEzx2Sg0Oe0McUNM+O84Lo3bJat4f82sjM40SfabHBOxNe9oZ6vl/bATUQ5EgCuBgrg==
+	 Mail-Followup-To:MIME-Version:Content-Type:Content-Disposition;
+	bh=+Mi6nJ5Tug1fb9w0lZFEpJHbnW4muM/l0/5Dxr06vg4=;
+	b=vyQ4g/EWea5Tvg8cQB1Bx2ULRtkE4w+0poPM47aUq0JZSwb8GrrKqZfFyj3YOSfn2jAp
+	 12teY2n3xeywOmxmuUO3haNcR6ThH6SiaM4It09AbNFjj3xp1xJxjUOAUfvTDVyICR6Ix
+	 KP9K2DJpET5MEnaOIpOVV0USC9ol0cqk+G7Vu/iRXFYGkrMqJKMC4vyqcjgNtMdKQ0LEN
+	 WSUxI9Hl2waBDpKe1NFDZpkkAOejWvLiUlrh1XpEH+R0m/VdONoDWZD4MI05zhkJiSIop
+	 BFMytG8jxEJRT5SZ2m0bWHeoX/s9phL7bngO2RedsnYEbeECbgrnTsncB06ezU555ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WSG/hQ+C";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nq41KXYd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86D8606A330;
-	Thu,  3 Dec 2026 14:54:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1D8606A322;
+	Thu,  3 Dec 2026 15:16:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSG/hQ+C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CF3F1F008A0;
-	Thu,  3 Dec 2026 14:54:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nq41KXYd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 926A11F0092B;
+	Thu,  3 Dec 2026 15:16:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796309670;
-	bh=6RndK8bLOgcI9dmWpX5DEwwYi7n6TLcNhJ/eILkJZfI=;
+	s=k20260515; t=1796310977;
+	bh=+Mi6nJ5Tug1fb9w0lZFEpJHbnW4muM/l0/5Dxr06vg4=;
 	h=Date:From:To:Cc:Subject;
-	b=WSG/hQ+CNV/dEuUDlWQNcYsjgncQER6ULUi1m2BaGsd426uCoXzD1XNrXxk/TbFFq
-	 FjxL64uw3/1V4dyc05Q2+0SsdV0GINCqWpxaHjdNlT/yn7v6Ovzssi3O3/pLL+8Fb2
-	 NS1W0v+YP4/Dj5RDVaNBRkaOIet00sCDSqmtgermHcO2HY/g8p47k6hduIS5pjIAyH
-	 GzR5NmGfkecPZMl11B/UrFUODdL5uaC7PVuFB/uzW6a3GQdDdsrC95/kOcnij4lVE6
-	 qLnGYS2m1HL6tdkBKN2PnkBazZn1RRGoBvMppI9YOYAioFbqjnTaOMuBnh/v2lzCvi
-	 BTFndOI66Fxdw==
-Date: Thu, 3 Dec 2026 14:54:25 +0000
+	b=nq41KXYdPwx0BZNHLfKHwr5AJSOsZ4JNdR0L3j7oZ/QxbgxH81fDPqwYTrtNHUqL0
+	 /E3jos7a0e3q1y7mj5M58pi1T3uCzTmoJ6b52FloGUNIubisYvwjuhZw8NXp0gqzNE
+	 PfbxgMDcymWRQmXxDTXgBTjRL7f0KBLA+VbfpmTz4MfCXM4iDCt5ywTj3Si5FFqlV2
+	 yqCE3ik8+OVN9yEeuf+7tbadnmtQHhn/OGUujrTY2nG54mqeL6zZe2iC7EMeXefIYb
+	 C0yJFfey4BC10SuxpzKMDSz7WyNNqY44RLtIMSJEjQ8t2HWS70J5PUmv69jRze9kn7
+	 rv5sAjolgMWCA==
+Date: Thu, 3 Dec 2026 15:16:11 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>
-Cc: Kees Cook <kees@kernel.org>, Kees Cook <kees+treewide@kernel.org>,
-	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+To: Johannes Berg <johannes@sipsolutions.net>,
+	Wireless <linux-wireless@vger.kernel.org>
+Cc: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@linaro.org>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Subject: linux-next: manual merge of the pci tree with the origin tree
-Message-ID: <axGCoVrax66xSl2u@sirena.org.uk>
+	Networking <netdev@vger.kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Pengtao He <hepengtao@xiaomi.com>,
+	Stefan Metzmacher <metze@samba.org>,
+	Thomas Dreibholz <dreibh@simula.no>,
+	Tyler Fanelli <tfanelli@redhat.com>,
+	Xin Long <lucien.xin@gmail.com>
+Subject: linux-next: manual merge of the wireless-next tree with the net-next
+ tree
+Message-ID: <axGHu9L_tsFlccrN@sirena.org.uk>
+Mail-Followup-To: Johannes Berg <johannes@sipsolutions.net>,
+	Wireless <linux-wireless@vger.kernel.org>,
+	David Miller <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Networking <netdev@vger.kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Pengtao He <hepengtao@xiaomi.com>,
+	Stefan Metzmacher <metze@samba.org>,
+	Thomas Dreibholz <dreibh@simula.no>,
+	Tyler Fanelli <tfanelli@redhat.com>,
+	Xin Long <lucien.xin@gmail.com>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -63,31 +79,32 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="qeGAmqu1QKcjpOKE"
+	protocol="application/pgp-signature"; boundary="fzentgiNIFL2Lfse"
 Content-Disposition: inline
 
 
---qeGAmqu1QKcjpOKE
-Content-Type: text/plain; charset=us-ascii
+--fzentgiNIFL2Lfse
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the pci tree got a conflict in:
+Today's linux-next merge of the wireless-next tree got a conflict in:
 
-  drivers/pci/controller/dwc/pcie-qcom.c
+  MAINTAINERS
 
-between commit:
+between commits:
 
-  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
-oc_obj() family")
+  53f14d30a2a34 ("net: build socket infrastructure for QUIC protocol")
+  b4cf4c9e892e7 ("quic: provide quic.h header files for kernel and userspac=
+e")
 
-=66rom the origin tree and commit:
+=66rom the net-next tree and commit:
 
-  84b8d44c17e81 ("PCI: qcom: Implement shutdown() callback")
+  fd20bb0a2e3e3 ("wifi: qtnfmac: remove the driver")
 
-=66rom the pci tree.
+=66rom the wireless-next tree.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -96,38 +113,48 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --cc drivers/pci/controller/dwc/pcie-qcom.c
-index efad7c8d15792,5ab76b60cdc6d..0000000000000
---- a/drivers/pci/controller/dwc/pcie-qcom.c
-+++ b/drivers/pci/controller/dwc/pcie-qcom.c
-@@@ -2007,7 -2027,11 +2027,11 @@@ static int qcom_pcie_ecam_host_init(str
-  	struct dw_pcie *pci;
-  	int ret;
+diff --cc MAINTAINERS
+index 43d22994e803b,4d56a30eb0e7f..0000000000000
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@@ -23398,22 -23345,6 +23399,15 @@@ S:	Supporte
+  W:	https://wireless.docs.kernel.org/en/latest/en/users/drivers/wcn36xx.ht=
+ml
+  F:	drivers/net/wireless/ath/wcn36xx/
  =20
- -	pcie =3D devm_kzalloc(dev, sizeof(*pcie), GFP_KERNEL);
-++	pcie =3D devm_kzalloc_obj(dev, *pcie);
-+ 	if (!pcie)
-+ 		return -ENOMEM;
-+=20
- -	pci =3D devm_kzalloc(dev, sizeof(*pci), GFP_KERNEL);
- +	pci =3D devm_kzalloc_obj(dev, *pci);
-  	if (!pci)
-  		return -ENOMEM;
- =20
+- QUANTENNA QTNFMAC WIRELESS DRIVER
+- M:	Igor Mitsyanko <imitsyanko@quantenna.com>
+- R:	Sergey Matyukevich <geomatsi@gmail.com>
+- L:	linux-wireless@vger.kernel.org
+- S:	Maintained
+- F:	drivers/net/wireless/quantenna/
+-=20
+ +QUIC PROTOCOL
+ +M:	Xin Long <lucien.xin@gmail.com>
+ +L:	quic@lists.linux.dev
+ +S:	Maintained
+ +W:	https://github.com/lxin/quic
+ +F:	include/linux/quic.h
+ +F:	include/uapi/linux/quic.h
+ +F:	net/quic/
+ +
+  RADEON and AMDGPU DRM DRIVERS
+  M:	Alex Deucher <alexander.deucher@amd.com>
+  M:	Christian K=F6nig <christian.koenig@amd.com>
 
---qeGAmqu1QKcjpOKE
+--fzentgiNIFL2Lfse
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsRgqAACgkQJNaLcl1U
-h9DhdQf/WQVjrT6EGBqukzGfPVxgLCAnZe6ZOpeojxOz4fmNNVEvzQMZfinBAvFp
-ROQMRCC9EqJi650Kuuu06RqDy4mZ6Anm1YBlShsJ8ouUs12JNHFAN1DtcvU37sBW
-Z+tGQyduiTR19fLGWhiGJlAnle2Uyb/GpSb6d0S1uVAtFBzWazdl22Yfap9S1fDN
-h39aNZdBCnh7NoTkv3bSvRHoYA7G6rFXdo3yU3ASj7kRGUVBRdPr+TRfbzoyaAcv
-H5GMWnLWQzgru1xJ4bcn/JBQRzrbsnuXvPV+hz/74qIQZfExijBHFJWv04FoS86m
-YBv5liCN11f+uSE7KeGpzRX/GGC+xw==
-=3OyS
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsRh7sACgkQJNaLcl1U
+h9Aj9wf+KruLiv6AMmRZba6gE+mcA7WKHb7QsKcBV7pgo679zXW6IW6sQLeGsiQd
+G5kOSHjlXt7LOxQ4zYerhPEBvQ1WMSe89j5MsUQVf8JZVBSq5w+B7GODrN5xKCf7
+GROb1kftnJA7e4yanShoKqBYIZyVpUFAw6MG1mYDwZNtAX50sKmWsTsGMVj7GBsD
+7RlnXdO+Pzkf+Dmlqg+Ie2qC2N1+XleAFLowDzp2kKOLTCy3UiOcD5d9ECYWqZ41
+7cl+FPnKTRmWPckbbrhPCwS/iUHFw1/Ro5a8DNyV7uYcdrbLvjvz4NT6DFcB1gaA
+sfKxeqyOG9sKog2TOn0fKcH4kGo1zg==
+=9amg
 -----END PGP SIGNATURE-----
 
---qeGAmqu1QKcjpOKE--
+--fzentgiNIFL2Lfse--
