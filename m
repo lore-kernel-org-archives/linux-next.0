@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286557;
-	b=uDXjo3nARaSAvuIoB4MMGUn/XP/1vOhwGwo7SCPKCp11eQsDKQUSYkRZe1gJERB+7Qmk
-	 c4ab1+y4WvNPmENVrpurDE9JlTimrKsBgA1EVBid4BKqHLYDvk4EL3c0AQrdCD0v8b4sw
-	 IPa3+LYV5H2w36Dn9hRRz8I23mocMQVWY1sM+/maZsD/gfGR9/Jupk44+UfG943n/tAZq
-	 xyLBvE6f5fRh6YDYt/RDkQamid860qvc1ELfM+3HeDLB3d2L4USsu+cpvQMDUWhqrNb4v
-	 uU2ihJRDMLvzPVT+yqIwBwFA7FLiP/J0f4sTMXUjPERuaKwpuDiaQuuk7mc8KG92F0A==
+	t=1796302978;
+	b=HDjth1rNWTzVQrty0ONGw2+xWnsf43EKYCDcAot4SZ+nbXGUWyzWQgiKOEPksKAmJgwN
+	 zUYyWRjIwWG5zhboDprkUn/ceMi2YP9tVajbrgXY7psJ/AqfMYw1LXA/tPkzf0STrxZ+p
+	 B74DPWAEmVskuZOWa0/wsU5mD2jijizzR32B7FZw0kwH+QO10sR57U9+C2NxmkOFUTClq
+	 KfSBF3X8q0xVr/kTHepfBMEAKi8hGuj6XCHx8CBeTyqdhrxzU6R/zmxDzEEfBE/lmgsnv
+	 1oMbPJl8SaUrCizS2MgMNrDiGkjH6t6viYp5/N3WOibNzs4b7laYg/TyJ4QEA3a9tSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286557;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:From:
-	 Subject:Cc:X-Mailer:References:In-Reply-To:
-	 X-Last-TLS-Session-Version;
-	bh=syNTwcgxDvlihfyBmgnYuLhHcn8aShX5tJWOYAm7WCM=;
-	b=PPLXYipd9OyHDxjOJog/LDfdOn60IlhdFCaJLjHTs8MsiNoM/jhSaIRpB8t84TNY327n
-	 xBjRPdJ2RFCfsxN3+lYu8HdqV1j6VhBOGB35OWFLNRANoWp3KAFvGCddpum1xN0vDH1q8
-	 RU5qSv1aHqLZ54ZNkWIw0e9KZHiZPc4YJ5w9hqElgunb2fTsa5mgMTymt7ohZJvYnumVD
-	 9o5hhVgMwP1MNLC/VILSjx18xoUKgKDb5piek0bRof2H/v4wvViXimTAFPsPEPzbAx8H2
-	 p//sQQde/rB3RbzBD5TUBc9OUcLu+n+b1bmdREEgkJrFX86iaeCuiZAWGntu3Qhbj2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302978;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=M1UAII5WP/7BbBMRTn6N/nCd0uBus6iRx2pSHnDgTUE=;
+	b=MkXCW/lkK7BWyivyy6yYvUu0BGO9j3MV8TAmWvZc7olnHqjex2Z1AYz0TnTYnqD2U43w
+	 UCtj+7YnDZsV28PcxHQ51cj7uZWFLX/HjmHI2L8MszuET3lss90ad4oNloMRJcxXCcgau
+	 6yorFCp62linNMmVVy0LDD0nUWB4qcM1Gnhg5tiSjGgj5B3TRxo4MK+JL1kdAvDSj1ml8
+	 bhogVzvawRL9YbAFiiErN0dqSqiMUrTlxGcQh/WS2r5pmOMFLVpRvtIC4+iLchJ6o3wKg
+	 EN3RC3w6LAEGgblldzCbb00/4ViPsy1fRp2PDVVosEwi6yGT41RIttjl2t26m8i14IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="H/btniZt";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=nTdOAvei;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D95606A332
-	for <linux-next@vger.kernel.org>; Thu,  3 Dec 2026 08:29:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27D95606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C27F606A32C;
+	Thu,  3 Dec 2026 13:02:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C27F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=H/btniZt
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id EE679C0133B;
-	Thu,  3 Dec 2026 08:29:25 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9B120604ED;
-	Thu,  3 Dec 2026 08:29:14 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E837711EA0AE6;
-	Thu, 03 Dec 2026 09:29:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796286553; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=syNTwcgxDvlihfyBmgnYuLhHcn8aShX5tJWOYAm7WCM=;
-	b=H/btniZtnQ6pMsOD0Oifc21GZ3e0A3DrZL/vfatOIaHaoa474sbT/yW+Gbx383Eia4HySO
-	1V+ioEillMTRyA2x6xYMXFSofPV6CupR4biBftrcEpb1cwBS9V+O719tofIke6zod5zmA5
-	XIp+VUFPw5P8032C2QJCzNsBnwGzKvtJxu5LRE5C5oX/fZ4TTmUveZO+Znvh2qSlrKvZCi
-	gHzZtQibFh0bC01SJyem8OBxDKz6/fLzS9/KkLVgprWempIGZZ24xXmtQ0ksHp8/l/KbhR
-	N8fGDYf6W861gyVX4K+FJWoVN8xtlGrGDnnmcI/6DM5SjBNYfdcZ/szgIIf32w==
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=nTdOAvei
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796302975;
+	bh=apNEohvhXj8qlyAGwu11RDFO4NzUiT1s8A0OigdCnVk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=nTdOAveij6aYtoED6UKwen9MiSdl/qxUK4SVRYdrSCH2s4xlVuuaEB5LQGKYU3LqQ
+	 jPoVVSC1tAiJ/UTPfw4z02qYmToQJ/0wH97PaDALM1W8h/NDPMrr2DuaTSPYS64zfu
+	 sFMOD6/jiE562vz/hs1lvVckFx1q28/70XWWbJXVfy3JxrA/mi93q+twsp281qP6iS
+	 4KtV/qoYhkZYE8wBhtK2XKbD+wD7SbBVDFyIBUGPq2InuaP9W3YAF59J27HEJSdxtb
+	 PDlQg0LM2zqa4OMhSLg3iAIEQpL8fGBSE5P0OhjbMA7fY6Q2XMXwnmvWETMSst4qWi
+	 erqVcAuzZfyyQ==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1155C17E05F2;
+	Thu, 03 Dec 2026 14:02:55 +0100 (CET)
+Message-ID: <ebcbc945-20f1-4f32-ad33-7a3318187661@collabora.com>
+Date: Thu, 3 Dec 2026 14:02:54 +0100
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -59,109 +60,67 @@ List-Subscribe: <mailto:linux-next+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 09:29:07 +0100
-Message-Id: <DNAYFRWZU3KN.1DOUVH72FOTK5@bootlin.com>
-To: "Mark Brown" <broonie@kernel.org>, "Dave Airlie" <airlied@redhat.com>,
- "DRI" <dri-devel@lists.freedesktop.org>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: linux-next: manual merge of the drm tree with the
- drm-misc-fixes tree
-Cc: "Intel Graphics" <intel-gfx@lists.freedesktop.org>, "Linux Kernel
- Mailing List" <linux-kernel@vger.kernel.org>, "Linux Next Mailing List"
- <linux-next@vger.kernel.org>, "Luca Ceresoli" <luca.ceresoli@bootlin.com>,
- "Osama Abdelkader" <osama.abdelkader@gmail.com>, "Simona Vetter"
- <simona.vetter@ffwll.ch>, "Stefan Ghetu" <stefan.ghetu@nxp.com>, "Maarten
- Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
- <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>
-X-Mailer: aerc 0.22.0
-References: <axAaSgBp9AknfglS@sirena.org.uk>
-In-Reply-To: <axAaSgBp9AknfglS@sirena.org.uk>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: Missing signoff in the clk tree
+To: Brian Masney <bmasney@redhat.com>, Mark Brown <broonie@kernel.org>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+ linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+References: <axAE9uEUKpfsus8Q@sirena.org.uk>
+ <CABx5tqJ=AOigmM1FXW1yn7mQVV0g2QpyQV+4z2EXDrzP4RE6Tw@mail.gmail.com>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+In-Reply-To: <CABx5tqJ=AOigmM1FXW1yn7mQVV0g2QpyQV+4z2EXDrzP4RE6Tw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hello Mark,
+On 12/2/26 13:25, Brian Masney wrote:
+> + Angelo
+> 
+> On Wed, Dec 2, 2026 at 6:46 AM Mark Brown <broonie@kernel.org> wrote:
+>>
+>> Commits
+>>
+>>    6fe7aa32b1063 ("clk: mediatek: pllfh: clear state data in mtk_clk_cleanup_pllfhs")
+>>    a3ef44f33667d ("clk: mediatek: Move fhctl_parse_dt call into mtk_clk_register_pllfhs")
+>>    2def5260f4be1 ("clk: mediatek: pllfh: Add ops for PLLs using set/clr regs")
+>>    4587b6170ea5f ("clk: mediatek: pllfh: Add configurable clock ops to mtk_pllfh_data")
+>>    7cbf375f78def ("clk: mediatek: pll: Add ops for PLLs using set/clr regs")
+>>    b7285135ac890 ("clk: mediatek: pll: Add PLL stabilization delay definition")
+>>    efa27fb633420 ("clk: mediatek: pll: Factorise pll power on/off sequences")
+>>    696eb5f8af066 ("clk: mediatek: pll: Add BAR reset register offsets")
+>>    e998b6e82a481 ("clk: mediatek: Harmonize mtk_pll_fenc related symbol names")
+>>    294637d60bc0d ("dt-bindings: clock: mediatek: Add MT8189 system/base clocks and resets")
+>>    dc3a6ae2eeab9 ("dt-bindings: clock: mediatek: regroup MT8195 dt-bindings into MT8186")
+>>    833dc5fe7832f ("dt-bindings: clock: mediatek: regroup MT8192 dt-bindings into MT8186")
+>>    09b156611b0a8 ("dt-bindings: clock: mediatek: regroup MT8188 dt-bindings into MT8186")
+>>    3b372542144aa ("dt-bindings: clock: mediatek: reorder MT8186 compatibles")
+>>    cb47a7976bb5e ("dt-bindings: clock: mediatek: Make '#clock-cells' required for MT8195")
+>>    1a2b86804febe ("dt-bindings: clock: mediatek: Make '#clock-cells' required for MT8192")
+>>    51928be3081a2 ("dt-bindings: clock: mediatek: Make '#clock-cells' required for MT8186")
+>>    24bf5189aadf3 ("clk: mediatek: Reserve missing MT8516 top clock IDs")
+>>    8779893558124 ("clk: mediatek: Reserve missing MT8196 MDP clock IDs")
+>>    afd8231b5a434 ("clk: mediatek: Reserve missing MT8173 topckgen IDs")
+>>    3ccbdb37d10af ("clk: mediatek: Reserve missing MT8167 clock ID")
+>>    dbed26f4c4895 ("clk: mediatek: Fix MT6797 clock onecell IDs")
+>>    8dcfe9e6b3cc7 ("clk: mediatek: Fix MT6779 clock onecell IDs")
+>>    336f7db3af40c ("clk: mediatek: mt6795: fix the FHCTL DDS mask width")
+>>    351444cd006ef ("clk: mediatek: mt8173: fix the FHCTL DDS mask width")
+>>
+>> are missing a Signed-off-by from their committers
+> 
+> Hi Angelo,
+> 
+> Can you take care of fixing these and send an updated pull? I have a
+> clk-mediatek topic branch with just that pull from you and I can
+> easily rebase it.
+> 
+> Brian
 
-+Cc drm-misc maintainers (Maarten, Maxime, Thomas)
+Let me check what went wrong with those... I have no idea why my tooling didn't
+put my SoB tag in there. That's something to definitely fix on my side.
 
-On Wed Dec 2, 2026 at 2:16 PM CET, Mark Brown wrote:
-> Hi all,
->
-> Today's linux-next merge of the drm tree got a conflict in:
->
->   drivers/gpu/drm/panel/panel-raydium-rm68200.c
->
-> between commit:
->
->   69623df21da0b ("drm/panel: raydium-rm68200: Set prepare_prev_first")
->
-> from the drm-misc-fixes tree and commit:
->
->   9ebe0565cf49d ("drm/panel: Use managed helpers in Novatek and Raydium p=
-anels")
->
-> from the drm tree.
+Will update the pull right now.
 
-This has happened already after I pushed to drm-misc-fixes commits
-conflicting with drm-misc-next [0].
-
-And just as last time:
-
- * I am sorry about the annoyance
- * I had used dim following the correct procedure as far as I know it [1]
-   to apply the patch
- * I had followed the documented procedure to fix the conflict [2]
- * I'd be happy to know what I should do differently
-
-Additionally I volunteer to fix the process documentation when I know what
-to fix.
-
-Otherwise, I guess this is bound to happen again. :(
-
-[0] https://lore.kernel.org/all/abq4YV8QgsmpUoHI@sirena.org.uk/
-[1] https://gitlab.freedesktop.org/drm/maintainer-tools/-/blob/94101f796143=
-e7be8d3f584123c529498d8eb375/committer/getting-started.rst?anubis_answer=3D=
-mango#basic-usage
-[2] https://drm.pages.freedesktop.org/maintainer-tools/committer/conflict-r=
-esolution.html
-
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
->
-> diff --cc drivers/gpu/drm/panel/panel-raydium-rm68200.c
-> index cc87f587ca78f,07de94ee45606..0000000000000
-> --- a/drivers/gpu/drm/panel/panel-raydium-rm68200.c
-> +++ b/drivers/gpu/drm/panel/panel-raydium-rm68200.c
-> @@@ -360,14 -343,13 +343,15 @@@ static int rm68200_probe(struct mipi_ds
->   	if (ret)
->   		return ret;
->
->  +	ctx->panel.prepare_prev_first =3D true;
->  +
-> - 	drm_panel_add(&ctx->panel);
-> + 	ret =3D devm_drm_panel_add(dev, &ctx->panel);
-> + 	if (ret)
-> + 		return ret;
->
-> - 	ret =3D mipi_dsi_attach(dsi);
-> + 	ret =3D devm_mipi_dsi_attach(dev, dsi);
->   	if (ret < 0) {
->   		dev_err(dev, "mipi_dsi_attach() failed: %d\n", ret);
-> - 		drm_panel_remove(&ctx->panel);
->   		return ret;
->   	}
-
-This resolution looks correct, and I'm pretty sure it's exactly the same I
-did and I expect to be in drm-rerere.
-
-Luca
-
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Cheers,
+Angelo
