@@ -1,108 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405697;
-	b=m0Jfbo93pvaPi5Ske57RBALUtq3VkV2Vm+k+hfhsTwNegEhBHymZJKmOaoP3rksN2+Iu
-	 7AOFprPCwGviQmm2D4vxRJ5VxFkTSal1QEDxPeEjLXNm6StY8vEawkUSWQB1HcLPLHS3x
-	 IRl7cklhIaXr/EK33c+K+Cdcd8n8eGUsbdNoEyc6ZRo5amRpRpmifg2sS9+lZAsN4vn0a
-	 b5Uj0lzDDfRYKpOulydIqLB5rrMO8gV7EoAunnUu/9uWlW4sUAxOJZCSd/uMpIwbZg9tc
-	 bUabmMlSrQ1zZPByXvH/H4kuYL1dKhMpS3YuBlvg8RryqCS7ym+gRGXaf/mdmhyPRIw==
+	t=1796407267;
+	b=raAtrIgX160Io24bkQ/PazGQyvflAxR4jpb5qXHmWEMpbu8sSvnFEMpSlygbITw71CaF
+	 BwuUC/meN7otEUn/FD8di/f1Newj8EgC+RGwJ71mo4L52sASuIyJGesKb3Z1YXyAmV2FP
+	 w2D2rVLH4hpWYPWsnWQN28xhVgt1+W4+QRNLUfF4NDHH5StHvaP3Dl58tVFljwpQ7A/2h
+	 LHHBc2b63m+0nClWivOY+Wsd+CTFHShJ6fz90WAxRXJJAnQG3kuIjerysM1ujQqAWVclZ
+	 oEpfECxxPIt0GZMVdkUVBIYl44T1yk/hvsxlSRDm5u5G+T1T3Via3JyPJIhCQILsd+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405697;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bG8C7Da0lH6zHb5kZH5JOFNbeUmR0qjuxiMTjiXK3Ok=;
-	b=RetGDrPhFb1FYN59WY+GZtOUSq8gtnH0pGEPtrhc+ON0NwYTipWXHXBtITzk5i+lhifL
-	 RxhtlOKWZ6nTm3WMRbM7E6jt9GAQwklhwYU6DwoStizsBZgBjR7PE2L5ZWSANDnbz8iEe
-	 ndRhbTbT2XnJtKlQtew3QRDFtbTIQdXyjBW6UNrhn1GMSaHOu8kJBoRgyYXIzQe87s+ss
-	 afqbKubo7/6KLuOUtJfNervW00FtmlQ7AvGKS9WY+RlyiDpkM88lGHeEX5cXoIg0YggPV
-	 X/Bef4cjVbd/d7kDlIE+EeoU3wCGRH0XLzT0mTyVNqweskqgIgwdasw0pXPC3Q3rjXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407267;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=/jtJ2CbTUU0dVA2/VzuO4NEsj7OA503FL/8hHSTNXgA=;
+	b=eoTCtaOtqYf6Ssxsugeeb3nwZotlEuOOKckQKZp8D3cuUMHcrqcUQySfsKfWvnHj+59f
+	 cMzP9ud+KVPzZbl15/nLvZmMFOQm5HR000TgqVJFpzqXyP1BOjWQe5zk9uwPcZtZR4neY
+	 nrggeNRJAFBaThD7uVXJTobkcEKXXDhjtr4c7qTkJP3k+6GyaojAh3t3HCAXi6NNwfMRD
+	 Qr/IxeyPmgCzdtYdUxmTsBcc9xO9HSjgIqJzqVsqR6FLD365uVSp6iEf9o6S8G0dLT0Nf
+	 d3QCo1CmpQvFv9tSPZmGJIQEeaQQyh8OyV0WZ1sn5noG0MYj8raRbN7zicJeb1MSfwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YQzb0IJL;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="nG12I/Io";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U4KxcFVt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9F2606A322
-	for <linux-next@vger.kernel.org>; Fri,  4 Dec 2026 17:34:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F9F2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E962606A322;
+	Fri,  4 Dec 2026 18:01:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YQzb0IJL;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=nG12I/Io
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796405696;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bG8C7Da0lH6zHb5kZH5JOFNbeUmR0qjuxiMTjiXK3Ok=;
-	b=YQzb0IJLmQKx7gHBPC/E2iBpGj7s1c/8cRLbwI8XV2UkDsneVdEMvAf+sDnhvpDaFY/EY5
-	FHuFhcpRkc8PLLQThbhnFPaT55gwSJ4T8xWUvKQLLz9xuvU4mcHzAGorTeL3Ae+lLQ/LIs
-	vJOwcDlJ1+tNkFmUPYr5L/iCqKjNpms=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-648-89DcRqfpPnaGJLI-Ut5VyQ-1; Fri, 4 Dec 2026 17:34:54 +0000
-X-MC-Unique: 89DcRqfpPnaGJLI-Ut5VyQ-1
-X-Mimecast-MFC-AGG-ID: 89DcRqfpPnaGJLI-Ut5VyQ_1796405693
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bbb2a62535so8247655e9.2
-        for <linux-next@vger.kernel.org>; Fri, 04 Dec 2026 09:34:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796405693; x=1797010493; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bG8C7Da0lH6zHb5kZH5JOFNbeUmR0qjuxiMTjiXK3Ok=;
-        b=nG12I/IoVcxIroWsEYF6/bprIVXB7YK/CmlKAd+UNuIk0ZbpOWsSFbrtOse2aiYNRV
-         /4ADkyYui+VsYBG62fGFxMtU7JIAq1CsyxUHHVJHl8wBxkZTqMkkjp7ZOEd8CH96/Nx6
-         XeM6CTf6Ak2cY0owKhrvRI1f5ZLLO5T9iYdGst2t+p2Kga162bSD4kgiERS8Q4zSJsv8
-         j10bguB6PJGRwcSO2ljh5FNGeM1Q9QNnpc2RGIpjhodzLYqBVelD9KoewT3TZSo3inoT
-         QpQvdk5lmlN9qWelUyNlqcMDmBskl7gJNXJWYNhU85hCTJ96zSa4SWjyyUyPgBy7DfuX
-         HxtQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796405693; x=1797010493;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bG8C7Da0lH6zHb5kZH5JOFNbeUmR0qjuxiMTjiXK3Ok=;
-        b=yPDVb9C6IBJmYDBg3gm9Zk1vDojWf0TzsKU+cBl8oRcqwi3MzuoC786Oe2oHMc9TDk
-         aKKcKAZXrNA/MMsNTJFCnupKX2kOuNYfTjtp9PFdosWlpatECsh+B3G4eNWoCYQviw7A
-         aHifUXTar5fbmuWEkAfOAiyGbUAuF4umgr7O1lZZNH7Jqt2vYvDBkc0vZG8xK/DI9Gui
-         EpP0+Ao/1a4JBDwfWzoeMS9mxAbaUmRAz1YAdakKU6EorA+ANzQgw4HG6N2daYYq6/SS
-         6n9dpe3hvseDAEf3zaNDGtQboLe5G/cq+7W6wX6XJKRTgd6JExhaPvqrib0rD4YLkMbu
-         TUhA==
-X-Forwarded-Encrypted: i=1; AL+hErHpRnJEsxSWO/KXgvODcG1t9bKBPZVZRnQ5vFdVbRL6pnp+R0G69eW49CFrCNbdCbQp4GONZnzw15sh@vger.kernel.org
-X-Gm-Message-State: APuU4Z/euQ3QARFLn98YikKrvx0K08FEhR9Z9F+F4VycQmIGkMeECmYo
-	d05W2OmfCCaQtJ9b+z+YbFq7BbGxOHJ6rjuTNSe56kXyvMciJlZPuxUF5/fuEfaacl6ezZ+B/s0
-	bRStIbw7SNdYzd2gn7jKGm/qIAnyU4PrHMT2rFfbWtCR5SIIbzsmgQ/VHVgHlh+k=
-X-Gm-Gg: AZFdTZdD2Fh29nAvJC6PlWPcCrnuN/8OXJfQsN/alkB1e09uhKLiLkoxObzmqOYtnov
-	8N6hbwAD6iU35hG9ls4leRDu1uF1Pxx5R4Z+5U4n+12TX+QjGldL+kMgsJsz+G5GpPpB2LwvPCe
-	fGP4cWf2U2blPsppKN6pVji1iO8DYaRSLwABgv8g3U8AOPKdGxD5o8LGPWzuGHTLj6BN/VzU+YZ
-	tn6d2OS+AxuKqPkkF2iDBD8tHq0wGzf8mmqiaBx0InRdmBUk8i1BvK3a/Gn2dIzJ4yq9YE9y8WU
-	NrUqHUBaoVy1W+jAEPhTpnkJxfxsQfqMn8gGSz0dW9haHXCGxyYgZ7IKeiy7WE6SYzcAneBFYK0
-	1IWpLLba0uY/sqLx31E/Y6fUrZp9yPe6o68NC7amm/6x2uneUvdjh0c31Nl/O0mVQq6iuMfVODL
-	4BUwNK4hF/YHYjAv7IusxvzgRPxXCP4lNYwB8TJ9WsjEo=
-X-Received: by 2002:a05:600c:4712:b0:4bb:e561:ddb6 with SMTP id 5b1f17b1804b1-4bbeb8bcf78mr59658555e9.6.1796405693053;
-        Fri, 04 Dec 2026 09:34:53 -0800 (PST)
-X-Received: by 2002:a05:600c:4712:b0:4bb:e561:ddb6 with SMTP id 5b1f17b1804b1-4bbeb8bcf78mr59658175e9.6.1796405692659;
-        Fri, 04 Dec 2026 09:34:52 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00daf7fsm183092195e9.13.2026.12.04.09.34.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 09:34:52 -0800 (PST)
-Message-ID: <a468f149-fa46-48a1-9d90-07533793d9a5@redhat.com>
-Date: Fri, 4 Dec 2026 18:34:48 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U4KxcFVt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E66EB1F00A17;
+	Fri,  4 Dec 2026 18:00:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796407266;
+	bh=/jtJ2CbTUU0dVA2/VzuO4NEsj7OA503FL/8hHSTNXgA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=U4KxcFVthr/Mv2x7H8FzyL/p5r89XEgJpNGnO+9yTbE98BUGEqwNXmHnpLCxtkNXj
+	 ShPmt8zQ4C+D7MueUo+XblLa1heYAFgNJJSaZOTcONM1/klVE/VZyRQQuYvrnQTEBt
+	 bOFm1GqRkutyA2PkCZBY6UaY8aOpGLWUndiNvuifes9e6sEI7T7XD2QUD68pDI8gZU
+	 Y1L0p61YGVXBG3AiugkPooq4MheqHbFNgrTUY76HelcEC4ZUiNL+OkJ/Up8CllnrBt
+	 tVZr6siBaPEpOPhGk0SzaXp+uiUi9353oPIfoJC9ufF1Kyq/OIUinZtmzSbETA3qe9
+	 XqaMWiTKinBKQ==
+Date: Fri, 4 Dec 2026 18:00:53 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: Dave Airlie <airlied@redhat.com>, DRI <dri-devel@lists.freedesktop.org>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Alexey Minnekhanov <alexeymin@minlexx.ru>,
+	Alistair Popple <apopple@nvidia.com>, Aric Cyr <Aric.Cyr@amd.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Badal Nilawar <badal.nilawar@intel.com>,
+	Bob Zhou <Bob.Zhou@amd.com>,
+	Bommu Krishnaiah <krishnaiah.bommu@intel.com>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Christoph Berliner <caberliner@gmail.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Daniel Charles <daniel.charles@intel.com>,
+	Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
+	Davey Hughes <davidralphhughes@gmail.com>,
+	David Rosca <david.rosca@amd.com>,
+	Dnyaneshwar Bhadane <dnyaneshwar.bhadane@intel.com>,
+	Hugo Sales <hugo@hsal.es>, Ivan Lipski <ivan.lipski@amd.com>,
+	James Lin <pinglei.lin@amd.com>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jia Wang <wangjia@ultrarisc.com>,
+	Jing Zhou <Jing.Zhou@amd.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Jouni =?iso-8859-1?Q?H=F6gander?= <jouni.hogander@intel.com>,
+	Karthik Poosa <karthik.poosa@intel.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <dev@lankhorst.se>,
+	Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Matthew Auld <matthew.auld@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Matt Roper <matthew.d.roper@intel.com>,
+	"Michael J. Ruhl" <michael.j.ruhl@intel.com>,
+	Michal Wajdeczko <michal.wajdeczko@intel.com>,
+	Mika Kahola <mika.kahola@intel.com>,
+	Mina Almasry <almasrymina@google.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Osama Abdelkader <osama.abdelkader@gmail.com>,
+	Piotr =?iso-8859-1?Q?Pi=F3rkowski?= <piotr.piorkowski@intel.com>,
+	Raag Jadav <raag.jadav@intel.com>, Ray Wu <ray.wu@amd.com>,
+	Riana Tauro <riana.tauro@intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
+	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	Stuart Summers <stuart.summers@intel.com>,
+	Tejas Upadhyay <tejas.upadhyay@intel.com>,
+	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
+	Vinay Belgaumkar <vinay.belgaumkar@intel.com>,
+	Wayne Lin <Wayne.Lin@amd.com>, Zongyao Bai <zongyao.bai@intel.com>
+Subject: Re: linux-next: manual merge of the drm tree with the drm-fixes tree
+Message-ID: <0507f219-5236-4f59-8c69-00b53c376def@sirena.org.uk>
+References: <axLeo2bwFDarD6Wd@sirena.org.uk>
+ <a468f149-fa46-48a1-9d90-07533793d9a5@redhat.com>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -112,135 +106,58 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: linux-next: manual merge of the drm tree with the drm-fixes tree
-To: Mark Brown <broonie@kernel.org>, Dave Airlie <airlied@redhat.com>,
- DRI <dri-devel@lists.freedesktop.org>
-Cc: Alex Deucher <alexander.deucher@amd.com>,
- Alexey Minnekhanov <alexeymin@minlexx.ru>,
- Alistair Popple <apopple@nvidia.com>, Aric Cyr <Aric.Cyr@amd.com>,
- Arnd Bergmann <arnd@arndb.de>, Badal Nilawar <badal.nilawar@intel.com>,
- Bob Zhou <Bob.Zhou@amd.com>, Bommu Krishnaiah <krishnaiah.bommu@intel.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Christoph Berliner <caberliner@gmail.com>,
- Conor Dooley <conor.dooley@microchip.com>,
- Daniel Charles <daniel.charles@intel.com>,
- Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
- Davey Hughes <davidralphhughes@gmail.com>, David Rosca
- <david.rosca@amd.com>, Dnyaneshwar Bhadane <dnyaneshwar.bhadane@intel.com>,
- Hugo Sales <hugo@hsal.es>, Ivan Lipski <ivan.lipski@amd.com>,
- James Lin <pinglei.lin@amd.com>, Jason Gunthorpe <jgg@nvidia.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Jia Wang <wangjia@ultrarisc.com>,
- Jing Zhou <Jing.Zhou@amd.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- =?UTF-8?Q?Jouni_H=C3=B6gander?= <jouni.hogander@intel.com>,
- Karthik Poosa <karthik.poosa@intel.com>,
- Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
- Linux Next Mailing List <linux-next@vger.kernel.org>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <dev@lankhorst.se>,
- Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>,
- Mario Limonciello <mario.limonciello@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Matt Roper <matthew.d.roper@intel.com>,
- "Michael J. Ruhl" <michael.j.ruhl@intel.com>,
- Michal Wajdeczko <michal.wajdeczko@intel.com>,
- Mika Kahola <mika.kahola@intel.com>, Mina Almasry <almasrymina@google.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Osama Abdelkader <osama.abdelkader@gmail.com>,
- =?UTF-8?Q?Piotr_Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
- Raag Jadav <raag.jadav@intel.com>, Ray Wu <ray.wu@amd.com>,
- Riana Tauro <riana.tauro@intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
- Stefan Ghetu <stefan.ghetu@nxp.com>,
- Stuart Summers <stuart.summers@intel.com>,
- Tejas Upadhyay <tejas.upadhyay@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
- Vinay Belgaumkar <vinay.belgaumkar@intel.com>, Wayne Lin
- <Wayne.Lin@amd.com>, Zongyao Bai <zongyao.bai@intel.com>
-References: <axLeo2bwFDarD6Wd@sirena.org.uk>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <axLeo2bwFDarD6Wd@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="DLbWYOSEbC6zdps6"
+Content-Disposition: inline
+In-Reply-To: <a468f149-fa46-48a1-9d90-07533793d9a5@redhat.com>
+X-Cookie: Function reject.
 
-On 12/4/26 16:39, Mark Brown wrote:
-> Hi all,
-> 
-> Today's linux-next merge of the drm tree got conflicts in:
-> 
->    drivers/gpu/drm/xe/xe_amc.c
->    drivers/gpu/drm/xe/xe_bb.c
->    drivers/gpu/drm/xe/xe_bb.h
->    drivers/gpu/drm/xe/xe_configfs.c
->    drivers/gpu/drm/xe/xe_configfs.h
->    drivers/gpu/drm/xe/xe_device.c
->    drivers/gpu/drm/xe/xe_hwmon.c
->    drivers/gpu/drm/xe/xe_hwmon.h
->    drivers/gpu/drm/xe/xe_migrate.c
->    drivers/gpu/drm/xe/xe_oa.c
->    drivers/gpu/drm/xe/xe_pagefault.c
->    drivers/gpu/drm/xe/xe_pci_sriov.c
->    drivers/gpu/drm/xe/xe_sa.c
->    drivers/gpu/drm/xe/xe_sa.h
->    drivers/gpu/drm/xe/xe_vm.c
->    drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
->    drivers/gpu/drm/xe/xe_ttm_vram_mgr_types.h
-> 
-> between commits:
-> 
->    6b3ea5a07eac0 ("drm/i915/psr: Flush on cursor update also when not using Selective Fetch")
->    4247f4e2c10ea ("drm/i915/psr: Re-arm PSR after flush")
->    9bf9ced37e60a ("drm/i915/psr: Clear CFF state on flip flush")
->    87a841d8c0b71 ("drm/amdgpu: Fix VCE buffer size check for DPB and input surface")
->    d5900171cd258 ("drm/xe: Drop RCU list handling for VRAM bad-page tracking, use mgr->lock")
->    55d37e0c61553 ("drm/xe/ras: Fix sysctrl and drm-ras discrepancy")
->    7539edbca32d6 ("drm/xe/pat: Return error from xe_pat_init_early() on unknown platform")
->    c9d8ef7f6835d ("drm/xe/hwmon: Decode mailbox temperature as sign-magnitude")
->    d37dcdaa99b18 ("drm/xe/hwmon: Fix thermal sensor data handling")
->    f2a144e9891b3 ("drm/xe/hwmon: Add helpers to validate thermal sensor readings")
->    dbd199c775cbe ("drm/xe/hwmon: Handle unavailable memory controller sensors")
->    f8795bced27bb ("drm/xe/gsc: Fix NVL-S GSC compatibility number")
->    da475c094342b ("drm/xe: Fix build with DRM_XE=y and CONFIGFS_FS=m")
->    8801081e5991e ("drm/xe/gt: Use GT ordered workqueue for wedging")
->    402567ac0875b ("drm/xe: Drop xe_device_set_wedged_method()")
->    a890a885b982f ("drm/xe/hw_error: Guard csc_hw_error_work() with runtime PM")
->    031cc955b33b0 ("drm/xe: Move xe_device_wedged_fini() registration to xe_device_probe_early()")
->    b828d2b7326b5 ("drm/xe: Make xe_device_declare_wedged() IRQ safe")
->    1eb526467c96d ("drm/xe/pci_error: Flush GT wedge worker before bus reset")
->    c948839c2e81a ("drm/xe/amc: Guard xe_amc_work() with runtime PM")
->    fc0ba46fd8278 ("drm/xe: Access GT MMIO after pcode init")
->    74f1a6f03f2d4 ("drm/xe/xe_late_bind_fw: Fix firmware leak on missing manifest entry")
->    a17c5ed0dc715 ("drm/xe/pm: Apply tile workarounds after PCODE initialization")
->    3654a4d734df9 ("drm/xe/pf: Program LMTT directory pointer from each GT's init path")
->    c1234293de147 ("drm: xe: select configfs")
->    eaf4ff850d97e ("drm/amd/display: Seed boot clocks to avoid lowering pre-OS display clocks")
->    1ff6e3264ea63 ("drm/amdgpu: fix cleared PDE/PTE flag generation")
->    fff46a322847a ("drm/amd/display: Keep FreeSync flip timing across plane resets")
->    988ab04d773ac ("drm/amd/display: Add the AUX backlight minimum once on the custom curve")
->    808951ee16738 ("drm/xe/hwmon: Report errors using structured xe_log API")
->    72296e02b46a3 ("drm/xe/hwmon: Unregister hwmon before the device is unplugged")
->    825c746a7b35c ("drm/amdgpu: move tmz init into early_init()")
->    8836bd1f3e72d ("drm/amdgpu: keep the address of cleared PDEs with translate further")
->    6aa8bc0cd6f3d ("drm/amdgpu/gfx9: deactivate the KIQ before MODE2 on APUs")
->    9380796af998e ("drm/xe: Hold a fence reference while waiting for migration")
->    46addf0c61ca3 ("drm/xe/pf: Restore default PF scheduling on failed VF enable")
->    f892fb26089ef ("drm/xe/vf: Free preempt fences on rebind worker retry")
->    4051da01a5331 ("drm/xe: Unplug the drm device on probe failure")
->    3f6c98658ae92 ("drm/xe: Bump the LRU on a successful page fault")
->    a2b96a739d0d1 ("drm/xe/oa: Use the drm device address_space for the OA stream fd")
->    e825028ae19d6 ("drm/xe/sa: allow callers to specify interruptible suballocator waits")
->    d271007c14df6 ("drm/xe/configfs: Fix out-of-bounds read in parse_wa_bb_lines()")
->    69623df21da0b ("drm/panel: raydium-rm68200: Set prepare_prev_first")
->    f61b65abc9f41 ("dt-bindings: vendor-prefixes: Add shenrongda")
->    c4466d2c3e776 ("net: devmem: unmap dma_buf synchronously on queue uninstall")
->    ede1618064a9b ("net: devmem: detach TX bindings on NETDEV_UNREGISTER")
 
-I'm likely missing something relevant, but I don't understand
-how the 'net' commits fit in the conflict?!? they don't touch
-any of the conflicting paths.
+--DLbWYOSEbC6zdps6
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-/P
+On Fri, Dec 04, 2026 at 06:34:48PM +0100, Paolo Abeni wrote:
+> On 12/4/26 16:39, Mark Brown wrote:
+
+> >    e825028ae19d6 ("drm/xe/sa: allow callers to specify interruptible suballocator waits")
+> >    d271007c14df6 ("drm/xe/configfs: Fix out-of-bounds read in parse_wa_bb_lines()")
+> >    69623df21da0b ("drm/panel: raydium-rm68200: Set prepare_prev_first")
+> >    f61b65abc9f41 ("dt-bindings: vendor-prefixes: Add shenrongda")
+> >    c4466d2c3e776 ("net: devmem: unmap dma_buf synchronously on queue uninstall")
+> >    ede1618064a9b ("net: devmem: detach TX bindings on NETDEV_UNREGISTER")
+
+> I'm likely missing something relevant, but I don't understand
+> how the 'net' commits fit in the conflict?!? they don't touch
+> any of the conflicting paths.
+
+The nature, extent and frequency of DRM conflicts are such that I do not
+put extensive effort into narrowing the set of commits that are actually
+trigger the conflict.  There are some geniuine cross tree issues kicking
+around due to 77e0b2d2f4f3 (treewide: Rename
+dma_buf_(un)map_attachment() to dma_buf_(un)map_sgt()) that were
+previously reported which are probably what's pulled in net files, I was
+doing a bit of scripting for the commit lists.
+
+The DRM people are working on some workflow improvements which should
+make this whole situation and these reports a lot better but they're not
+deployed yet, they'll mean that the issues due to the cherry picking and
+I expect most of the other DRM vs DRM conflicts are dealt with as DRM
+internal things so everything becomes normal for -next.
+
+--DLbWYOSEbC6zdps6
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsS/9QACgkQJNaLcl1U
+h9ASQAf/WH7UW01A7F4lsqxD31KDioDsRGcG8HcZt9mTdghzUKc+DIthAme3X04i
+GDXbsyJaWHfh0qeDpEp0i8osixaUwcNnWJK0tCDndDZP0PWFHVT9bUXF+XJmUSHW
+/kDRRvpcTtuoXyq6bAzyeHZjJnEPlg42uPAL/MxM5CqK862Hhn1F7nEJqcFdSX2g
+bde+JIbkMtu9OcL4WHyReHemargyakw+Z74MahNBzilSq3X+vsuo8l4P6B1ICEWo
+UxnC+7ekT85iUT/7wWnuVHxGPWTp2o3HEVu4jMBudArOBhQoMWHbaIcpw8A1QPaH
+1On72svxbHejTOof8paHSUfRUu6OMQ==
+=3TAY
+-----END PGP SIGNATURE-----
+
+--DLbWYOSEbC6zdps6--
