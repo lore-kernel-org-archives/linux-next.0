@@ -1,63 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389268;
-	b=y8OgGotE6WYSmigbitgt+e0SHIEb1VGl9n+ZmCyLz3u+nVQf+MMPJkr+3USTzYR2oyrQ
-	 oS9BpjWJ19GweQxRXyDCVyxH2Z8OfUUhQrlRFHFETFoj8hby0RNqMg52kviY8pUvJ2g4V
-	 Z+mhudvqdtEFRcs9tqw0aO4Dg/nm6t01XiiK8GajUsUXk1HbyWldhvXxlA+ykoNBLIkZ4
-	 rnMU7I6m4PekrVoLPioqHBk/T7PR8r0MBh5+A4hvTytGqOwclyt5wMgEQzON5gsYNuRiv
-	 srZPxvKoy/3g8i8Anj8DB3h8TzK30UsOquUpr9rVVc435boAQRQ7PAQczZK4nbrbqbQ==
+	t=1796397831;
+	b=uxMwrZDSSpUBZdqi502W2z5drVzcCHaPNd2RKnpoJxlb05vq4fkKaFjet4fApsXis5GT
+	 L7A4FWY3J0mohS4e8QFtwGtfiNv+hzkb11ZhoxDdliaVQYSRsUHGODymZ3sxPjGBmAtbJ
+	 SbvrzWvdTpC3Bd9o4c6WbISLjScYZFwnqfyFUY41gCPsXBvQq7IX5DB4XtzHq9gWcAE04
+	 VI9aI6bzUsxIs1aT1ERmZrcz8iV/0JKphYWQPFUAKcEg41lY6Hk3YqQjBBaOFv2cguP5Z
+	 jboToZqLDXAtPgcPUZ1deJ0TbQJ7ADFYIUHZ7YQ2Z/WGJkBES8kaiz1NMiwCVA1FObQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397831;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=bujmRND5u+KTbj86f9PJaGhuocZ/5W+X5h3LgNvJLGA=;
-	b=hHgVEpBAkovIEGFCdx9SG8V8a/JqocY+Ro6hJjjfQJ3SydHEmomuoN3TCdfyE8QSmKfT
-	 hGR1qI7W8dyQO1er8Ai+ahq7p9zN6zES25Hzxqb5jvU7yPb6EjzsaLSBvrTVY2zHLBQez
-	 lSr4Qum0U35/thYh9HfWH0HVWnkppe3Pe1JsZk8vGgNICHJCLnABcTwDA1Bqnnh1yr5b+
-	 jMU9Hv3FIoXFk0aVKd+VqG0XqXjcvbxh4uCnPuZgSzRbBM/q1VZ2CI4Q+Hxyr34zNv2xt
-	 sda85ZXuoKBO1B/u1lXb/NzWaSpVnEO4shH3cztEOuRix6mBgL6xJmekaLEr1D5cWmw==
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=R+A5WRLSMFX2QZywfyLQSntnOBezOO0FczN7BHT8e/w=;
+	b=F7XM3Aug4fDQssSoNryd3UkEILYEWdTXc8GtRX8mYqP9THpFR1jnGR2OgmdrKCFoMWsP
+	 oy8aqRwNK5j6it+T/Ypfa9B+KcVvkgX2UsykfjtqviWXhJzn+6qjEQRT3zgpsawA9ak8m
+	 JxhdHLagyXQq5R2TdG4hn/hSe1JEaQkoKAdR42KeEWgN1nUull4EUp/hkbIHA12yQ/1fv
+	 DgWdxeZ8ofyE7ox6uSX0mJZH/sET+t1700ytfheHqF8NWm4Sv1ZxRG7bkKhGvqe+KrTDz
+	 KsZS0+Gh0v8TaBvj+H01C03Sp+dWW7ktb6eULeaIVzgS0GaGBDEoe5POrmIl74/VrRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VR6RlkF9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJBQGy5d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3452606A682;
-	Fri,  4 Dec 2026 13:01:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03BE4606A332;
+	Fri,  4 Dec 2026 15:23:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VR6RlkF9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 272151F000CE;
-	Fri,  4 Dec 2026 13:01:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJBQGy5d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA62D1F000CE;
+	Fri,  4 Dec 2026 15:23:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389268;
-	bh=bujmRND5u+KTbj86f9PJaGhuocZ/5W+X5h3LgNvJLGA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VR6RlkF9DkN7yJ7Dr8qPifr9XdyvaZ0jHrTIKnx+A3OE8eMBg0gqpMjsJGV7086nK
-	 lSJgvLn6VCvZRIuLFBqwy7v7vv9VPPIw9ztZYavslQ6gn0/RGG1JNGtaTNNI/+K08m
-	 Blew129MhHD6YQpsE7mv+qJ1UNRJYcq0GMM7jzdYUH+vZYnCRrzsQH+zlC5WHzQ3In
-	 zM4S8X0LgclmCvvFr4GdifWbpa2HvUz3oZ6XNv4AK9HWzVYczpugCY043aIfklvumq
-	 pRzPMtKbPW5zJjI+8/eSPjq4cdOYkZ7E8Si29oG6o10+M5LKTZ0HRuGYV9TbUoEMSt
-	 BjLHI0z/21Esg==
-Date: Fri, 4 Dec 2026 13:01:03 +0000
+	s=k20260515; t=1796397830;
+	bh=R+A5WRLSMFX2QZywfyLQSntnOBezOO0FczN7BHT8e/w=;
+	h=Date:From:To:Cc:Subject;
+	b=FJBQGy5dlUdQxnj5+CotKXnh1RI0/H1SPNYRzQ2Q15JGI2kvlS5LI/eAccCBflwki
+	 AlUH+hlgpjJK7Sax7fbjfLITtQPPnk450x1oIjb1597EzXoPZfIROrmIB8GEsEugnu
+	 sRKTCehcM0t41H+zjgUAVsIAQDhRbv8NkSVW7FWg7JMKVjC8/k2Lx+G08+uKYBmctc
+	 jFztQgsm8vXmwnj5k8CI8kj6YVZAtutGKmUMTmS3GJpdHJ0LM48c5BO4lil4Qh3Baz
+	 aSSknLku2as17HsCx1bGAeEx+hhe08JLhx6yQdQlN4Dhd17w9O3FypyDMauFNuGSlV
+	 gR4YB+MKAabNw==
+Date: Fri, 4 Dec 2026 15:23:46 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: Dave Airlie <airlied@redhat.com>, DRI <dri-devel@lists.freedesktop.org>,
-	Intel Graphics <intel-gfx@lists.freedesktop.org>,
+To: Jason Gunthorpe <jgg@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>
+Cc: Leon Romanovsky <leon@kernel.org>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Osama Abdelkader <osama.abdelkader@gmail.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>,
-	Stefan Ghetu <stefan.ghetu@nxp.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>
-Subject: Re: linux-next: manual merge of the drm tree with the drm-misc-fixes
- tree
-Message-ID: <95509db7-4eac-4b44-8abb-402af853e09e@sirena.org.uk>
-References: <axAaSgBp9AknfglS@sirena.org.uk>
- <DNAYFRWZU3KN.1DOUVH72FOTK5@bootlin.com>
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: manual merge of the rdma tree with the origin tree
+Message-ID: <axLbAqZuydIcRJgj@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -68,54 +57,68 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="s0xG9yW/E9pXBe03"
+	protocol="application/pgp-signature"; boundary="nJ9ENA5LEUtLLenS"
 Content-Disposition: inline
-In-Reply-To: <DNAYFRWZU3KN.1DOUVH72FOTK5@bootlin.com>
-X-Cookie: Even a hawk is an eagle among crows.
 
 
---s0xG9yW/E9pXBe03
+--nJ9ENA5LEUtLLenS
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 03, 2026 at 09:29:07AM +0100, Luca Ceresoli wrote:
+Hi all,
 
-> This has happened already after I pushed to drm-misc-fixes commits
-> conflicting with drm-misc-next [0].
+Today's linux-next merge of the rdma tree got a conflict in:
 
-> And just as last time:
+  MAINTAINERS
 
->  * I am sorry about the annoyance
->  * I had used dim following the correct procedure as far as I know it [1]
->    to apply the patch
->  * I had followed the documented procedure to fix the conflict [2]
->  * I'd be happy to know what I should do differently
+between commit:
 
-> Additionally I volunteer to fix the process documentation when I know what
-> to fix.
+  19c729c9be549 ("RDMA: Clean up the INFINIBAND subsystem entry")
 
-> Otherwise, I guess this is bound to happen again. :(
+=66rom the origin tree and commit:
 
-The new process that Danilo is working on where all the DRM tree merges
-are handled within DRM and only two integrated branches (for fixes and
-new stuff) are presented to -next ought to deal with the noise and leave
-only the meaningful interactions.  The way your current process with
-cherry picking and not merging fixes up works means that the constant
-stream of conflicts is inevitable.
+  f05ad59fd619c ("RDMA: Add a maintainer profile and document branch workfl=
+ow")
 
---s0xG9yW/E9pXBe03
+=66rom the rdma tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc MAINTAINERS
+index 1c6d8650231c1,b0793bdcfbc1c..0000000000000
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@@ -13132,7 -13123,8 +13132,8 @@@ L:	linux-rdma@vger.kernel.or
+  S:	Supported
+  W:	https://github.com/linux-rdma/rdma-core
+  Q:	http://patchwork.kernel.org/project/linux-rdma/list/
+ +T:	git git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git for-ne=
+xt
++ P:	Documentation/infiniband/maintainer-profile.rst
+ -T:	git git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git
+  F:	Documentation/devicetree/bindings/infiniband/
+  F:	Documentation/infiniband/
+  F:	drivers/infiniband/
+
+--nJ9ENA5LEUtLLenS
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsSuY4ACgkQJNaLcl1U
-h9BxvQf/f1O8/gzfKswQzyiZKVkN2kzVrkOQzF3mzb9yQUo14FSllZA4TDrzGnwJ
-dzVwpTGx15xlPaZpoVeh0+Yz2h1hfZY81I1DViLwBpOwbvGKOzzrRFc88RxoS+Sa
-0qZv/rzSxFNt/NWU7q4tmygWPQ3nemKRAhYUT/eGXAAoSEcGSH6BVWqOhzrW8evn
-dsH2LeivyZeyQiYSkIKBpqkHOjTQhLW8yGUGJStQNUf3iIAf39fr7vm9k/7k4Xfk
-WGsrE9Ma4HQx85YdbgUjWCgC24I8SkwOZOTElCbdW5B6wU7WcCZDqrps9RCySgMw
-ouULk8nZgzI2vmF/tzcq/AiaRVI9EA==
-=JJZE
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsS2wIACgkQJNaLcl1U
+h9De8wf9Ec436HJCKkxXYec/t5cHx6DTnM2jPlCqHESNrHsK56VAKFT7X0Fbf/if
+NZ52Z5U9NpthcDSmzzEUhURgwr4xi+pLlxZdefrJudVMubh1vHVThVPKzZmsy4we
+pPRS31hJ4iK1UsJWuHNqZBmyZye5e1YRCcrKGrSOnEErhIVuUQMKF3VCe1/dc1Ap
+dbXqmiRAvWXrjAuTlzLWtvfPjGlzq6esofzvJRI5rhnjg7IbY4F6TVzZeLz+6EHU
+IUs70lwbcC2Ba+h3JT34cHjEpksVlxp63WsfuZsj3VFCzsgmOFREMF52qawDGPyA
+7Urkr81sK1LHw5nTfjMeu4YC9Ay0mA==
+=+MQh
 -----END PGP SIGNATURE-----
 
---s0xG9yW/E9pXBe03--
+--nJ9ENA5LEUtLLenS--
