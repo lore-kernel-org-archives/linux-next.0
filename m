@@ -1,50 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397869;
-	b=pLLCw6TKE0Z3yo9yeH/dwwHTAM7viW40kWVIteTZi3XRd77qG3muai7iH81yWLXJIJRX
-	 6ypRGuLt8QjNTvrvo/TYSyQ3zW38Lz1+b4Iju87d855JbwnbFJObO2VWjo2nJ3cMPFicP
-	 mbVRk+IOe4K91jm0DWmwbkpsCPiVNqv6r9j0RDoKWyT7WtDQKdmlGMoeV6i8F0PVEUJsX
-	 RkeImMh9oE0rk43oiXfdHBo4Tr60twdQ20ZjzlxJ4lClQ9NiAB7KGQYRsVZNX7FCbqQki
-	 9zxYcRE1eUqEmv3Qib6lm574NZx/SxIN5BYArXz0FniQGkdaOB4uo6l+o0AIyrHM5Rw==
+	t=1796398736;
+	b=Qobw3mlP9LNGd5TGIg5A4gGUOe4vs7gh25PcJQhXidtxoyheC7IT7MwTTSwLSnqMvluL
+	 3CLckU+1TT4ffBcFkKxuliZIQQZN0nnB+AwoqIOKS7yMz9W1Bq7Juba5eFh3K2ph3nxEg
+	 1jsj4KNkhzNU6sPIcjal2ldzDQF8u88eDn9ojbMDQni7WCeVRdVJUWQI+F5WqYaHNIKkn
+	 LgXii59+y7O/2KW76Jw7CR5/vRbeOsjJ/tEeGbURFjLAUDtQUnccLA9bTxPKK+d7jsTKj
+	 QXYdZTTKANIY8k0GUo1OhOoBAPE74OgeQI3T7uBhmLK5pYFRkh7s/Q6xzRfatrtsP9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398736;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=NbF2PV4OsUdx4DUZAsZZ6vAyjf0khVqZZVFtqTPpvlc=;
-	b=XQ+kbouFC99mcbBtQkCiZCtYtqx+8L2QNvZfipC27o48IkFJBuVEcjBdgBNhGxKeMmTL
-	 niG2xN4sxcqoIrH+sHTIj5+BnxP0jLIosbND/wC/t0Up4HcRqo6OsA6DiWBcfgInm4Wjj
-	 Bg8PX1gt8YsbZaUzgH1+3DQlD5HEhR5J5HMrwsV6sAmURPQ7CG5aQ1q5G19/umgUXEzp7
-	 c7NqH6gs6lXr3yR4+a+TSAO4fnxKK9fGCpsL8yrXSCcZVdfNjOzEnVlFtnLd0Ghid1b1c
-	 Ijqvv5z+tY1/hMmNFFNBr2wOMSs4lGEQpWqRAB3zEFBuGsLE+z33eO/IB+IHQDb1aPw==
+	bh=k3cnL3dH5kfRn0akx+SccerD34epIOWE8kgmu5VBcpo=;
+	b=dvpfdRNWLaywX8R3A0VJkv8f2VTr2S6Cyq+RtAfq9ColK6P9kZaCFIhpp0sKWIbvP0kG
+	 80NruAEeXM38wb+dRq5oymH3+EhtdtS9o0xNKpmi8DCsPZOdzUuRf61tMIkcMCrpPsZ7/
+	 iKuCx3Dl3cNSUcAU9r+n8aSuTF5/IORqA+/rt3jVKOYcyIZ3e1WZZejc/SCWZsFqeW/Nw
+	 6YU3uhei1TlytmNcbyUm/FDOfQ/P2w0zxEHKnrc90oWJ0jpwHhcUmiTrDA1UgYeZvMler
+	 bQv3rgLBkzVfypLJFiyCIn6/9Fa1jwLv8UNqgvJatDeeMScmv8dCJ4VLGdQ6ujugJ1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUThWLXG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQXcUPS3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C72606A322;
-	Fri,  4 Dec 2026 15:24:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9904B606A33A;
+	Fri,  4 Dec 2026 15:38:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUThWLXG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C30E1F000C2;
-	Fri,  4 Dec 2026 15:24:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQXcUPS3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 634CB1F00935;
+	Fri,  4 Dec 2026 15:38:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796397869;
-	bh=NbF2PV4OsUdx4DUZAsZZ6vAyjf0khVqZZVFtqTPpvlc=;
+	s=k20260515; t=1796398736;
+	bh=k3cnL3dH5kfRn0akx+SccerD34epIOWE8kgmu5VBcpo=;
 	h=Date:From:To:Cc:Subject;
-	b=OUThWLXGMebiuo4qOfr8atOQxQnSlVwyeY2xpuVhM39palcOB7wyB7RYMSi9tM2IH
-	 RhW7sb0WQMKwj3aN+VAib75isldPrPwWtfOr/40+F6nzcxd4WrUw7r0SwvWZ1GQsHT
-	 h8fMd/twjJmj6AElgUjT0EiCzfey9zREvmfO5PvyiavSMRSq84H4eNiraezOs13NB9
-	 v9+EpPEYDM7houPjfHSBKOcLv5/uuuDUTimlvG2JTnqsTu3b3Cd/TqPxwzLLSayobr
-	 sSKHibfh7mjZw2hlPipTPSUl5YH8xtClc8Uar5hKcmP3ZMFH5gMAWYruN/e7KimU2B
-	 LYkKznniFKWAQ==
-Date: Fri, 4 Dec 2026 15:24:25 +0000
+	b=TQXcUPS3d69fMd47IeDGASMQXrSOgqrNvCVq/S2hbBsc+WNwXlfyP4DyKsYkmOTnC
+	 /qEU6McZ7WD/5Z8AHeV3LzsQvb/PQx/8MKLYZmb0n+wTllFwLTynz43feQzvmdGL7t
+	 g1EPhWjmfigax5LKx2dlMOOGujTtfNc1xJG70f5JN5j+trmp/sfbMOrjI6bTTHlBB/
+	 UXLunwELw175ZJSCajRTuPJjETLGy+oi7Z2DemEyQpOYWgOos99kNvKCagAVLbJIOt
+	 378SHiFZS28ybC51QHSaUlwDVYQklqkUwzzKrnynsnftcpEBSuaCa7F8ChRogQCNPc
+	 1m2oGHJKo6VWg==
+Date: Fri, 4 Dec 2026 15:38:51 +0000
 From: Mark Brown <broonie@kernel.org>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
-Subject: Missing signoff in the vhost tree
-Message-ID: <axLbKbYtJsIw8iis@sirena.org.uk>
+To: Mike Rapoport <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>
+Cc: George Guo <guodongtai@kylinos.cn>, Huacai Chen <chenhuacai@kernel.org>,
+	Huacai Chen <chenhuacai@loongson.cn>,
+	Kexin Liu <liukexin@kylinos.cn>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: manual merge of the liveupdate tree with the loongarch
+ tree
+Message-ID: <axLei-f9uBrOFFZe@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -55,33 +63,67 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="MIGhHTbqZe3kXQdG"
+	protocol="application/pgp-signature"; boundary="TAjVpj1Wx+Bslb+J"
 Content-Disposition: inline
 
 
---MIGhHTbqZe3kXQdG
+--TAjVpj1Wx+Bslb+J
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Commit
+Hi all,
 
-  d849109353abb ("nvdimm: virtio_pmem: reset the device if nvdimm_bus_register() fails")
+Today's linux-next merge of the liveupdate tree got a conflict in:
 
-is missing a Signed-off-by from its committer
+  kernel/liveupdate/kho_block.c
 
---MIGhHTbqZe3kXQdG
+between commit:
+
+  7fc4012214987 ("kho: Include linux/mm.h in kho_block.c")
+
+=66rom the loongarch tree and commit:
+
+  a3f348253628d ("kho: move kho_{block,radix_tree}.h into include/linux/kho=
+/")
+
+=66rom the liveupdate tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc kernel/liveupdate/kho_block.c
+index 6eed4875bce12,6cedcd36bfd29..0000000000000
+--- a/kernel/liveupdate/kho_block.c
++++ b/kernel/liveupdate/kho_block.c
+@@@ -23,8 -23,7 +23,8 @@@
+  #include <linux/io.h>
+  #include <linux/kexec_handover.h>
+  #include <linux/kho/abi/block.h>
+- #include <linux/kho_block.h>
++ #include <linux/kho/block.h>
+ +#include <linux/mm.h>
+  #include <linux/slab.h>
+ =20
+  /*
+
+--TAjVpj1Wx+Bslb+J
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsS2ygACgkQJNaLcl1U
-h9ABKAf9FrEN2b3ZXM/xBySu8dlt0nKrXhVyscNRNKv+cjE0iAFB2HIkW+sxCjAs
-qDmgQsWlvWN+9akuMu3o013/uTzk5UaI0HCIgN7MhBJsjzRptwh6RKin5jYT7L8n
-07YNH7oUu2znPAJ5PP+UHThyyOmdhQF58+/kk9ws6lwao9S8FPFao0thN6Tye/Xk
-xJZ0w5x9D3XVfaYjDmYs2v2ovt+O6maBf7xsgnR5VhROqUpF4yQdeINj5S1uohpb
-xyyvnSg24nPve7AhH0aocathB3WDoVKj9mn4T7nsAnCyBeV/E/pwwkq7QvaGPNAc
-ZMLCVJkAL86tSKXqiHfzz/6dWZFgrQ==
-=XIM9
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsS3ooACgkQJNaLcl1U
+h9ByQAf/aJFYsjnuXeUzBwBvwj4dTFaVBwmXfhWpTYNasG1RwqeieNhECdeA7ov0
+zXk/LWmg0A6ZCGsR5BNQkvKFAfpR5t4x0lC/o0gZZ4blkZZnI+F/LE+o3hx1uu9R
+Uke1ROIMp7+Dd0326GPGfSS6SoD6mptO9StUQj8Zm0bAMXSJRzFO6nI7mXxfCZXQ
+F0nURzrHEZY0BPW15wq58nSr8wy6JqcgY6LyhGYZLxNjAmdKGXC7dx/5Kx7Gpj69
+2szAU3j3ExZ47csYjd4ivtWRwZOcetlFgL1xEt058puxprEKtUOkPOPMyVNGIBP1
+o3IjwrQuQQ+iRdOI5PiT3vQEFJ3++Q==
+=4wq/
 -----END PGP SIGNATURE-----
 
---MIGhHTbqZe3kXQdG--
+--TAjVpj1Wx+Bslb+J--
