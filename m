@@ -1,56 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400532;
-	b=1JTiRuiBkhaSrK/H//zKxpXGvN8VV4PmuM12U7uaUG6KGCMjkZ7eYXoQ06WmB9L/N6cX
-	 4Sa3ujlAG86598I8VyaauwenCZrZtcaTRzHuaizd1fEH2HOptc8iZN81J/c5NJMavCVI5
-	 EJn1AMZo8qYCAUvsAXeR3OJqF6yGQHPP4fHldpU2UzWphBmAQjTYq60pgwyYF+pYTMXah
-	 HnSB6KctxCnOPxTVthIBBh+Dk9hIZlebFEuj+1qPca8Jn0iTwQDgVhIe8yfKIo2dgpIsg
-	 c42WUGvWS28R0vS8ONjPh3g4JxTssH7O275Ya7CpmogDxWsXhCWF82H/gYW9Jf+5dng==
+	t=1796404955;
+	b=pfK1J3x5EUTzHzr/qQNHyKRwavfKf4CjRFQCYFaLBf8a7FEGLHaOog6zl2KBxQktUL3S
+	 hJK7YZNKdzYGTVlkZPB1M6rTox+Bb5yzr9uqqi1NFB9DkSPy4gLmwb1LjPeixdM/gZyUv
+	 f505+qxU1XfJzVpASeo8oEc1eVkqSIBdKsUmr8c4oMWpJMU1nE/lWcZNMoXzUaInstOG3
+	 VxjY8JOe6MiQWKmofE3PNSdkbblGiJb3tOUQyZmIntDHE7RenQq8B0rTM/TpQHNU8z4u2
+	 /VtRdr1XHFmuR3UvLZpxbm21KYQ5tKNR0zdk6RsLIBbxVKtPuVT+WSzlfyy42RGljUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404955;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=zD03FkpkANASgtPbLUJvqQvjBla6lbZJBCForYAHocA=;
-	b=pM4f+KeY/g3FrE+hHORM0ZkYz1klYIzYZZNcRs0DchE+BG4a/ZKSwEmgHePOZw18U1Ck
-	 OO5dF8F2uRl7/LZY2GuKmnfdIJoeRIFbi6IxVgx5PF87aGaMPRv/SyhKCV8YMIAoYPGDG
-	 TVMzEjsZO3AAwTuviYMoVU1nCKPNU2tRMEFAbN32X6qE+HRZthKmpzXiGAWz06ryaTfzM
-	 yGyBKCcPt3TVpHuaDK8zEGjBChMePOZE8vRDBq7q10zqgYZDCaXeUDWFAPEA4QV9PxRza
-	 oikpC5npSLkiwwkHjPzr5oot1R3WynnnXzrv7h1pWmSk8ADDLy62evkmcghD0ISzZ1A==
+	bh=k+OEFygwmuwo/WzMW0UDYb8an4o474hL3Zs1tTP8oWc=;
+	b=XVF58pKWgEmzy9osEg/ob3aGXJj80iOsHQq1rITq0YiSYn+zSeRBne0IbNAr6Ab9prdA
+	 ok/bz1zbAvnOOIf8Qd5NRsR500zQoiwc767AwWAr16chl/po+hLPgLeQRHUS/NUm0w5u6
+	 wvp2KcIZ2/+3vRiId6+RIpQzrW/1h0XsKPFeLdKqvRLKmy0O3FpGXH1EAdjnDIVsgAoSR
+	 nHdlVGg458RzqlWwL6EZoiDz/KY7mWsaWci/YiK4n/rdjoZYBZjWIz7ivg2IXM6mLQwQ2
+	 D7HnclM6X6FT6FvAMzaXt5qvG/zKfmkYVbxAmiKG3A5Us7HHRyRAyKa1bcn7mx733zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xn5G1Usp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UeFWkc3V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0801606A32C;
-	Fri,  4 Dec 2026 16:08:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D819606A32C;
+	Fri,  4 Dec 2026 17:22:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xn5G1Usp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8400B1F000C2;
-	Fri,  4 Dec 2026 16:08:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UeFWkc3V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74B771F00A11;
+	Fri,  4 Dec 2026 17:22:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796400532;
-	bh=zD03FkpkANASgtPbLUJvqQvjBla6lbZJBCForYAHocA=;
+	s=k20260515; t=1796404955;
+	bh=k+OEFygwmuwo/WzMW0UDYb8an4o474hL3Zs1tTP8oWc=;
 	h=Date:From:To:Cc:Subject;
-	b=Xn5G1UspINYsxB/J7oJMze4KbzoRPHcf7E+6DC4hvPthkX/O4EHhC+Nt7Dv59WDEr
-	 7bqG6Wfc4+KA+yloZNnBqpo5Hzw2lSRQjOtW6e03mGg51a5NmXM9Qr/wn0zTudvL9p
-	 fWf3aarvoBwDI2LrZT3fgVlHgqGWZjKbK6y8FG2RDURuwzrLhoxsVpi5tyGUpOXvpz
-	 nm2Zf7EIqzhbM/w6GE40efFzYn8OXN5VtiNJV6xdc5wmOnBLIfqTIlxhFcotGDzhbS
-	 Rxg3LmOGKIE2W1j5LDEz0i28nEiIaKW/2eBrdwB0uWx6rW/stQgOW+gU61+UmPxQ/u
-	 Q5OEV1SPlKCZg==
-Date: Fri, 4 Dec 2026 16:08:48 +0000
+	b=UeFWkc3VD84w6/Tc3nRRhG+wjus5claHY2tZSPKzKg+Tahz9az72EZkO2zb7xwE3T
+	 iucULXpHgrc80MqRTicVt1h5G08GWxycMhGdWdAIgapJ5nJJMpnRlb2F+9jfzZIeWB
+	 eSoizrp9E6gzxSYIXVHpDTm2VMg5ExIsvi8J67ypuNsSBnzkAXRracwbZSn5e6XRlS
+	 xkOaman/pIBonh1k6/aZsUuOIWYgMCCaOkeSxRpjkTOHJqvMuFtkY+SlD+0b8Q1D6Z
+	 dbOY6D5S4Gv+HktE05LXGypOTs3d22hwzJh5FjQoBV4/hu5UBXYw2nowz9h5sALC87
+	 V0TgQTIuhBvCg==
+Date: Fri, 4 Dec 2026 17:22:31 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Greg KH <greg@kroah.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	James Hilliard <james.hilliard1@gmail.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: manual merge of the nvmem tree with the char-misc tree
-Message-ID: <axLlkKak9xGCiX9q@sirena.org.uk>
+To: Linux Next Mailing List <linux-next@vger.kernel.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
+Subject: linux-next: Tree for Dec 4
+Message-ID: <axL2115SrXWQHjro@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -61,66 +55,81 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5kBO0MSNvAj4h1G9"
+	protocol="application/pgp-signature"; boundary="34g68Dztpv9W6vz4"
 Content-Disposition: inline
 
 
---5kBO0MSNvAj4h1G9
+--34g68Dztpv9W6vz4
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the nvmem tree got a conflict in:
+Changes since 20261203:
 
-  drivers/nvmem/core.c
+The rdma tree acquired a conflict with the origin tree.
 
-between commits:
+The drm tree acquired a conflict with the drm-fixes tree.
 
-  ed86af5dba81f ("nvmem: don't use devres in subsystem code")
-  cd6984bf99b34 ("nvmem: exclude disconnected providers from callback admis=
-sion")
+The drm-xe tree lost it's build failure.
 
-=66rom the char-misc tree and commit:
+The liveupdate tree acquired a conflict with the loongarch tree.
 
-  96139b973a2a5 ("nvmem: don't use devres in subsystem code")
+The ftrace tree acquired a conflict with the trace-fixes tree.
 
-=66rom the nvmem tree.
+The drivers-x86 tree acquired a conflict with the pm tree.
 
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
+The char-misc tree acquired a conflict with the char-misc.current tree.
 
-diff --combined drivers/nvmem/core.c
-index 1b09f5ee27cae,b5af34e523b67..0000000000000
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@@ -1144,6 -1144,7 +1144,6 @@@ void nvmem_unregister(struct nvmem_devi
-  	nvmem_sysfs_remove_compat(nvmem);
-  	nvmem_destroy_layout(nvmem);
-  	nvmem_sysfs_remove_cells(nvmem);
- -	kfree(ops);
- =20
-  	device_unregister(&nvmem->dev);
-  }
+The nvmem tree acquired a conflict with the char-misc tree.
 
---5kBO0MSNvAj4h1G9
+Non-merge commits (relative to Linus' tree): 14534
+
+
+----------------------------------------------------------------------------
+
+I have created today's linux-next tree at
+https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+(patches at https://www.kernel.org/pub/linux/kernel/next/ ).  If you
+are tracking the linux-next tree using git, you should not use "git pull"
+to do so as that will try to merge the new linux-next release with the
+old one.  You should use "git fetch" and checkout or reset to the new
+master.
+
+You can see which trees have been included by looking in the Next/Trees
+file in the source.  There is also the merge.log file in the Next
+directory.  Between each merge, the tree was built with a defconfig
+for arm64, an allmodconfig for x86_64, a multi_v7_defconfig for arm,
+an arm64 build of various kselftests, a KUnit build and run on arm64,
+and a native build of tools/perf.  After the final fixups (if any), I do
+an x86_64 modules_install followed by builds for x86_64 allnoconfig,
+arm64 allyesconfig, powerpc allnoconfig (32 and 64 bit),
+ppc44x_defconfig and pseries_le_defconfig and i386, s390, sparc and
+sparc64 defconfig and htmldocs.
+
+Below is a summary of the state of the merge.
+
+I am currently merging 438 trees (counting Linus' and 135 trees of bug
+fix patches pending for the current release).
+
+Stats about the size of the tree over time can be seen at
+http://neuling.org/linux-next-size.html .
+
+Thanks to Paul Gortmaker for triage and bug fixes.
+
+--34g68Dztpv9W6vz4
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsS5Y8ACgkQJNaLcl1U
-h9BPWgf8CTxoayTYqQD+EFlVAPzrY93qXgtg3xmvHAODotPdMBkAdtmpQUIo2bN2
-RmG1fyili37o4L335d68BeKfC6mcm6vsXoik4EXPuvRn2uM1T2slnpNs0b8plAPj
-UkFz/qjPj+zavxAd80/2O5VyxIw35tE2FaT0nEyPgABP39zSz6V3XVlGNZornen6
-po0Tre2ATmYnqjqp0fm/YXmiIrH4M+CXE038V3qOXhmphWWs7kt4xl8oXpQpI9/K
-50lsgEwbkJHCkSA4wDPvs5AkPQlNlymS77Eb5a/0aKNrEGnh/+Qhoi/rScTzSESh
-c2w+c1fv/5iXVXDR+o8HE1+9NTN8oQ==
-=ARrj
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsS9tcACgkQJNaLcl1U
+h9ABWQf6AgFT426oZBZim/r7qyU8DO0i3QOxLun5q4vGCMzlNABnEodSjd/kHcj6
+BfLa0Fp3q2LzOmFlgLQOK68fLe7cW01ZobJGstSYr0sQNPDlznkFAaZyjg567jVU
+Y2uGg+30zRk16M10A7noWaviVX38jGmmICWUUZo6poOo12z2aXBbu6dZUaEJ+DOg
+f6aNLXMvZyLRpeE5qIGoQwl3AAnIYc6BFkUH20gQXixFwCWcDrPNTnRcIcZMdXle
+uenzW0iyD8S+kvLu3s4ghoQy0XoaoBl60XUVJy/ofiEKRNIxtDPLZzzfhyS8X4gG
+QCFfwA8QyY8bYqtiSgHZdUGpBBWivQ==
+=8Xxa
 -----END PGP SIGNATURE-----
 
---5kBO0MSNvAj4h1G9--
+--34g68Dztpv9W6vz4--
