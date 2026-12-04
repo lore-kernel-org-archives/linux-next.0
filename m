@@ -1,50 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388795;
-	b=gN+4ntVW1RyGD6bigUTQg8TVvlla5/KkhIgE9cNFfXyZMS0IMksum0VhrFsqT1KXzpoV
-	 fIG8AsIAn7pWXE4N71gw0j/3EmRmGGvVwAvmCskViHHJFML7FU+XTfE7rpC95rWxCxGb+
-	 eRTXtIqsBSU45dHccweg4pfH/gJfvhX+YEM4O3RH+cYVIftvPHlofX4mzzLBAXzgnrraz
-	 0CRJ1mNjmZ93R7QtEKTVU8aQhqKKu7AE2mHFu0IOr6OEeGjY3Rqd21pofjai5l8UtG1Rr
-	 wpL0tGoFePYljd6EF4i6qwVtf4Dns5DmhBl7BdLPRtSB50woMzOkk2gq6fT45smx+XQ==
+	t=1796389268;
+	b=y8OgGotE6WYSmigbitgt+e0SHIEb1VGl9n+ZmCyLz3u+nVQf+MMPJkr+3USTzYR2oyrQ
+	 oS9BpjWJ19GweQxRXyDCVyxH2Z8OfUUhQrlRFHFETFoj8hby0RNqMg52kviY8pUvJ2g4V
+	 Z+mhudvqdtEFRcs9tqw0aO4Dg/nm6t01XiiK8GajUsUXk1HbyWldhvXxlA+ykoNBLIkZ4
+	 rnMU7I6m4PekrVoLPioqHBk/T7PR8r0MBh5+A4hvTytGqOwclyt5wMgEQzON5gsYNuRiv
+	 srZPxvKoy/3g8i8Anj8DB3h8TzK30UsOquUpr9rVVc435boAQRQ7PAQczZK4nbrbqbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389268;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=YeLWsTotPwZ7jipLpOMxlU13p5cSFqoU+c3ZmJLahIA=;
-	b=q1NnFqe1Iyi78YJCJlyibXUTk6dbNv1LLuqnY2sLJr+qyaeMg34Wr1Bj8L1an3H2RNrS
-	 aWZ/FDG8qB/OvUzgTOWA7KN66ne8Af316VWn1GdSa8QZEJkcvxxidJE/Ps6yQaKNeqOyN
-	 BWYOorS4QNH4fhU/8HNTFbyloVBJKxQwN8DwGdJl3nvJwFfGnaLwtOt8md24SW8+2BR7/
-	 haB4aKcupGD1T0waDrZjQjGqBvVLkAB5ZwPxE4Rgb0AGQqNnQMhwnBC2KCXcuZ5O8GJQN
-	 yZV9QHyOzk08U0stLDxfCV82sV3CSjNaB5gXOyVhZgLPs39CRqd3XwwipVkbtzitJlA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=bujmRND5u+KTbj86f9PJaGhuocZ/5W+X5h3LgNvJLGA=;
+	b=hHgVEpBAkovIEGFCdx9SG8V8a/JqocY+Ro6hJjjfQJ3SydHEmomuoN3TCdfyE8QSmKfT
+	 hGR1qI7W8dyQO1er8Ai+ahq7p9zN6zES25Hzxqb5jvU7yPb6EjzsaLSBvrTVY2zHLBQez
+	 lSr4Qum0U35/thYh9HfWH0HVWnkppe3Pe1JsZk8vGgNICHJCLnABcTwDA1Bqnnh1yr5b+
+	 jMU9Hv3FIoXFk0aVKd+VqG0XqXjcvbxh4uCnPuZgSzRbBM/q1VZ2CI4Q+Hxyr34zNv2xt
+	 sda85ZXuoKBO1B/u1lXb/NzWaSpVnEO4shH3cztEOuRix6mBgL6xJmekaLEr1D5cWmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lb91dt3e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VR6RlkF9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18A6606A32C;
-	Fri,  4 Dec 2026 12:53:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3452606A682;
+	Fri,  4 Dec 2026 13:01:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lb91dt3e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4A381F00931;
-	Fri,  4 Dec 2026 12:53:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VR6RlkF9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 272151F000CE;
+	Fri,  4 Dec 2026 13:01:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388795;
-	bh=YeLWsTotPwZ7jipLpOMxlU13p5cSFqoU+c3ZmJLahIA=;
-	h=Date:From:To:Cc:Subject;
-	b=Lb91dt3eLLIyoZLZ9yO0m6CvjgnZQWZZCe2uEnRhHJI95NErnjcE1LQL7qzT/qfJS
-	 nBRbayAv46cjumrMWmu3hnGOjwYQ+j2WpDcdboJO8ic2ST0IgbnSQdd3a/tmXOGd2K
-	 Wwkeyf3RUZ7WJDyvW9DxClzvn3bud49X2TKg+V4E4/s1098kwuX9fA8Wd4Jdnhh/tT
-	 Ch9snKzRI1030AAoE6yQ18fwE/Ap/2h4S5gioLTp512NKm1wy5rLG7vF9P7Os/oJkt
-	 QmagS9jH26BvG0tY/dwUSNWEWVuVu+sBFPNXTKRC6m6lYUy64M8G2kEcyDfmksb7KN
-	 dwnCV+MHpu7zA==
-Date: Fri, 4 Dec 2026 12:53:12 +0000
+	s=k20260515; t=1796389268;
+	bh=bujmRND5u+KTbj86f9PJaGhuocZ/5W+X5h3LgNvJLGA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VR6RlkF9DkN7yJ7Dr8qPifr9XdyvaZ0jHrTIKnx+A3OE8eMBg0gqpMjsJGV7086nK
+	 lSJgvLn6VCvZRIuLFBqwy7v7vv9VPPIw9ztZYavslQ6gn0/RGG1JNGtaTNNI/+K08m
+	 Blew129MhHD6YQpsE7mv+qJ1UNRJYcq0GMM7jzdYUH+vZYnCRrzsQH+zlC5WHzQ3In
+	 zM4S8X0LgclmCvvFr4GdifWbpa2HvUz3oZ6XNv4AK9HWzVYczpugCY043aIfklvumq
+	 pRzPMtKbPW5zJjI+8/eSPjq4cdOYkZ7E8Si29oG6o10+M5LKTZ0HRuGYV9TbUoEMSt
+	 BjLHI0z/21Esg==
+Date: Fri, 4 Dec 2026 13:01:03 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Sean Christopherson <seanjc@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
-Subject: Missing signoff in the kvm-x86 tree
-Message-ID: <axK3uIq17KpkKyQU@sirena.org.uk>
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: Dave Airlie <airlied@redhat.com>, DRI <dri-devel@lists.freedesktop.org>,
+	Intel Graphics <intel-gfx@lists.freedesktop.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Osama Abdelkader <osama.abdelkader@gmail.com>,
+	Simona Vetter <simona.vetter@ffwll.ch>,
+	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>
+Subject: Re: linux-next: manual merge of the drm tree with the drm-misc-fixes
+ tree
+Message-ID: <95509db7-4eac-4b44-8abb-402af853e09e@sirena.org.uk>
+References: <axAaSgBp9AknfglS@sirena.org.uk>
+ <DNAYFRWZU3KN.1DOUVH72FOTK5@bootlin.com>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -55,33 +68,54 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="MCgfLIaXpnre1TZy"
+	protocol="application/pgp-signature"; boundary="s0xG9yW/E9pXBe03"
 Content-Disposition: inline
+In-Reply-To: <DNAYFRWZU3KN.1DOUVH72FOTK5@bootlin.com>
+X-Cookie: Even a hawk is an eagle among crows.
 
 
---MCgfLIaXpnre1TZy
+--s0xG9yW/E9pXBe03
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-Commit
+On Thu, Dec 03, 2026 at 09:29:07AM +0100, Luca Ceresoli wrote:
 
-  f2579e5bc64c8 ("KVM: selftests: Make the x86 SSE register helpers volatile")
+> This has happened already after I pushed to drm-misc-fixes commits
+> conflicting with drm-misc-next [0].
 
-is missing a Signed-off-by from its committer
+> And just as last time:
 
---MCgfLIaXpnre1TZy
+>  * I am sorry about the annoyance
+>  * I had used dim following the correct procedure as far as I know it [1]
+>    to apply the patch
+>  * I had followed the documented procedure to fix the conflict [2]
+>  * I'd be happy to know what I should do differently
+
+> Additionally I volunteer to fix the process documentation when I know what
+> to fix.
+
+> Otherwise, I guess this is bound to happen again. :(
+
+The new process that Danilo is working on where all the DRM tree merges
+are handled within DRM and only two integrated branches (for fixes and
+new stuff) are presented to -next ought to deal with the noise and leave
+only the meaningful interactions.  The way your current process with
+cherry picking and not merging fixes up works means that the constant
+stream of conflicts is inevitable.
+
+--s0xG9yW/E9pXBe03
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsSt7cACgkQJNaLcl1U
-h9AwTwf9EO9yT57Q3FCdxGIAauigWkBbEmaTUjCXnDB1ZOnGLfDhjPmkIhUnhDdQ
-v66xAEGbXOEejOPYsD67mhhBW7Y/ZuuOsLRulpLGuL8RCW3xbaY7GTAzZIGTo6Bf
-/hZ+XY46+R2q3eUz0jmhuMMIHzGUAXrjGQoyWIEVN12V6UQJoFUWCSDbuVG8RiC8
-g+gpzkPIdhV8x6lig0/2NTT/zFQp25yS3r6ZtxEJhVcW4S4N66fZfTztXz1/yxb6
-+aqdp2GcGsv3ebxv+CQyt6bnk34AF3s+p1gtLwPNHrFBHbAp7mM5SJBYKoS3RvqF
-wvSznCp2nRduHGwwlO8tlknhqybqHQ==
-=lInD
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsSuY4ACgkQJNaLcl1U
+h9BxvQf/f1O8/gzfKswQzyiZKVkN2kzVrkOQzF3mzb9yQUo14FSllZA4TDrzGnwJ
+dzVwpTGx15xlPaZpoVeh0+Yz2h1hfZY81I1DViLwBpOwbvGKOzzrRFc88RxoS+Sa
+0qZv/rzSxFNt/NWU7q4tmygWPQ3nemKRAhYUT/eGXAAoSEcGSH6BVWqOhzrW8evn
+dsH2LeivyZeyQiYSkIKBpqkHOjTQhLW8yGUGJStQNUf3iIAf39fr7vm9k/7k4Xfk
+WGsrE9Ma4HQx85YdbgUjWCgC24I8SkwOZOTElCbdW5B6wU7WcCZDqrps9RCySgMw
+ouULk8nZgzI2vmF/tzcq/AiaRVI9EA==
+=JJZE
 -----END PGP SIGNATURE-----
 
---MCgfLIaXpnre1TZy--
+--s0xG9yW/E9pXBe03--
