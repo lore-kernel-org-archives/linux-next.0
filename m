@@ -1,122 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796428839;
-	b=tr09gw8vkzCGNrsDJ/HNOEFyejids+FgJn2OgEZFRy/Sxhk+PUJ0wRi1t1lPQ9cFFoxB
-	 v0jOhtD3qWqRgGPZzByxShlsTT1nByPb4oAej9teY0zdfwHe/CsOd7mosFAFtOm8fYs/y
-	 x1jAQoHiyYnDDfB8LmJrpzKIW1hggVg0tEpGJVLc+BW5PEMx2qbOOvlkOrmphBKZg8oue
-	 jSBDq682gDst44XMNw5F/5tjaX+gqjq7qx17qkMrC/EdP3eWgCZTy00nsfT56AoNveJaQ
-	 qMkb6bu9BgLqnAQYJ+rrIiaPvAdOiglHzetnNgEKp3OA0syXdb0tTOEQSXVg6ANqbIw==
+	t=1796437817;
+	b=jkkv70qKNTkBqjJefAv1/n0IXyJVJKT/Df8BHOzsiHrnxeFLBrjqTuY0sPqVIy4Uo5F+
+	 1i2ky30r2sL3+PwNWxGpFm4+ZyePO/gluuOYDL9ftE/cQev9zVeCE+d8En8vWzWiFgdwP
+	 9NRZzF8HEHc0enH/RQ3Yfw0V6z8GLPN3SeRM3Vs9Erv0LXk0R0cffQU+Iky8VmIFQmSL4
+	 aUVQueELskWApXshn4gpNb39kHSPsXXl9iBmsGo1lqt3u3tFCGo9spCHORUypJDTruCl8
+	 uP6XT3+7kmkoGwH6jLyZ2mmq2ohBJOW/wCO83LS2O24BOR7/0p3t207gpNKutluaiBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796428839;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=bxHANR0vN0VdcIbrg47GPiGEsqQ70g6K3WVNKEr/9Go=;
-	b=m9Q+gOG/JzDbU7xaMNiUcjZHq4oroOjey7ySC6I5clTzxfnDFkfgw70Ar2zwfjov8Zo0
-	 smqEf2s2opG6Anj/a0hQPC/XFAKBbh2uimaFHcjkURhTPbSiLxQKMkzaYISP96Ed3Ovuk
-	 ZDaBBvNVAhWIfU8CBPH7xcfxedld015ImbJQ36bopQEghA9XpBlGr4LfuWh9MAdw41tF3
-	 2y48cK+NyxddJgWqSAlCXCO5sID4R43KC5wo+7YMI4nhe2ENKlR9dXpwQXdLB7wonSvU1
-	 mXOa4g0NQSGsRWw7MHO2nzuTB2iiMn3thD6Uu5vnnocVYzzsM/jjhDkYzGgJaOTsEyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796437817;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
+	 Date:Message-ID;
+	bh=Y58QRgdQtmnIJA/LsRyyVegDf84lS/kNGg3lHk+IP+I=;
+	b=3K6OcCiEzK6DVRGsoU2M29eYHFMaB+WDFDWefZzrRk7Bbh5/Sg2lXClXhasaFhhG2Rs/
+	 TbBwc0sOuo7SGP0f/3hwGcP2dLr4ZvlWhrWyI5jRwa11yu9HEh/6BstBcmYec1g+mucar
+	 jHTbv+twZ66G1ovgsmqQOnBd6mpeIBiO48gOrqJhL5o3n+Luqp3HN5+pvFt2Z6KIFU8AJ
+	 fZf1Uemry2AqQNlY/Cpj/+psexZmK82suPfJItOV+xTCxhzqi5L+nXA424U3FCrpCn1vp
+	 LYSx19xlwUib+zWeaMuJx1zBkZwdQApIHPJz0T0mPCiocl5K83jQGXOLMPJb/vn32Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kroah.com;
-	spf=pass smtp.mailfrom=kroah.com;
-	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b="cHs//EbC";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=C0laJMmy;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernelci.org;
+	spf=pass smtp.mailfrom=kernelci.org;
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=FOCezvp5;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E998D606A338
-	for <linux-next@vger.kernel.org>; Sat,  5 Dec 2026 00:00:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E998D606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56958606A330
+	for <linux-next@vger.kernel.org>; Sat,  5 Dec 2026 02:30:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56958606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=cHs//EbC;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=C0laJMmy
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 3F5141400181
-	for <linux-next@vger.kernel.org>; Fri,  4 Dec 2026 19:00:38 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Fri, 04 Dec 2026 19:00:38 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1796428837; x=1796515237; bh=bxHANR0vN0
-	VdcIbrg47GPiGEsqQ70g6K3WVNKEr/9Go=; b=cHs//EbCIrpyF3xpCumudLWU1o
-	otaK7kVwLoH63Hd4hxFHOLmZgbvcFgBTjMKuId6AUuchmGsBSLVVdjNfF6XF63wm
-	DUjwUY1Dqa2mBhmwOrdOSQpkXdCOojRoh48uNB+xLqJ2d+RCwKNFC1Xvysp+vafx
-	eYvIpxMdqoRy9iuxUBPPf1tij5Uv4AF4/3szQRDbO3xI57+H1xX+Pof7inp7lkKA
-	NAjYNIxJt/Uf8+STDp3mJGGhlczvqqs4i6sUK6+v55kItFPbmW6aAzk1WPnROXyh
-	xLCzpJ7wTp+TiuHSI6x2a7edzeEDnH2IH4OWi5HeUNOMLgoKWeNcb0ktgokg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796428837; x=1796515237; bh=bxHANR0vN0VdcIbrg47GPiGEsqQ70g6K3WV
-	NKEr/9Go=; b=C0laJMmyeeVAF7Oqs9AzOPfL6O+b1cFnsyITnsQnvqXetWmoqc+
-	dX8bNgHF20vc60f7C77NeSzZPSpBpmZBOJNwvIUk/9r3O3hUMZsl2ZlWWebxqsj0
-	lwiyHc/3GsjTBg7pCOaFn8Ft7CaE4R6sOsGclgaoUgXjBSvaPyiT6yuYxF2A4+d8
-	EVmKNpkEghWJYF0XBaEok4tqS/aGDxHOz+0Q108aJyUaeniHWNPvYp8YmJpDw5f4
-	AUFFoy2W/dl3VfKa1Tid6Dm7uoSdg1fJxVwBjAFl2Ddn2IkbnjygIWLaZWNdrsg8
-	yWhbsNjVZsfpGroXHqDM0Q5rdlQwzK094WQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=kroah.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796428837; d=kroah.com;
-	mf=PGdyZWdAa3JvYWguY29tPg==;
-	rt=PGxpbnV4LW5leHRAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:Wjj/4B//JUPKCWu1CcYyd6Cu1uJXbfGnaKh9unMr2wwp/qO
-	ZDWi192sX9Tlrp3IzFXHmRjSTKu+pElT47saFHfYtcw0hw70p6vmMwVrN+iDHXGJ
-	FPv2wbYVF/dbntNEXyHAC1isK4+affSjMK1Zv7vdzRlV9hVNZYZPtfqXixlMxeV+
-	wQflJ6RTBQgIESofnGgERw4EOO36MUDD7YzZTr4IrwVIf8BEbjcAo058kLYAy4hh
-	Ko56dGz2Uzh44uboXYGZb66drvEjAbMcc9QNwqvVvLr8k2jx3Vg53yxkygblbdMa
-	/D03NiRRqds/UHo8fLnZRWz29w3fzRcsq6y7v4g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:37monzJZLTCRnvC7NQMvTK+qSz8qxI3eWJlg1JCs9LM=:ObOfYD9ph1pVNVNaBV0hzEdkNh8NWIuq4j0yvuGnr5E=;
-X-ME-Sender: <xms:JVQTa0b2rUjqV-wDw7U8QVgPb1WFjddtniUoCfLBxgmmc9p0L1s70A>
-    <xme:JVQTa-3jQxXVfWGL3Ae0_HqQyppEfRvJ3QAaot8MWik630CUp2PbRPULt6WxBpOa-
-    CkGDLcSdJfhAwHiFAOLhCKKhdbmkWQadosp3i7RCINsMYxyIj0>
-X-ME-Received: <xmr:JVQTawD_VUUIK8W6mKo29qxC8yhiP3f7HZqjkF-FT9kVDDcq26EVNVvED3Hh>
-X-ME-Proxy-Cause: dmFkZTGWZCPJkt9gP9jqiu81x+Po3OeaN7ScDrNu7+Q8F0J9KUfrLVUuDpGzT8rFBkkJDv
-    S+A+iwmfBfVkGVnxEP9L9ym/XTentUYEMlg5B7M6juafM3dQ/STB29yuIstuAkpUh15yTV
-    agv9SciNUZfOgSTeRqFUX234CbiN4lvGX7NDBt8sNLop2WXx7RxpUF/jfy5/K93xaRXcNC
-    NsQl/1z/eKFZjtAHw84RD/vS70Cg8c9NUYfenJKgM1H9pn3oLgYEUWpUcrRe3F/CEaTPmP
-    ztBOvwQ+oURXRPMh/cBa+CBsNZ85wz+tQvSPBRcxDP2Jk2c9cNxNYF+DCBuXbRSwv3wUnf
-    34o2Y1V656hYKGn+thGsHSnYSwCERsZw1jhODykM5AB3hrqajcjOxXoI4E3ol0FT5g0w13
-    A71jc3AmgEQoN8NhZwcpYM1H5liQ0Z09lhN4oQgE+jNCZXMXoYx/CQ+crC1RvVSK+d6tPh
-    m60f+B7A02Zx2UMsbgmz3aVVMShyAKMzKNsHRytUXb1JeYRe7gM2m7GVf+HzOcj6ARMZuv
-    wvr4zhQm4ZxJHbR1j3vGm/3cDGRxAeyy2C8cqFjAdQVe3Qza3KUKWpoz4UJwAz3+fb7H8L
-    VT7DVVhFD7C0olBSHvmlR6vffyKk1HFWl0CTUabFxqa2Lf+lkrc1SFsY1LHA
-X-ME-Proxy: <xmx:JVQTay8GYhCuqgcmHhBl7TTQgKIT8o6Wd5XuDjM5LJonlceGDj2I2g>
-    <xmx:JVQTazVMguGHytOMfWO242rK9wmdx1c_I5x7YsrstayxTpV4zjYekQ>
-    <xmx:JVQTazLgX6IIFljZe95pXMh5pIs0t-yeUbIyyPhx7wKXUmzxsrCJdw>
-    <xmx:JVQTa_BrAmtNylj3fhm65k89wypgSxow-BSO8hs5d8QZjD3Aca3SPg>
-    <xmx:JVQTaw5LEzJaMtRTcau29tAGS5x0VU_H9kvMwKy4mOs8f8cYW_Y5SL3A>
-Feedback-ID: i787e41f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 19:00:36 -0500 (EST)
-Date: Sat, 5 Dec 2026 09:00:34 +0900
-From: Greg KH <greg@kroah.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	James Hilliard <james.hilliard1@gmail.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Srinivas Kandagatla <srini@kernel.org>
-Subject: Re: linux-next: manual merge of the char-misc tree with the
- char-misc.current tree
-Message-ID: <2026120525-underdog-arrest-56ae@gregkh>
-References: <axLkdm9ApyCL0Rfd@sirena.org.uk>
+	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=FOCezvp5
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5f9938cso1820204c88.1
+        for <linux-next@vger.kernel.org>; Fri, 04 Dec 2026 18:30:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernelci.org; s=google; t=1796437815; x=1797042615; darn=vger.kernel.org;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Y58QRgdQtmnIJA/LsRyyVegDf84lS/kNGg3lHk+IP+I=;
+        b=FOCezvp5CfodAi2rh09iqnxegXFwlKz5IkXb6OJiNDyLNlKTIfgh1Tnstz/M25xTgM
+         LFVa1BH8wHn3Ia/uY3VBjQJfdpzz9Zou/ACpwOsH8H47EqvMErqPptYribY4uoB+UPGH
+         7wN0TxFCaGbdi59BrXQTsZJGg0js+BOXPffCevD3vYOdCrN8DRLhQ9IhiwdXolNK/W00
+         MAhOLZEOspknBe/LiiihvACYeLzg8z+NG+N26ld52+74KLUScwBsLQPxZ8AUuQOhhuD2
+         f2lqxkhosDFowxgH73ftWaOqHdjzNYBKUV+9AQKVbBx+MiqMFOxPk6eO0AoVlCv672Pn
+         lg9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796437815; x=1797042615;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y58QRgdQtmnIJA/LsRyyVegDf84lS/kNGg3lHk+IP+I=;
+        b=1LvMu7+sUhsJdtX4qzb0kjRZJYYJuln0VD/jbnqQW63Rl8tLFBVxeZO+wEoeCdu3ei
+         zdxG+7Qd1wcS6PeansNWlOMRINP87FtSbuBCQ1P3I8gpM9M+w7MxZV50r2+VSP/s9TcV
+         YAK594X4bcKQ8n6oMBbfZQ/ThEKQjldEecjMnxM15EhzStJl9DHMAA9AjYjq1qkihTzR
+         9C6dFRELl5YZEjsmjW1B6NG1Bx4gCuwFxtLT5W9FJm4Y1P6UfVVsiTTYSRvitnk1koGe
+         ay6K6Ezd1GsaUIo1lU458Z0OwcULnYHZq5txMVDK8Udad/Si0OMZfXAE5RJS+w21WXrt
+         cybQ==
+X-Gm-Message-State: AB4q+uHFONqPEMldqr3zGkHl16YuWOD+zod/dgzEeTOaqslvrUn6vThP
+	UCWfd7+3UTHu8qlgdRJLPzxPWmr6T/EN0jhzxtlT2iYyuVvcBD2fqeMyt2skqHoq4OE9xWORTHU
+	Zylyd
+X-Gm-Gg: AZFdTZcJfWbk04XuyAVnQxxILVNBUajwCl2JnCUpIqDBfozQ4BCy6dDBQe7PWtj7YPz
+	myJCpch3ZCN6Ff1MiA/IOqoAjkLZiz3YDBDdv1/IN4bDuVrYcrMFyJUGw0M7734XfUgvrsKZtpK
+	AN00vVUxXJiHudBAuJj+Gr5MSGq3M7cgEwv0pC/7Np1gwLrQS6ATq/fA2P2yfSp0ulifOUKiD/K
+	XSmu5zR5tvcqKq7Oz9FjB5tGuFkPmuyuicUgRfr4pkuhJShsenU70chdvuhX6kBzU30Fuj20bqL
+	qxEm1mpzSxD3LfU3IJbUBS12FpXbZ8oy1HIMuSr3mtKBiwkp5t9FevgWG1rhDDCN6ne4G+oKuP2
+	pSKPuwKaQVjaTYVZOlk3y16n+BaKFGv3hrjQkmYCxk41RCcPgWPhQZWdfOudLfhFIIkt9ByByyC
+	4HbbItjwvFzHYwEMLkGzenoHl83tIR5C9eBt6AAu1HlmTXrmBbV4eqGHoqarxGGaxE5iAKbE8vc
+	6G4xzt0cAWmf0mvIw9TEwkkA6ItX09AirJoZ6o3jqbiJjq3LMAoBQASxstXloTkTMUxETEvMqs5
+	eEzfy7/q18A4/+4HeHmnTA==
+X-Received: by 2002:a05:7301:6405:b0:387:58bf:9f57 with SMTP id 5a478bee46e88-38758bfa222mr2447000eec.17.1796437815089;
+        Fri, 04 Dec 2026 18:30:15 -0800 (PST)
+Received: from 52d83ede7c60 ([20.38.40.137])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875221a4a3sm12460527eec.24.2026.12.04.18.30.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 18:30:14 -0800 (PST)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -126,46 +89,224 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axLkdm9ApyCL0Rfd@sirena.org.uk>
+Content-Transfer-Encoding: 8bit
+Subject: [STATUS] next/master - 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+From: KernelCI bot <bot@kernelci.org>
+To: kernelci-results@groups.io
+Cc: linux-next@vger.kernel.org
+Reply-To: kernelci@lists.linux.dev
+Date: Sat, 05 Dec 2026 02:30:14 -0000
+Message-ID: <179643781375.614372.18071548157154239041@52d83ede7c60>
 
-On Fri, Dec 04, 2026 at 04:04:06PM +0000, Mark Brown wrote:
-> Hi all,
-> 
-> Today's linux-next merge of the char-misc tree got a conflict in:
-> 
->   drivers/nvmem/core.c
-> 
-> between commit:
-> 
->   cd6984bf99b34 ("nvmem: exclude disconnected providers from callback admission")
-> 
-> from the char-misc.current tree and commit:
-> 
->   ed86af5dba81f ("nvmem: don't use devres in subsystem code")
-> 
-> from the char-misc tree.
-> 
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
-> 
-> diff --cc drivers/nvmem/core.c
-> index fe9b8a3a5ea02,cce0348650852..0000000000000
-> --- a/drivers/nvmem/core.c
-> +++ b/drivers/nvmem/core.c
-> @@@ -1115,6 -1113,8 +1143,7 @@@ void nvmem_unregister(struct nvmem_devi
->   
->   	nvmem_sysfs_remove_compat(nvmem);
->   	nvmem_destroy_layout(nvmem);
-> + 	nvmem_sysfs_remove_cells(nvmem);
->  -	kfree(ops);
->   
->   	device_unregister(&nvmem->dev);
->   }
 
-thanks for the heads up!
+
+Hello,
+
+Status summary for next/master
+
+Dashboard:
+https://d.kernelci.org/c/next/master/29beb21c21ada7207692b2d69fc58dcd15dab6e9/
+
+giturl: https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+branch: master
+commit hash: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+origin: maestro
+test start time: 2026-12-04 17:52:15.034000+00:00
+
+Builds:	   70 ✅    3 ❌    0 ⚠️
+Boots: 	  172 ✅   17 ❌    0 ⚠️
+Tests: 	39683 ✅ 1716 ❌ 5444 ⚠️
+
+### POSSIBLE REGRESSIONS
+    
+Hardware: glymur-crd
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_pcie_1bf0000
+      last run: https://d.kernelci.org/test/maestro:6b1326951849c4b872a80e72
+      history:  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_pcie_1bf0000_pcie_0
+      last run: https://d.kernelci.org/test/maestro:6b1326951849c4b872a80e70
+      history:  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_pcie_1bf0000_pcie_0_wifi_0
+      last run: https://d.kernelci.org/test/maestro:6b1326951849c4b872a80e6e
+      history:  > ✅  > ✅  > ❌  > ❌  
+            
+Hardware: purwa-evk
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.timers.timers_nsleep-lat
+      last run: https://d.kernelci.org/test/maestro:6b135b991849c4b872aa97ed
+      history:  > ✅  > ✅  > ❌  
+            
+Hardware: qcs6490-rb3gen2
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_spmi_c440000_pmic_2_pwm
+      last run: https://d.kernelci.org/test/maestro:6b1338b51849c4b872a8d217
+      history:  > ✅  > ✅  > ❌  
+            
+
+
+### FIXED REGRESSIONS
+    
+Hardware: hamoa-crd
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.futex
+      last run: https://d.kernelci.org/test/maestro:6b1318f11849c4b872a6d9cc
+      history:  > ❌  > ✅  > ✅  > ✅  > ✅  
+            
+Hardware: kaanapali-mtp
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.futex
+      last run: https://d.kernelci.org/test/maestro:6b1318fa1849c4b872a6d9f0
+      history:  > ❌  > ✅  > ✅  > ✅  > ✅  
+            
+Hardware: lemans-evk
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.coredump
+      last run: https://d.kernelci.org/test/maestro:6b1318cb1849c4b872a6d944
+      history:  > ❌  > ❌  > ❌  > ❌  > ✅  
+            
+      - kselftest.futex
+      last run: https://d.kernelci.org/test/maestro:6b1318fb1849c4b872a6d9f4
+      history:  > ❌  > ✅  > ✅  > ✅  > ✅  
+            
+Hardware: purwa-evk
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.coredump
+      last run: https://d.kernelci.org/test/maestro:6b1318cd1849c4b872a6d94c
+      history:  > ❌  > ❌  > ✅  
+            
+      - kselftest.futex
+      last run: https://d.kernelci.org/test/maestro:6b1318fd1849c4b872a6d9fc
+      history:  > ❌  > ✅  > ✅  > ✅  > ✅  
+            
+Hardware: qcs615-ride
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.futex
+      last run: https://d.kernelci.org/test/maestro:6b1318f41849c4b872a6d9dc
+      history:  > ❌  > ✅  > ✅  > ✅  > ✅  
+            
+
+
+### UNSTABLE TESTS
+    
+Hardware: kaanapali-mtp
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_clock-controller_3d64000
+      last run: https://d.kernelci.org/test/maestro:6b132b931849c4b872a82b86
+      history:  > ✅  > ✅  > ❌  > ✅  > ❌  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_display-subsystem_9800000_dsi_9ac0000_panel_0
+      last run: https://d.kernelci.org/test/maestro:6b132b931849c4b872a82b75
+      history:  > ✅  > ✅  > ❌  > ✅  > ❌  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_iommu_3da0000
+      last run: https://d.kernelci.org/test/maestro:6b132b931849c4b872a82b4e
+      history:  > ✅  > ✅  > ❌  > ✅  > ❌  
+            
+Hardware: lemans-evk
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_usb_a800000_hub_2
+      last run: https://d.kernelci.org/test/maestro:6b1327351849c4b872a81246
+      history:  > ✅  > ✅  > ⚠️  > ✅  > ✅  
+            
+Hardware: purwa-evk
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.device-error-logs
+      last run: https://d.kernelci.org/test/maestro:6b1318da1849c4b872a6d977
+      history:  > ❌  > ✅  > ❌  > ❌  
+            
+      - kselftest.proc
+      last run: https://d.kernelci.org/test/maestro:6b13190c1849c4b872a6dc3a
+      history:  > ✅  > ✅  > ❌  > ❌  > ✅  
+            
+      - kselftest.proc.proc_proc-remove-polled
+      last run: https://d.kernelci.org/test/maestro:6b1358c61849c4b872aa8b5f
+      history:  > ✅  > ✅  > ✅  > ❌  > ✅  
+            
+      - kselftest.proc.proc_proc-remove-polled_global_epoll_wakes_on_removal
+      last run: https://d.kernelci.org/test/maestro:6b1358c61849c4b872aa8b60
+      history:  > ✅  > ✅  > ✅  > ❌  > ✅  
+            
+      - kselftest.proc.proc_proc-remove-slow-sysctl
+      last run: https://d.kernelci.org/test/maestro:6b1358c61849c4b872aa8b4c
+      history:  > ✅  > ✅  > ❌  > ❌  > ✅  
+            
+      - kselftest.proc.proc_proc-remove-slow-sysctl_proc_sys_slow_getdents
+      last run: https://d.kernelci.org/test/maestro:6b1358c61849c4b872aa8b4d
+      history:  > ✅  > ✅  > ✅  > ❌  > ✅  
+            
+      - kselftest.proc.proc_proc-remove-slow-sysctl_proc_sys_slow_read
+      last run: https://d.kernelci.org/test/maestro:6b1358c61849c4b872aa8b4f
+      history:  > ✅  > ✅  > ❌  > ✅  > ✅  
+            
+      - kselftest.proc.proc_proc-remove-slow-writer
+      last run: https://d.kernelci.org/test/maestro:6b1358c61849c4b872aa8b3c
+      history:  > ✅  > ✅  > ✅  > ❌  > ✅  
+            
+      - kselftest.proc.proc_proc-remove-slow-writer_host_remove_while_writer_faults
+      last run: https://d.kernelci.org/test/maestro:6b1358c61849c4b872aa8b3d
+      history:  > ✅  > ✅  > ✅  > ❌  > ✅  
+            
+Hardware: qcs615-ride
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_display-subsystem_ae00000
+      last run: https://d.kernelci.org/test/maestro:6b1355281849c4b872aa6409
+      history:  > ❌  > ✅  > ❌  > ❌  > ✅  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_display-subsystem_ae00000_display-controller_ae01000
+      last run: https://d.kernelci.org/test/maestro:6b1355281849c4b872aa6408
+      history:  > ❌  > ✅  > ❌  > ❌  > ✅  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_display-subsystem_ae00000_displayport-controller_ae90000
+      last run: https://d.kernelci.org/test/maestro:6b1355281849c4b872aa6406
+      history:  > ❌  > ✅  > ❌  > ❌  > ✅  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_display-subsystem_ae00000_dsi_ae94000
+      last run: https://d.kernelci.org/test/maestro:6b1355281849c4b872aa6404
+      history:  > ❌  > ✅  > ❌  > ❌  > ✅  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_display-subsystem_ae00000_phy_ae94400
+      last run: https://d.kernelci.org/test/maestro:6b1355281849c4b872aa6402
+      history:  > ❌  > ✅  > ❌  > ❌  > ✅  
+            
+Hardware: qemu-arm64
+  > Config: defconfig+netdev+nfs-root-boot+ltp+crypto+ima
+    - Architecture/compiler: arm64/gcc-15
+      - ltp
+      last run: https://d.kernelci.org/test/maestro:6b130aa01849c4b872a5d3d4
+      history:  > ✅  > ✅  > ❌  > ✅  > ❌  
+            
+Hardware: sc7180-trogdor-wormdingler-rev1-boe
+  > Config: defconfig+lab-setup+arm64-chromebook+CONFIG_MODULE_COMPRESS=n+CONFIG_MODULE_COMPRESS_NONE=y
+    - Architecture/compiler: arm64/gcc-14
+      - fluster.debian.v4l2.gstreamer_vp8.VP8-TEST-VECTORS-GStreamer-VP8-V4L2.vp80-01-intra-1416
+      last run: https://d.kernelci.org/test/maestro:6b1320ab1849c4b872a7d74c
+      history:  > ❌  > ✅  > ❌  > ❌  > ❌  
+            
+
+
+
+This branch has 2 pre-existing build issues. See details in the dashboard.
+
+Sent every day if there were changes in the past 24 hours.
+Legend: ✅ PASS   ❌ FAIL  ⚠️ INCONCLUSIVE
+
+--
+This is an experimental report format. Please send feedback in!
+Talk to us at kernelci@lists.linux.dev
+
+Made with love by the KernelCI team - https://kernelci.org
