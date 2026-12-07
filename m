@@ -1,50 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647839;
-	b=nScaNqzn+4adOmwnbybtgS81daRf3KKh4hRnsM+aJULQiYJBZgwPItDPCd1MnRg2Ar4H
-	 yaitLqLcHe9pgTMVtvaFYm33fVn2+Yd71D8tXhDnaNPpBOdJ3RlnIZUuciqN2vRWl53Xv
-	 O17TQvsagaA0i41YB+Gjt4jhkOQbRLxXPiv/4daI89PvD+jbABcaa5wia0llmzhdCaLuw
-	 zqmlKI5gVR0P99QEA207JNWw7eq2B3lG0PXapZn4CSwfjOIg7dyGS8XJALew01o7MvXp4
-	 O1rFGQOY30L6PbMo47srftvZhFat/yojyZJZgNNhXThd5QFV+xUuv4c794Dk4p3qj+A==
+	t=1796651224;
+	b=WrzhRhswaS94itnoD6kPZT4XLZIWyQNpx7ju0TxNjg1VI+MJnLZswqgWHGfnphvArNDk
+	 P/yXPfq7/ySztb3VQOgww2Z+lQVbqtyngGscUE4SgNUnVN4QRDCFlIYRgZVf7ykBKFBbP
+	 pQ0h7giyJSBg7cUomic1f1+8P7dogeQJ0kaC/B5T9yi7OJQ9NaibAOTsQf2br4dy1w8n+
+	 LmWMbFgNU97GxlAk45oB183UeUUSmqpO4Z2BXVsOCkkie1jLLD86nsuyaU8KN1Q4J48Gc
+	 Dzc2g2yppnHDD8s4sflnxHycOkmSHxYTepa/DB8UXsWWJ674Pxv6Ga5AGI4thUVfy1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651224;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=twBBBtvB7V7sZ4Gf8mAF84YEwV7EFvGWMS8NO77B/0g=;
-	b=ejjMdFPyoIonUXSDxiUJ35/dLvWqj6EvKtw0CRMOD/t2D6/K6ktKXb/FiI3i0wF8gPuP
-	 Bhqli/pyQos0sd6JpVurnroT1w7P3fjRT+Ap8gEIFh3WDyjkDvGfYiDHLoXTMwZab0c4P
-	 TEojL8VV+3T1iST9pAkena3w08OvFSaD7htyuop68xM5IJTcimeVXTaectncvYRJYIvNT
-	 Rhzc75eSNZUjtIqvRMjFWzMAlBKK/V0elmajKkUrNMwT9OQEDYiQBnjtjRR1iSFu108n8
-	 AEWNMpQgwBqjdsOdG2JlxJct0PKdUrMXytfn0e693WRoeFChk/6eguTMdSSOOEdVV/A==
+	bh=E2m1qTQAbChAN/rvGferd+XxHmMpxthN/qnpwhBRCBw=;
+	b=DTFpmQfUQZPfgr1ajyyom7yq6HK8iM2ZPD45sqfO88xRN/fdxTIeqGSHTDmVnjFpeRnI
+	 ku8BH42kQHbbMq2hIQW0nUf3HWH/pE0U7N9xsIWahqBLAnuK7Eb21VydwvcRMYoIZE4Eq
+	 sT23270leKcf5bwUdHhjWj2pWiGJtS1jA3RdVHa55RyUhIZcSngfjsbHt8WIbHLhxnW7b
+	 iHkfjySFCRPSUHh13Icn6go7FWHgIgT4FAgaXKD4yEH7LyNPBrCdbKJmn88RFD0EPwdPW
+	 C5IUA6L0c+xAaWt3NrkaTPoyDsG2NopYc/0bQgc07K12/ste1mkwWT6HzV/LHcj9Ojw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJhyAr6T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbUvYDtX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBCBB606A31D;
-	Mon,  7 Dec 2026 12:50:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 459A5606A31D;
+	Mon,  7 Dec 2026 13:47:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJhyAr6T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C69A1F0093B;
-	Mon,  7 Dec 2026 12:50:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbUvYDtX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A29261F0093B;
+	Mon,  7 Dec 2026 13:47:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796647839;
-	bh=twBBBtvB7V7sZ4Gf8mAF84YEwV7EFvGWMS8NO77B/0g=;
+	s=k20260515; t=1796651224;
+	bh=E2m1qTQAbChAN/rvGferd+XxHmMpxthN/qnpwhBRCBw=;
 	h=Date:From:To:Cc:Subject;
-	b=gJhyAr6TrYheWmEI7uPbGSnVuamiEoJ2WgSU+faOmBzNKkmXNsjSdzU4moh0zJ9eD
-	 DREcWP6poQvbJqQQxkhRKMci1tgTrYiv6v54daR/TZW8ObEdocbmFpPz+4ifexoXoq
-	 UXSaoi1AGn0g0eg/5eg4qpYwjOsbZ4mPGx/jGphA5QEJQY0dA4qu+h4Yd0rDk85cWY
-	 DQtvd2HtN7rUb+/e9E4I7nt1CXh8LoV55aknZtg1PaShMYSV9pdpLGCzeD62kqqtGn
-	 XOFWvQ5FogNcfpOWFtwRrHEkjLh5s50hBqseXBl+lDtaZYoNuizlGKCLaPRqgMpxMk
-	 KdsDPH0Y2oX7g==
-Date: Mon, 7 Dec 2026 12:50:36 +0000
+	b=dbUvYDtX8bdj0zjX4fnwrHVNKOwQmBueiv2cg33VNMIF2oWs4LAEKbhOGXZv5CF8o
+	 1J2+IYdUr3GKzgyDLvBcUQF58HXuUj+CyX62n5xCakxGjAJqNH5F+huRxy1l9Nnevw
+	 wK9HQGbY6y7J68w3JjlH/WYIQfWhL6wlLelyLv+bE5lUpraapWmK7JGxjolrfvJhVu
+	 PGKzAWY6lNhF58+YMkm5tnhW5pWNTuVWsXwj+qvzerP8AW0E8MuQ2KJQYoGL4WV6mD
+	 jy+kvDmXux5PbvNXW5lkJ3AvUEtEFWiR29Xr8f667TMHxD9ukaJzzNZcXC7fYkqc9T
+	 IRoo2XpUkbATw==
+Date: Mon, 7 Dec 2026 13:47:00 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Rob Clark <robdclark@gmail.com>, Sean Paul <seanpaul@chromium.org>
-Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
-Subject: Fixes tags need work in the drm-msm tree
-Message-ID: <axarnAcB6ke8299i@sirena.org.uk>
+To: Colin Cross <ccross@android.com>, Thierry Reding <treding@nvidia.com>
+Cc: Kees Cook <kees@kernel.org>, Kees Cook <kees+treewide@kernel.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Waiman Long <longman@redhat.com>
+Subject: linux-next: manual merge of the tegra tree with the origin tree
+Message-ID: <axa41JoPK-G25iaR@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -55,39 +58,210 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ybNVGHuT3xIIMz2n"
+	protocol="application/pgp-signature"; boundary="eayMVEtd4nvJ/DBr"
 Content-Disposition: inline
 
 
---ybNVGHuT3xIIMz2n
+--eayMVEtd4nvJ/DBr
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-In commit
+Hi all,
 
-  d0fa875da6215 ("drm/msm/dp: validate modes against the trained link, not the sink's claim")
+Today's linux-next merge of the tegra tree got a conflict in:
 
-Fixes tag
+  drivers/firmware/tegra/bpmp.c
 
-  Fixes: c943b4948b58 ("drm/msm/dp: add displayPort driver support"
+between commit:
 
-has these problem(s):
+  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
+oc_obj() family")
 
-  - Subject has leading but no trailing parentheses
+=66rom the origin tree and commit:
 
---ybNVGHuT3xIIMz2n
+  cf747c0738cf7 ("firmware: tegra: bpmp: Make atomic_tx_lock a raw_spinlock=
+")
+
+=66rom the tegra tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --combined drivers/firmware/tegra/bpmp.c
+index 5fbd6a3e69e09,339a33cb4dd75..0000000000000
+--- a/drivers/firmware/tegra/bpmp.c
++++ b/drivers/firmware/tegra/bpmp.c
+@@@ -18,6 -18,10 +18,10 @@@
+  #include <soc/tegra/bpmp-abi.h>
+  #include <soc/tegra/ivc.h>
+ =20
++ #include <dt-bindings/clock/nvidia,tegra238.h>
++ #include <dt-bindings/clock/nvidia,tegra264.h>
++ #include <dt-bindings/clock/tegra234-clock.h>
++=20
+  #include "bpmp-private.h"
+ =20
+  #define MSG_ACK		BIT(0)
+@@@ -365,16 -369,16 +369,16 @@@ int tegra_bpmp_transfer_atomic(struct t
+ =20
+  	channel =3D bpmp->tx_channel;
+ =20
+- 	spin_lock(&bpmp->atomic_tx_lock);
++ 	raw_spin_lock(&bpmp->atomic_tx_lock);
+ =20
+  	err =3D tegra_bpmp_channel_write(channel, msg->mrq, MSG_ACK,
+  				       msg->tx.data, msg->tx.size);
+  	if (err < 0) {
+- 		spin_unlock(&bpmp->atomic_tx_lock);
++ 		raw_spin_unlock(&bpmp->atomic_tx_lock);
+  		return err;
+  	}
+ =20
+- 	spin_unlock(&bpmp->atomic_tx_lock);
++ 	raw_spin_unlock(&bpmp->atomic_tx_lock);
+ =20
+  	err =3D tegra_bpmp_ring_doorbell(bpmp);
+  	if (err < 0)
+@@@ -509,7 -513,7 +513,7 @@@ int tegra_bpmp_request_mrq(struct tegra
+  	if (!handler)
+  		return -EINVAL;
+ =20
+ -	entry =3D devm_kzalloc(bpmp->dev, sizeof(*entry), GFP_KERNEL);
+ +	entry =3D devm_kzalloc_obj(bpmp->dev, *entry);
+  	if (!entry)
+  		return -ENOMEM;
+ =20
+@@@ -740,7 -744,7 +744,7 @@@ static int tegra_bpmp_probe(struct plat
+  	size_t size;
+  	int err;
+ =20
+ -	bpmp =3D devm_kzalloc(&pdev->dev, sizeof(*bpmp), GFP_KERNEL);
+ +	bpmp =3D devm_kzalloc_obj(&pdev->dev, *bpmp);
+  	if (!bpmp)
+  		return -ENOMEM;
+ =20
+@@@ -763,18 -767,20 +767,18 @@@
+  	if (!bpmp->threaded.busy)
+  		return -ENOMEM;
+ =20
+- 	spin_lock_init(&bpmp->atomic_tx_lock);
++ 	raw_spin_lock_init(&bpmp->atomic_tx_lock);
+ -	bpmp->tx_channel =3D devm_kzalloc(&pdev->dev, sizeof(*bpmp->tx_channel),
+ -					GFP_KERNEL);
+ +	bpmp->tx_channel =3D devm_kzalloc_obj(&pdev->dev, *bpmp->tx_channel);
+  	if (!bpmp->tx_channel)
+  		return -ENOMEM;
+ =20
+ -	bpmp->rx_channel =3D devm_kzalloc(&pdev->dev, sizeof(*bpmp->rx_channel),
+ -	                                GFP_KERNEL);
+ +	bpmp->rx_channel =3D devm_kzalloc_obj(&pdev->dev, *bpmp->rx_channel);
+  	if (!bpmp->rx_channel)
+  		return -ENOMEM;
+ =20
+ -	bpmp->threaded_channels =3D devm_kcalloc(&pdev->dev, bpmp->threaded.coun=
+t,
+ -					       sizeof(*bpmp->threaded_channels),
+ -					       GFP_KERNEL);
+ +	bpmp->threaded_channels =3D devm_kzalloc_objs(&pdev->dev,
+ +						    *bpmp->threaded_channels,
+ +						    bpmp->threaded.count);
+  	if (!bpmp->threaded_channels)
+  		return -ENOMEM;
+ =20
+@@@ -869,25 -875,44 +873,44 @@@ static const struct dev_pm_ops tegra_bp
+  #if IS_ENABLED(CONFIG_ARCH_TEGRA_186_SOC) || \
+      IS_ENABLED(CONFIG_ARCH_TEGRA_194_SOC) || \
+      IS_ENABLED(CONFIG_ARCH_TEGRA_234_SOC) || \
++     IS_ENABLED(CONFIG_ARCH_TEGRA_238_SOC) || \
+      IS_ENABLED(CONFIG_ARCH_TEGRA_264_SOC)
++ #define TEGRA186_BPMP_SOC_COMMON					\
++ 	.channels =3D {							\
++ 		.cpu_tx =3D {						\
++ 			.offset =3D 3,					\
++ 			.timeout =3D 60 * USEC_PER_SEC,			\
++ 		},							\
++ 		.thread =3D {						\
++ 			.offset =3D 0,					\
++ 			.count =3D 3,					\
++ 			.timeout =3D 600 * USEC_PER_SEC,			\
++ 		},							\
++ 		.cpu_rx =3D {						\
++ 			.offset =3D 13,					\
++ 			.timeout =3D 0,					\
++ 		},							\
++ 	},								\
++ 	.ops =3D &tegra186_bpmp_ops,					\
++ 	.num_resets =3D 193
++=20
+  static const struct tegra_bpmp_soc tegra186_soc =3D {
+- 	.channels =3D {
+- 		.cpu_tx =3D {
+- 			.offset =3D 3,
+- 			.timeout =3D 60 * USEC_PER_SEC,
+- 		},
+- 		.thread =3D {
+- 			.offset =3D 0,
+- 			.count =3D 3,
+- 			.timeout =3D 600 * USEC_PER_SEC,
+- 		},
+- 		.cpu_rx =3D {
+- 			.offset =3D 13,
+- 			.timeout =3D 0,
+- 		},
+- 	},
+- 	.ops =3D &tegra186_bpmp_ops,
+- 	.num_resets =3D 193,
++ 	TEGRA186_BPMP_SOC_COMMON,
++ };
++=20
++ static const struct tegra_bpmp_soc tegra234_soc =3D {
++ 	TEGRA186_BPMP_SOC_COMMON,
++ 	.emc_clk_id =3D TEGRA234_CLK_EMC,
++ };
++=20
++ static const struct tegra_bpmp_soc tegra238_soc =3D {
++ 	TEGRA186_BPMP_SOC_COMMON,
++ 	.emc_clk_id =3D TEGRA238_CLK_EMC,
++ };
++=20
++ static const struct tegra_bpmp_soc tegra264_soc =3D {
++ 	TEGRA186_BPMP_SOC_COMMON,
++ 	.emc_clk_id =3D TEGRA264_CLK_EMC,
+  };
+  #endif
+ =20
+@@@ -918,8 -943,12 +941,12 @@@ static const struct of_device_id tegra_
+  #if IS_ENABLED(CONFIG_ARCH_TEGRA_186_SOC) || \
+      IS_ENABLED(CONFIG_ARCH_TEGRA_194_SOC) || \
+      IS_ENABLED(CONFIG_ARCH_TEGRA_234_SOC) || \
++     IS_ENABLED(CONFIG_ARCH_TEGRA_238_SOC) || \
+      IS_ENABLED(CONFIG_ARCH_TEGRA_264_SOC)
+  	{ .compatible =3D "nvidia,tegra186-bpmp", .data =3D &tegra186_soc },
++ 	{ .compatible =3D "nvidia,tegra234-bpmp", .data =3D &tegra234_soc },
++ 	{ .compatible =3D "nvidia,tegra238-bpmp", .data =3D &tegra238_soc },
++ 	{ .compatible =3D "nvidia,tegra264-bpmp", .data =3D &tegra264_soc },
+  #endif
+  #if IS_ENABLED(CONFIG_ARCH_TEGRA_210_SOC)
+  	{ .compatible =3D "nvidia,tegra210-bpmp", .data =3D &tegra210_soc },
+
+--eayMVEtd4nvJ/DBr
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWq5sACgkQJNaLcl1U
-h9AE0Qf6Aj2cqOKVA+6WqPZDBSMYrrtXemNW04HhSQJWJT2fFbhgqVgowli0Z1CT
-lw8OvWyqRwBkwt04GBFJ8SCmAtnxcFvox370pD+0dpIubjMz5l9fyygnIvVHpbLc
-14DgbX2dqqjYPw0YMRyvfmjo1T7G48Rk8MLB6yAuQVlDpDhWJbQQI3THqHlWLeUN
-rl8NX9EfoYodvCxN6NhQ484sGOMpmmuH7SDBC3JJFBQBcmgy0mkcyrN8STr6oN09
-CZjc3Ts0JC+xNbiYL0wt5tYPYskJa/drtFLFmOTsSScZdJO4mZKph7VFtVEkbpLI
-xo06CNhQcSuSQxSRNXXv4BYo5nBXzg==
-=OzcM
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWuNMACgkQJNaLcl1U
+h9B1oQf8D1kXc/GtwVHcHIq+pcUnx2/BB1YrIAa95ntN0YpPGniqCun/9spUEBpd
++THmI7mrYykG1vh8cM3kWeQkoCWhNrQBB+vnKTBlSED1BrSYllhhytujJuEYUaXo
+taZV/5UKzlVi6vY4kWwwfqcKxLzjkoJ/SjwwzD86G0Iyxv49quosQ0NZ1JbcWtlU
+k7t4kQljtSnO/4g6H/AlmOabQ1vOuRDH4j/KYRVuzqBA1PXTUSqVrHB3ELI789HQ
+pJ+rIEaYe0nKWUJFppw6pUFmJN4WUblb3SGbgjAjd9fmPbMyFejZ3pOx7Ly/SdWw
+RRqrXWazLS9YjDJ7beeVnxSwOcIeAQ==
+=gbVk
 -----END PGP SIGNATURE-----
 
---ybNVGHuT3xIIMz2n--
+--eayMVEtd4nvJ/DBr--
