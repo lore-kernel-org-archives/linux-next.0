@@ -1,75 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.59.206.189
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642860;
-	b=LoANA0rzEo8mEXOqZixOH5f6urTbUDBjsp8e8lcmrYE/OyP+iOUd9t+MsoSz/UXIPWFD
-	 /VjH7S/dyejp2NobC92qUfPQ0e89uhw+ivO8tlHyrRMNIr0Z5UM/dV/eEeSXVbyxVCQ7g
-	 LwwMsOJ9dSxlyG8747el8VLlJnMsE5jXG4rW8P4bRXR8fcrW12ByGenrdNOq0cb9BfO+T
-	 I1+RGdV4mE6hh/GczDMHLYp1WvYg3lTQkFZuIveqa7CXUToMIz9JQ3Oijhe6lCgvmkst0
-	 2hJBPmiz5HlTKhzehQpDJP+TOPLXM9bmeswy8qYYG4LhOFRL8Y7CkPPyK02ePwWSz1g==
+	t=1796647831;
+	b=eq80QEdfE8Y4k0ctrF0WMn+d3SoHlpE0/BpZeOlWyqZwQCQmbkCPOyMnwwyU/mUyuIRA
+	 dGHORIUEaXDnlNHeScJ2nVtwFsONSgwIKsj6vsvuTmZd7UFn/Z5xLn2kwouTb2/llJ1An
+	 Mcs+/ebbmPFrbWN/7D61lG1i7pPhKWry0oMX8DExcSyJEmCABHS/QM8tYnZ/HIG3a4Gje
+	 p4K/kCnkL9eEEOiWClvGffz8DrgmoM0s5cT5YoYu/tEYNKUzIRdzHqPA0TRO1AdbldYXr
+	 3xpigzoeRTntpsvzpLbvhSqOH3bih0D2y02jRcohxJFyRsZi/FIZOqMQuLpkv2tgkQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642860;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=OF33MZD9m8XzLxk8eyJCWh1ikbad4AODRgju4zAQVg8=;
-	b=BpK6J8ktwid89WjHa2+IWJ1TqNmW2gdPw68u9YDN9BMi6ktxjyo6ZdrY0wVHq2T7Vhr5
-	 KVM/POc8VRfp7errKkGRQQcri6gcYKqJUy6AXfDmakJnSXK/q8S/0WS5iUGl8BAVW9+Ao
-	 cQ75lyFrMD9wJ8APS8f/s+ixmy+aUHChcKjAZ877uuZO4XpfM1WlcvESfwgdLPxpl+QZG
-	 tUVaL4Y15JxiwJq9YRQ4DYctiVe3wEQsXUMRxHi4Ncch1P4pNU63fRQuTqXtkpvZaN0Fh
-	 n7zwAN12g/eZQQXTrDWqROhmZgHHyae9qbkOWrNorB/KF2Jn0jK9ztJo6OnCYK6mx0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647831;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=HM+HUtcVxVsjbwe9+vIsL6sRCIuoLXCuxUUExNPDOz4=;
+	b=wkiNnGOBCfWML1PDd3/BKghlym5GTVIJhqClGJymhBuGNzuRxsC5JsZ1dlxYxBhhhY5n
+	 reju3jPqMWMXq4ybIE71SDFIGGYJnUjDefHgJqRD36pzuEsBvboLLpia5etiHE67de1VN
+	 4pOFSRy29TjofjS5n7Sqcm32RR7XssH4PZf6R3DuTvNo0pVNv/D4Z7XEMmOC8YMYL43gB
+	 DWkJW4NvE8nQXBPePbYHGtN6NdoNSUgs5skrEmVeoYy4ezRlYn+Ya5gbNyPv6q1j3DmRk
+	 ygrpYH7Yt9+FSH9wti9RJklFnE6FXHtokQgIv9KweW/R4h9R0Og1ET1NIr8k1+i0ujg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Mmlai6gr;
-	arc=none smtp.remote-ip=194.59.206.189
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [194.59.206.189])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDTNFgOQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD7B606A31F
-	for <linux-next@vger.kernel.org>; Mon,  7 Dec 2026 11:27:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBD7B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3858D606A31F;
+	Mon,  7 Dec 2026 12:50:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Mmlai6gr
-Received: from relay02-mors.netcup.net (localhost [127.0.0.1])
-	by relay02-mors.netcup.net (Postfix) with ESMTPS id 4jjfw40Tx6z4bZC;
-	Mon,  7 Dec 2026 12:27:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796642852;
-	bh=NQlshnOhGwNWHGOO4j7pjG5eFfp3GFtp1HLWsDQFqFo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Mmlai6gr9T3+xwKAIsBGScrsv4e65XEvpGcikgZEen1wPDqX6eFr9FMkV+ti/366t
-	 tZScMWNcN80MWK67p9lDlS/NsarPXCFsi7NJ2GoJAmbXhvab3H2glW5hZ/hqiM6zGW
-	 Drv4dWH0fXBnc76KcsvBxzvfjC757tImzSPGp6mni+H8qNC1cjuEtVqWDo32Etfeag
-	 xTOLg/PI44vGZoTTfuBiqNC5HsIfcV7QtMMvMFL34bVY3K5iE4RdcIfBxwSEXWO+Ph
-	 j8Sqfsss5fghjF0HcitpMNMinUDmniNF46cVUKsr8kdPKHo8g/4+fAKHgWKpyevfAx
-	 sVKks/HqwjUJQ==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by relay02-mors.netcup.net (Postfix) with ESMTPS id 4jjfvq2t2qz7xFy;
-	Mon,  7 Dec 2026 12:27:19 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.901
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jjfvp4Bfjz8vKp;
-	Mon,  7 Dec 2026 12:27:18 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 3E1575FA0C;
-	Mon,  7 Dec 2026 12:27:10 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <308d8c8a-263b-4576-980b-f89cd9a9afe5@leemhuis.info>
-Date: Mon, 7 Dec 2026 12:26:53 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDTNFgOQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE8621F00936;
+	Mon,  7 Dec 2026 12:50:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796647830;
+	bh=HM+HUtcVxVsjbwe9+vIsL6sRCIuoLXCuxUUExNPDOz4=;
+	h=Date:From:To:Cc:Subject;
+	b=iDTNFgOQAGDTXzkJ2az9dGAGnHlRGRg2cIw/z76mY3IId0Wu9+F9hlJsPBL6SHm1d
+	 GqYLbB/xHYBUCkJ0LzbhrlHhESyJmTRf1tVFhn1Vvx6sTMefuyWsqnJ5GqmAmNLe6R
+	 NohgYKmS0yiqieuL34VxSIP4d+hUE4CDCTo2vF/iYz6COurIY7evBVu2gUBoIP+md8
+	 OFmWCOotnEa4BDzuJGTkW+VD+6N89KC8Atr7NEfM0oDsCppdkI+HCrZdyqxvVgnt6k
+	 cO8DwWez7p8XA4q9uooTSDCNBY1sKIJzbx5YyzKyAqTsY7kniGJMb+IceOw85FlWnk
+	 eH5LsUhBzT39g==
+Date: Mon, 7 Dec 2026 12:50:27 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+Subject: Missing signoff in the ieee1394 tree
+Message-ID: <axarky4tRO0YvjsG@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -79,35 +54,34 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] next/master: (build)variable 'data' is uninitialized
- when used here [-Werror,-Wuninitia...
-To: kernelci@lists.linux.dev, kernelci-results@groups.io
-Cc: regressions@lists.linux.dev, linux-next@vger.kernel.org
-References: <179571594356.162775.14762570358001870919@kernelci.org>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <179571594356.162775.14762570358001870919@kernelci.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: 
- <179664283050.1805792.13610973417066768500@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 3E1575FA0C
-X-NC-CID: kfEJ8O0cBRYlw2rKJGarOki0cg2jWzMXqG5CX+hbTUntZO64SBg=
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="MbkzQBoWz+O5kAIU"
+Content-Disposition: inline
 
-On 11/26/26 18:59, KernelCI bot wrote:
-> Cc from: regression/next.yaml
-> 
-> New build issue found on next/master:
-> 
-> ---
-> variable 'data' is uninitialized when used here [-Werror,-Wuninitialized] in drivers/gpu/drm/amd/amdgpu/imu_v13_0.o (drivers/gpu/drm/amd/amdgpu/imu_v13_0.c) [logspec:kbuild,kbuild.compiler.error]
-> ---
-#regzbot resolve: fixed squashed into the original patch
 
-For details, see
-https://lore.kernel.org/all/CADnq5_OR0EgTxhs=XjeeDhKbZ2FBHrzVv8sDRRPi4h=w=DOr=A@mail.gmail.com/
+--MbkzQBoWz+O5kAIU
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Ciao, Thorsten
+Commit
 
+  33fc113b2ccb4 ("firewire: core: use IS_REACHABLE() for modular KUnit tests")
+
+is missing a Signed-off-by from its committer
+
+--MbkzQBoWz+O5kAIU
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWq5IACgkQJNaLcl1U
+h9BmWwf/cQSgwwSp4vQS/5vexwtmYCdgj9BNjiAKh32RkSRBGwFr9t0r9xV4sAhZ
+v2EaDbn4gezr+TOJX8xujQdLK01DeiXjdgXr/q/SaRZoyI5zHGJDFV1K/24doquN
+TCntXmVZGDhmV9qUB+EtTY1//0yFlCLDOvtCkP4kkmM3lqcepcy8Xq//p0B/KJSS
+uL5r4CjAEky0C9yazUQZNdRKX9yWRE0Yztl8Lf0DfEm4Hjh4dz/XEjJBpCwiWDj3
+omR5SurbLwhc/VOByYOyr1SGighiIOCeXsp0IvQIoj469FeqY9JbeuIhsgwrNY7H
+w+Z9jRuNDOZp866ty/IK2H9vYZv3RA==
+=gy4W
+-----END PGP SIGNATURE-----
+
+--MbkzQBoWz+O5kAIU--
