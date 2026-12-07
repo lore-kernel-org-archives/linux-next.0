@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659980;
-	b=29yiYmjKsbQjIKjOAWnRrhXHj9Nn0yGnHTLTi9w1XHjSnA8UyzTuKejk4BmoYugX1Eg5
-	 8Lgk97+1AheWqfc8CqCDZVc3zJEf81c/77J44oaPRxAx07vsdBF039vrolndkhoNftFLB
-	 NX/BWNV7FjaH71PO/6EXznk7ASG5KS9GMrXEBauTg60PtHbW3sH04qKTeldLr0/ayKzF8
-	 ulJVNNvyXt78b50POXNyOT2wtWIYQPfLiFLPEBxHm78yb1qrR96uVbYLL7PFypS81LVLq
-	 EbaLQwi+q9KPdvhauat/U3KZKL6Y4IRkzEOg0s425vPY1mH2HFvSuwc5/mp0iMjJgCQ==
+	t=1796661978;
+	b=PwpCdh/5F593ulqgfmcQjWZEibfsDQ5ZIkea8xxZKbnCMfh2pK/7hMeGfw3dfjPcClR8
+	 0BVk5yuhRDIOQXX45t/H8B/J6u5LV4i99ovDqMdcaTqCTSOIsmIjOHJSiFxsNZ8nhJbds
+	 4kL6cSXvnAI3aM7jGqPyDTX5ep0cPKGPR/WyXKUNPGboFLlaSSlWlS0Fjxq04WuUaC5PP
+	 jSBM8yY2Y7CMOIFAMjd/1XxXRZx1sxWGIdi6o34J6A4N5dzeJdV6nHqhXIdllzJt/jos5
+	 f9em60kYqbz5QMFaNzdTyDTjO94vKoD/SMbTccrPKt0aQST8Z441xyfIFGFbzR4szgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661978;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=bvW5WNfp48bf9eVY85EzWhGnUUItbwSVivdouON0G0k=;
-	b=2x6Q642pzEU0cNUNcjgWFBQCdCcWJRspVOa7yHQWHn9jXkEwag2BIuLgJo02cMscHWMU
-	 p2eu9//dkd4QVJ3KoLvfoxx/YA15pDJdOgdqI01oJESruvoL43dPmbUrquP3d8bUMHwN8
-	 RBiinaMCFqFZ3pVlLfPIxqBN0KchN5GMYyw719KN/203iZ7UzYfdY7U0Wl4/u0MWUKFMA
-	 0ZMex0EaF71F+uFtErDmnilbOvg8C+kiwykgHX8U7ZfGmqbMDJxOyTlx2UTN4easNHMCG
-	 75fcRT78MOb7/JgHskkff1yk+8dncemv0FNQL83PAeBZ7jN8VTrClQeRHP+guEln6mQ==
+	bh=fx8AGpBq7kYiTkbA9bP6WBhL2MgMi39zpGa83suH21M=;
+	b=Z2Xr7iXng9b5Kctf7rNqTBcQLSeSbWnCXQiwvnT9F2PpnY4J1rRMdZJ9agPKZouPl4d1
+	 7dzWc2ZczARd7ZUe1fc8yGNMChQWYDVoTqvExDcrranb0d58mxIo1dtn96ZnnXJPmvZSE
+	 ims8A0jTCqL1koNgbuUo4VMKWFT2JnfgZaQAUyC7+4EibAVrnoMcx7H0f8OU565+r3rz+
+	 LVUp6ToPsWva2+QqaYQNmv4wnV9zIav0PMvy6g1PZMoWlhlqiOCOnFqCrGZBLlwTRAte1
+	 3xeE9ZUZPBES47GasPVwUqF2bzug1WpCa9RLlnHKd9PsBVIY2zNb6fcsmrXSDzn529A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GAQK/21p";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DiFop4CS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD351606A33C;
-	Mon,  7 Dec 2026 16:13:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3AD2606A33B;
+	Mon,  7 Dec 2026 16:46:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAQK/21p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15DA61F00936;
-	Mon,  7 Dec 2026 16:12:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DiFop4CS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2CE01F00A13;
+	Mon,  7 Dec 2026 16:46:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796659980;
-	bh=bvW5WNfp48bf9eVY85EzWhGnUUItbwSVivdouON0G0k=;
+	s=k20260515; t=1796661978;
+	bh=fx8AGpBq7kYiTkbA9bP6WBhL2MgMi39zpGa83suH21M=;
 	h=Date:From:To:Cc:Subject;
-	b=GAQK/21pfun4562LBn0EzGe0DlDogZjWrL6brrB/79Cd769q4/xiAQsJtjjGrQsrr
-	 xIkZRzEdxuXAkF304S2EvM+cYVwBQzDhyTmwS0kf36845nwc//Bx7mUCGTQF22VYoV
-	 i0R0r7s7/GMYZJpyBIlrPxEI/BmTj4kZZ/m9f5sBt5e6iiMbQlcutZ9sWGCINj6xHy
-	 fPzn+ZNE7tBScagcp5hZ4zmVg6me+3bAfmJcWS86zOJ8XxXnuNj67AvSieFLl5gJ9F
-	 r2wu0QpVYmZac+QkF06QBcwIFCRsU4evDq4wBQ5QJjP3ACEKQnR65X4bwcyvQ/jhln
-	 8s6koFY4wWrRg==
-Date: Mon, 7 Dec 2026 16:12:56 +0000
+	b=DiFop4CSnDfvuw8sZt2+ThMeo06MnBk0o0hSWDF+w1F7dsFsjzCQY2QnwkDEEUInO
+	 MQEuOAQSp61tkEcv7V1SgOuSOot1kfC5QUIZaUH0ianHv/s4f4HNFDJ4xZ2/sz6Lkc
+	 zPeD9/C2ueqzeevwtGUZ8oU/6Y6efdAWFI/TwJys7y0NHEDJJxkgMRHdLZBrC7aYHF
+	 iyUwIwi2MfjJxb2rmUyA79yNwlbJGoqM9fXq+wrNEtfVWhNJ0nSa6tHTB2Y8BD7FBX
+	 9jIGsRICiZ7JWcXC9ecta5jbVvwgOPvj6EVPnMtWxpQAUdBstsMTaesJ9oblSfvAgO
+	 WTukrs+nif+jA==
+Date: Mon, 7 Dec 2026 16:46:14 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Maxime Ripard <mripard@kernel.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Rob Clark <robdclark@gmail.com>, Sean Paul <seanpaul@chromium.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: build failure after merge of the drm-msm tree
-Message-ID: <axbbCNgsoaf8zFof@sirena.org.uk>
+To: Kishon Vijay Abraham I <kishon@kernel.org>,
+	Vinod Koul <vkoul@kernel.org>
+Cc: Gary Yang <gary.yang@cixtech.com>, Greg KH <greg@kroah.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Luo Liu <Luo.Liu@cixtech.com>
+Subject: linux-next: manual merge of the phy-next tree with the usb tree
+Message-ID: <axbi1ge6gQno0xSo@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -58,87 +60,78 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="LrBZJNKSok5eOjM+"
+	protocol="application/pgp-signature"; boundary="NXzjFmhm1D2AFuln"
 Content-Disposition: inline
 
 
---LrBZJNKSok5eOjM+
+--NXzjFmhm1D2AFuln
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-After merging the drm-msm tree, today's linux-next build
-(arm64 defconfig) failed like this:
+Today's linux-next merge of the phy-next tree got a conflict in:
 
-/tmp/next/build/drivers/gpu/drm/msm/msm_kms.c: In function 'msm_drm_kms_ini=
-t':
-/tmp/next/build/drivers/gpu/drm/msm/msm_kms.c:332:17: error: label 'err_msm=
-_uninit' used but not defined
-  332 |                 goto err_msm_uninit;
-      |                 ^~~~
+  MAINTAINERS
 
-Caused by commit
+between commit:
 
-   53556096b6e5e (drm/msm: Switch to drm_mode_config_create_initial_state)
+  ad3538e8025b6 ("usb: typec: add CIX Type-C PD controller driver")
 
-interacting with
+=66rom the usb tree and commit:
 
-   cb59a53567c8d (drm/msm: unwind msm_drm_kms_init() on failure)
+  804eb94ad72b4 ("dt-bindings: phy: Add CIX Sky1 DP PHY")
 
-I have applied the fixup below and can carry as needed.
+=66rom the phy-next tree.
 
-=46rom 67b732277dd8cabf2a73d4745f9f5130cee08fec Mon Sep 17 00:00:00 2001
-=46rom: Mark Brown <broonie@kernel.org>
-Date: Mon, 7 Dec 2026 15:29:01 +0000
-Subject: [PATCH] drm: msm: Fix up semantic conflict with
- drm_mode_config_create_inital_state()
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
 
-/tmp/next/build/drivers/gpu/drm/msm/msm_kms.c: In function 'msm_drm_kms_ini=
-t':
-/tmp/next/build/drivers/gpu/drm/msm/msm_kms.c:332:17: error: label 'err_msm=
-_uninit' used but not defined
-  332 |                 goto err_msm_uninit;
-      |                 ^~~~
+diff --cc MAINTAINERS
+index 4781dc01b4f12,c689bdf1da89a..0000000000000
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@@ -6602,13 -6537,14 +6617,21 @@@ M:	Satish Kharat <satishkh@cisco.com
+  S:	Supported
+  F:	drivers/infiniband/hw/usnic/
+ =20
++ CIX SKY1 DISPLAYPORT PHY DRIVER
++ M:	Luo Liu <Luo.Liu@cixtech.com>
++ R:	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>
++ L:	linux-phy@lists.infradead.org
++ S:	Maintained
++ F:	Documentation/devicetree/bindings/phy/cix,sky1-dp-phy.yaml
++ F:	drivers/phy/cix/
++=20
+ +CIX USB TYPE-C PD CONTROLLER
+ +M:	Gary Yang <gary.yang@cixtech.com>
+ +L:	linux-usb@vger.kernel.org
+ +S:	Maintained
+ +F:	Documentation/devicetree/bindings/usb/realtek,rts5453h.yaml
+ +F:	drivers/usb/typec/cix_pd.c
+ +
+  CLANG CONTEXT ANALYSIS
+  M:	Marco Elver <elver@google.com>
+  R:	Bart Van Assche <bvanassche@acm.org>
 
-Signed-off-by: Mark Brown <broonie@kernel.org>
----
- drivers/gpu/drm/msm/msm_kms.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/msm/msm_kms.c b/drivers/gpu/drm/msm/msm_kms.c
-index 9c68a4b394af8..9fa770db7a480 100644
---- a/drivers/gpu/drm/msm/msm_kms.c
-+++ b/drivers/gpu/drm/msm/msm_kms.c
-@@ -329,7 +329,7 @@ int msm_drm_kms_init(struct device *dev, const struct d=
-rm_driver *drv)
-=20
- 	ret =3D drm_mode_config_create_initial_state(ddev);
- 	if (ret)
--		goto err_msm_uninit;
-+		goto err_destroy_event_threads;
-=20
- 	msm_mmu_set_fault_handler(to_msm_vm(kms->vm)->mmu, kms, msm_kms_fault_han=
-dler);
-=20
---=20
-2.47.3
-
-
---LrBZJNKSok5eOjM+
+--NXzjFmhm1D2AFuln
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsW2wcACgkQJNaLcl1U
-h9CBywf+P+qK/0X27WylWAHRfC7oOywDyN4mJ970dextHFFQ120lKVoJ41dof5dE
-eHC9V8EXnQBG8k2mur9QYWkrxoGXHhAOw43rEUooQYh+gtXDfmwdMDEPDaYP4jR/
-A/mtxHYin2vW1NHk0ryv9AS+p7CuCoB/wRxjED1HFET69ioN1rwnRqs0leeHA+N2
-SwHBpnFI6jjXjgq3eXIR+2GEzxaci6m0rB/AT+oNNC0D+5YaRhuQ4sufGRfjZbBt
-pDTqxnWSe3EBgMH5NYM+Ld4eMY8tsRtLI9LoPMANQ9Wv5AdZn/PCOEvGU25SjrMJ
-yp/VFqhYGCXMjQF8c2OQdwbbeVOPUg==
-=i9jg
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsW4tUACgkQJNaLcl1U
+h9Amngf+P9TaI3knup1igLoZX1VTvG5IWzy4fYBVgKQh+qemJKkZPVg7NwZjf/3i
+BkGj+2lFv827IztSQAiTjj8bRVYQsuUlpEu/qokNjhOLfb6t3KHzeGOyJjxdXF5m
+JUN+Oqi1cnRAr4qERksd/EErJCDxLNt3cIBEhW0//VRpfxK8QZ1WFQYAAPtUE1bt
+11aw+kyyYPCc1LQtpLabbouQdBdeXiHrAN8+ii0KYMYmkkgvQHQN3LwKhIkvGYoB
+Syaixa8sE9AxZGdZpG7NzHiVJo/wzds5NczcHArhW3bsmDLCa7QZpfMVnu63Uuk4
+mpJE1E9MgCuP2DJehGJ2MkFa5S33mg==
+=6M68
 -----END PGP SIGNATURE-----
 
---LrBZJNKSok5eOjM+--
+--NXzjFmhm1D2AFuln--
