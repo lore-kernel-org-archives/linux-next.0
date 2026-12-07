@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667277;
-	b=PjgsJtx8qvV4e4ioFUMVtSwlFVr/a0r34SbKFMkjl+Sqzw3YvipJ1opgWM4nm7rP4XjF
-	 EEYK4Y5pBG2jGVZo3CV3/YcTpgHfyCQ030U9E86NtVIXVchITKr0GUAEf3P2kc9YbjLFA
-	 rDNczu48uaHdEd0pWoQSeo7b0cMHurlbCLjpmpYLn1fKEWRTBgZeYCqMnTWZ4eOzPudMO
-	 3v8p4bCOXSBPpXYZ+EnVsO/mFR6TzqcQD7F0wy/dcX1UXv6amsWUydFMFweYi/qpf8vS5
-	 bkiBChc81wmUQIVSr6zkoJtVUwKxD0r0rf+g+0XPwZ3/xqHhFnIWLdiLU0YV4SSaAiA==
+	t=1796668458;
+	b=T6KsjAxx/GClthjcrf3n+75rT74HIrESRMwTxSeVU0ltnh1dgPWHUQZpp/up0DqWiobL
+	 Tk4be8pus1jr/15qGHrtIF9D7V3FZf8pAjqdaCpcWjW0CjEe8miCrUWJ3i6mqcDLWFOLq
+	 MMYWAZuclpwUfEOOamth4tTTNNzKAs8wTwjl5+c9ofhtFf7BQuWpW/eJo/N9CtaqG1+6U
+	 KASbkiU1hDv1KEyQtl7pd996evA2X7/hTzIQUNuS0wmOXRfppPukEV/LMBcJr1krLkz6Z
+	 wHo9+S6xnW2wcArmS7D0tk6R+sPvHWwwlqpb5PHxr9Aw+QTDncMyKVltFaKPTQHAb4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667277;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=AygHNwnpM62FrmmKOjNlsDebSPcwB9jUthpMTVg/R18=;
-	b=xPEsMLJdsSaU0+awOMVlNHlh9zNWSrOqYEkCBsQ+ed+ZhNUL2MmEAGLplvBwRLvsMzRi
-	 wOslPezGOim2mMXCFwWd7fwFTUynj6MxDk48t5KbF4Zq6RdYriLZ1gk2NsNjoZVTzadjQ
-	 c7cmm1rzRv2FM7pZz8ttdunbEXB4CEsTDBTIDBOa5A40Nu35OMfHv2HMMBQcGn5VxWQLQ
-	 Ia8YR/XJAmB+6yk3LoiIpJTAYYWL2fQuQY+ldJwy55jjKLCrundL8GFzF4Moq7FVj9MdN
-	 QkTF3wflzgkt45fg+nHHS/Hz71x9SH34EabRhjrv+oQ88xv/o/eDsgyWFqKDQovikuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668458;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gxLniJVcv84KIl3jETclqDDsFEER5lQgXH0slda85QE=;
+	b=CEzgW9r8sUvU6t8Oof3uf7Wlp/zzgCyI5SLOzGb0t5qi/uI73RVCEjlTsbTrTm672cyI
+	 noEFFZ8EXV5xmP4JXX6DsOqxAjFXhNEMrKH1QrL8mYEf0FdAg6jH191WF+rk4+sPC2THV
+	 tD2vBnMQfbZBmhuEcYw9nQ8OQa+X1pbyvMEHQ5GwxOJYtdWEBQqTrhkKYrPi4TdJzWWi3
+	 Yp5yh4swW4F3Q6BTWz1PbFh6qLFmfCI140xGwYvsVvlatqM394+w//Yj2zUP02foJZmFS
+	 +nqPQ8PPd2P2a52VgGBDnkW2bK8DZ004e6B9it31XRkdpbPvNAZeegdsWHvkqmxHnxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tqsc7WCE;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYAbKcQQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D279606A31D;
-	Mon,  7 Dec 2026 18:14:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D279606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF8B5606A689;
+	Mon,  7 Dec 2026 18:34:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tqsc7WCE
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=AygHNwnpM62FrmmKOjNlsDebSPcwB9jUthpMTVg/R18=; b=tqsc7WCEqOTN/2/b4LuwMviazX
-	R3ycCJwGNUeCzABM30lycZrE+zO0PCA/ld27aLBdKre8wN6gP3XSa8IKhsM0oaUdSC8I4VpCi+UGp
-	gFQgyXBvKilRKhQDxqK1d99A05IKmPcFU92jHazUehsNDy3Yi9Bkuq4jvNG6k8Dq0qx8fCspdhUmw
-	kGjiUZ88pqJzNZTXUA/c+bY7KJiS2C+IYSaHT4ie6/YBtAeXkcHxHjunmt4VlC5wLtFsnmXkNK5XL
-	h5DjZ+ruRLdrgCTRKu1MfQyl+bbaTLdH1EXCLaiZvq/qFHLXcTsri6sCsAZNRjAEg4iq1O5MLC3re
-	j/Ir0Fhg==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xadEM-00000006qiY-2vAn;
-	Mon, 07 Dec 2026 18:14:30 +0000
-Message-ID: <5530708f-04ca-4248-9a78-9414aa3c546b@infradead.org>
-Date: Mon, 7 Dec 2026 10:14:23 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYAbKcQQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4540B1F0093B;
+	Mon,  7 Dec 2026 18:34:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796668458;
+	bh=gxLniJVcv84KIl3jETclqDDsFEER5lQgXH0slda85QE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nYAbKcQQRrDo5DvLrYDfOkdKGE4N0YEiIWKWiRCVOmJ3glauUWmzC0O+98oUgWKSk
+	 dUVAAuhlnqwZZhQGlOWPoEfCUI7tkIu3rTPMDZrCmVSxBmJfNM0eheaN16oBnWruzH
+	 npSCXIzsk++H5OFaicytz7vaX82kS9gWlc8HTVszCy9ph8V4w/3VgVQfeiBsaH6vLq
+	 Yu8PiH5cviBVjcnhF+U3gh7scBEpVVJ7cGKxIKOlml7wfVC8a2WayaKdeR4waQw1HY
+	 APdpQWWywhbHckCdIFQCLrhdxTlawHCA02Ac9hVve2VqvTapSFQ5Gvr9sbxf40N1dp
+	 welIb/rLZ+7jQ==
+Date: Mon, 7 Dec 2026 10:34:17 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Johan Hedberg <johan.hedberg@gmail.com>,
+	Kanak Shilledar <kanak.shilledar@axis.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Thomas Gerner <thomas.gerner@muenchen-mail.de>
+Subject: Re: linux-next: manual merge of the bluetooth tree with the thead-dt
+ tree
+Message-ID: <axb8KURDv8BG_p7-@thelio>
+References: <axbH-EbikAWVQaf5@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -58,36 +63,62 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: linux-next: Tree for Dec 7 (usb: kernel-doc warning)
-To: Mark Brown <broonie@kernel.org>,
- Linux Next Mailing List <linux-next@vger.kernel.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
- linux-usb@vger.kernel.org,
- Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-References: <axbzbym3ZoxD150q@sirena.org.uk>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <axbzbym3ZoxD150q@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ko2zaw6RpKOvmlxw"
+Content-Disposition: inline
+In-Reply-To: <axbH-EbikAWVQaf5@sirena.org.uk>
 
 
+--ko2zaw6RpKOvmlxw
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On 12/7/26 9:57 AM, Mark Brown wrote:
+On Mon, Dec 07, 2026 at 02:51:36PM +0000, Mark Brown wrote:
 > Hi all,
-> 
-> Changes since 20261204:
-> 
+>=20
+> Today's linux-next merge of the bluetooth tree got a conflict in:
+>=20
+>   arch/riscv/boot/dts/thead/th1520-beaglev-ahead.dts
+>=20
+> between commit:
+>=20
+>   27da5ff6ffb2f ("riscv: dts: thead: beaglev-ahead: Cleanup with dt-check=
+-style")
+>=20
+> from the thead-dt tree and commit:
+>=20
+>   c682d192a77e4 ("riscv: dts: thead: Bluetooth: Enable bt on BeagleV-Ahea=
+d")
+>=20
+> from the bluetooth tree.  It is very suprising to see the bluetooth
+> tree picking up updates to DTSs.
+>=20
+> I fixed it up (see below) and can carry the fix as necessary. This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
 
-> The usb tree acquired a conflict with the qcom tree.
-The usb tree acquired a kernel-doc warning:
+Hi Mark, thanks for fixing this.
 
-WARNING: drivers/usb/dwc3/core.h:1462 struct member 'skip_phy_init' not described in 'dwc3'
+Luiz - do you want to drop the dts patch from the bt tree?
 
+I could apply it to thead-dt-for-next with a fixup.
 
--- 
-~Randy
+Thanks,
+Drew
 
+--ko2zaw6RpKOvmlxw
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSy8G7QpEpV9aCf6Lbb7CzD2SixDAUCaxb8IwAKCRDb7CzD2Six
+DF9pAP9AOXHFyowkQD+FAr3dYnhYUwpsYktqqytAlVMqUnZD4wEAkm66JYZkmtcb
+h+JRBAHd1OYlJzhVpDMS4a+du6Cg/A8=
+=CGDu
+-----END PGP SIGNATURE-----
+
+--ko2zaw6RpKOvmlxw--
