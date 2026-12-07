@@ -1,57 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662395;
-	b=1P+lUg198KS6bt+16UdzW2LN6XMPWFMTx1GkBwxoQbinS4fiWJ5Shk2qFNGHezVkHTps
-	 36Nq1Zpwp9pIexkrTsqumjid5DznUVyg9lKtGZ5sWyJWYwLE2fnKSzDb+OB9eGRkuxdYG
-	 reM3Ec+vcSiAcxC2Nw34zRKlEO3IpfxtboKBQWmFZW2GR8w4UfydBvIPHE0GCBquktTae
-	 QqKY+Ko0S4hQ1Z6mA9lQdRsq3dw2/uW/FE9pwVRuVAvMEK4lROgGAcrUr2WoKIM8HWYqG
-	 iTmP08q/9HU3n8+gaCiIGOWVMXtSJEVrl4sLb2DmBtcrWyslq1H5yhN5Wvmv9oyhnyA==
+	t=1796663229;
+	b=sl6qfjBzUcJsvVWz1ILa0PjMnMGPKieOMrdqx8TScnS8Yy/bFWLNLU9NWl/wV8ZfFxN9
+	 jEYGgreYPOlPd0SKjSb05Eswl9R/r0QSQbL4U8fWxYfkb8WSvoa1rN+3w0jOfa8IJnTnd
+	 iD7IlIrGucyZHfMyRNuU/8I+WA81jgf0pqMyvWhrZ8dD49m+Z7WXbZ/q7vDqLIuUukAgi
+	 D6L0/c0cwK/cXSMP56OOAJEz15Vkubf8b1Q/u90r6+QZVOwPeVRgZ+9MybwDFPsiruJgv
+	 aQjZDfcjgce6qHdBdmOcTGlAAXIw5m7kXtpsVHbhAjUAsd2GpCDmzUHZxMPxkcs3XSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663229;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=uRkLKofi8d9tPdgiej4uaznxCRheM7uKaQRp0gyFLVE=;
-	b=GwPdSgkp9bgDviOGAgPraIN9i9FPQf1ghT5T7tmNm+N5e7hi9/NkIg9GzJuCXGgylcFv
-	 iOFFfD2pOw2fMH/nu0GislUdd8vMDGS1Ce5Bm4C/mdeJ4kH45HtcG1yb4e2RECRVZCRou
-	 cXrbQtuDAJU7WQqlOWRJNlg4ENVat9AFIBqtxcxWnvu4ZowJDsgWPrfI9VaRdFpnaZzLv
-	 1+CoFc3Gab4t8ErEpeKKp9tS/H/Jn2+6OofsLQkoTuwDqQ61AOf4KqxfaZNnWnIvuzx61
-	 PxEq8o9y7banMJeYn9cOrcJ9Q4zSPF7q4JmWfchNq2j/zyk8bZEzkZphTrUf4hC6lKA==
+	bh=EGRQ1OYLydIaAvGKd+LCrK6awGmbfAlQmvBHjcY1yeA=;
+	b=xLUemdqAqPgkzEtyRrWUPpIfFz+47BJKHtXHYN5MHN0CJF3x4dK8bEnp2XYaYN8kfRu2
+	 ibK4URvGTVAgPRYrM20bj2kX8QQecS+SzREsp0iT3Q3ismWYPbHGbntBwBlMrpiRpjBtV
+	 laOUQZu/17bLe/nzlOi6gOMPdo0u71MIGNe9udvhwHSbJPKW200BWkZNoTMnn1u+fa6Tv
+	 LWln2K9XTs1Q+NcVgKXMeyANnHzprRuUDrssikfCZPKThf/pu1nXdp02cARgq0X+OGh1D
+	 pKiL1S90ozlglOLBV/28oHo6gwNRw1M1WZhbJPTifBHoU+7t3iO8Gp2RO7Z0W871z8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csJYZaPL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pf4tw6LH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E5B60A2607;
-	Mon,  7 Dec 2026 16:53:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D26606A32D;
+	Mon,  7 Dec 2026 17:07:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csJYZaPL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 825821F00A14;
-	Mon,  7 Dec 2026 16:53:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pf4tw6LH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95FA71F00A10;
+	Mon,  7 Dec 2026 17:07:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796662395;
-	bh=uRkLKofi8d9tPdgiej4uaznxCRheM7uKaQRp0gyFLVE=;
+	s=k20260515; t=1796663228;
+	bh=EGRQ1OYLydIaAvGKd+LCrK6awGmbfAlQmvBHjcY1yeA=;
 	h=Date:From:To:Cc:Subject;
-	b=csJYZaPLoLT+1QeTjloJGnrGddUuSV67c++CfhNas7OHcbd1XddDGnfGRAV4AjUNb
-	 ELLHQY/PnlbQCEILlmU35bDfeXv1gY/gi7jD3yyHXXKEjNCI/VivsyMXN+zQZAdfY4
-	 pioyGX2ktV/0sbxbPzcqqahy7ONjJZkilZEAKlQdzIygKOVnKEi6YTttS+wEWOOhCF
-	 6nWK4nh+59HgEg1GEncl/dQJtDLTINeDhtCyIwFL8HJUqyva6VA4frBJW+95dLuHwe
-	 +zCUPeiMN5MZXxuRXF6+MmCyh/8RrhVU2oVFvS7ZtEhRdzOuU9nqm2qfFdRSiMFAI9
-	 kzcVLlaEkFtTg==
-Date: Mon, 7 Dec 2026 16:53:10 +0000
+	b=Pf4tw6LHQpQGaQJ9Mq/hIi6rt60wMAlc+ajht0tOhG0XJethO6aYEvKmWehNfV1YE
+	 c3t9OMOxHGmj1g/ci4HZcfYo9XU2+k6kSCuBLcp9vJ7mAWEBCXEHOoZ9hr4vCGtqWn
+	 A+rwAD9niKDWp7xzK6k8wFBdkPUca0F+wsfraMJH7Dqc2+oLgqnc0DnsuoV4g2dUKg
+	 GN0r/I7mlmLiPI6mH+lR6QxQg7TBavlYYRfoN2HAsvQG7KVI6LSph6eQuh0Wbjcbsl
+	 TdMsORUucBdlP9x6DGx2Et3bJT7WHhzQlWvZAWbSRON5xfpMlDwnMG42q4htDiV7Cv
+	 /gP7uRozVZ55w==
+Date: Mon, 7 Dec 2026 17:07:05 +0000
 From: Mark Brown <broonie@kernel.org>
-To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
-Cc: David Miller <davem@davemloft.net>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Networking <netdev@vger.kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: linux-next: manual merge of the landlock tree with the net-next tree
-Message-ID: <axbkdiViBS-9B7YH@sirena.org.uk>
+To: ChunAn Wu <an.wu@canonical.com>, Greg KH <greg@kroah.com>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: build failure after merge of the tty tree
+Message-ID: <axbnubwZEwq3UnyG@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -62,95 +56,61 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="V/me4ugUX/PMNAX8"
+	protocol="application/pgp-signature"; boundary="0ny84t2tlaBsrEcy"
 Content-Disposition: inline
 
 
---V/me4ugUX/PMNAX8
+--0ny84t2tlaBsrEcy
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the landlock tree got a conflict in:
+After merging the tty tree, today's linux-next build
+(arm64 allnoconfig) failed like this:
 
-  tools/testing/selftests/landlock/scoped_signal_test.c
+/tmp/next/build/scripts/mod/devicetable-offsets.c: In function 'main':
+/tmp/next/build/scripts/mod/devicetable-offsets.c:63:50: error: invalid application of 'sizeof' to incomplete type 'struct serdev_device_id'
+   63 | #define DEVID(devid) DEFINE(SIZE_##devid, sizeof(struct devid))
+      |                                                  ^~~~~~
+/tmp/next/build/include/linux/kbuild.h:6:69: note: in definition of macro 'DEFINE'
+    6 |         asm volatile("\n.ascii \"->" #sym " %0 " #val "\"" : : "i" (val))
+      |                                                                     ^~~
+/tmp/next/build/scripts/mod/devicetable-offsets.c:222:9: note: in expansion of macro 'DEVID'
+  222 |         DEVID(serdev_device_id);
+      |         ^~~~~
+/tmp/next/build/include/linux/stddef.h:16:33: error: invalid use of undefined type 'struct serdev_device_id'
+   16 | #define offsetof(TYPE, MEMBER)  __builtin_offsetof(TYPE, MEMBER)
+      |                                 ^~~~~~~~~~~~~~~~~~
+/tmp/next/build/include/linux/kbuild.h:6:69: note: in definition of macro 'DEFINE'
+    6 |         asm volatile("\n.ascii \"->" #sym " %0 " #val "\"" : : "i" (val))
+      |                                                                     ^~~
+/tmp/next/build/scripts/mod/devicetable-offsets.c:65:39: note: in expansion of macro 'offsetof'
+   65 |         DEFINE(OFF_##devid##_##field, offsetof(struct devid, field))
+      |                                       ^~~~~~~~
+/tmp/next/build/scripts/mod/devicetable-offsets.c:223:9: note: in expansion of macro 'DEVID_FIELD'
+  223 |         DEVID_FIELD(serdev_device_id, name);
+      |         ^~~~~~~~~~~
 
-between commit:
+Caused by commit
 
-  e0fa647fd313a ("selftests: landlock: Replace MSG_OOB with O_ASYNC+F_SETSI=
-G.")
+   d3b245616fff4 (serdev: handle devices without an ACPI or device tree node)
 
-=66rom the net-next tree and commit:
+I have used the tree from next-20261204 instead.
 
-  ed3071d6890e7 ("selftests/landlock: Propagate EXPECT failures from forked=
- children")
-
-=66rom the landlock tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc tools/testing/selftests/landlock/scoped_signal_test.c
-index c4c365007370a,66fec3822812a..0000000000000
---- a/tools/testing/selftests/landlock/scoped_signal_test.c
-+++ b/tools/testing/selftests/landlock/scoped_signal_test.c
-@@@ -1070,12 -1090,7 +1070,12 @@@ TEST_F(trace_fown, deny_scope_fown
-  		ASSERT_EQ(1, write(pipe_child[1], ".", 1));
-  		EXPECT_EQ(0, close(pipe_child[1]));
- =20
- +		/* Waits for the message to be received. */
- +		ASSERT_EQ(1, read(pipe_parent[0], &buffer_child, 1));
- +		EXPECT_EQ(0, close(pipe_parent[0]));
- +		EXPECT_EQ(0, close(client_socket));
- +
-- 		_exit(0);
-+ 		_exit(_metadata->exit_code);
-  		return;
-  	}
-  	EXPECT_EQ(0, close(pipe_parent[0]));
-@@@ -1103,19 -1118,16 +1103,20 @@@
-  	 * valid attack scenario which also simplifies this test.
-  	 */
-  	ASSERT_EQ(0, fcntl(recv_socket, F_SETOWN, child));
- +	ASSERT_EQ(0, fcntl(recv_socket, F_SETSIG, SIGURG));
- +	ASSERT_EQ(0, fcntl(recv_socket, F_SETFL, O_ASYNC));
- =20
-  	ASSERT_EQ(1, write(pipe_parent[1], ".", 1));
-+ 	EXPECT_EQ(0, close(pipe_parent[1]));
- =20
- -	/* Waits for the child to send MSG_OOB. */
- +	/* Waits for the child to send data. */
-  	ASSERT_EQ(1, read(pipe_child[0], &buffer_parent, 1));
-  	EXPECT_EQ(0, close(pipe_child[0]));
- -	ASSERT_EQ(1, recv(recv_socket, &buffer_parent, 1, MSG_OOB));
- +	ASSERT_EQ(1, recv(recv_socket, &buffer_parent, 1, 0));
-  	EXPECT_EQ(0, close(recv_socket));
-  	EXPECT_EQ(0, close(server_socket));
- +	ASSERT_EQ(1, write(pipe_parent[1], ".", 1));
- +	EXPECT_EQ(0, close(pipe_parent[1]));
- =20
-  	ASSERT_EQ(child, waitpid(child, &status, 0));
-  	ASSERT_TRUE(WIFEXITED(status));
-
---V/me4ugUX/PMNAX8
+--0ny84t2tlaBsrEcy
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsW5HYACgkQJNaLcl1U
-h9BpxQf7BI/cWSeeUvvpfopSW3VZNFRVM2O/mogfWccx7t7twZL4srIl9Iw7Rker
-iakv6U7RDeU+LUHYak/REoKQmJiMUlaCXwyB+exvLw9v077mQYKw/r8tL4xA/5Hq
-4D58dUHrOMgdnDbP2jmPOqDZfhsUIJbOzZCjj1M1O5hG1Rz9vgKEYM+6xHG/INqa
-VX72ul7MythnX1jVNjgEoRw14KwMF6C53yoRBgWgS6+Gg1Yn8QoAHm7LglP6hJQT
-arQpNsWQEDtBDzHS4KX6p9kSw9wsrIRUTmEzQDMNAzDOyUFc/86Ytf188MrL/NzC
-t0kKHqjeSYQPC4FW6+/bX6GXz4Po4Q==
-=rmxG
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsW57gACgkQJNaLcl1U
+h9B5dAf9EvqXldfuvmJDfph4S5IIWpV5IVvgPraC3z9kbPDYhJgGsvpdaiB2IREK
+sWiacHE2+tdmezfwWtzJSUDtqZWhzMY7qE0vIwKLdj5upivz8oo3cp9Tr8XpnoMm
+Z85zK3ah8p24LK8/jVJDV5ORcEd5vE+wO1PRmWGj8hOmXELSNE7MZmlUGBgSdo2P
+vOVYWBKVZjjaCBgRmzVFWE1C8l+w1TdnQHexQvkod/zZVeAGeSGfhd8K0+eZop9P
+q7KUtw5eBBF81cp6fZNaOM9FaG1APQtcq/SUO8SIiXjhueyjXUsgP1TKxnfg4jaw
+cfwcM1sdjohRoO6roi4jJmYe2BUSrQ==
+=ZA3m
 -----END PGP SIGNATURE-----
 
---V/me4ugUX/PMNAX8--
+--0ny84t2tlaBsrEcy--
