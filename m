@@ -1,50 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651235;
-	b=A3hqMJNbqaDsWjjx8KpfnHbod9wPMFbpEXZDBpa76ycgAz9LwBJQs86xI0r6KN/38n8o
-	 LeOs4hlwziwqdIgIZWT7aBySQa5ivPU+6W2ZcVH9oYih7+APOcH3S+RrdIMxETVkzMkVI
-	 9NB2bDCxz2zyaU8ROxrhebFrFlrcMRUCqzduaOqKJ6i6f+2hkFX/OYLB3OQaR9ZDZnUN/
-	 fjmhMcKcpa8mmECW8/YnlVvNK8wpll79WW+9O+IdG4tp5e+h8com27Xx2sY0IjQJBEZdH
-	 GnRYkIlib/OnriBW5v1wXTK5KVpjj4KlVP5Yx4//NDb8MyjnyuVsaGrHjkv8jcWE4MA==
+	t=1796651246;
+	b=J9jOq2aTiQA3ijpE+eZXhJ0BXGUA7W6UIEmY8Fu91IknSqZvX7zoOn8jzAlxtrKoGxSS
+	 BSHJZ2LT+hSoluV7A11m7qvfw08Gg9vKO1dkip1Um2In2N19bch2WXl+sDD8h8SM7bRWP
+	 /Kq5+gm6JzrulnHGdcsevkGvaP1IcWnhYlBBd0tYx/sk7HjHLEzbW5Sm2c0El+31/yTCO
+	 HpbsXW18mrsCcgspjQu71dKzDo3ii26vkmJQpvcA9XBD7UFv3tiGUq2cYO3PV47bRQe3r
+	 joTSvKG0YOkbfm6g1ihg4d4PqO83KZ4l54ITgetEcRfKeCJRxHiAMfUiA2fNnna/3Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651246;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=VK4db9fFt3bquyBHiXAx9eHqKEx4KGq+puY4zH+MTLU=;
-	b=P6+uVxC+PwTUb5876eHAEzIiwoxfu8Dg//6TA5mOZeJ9VJsCvrIk7iiO0aRmjc8u1ysZ
-	 VyOC1i9CkdzsbyaA1PEHp64hxnqD92BQFee45gWtCsO2sOAXuUk/v24aF1OOmFplwZJbS
-	 9ITAv9qoITkdpwdAm1daOk9C6FCB/fonVTP+B0hXrbJB+gDDPEzJYaYMhtmxQlgi7z+7F
-	 FsUx+7YAHfDzIOmtWyFqzsZc5VIuFLG3YTYlIMvdZKDJKC97qSPJb6LZDTJPOExftL/Iw
-	 rOw8ct0qBgTtAKshWxMwyHBWydVA9Z6cI3NG0Gm8syy+yw+kzrr7zRNdt/Kzj3FK82Q==
+	bh=SQFrBGuMZzlWN+KJZQSvfq1UKDP9uaaI/39hVK6DeSw=;
+	b=aF1ItSxdqTvegamEwV7MtuQ9v0TSAp+GZj8AQxSCBAhI3AaOk0Tjofy/kQyS9BuCgl2R
+	 K0qpEpTTma1MEeGuVSPVTcmNgaL6mJCmbgwoCPdRa/4W+uVo9fH6m/0IQA+uzXJ7Dm3rx
+	 8CEdNP+n9L0N/vi5gqR11wyVmZ2JPbghxweB2liSylr/h6a0x9Ffoiagbqa3OD3uFRGVz
+	 6zrT6Pri8QMmIqLV8OWb2gdcj+9UGxBawzZxpmTto1UV1Qr65Vt9C1YkZkftpagCbyNi8
+	 KYTVDJQ+1We+DSDLg4oApM/76T2fbuja2Wp49IXd2ys6eidizFabES+y3poAkMDZVJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1LU3LaC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DoI8HwsS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6088A606A32D;
-	Mon,  7 Dec 2026 13:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9ED7606A31D;
+	Mon,  7 Dec 2026 13:47:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1LU3LaC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 536951F00A11;
-	Mon,  7 Dec 2026 13:47:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DoI8HwsS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 383331F0093B;
+	Mon,  7 Dec 2026 13:47:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796651235;
-	bh=VK4db9fFt3bquyBHiXAx9eHqKEx4KGq+puY4zH+MTLU=;
+	s=k20260515; t=1796651246;
+	bh=SQFrBGuMZzlWN+KJZQSvfq1UKDP9uaaI/39hVK6DeSw=;
 	h=Date:From:To:Cc:Subject;
-	b=L1LU3LaCuOr4Ltp+8xQdR3T4pfr3h8qLJTqOBQh7NuQ6RZ9rYVKxUfoSSgiMlEZve
-	 PzsOvVM/w41uxkkemdFYfrCT+TEFyxtPZw0QnvcLH9xDq+Pw5ufcORAaBhiZXcRgPp
-	 cItMty5EluJGYLlkucJUgyTFOS6JR+vx0lg+567Qj+RqyFJkqnmVm1jBVyt2QIXAQD
-	 8cF7b+1FZL3o6IYoYnhVbJCHcC5pJRLm+K3BT3OhvoWk02mJpAZCCk0IWwZKHJWpig
-	 i5+lHIQIIT7a2MmrXT4cRr18vm21ujR+H/HOxnj5YgGpsArGlV9OQcYGjGZsdhxm3p
-	 ysKOAoyeZuLgA==
-Date: Mon, 7 Dec 2026 13:47:11 +0000
+	b=DoI8HwsSAJuibKBx4Pst+xWi1qJVJYRpG1aUIdAyssYRNKriP/el1bFrBHcXx3bCH
+	 hcFPfnz4MKfprePni4dJNgox+yChAP8W3ixAAimrgJQpV5a8+JYYL12ygOdsUeZW6y
+	 kodWMlOgDst+rLcdlvCYjH9AoiD7AJ+jS7A7xXqUeqeTFXvGXTq/a6y9l0tuLNxTRQ
+	 OW8XMH67uGIWmjcobamWC359eve+iXFMXHYl/qK+6slpeUwrlVCZgqZWq7kZsqR21A
+	 t9ND4rRd3HXe58Ay05qy6x+oycMoyAYOUJxH9SfTpIvvgXNH89nPnQkBBADDnRpd3B
+	 O9Z7By2ubZFvw==
+Date: Mon, 7 Dec 2026 13:47:22 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Dmitry Baryshkov <lumag@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
-Subject: Fixes tags need work in the drm-msm-lumag tree
-Message-ID: <axa433R1HxvMzz7G@sirena.org.uk>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Chi Zhiling <chizhiling@kylinos.cn>, Hengyu Liang <hengyul@cs.unc.edu>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Namjae Jeon <linkinjeon@kernel.org>
+Subject: linux-next: manual merge of the vfs-brauner tree with the exfat tree
+Message-ID: <axa46pHWfKaP6KcP@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -55,39 +58,194 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="qTWIOO3DjVGHcbiG"
+	protocol="application/pgp-signature"; boundary="FEHNDqfV+pAX9hFL"
 Content-Disposition: inline
 
 
---qTWIOO3DjVGHcbiG
+--FEHNDqfV+pAX9hFL
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-In commit
+Hi all,
 
-  d0fa875da6215 ("drm/msm/dp: validate modes against the trained link, not the sink's claim")
+Today's linux-next merge of the vfs-brauner tree got a conflict in:
 
-Fixes tag
+  fs/exfat/file.c
 
-  Fixes: c943b4948b58 ("drm/msm/dp: add displayPort driver support"
+between commits:
 
-has these problem(s):
+  b043a23f33aba ("exfat: do not change the volume label of a read-only moun=
+t")
+  b900c61a3f21b ("exfat: drain dirty pages after forced shutdown")
+  cfdee4e5f5764 ("exfat: coordinate direct writes with mmap faults")
 
-  - Subject has leading but no trailing parentheses
+=66rom the exfat tree and commit:
 
---qTWIOO3DjVGHcbiG
+  788f21d1f1923 ("exfat: don't set SB_RDONLY after filesystem errors")
+
+=66rom the vfs-brauner tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc fs/exfat/file.c
+index fa7e234d36104,b985f4e9b314b..0000000000000
+--- a/fs/exfat/file.c
++++ b/fs/exfat/file.c
+@@@ -687,13 -674,11 +703,17 @@@ static int exfat_ioctl_set_volume_label
+ =20
+  	uniname.name_len =3D ret;
+ =20
++ 	ret =3D exfat_emergency_state(sb);
++ 	if (unlikely(ret))
++ 		return ret;
++=20
+ -	return exfat_write_volume_label(sb, &uniname);
+ +	ret =3D mnt_want_write_file(file);
+ +	if (ret)
+ +		return ret;
+ +
+ +	ret =3D exfat_write_volume_label(sb, &uniname);
+ +	mnt_drop_write_file(file);
+ +	return ret;
+  }
+ =20
+  long exfat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+@@@ -1108,13 -899,10 +1129,14 @@@ static ssize_t exfat_file_write_iter(st
+  	loff_t pos, valid_size, end;
+  	int err;
+ =20
+- 	if (unlikely(exfat_forced_shutdown(inode->i_sb)))
+- 		return -EIO;
++ 	err =3D exfat_emergency_state(inode->i_sb);
++ 	if (unlikely(err))
++ 		return err;
+ =20
+ +	/* Gap initialization and source faults require blocking operations. */
+ +	if (iocb->ki_flags & IOCB_NOWAIT)
+ +		return -EAGAIN;
+ +
+  	inode_lock(inode);
+ =20
+  	ret =3D generic_write_checks(iocb, iter);
+@@@ -1213,51 -993,58 +1235,55 @@@ static ssize_t exfat_file_read_iter(str
+  static vm_fault_t exfat_page_mkwrite(struct vm_fault *vmf)
+  {
+  	struct inode *inode =3D file_inode(vmf->vma->vm_file);
+ +	struct address_space *mapping =3D inode->i_mapping;
+  	struct exfat_inode_info *ei =3D EXFAT_I(inode);
+ +	struct folio *folio =3D page_folio(vmf->page);
+ +	loff_t fault_start =3D folio_pos(folio);
+ +	loff_t new_valid_size, gap_start;
+  	vm_fault_t ret;
+ -	loff_t new_valid_size, mmap_valid_size, fault_page_start;
+ -	int err;
+ +	int error;
+ =20
+ -	err =3D exfat_emergency_state(inode->i_sb);
+ -	if (unlikely(err))
+ -		return vmf_fs_error(err);
+++	error =3D exfat_emergency_state(inode->i_sb);
+++	if (unlikely(error))
+++		return vmf_fs_error(error);
++=20
+ -	if (!inode_trylock(inode))
+ -		return VM_FAULT_RETRY;
+ -
+ -	mmap_valid_size =3D ((loff_t)vmf->pgoff + 1) << PAGE_SHIFT;
+ -	fault_page_start =3D ((loff_t)vmf->pgoff) << PAGE_SHIFT;
+ -	new_valid_size =3D min(mmap_valid_size, i_size_read(inode));
+ -
+ -	if (exfat_get_valid_size(ei) < new_valid_size) {
+ -		loff_t zeroed_size =3D exfat_get_zeroed_size(ei);
+ -
+ -		if (zeroed_size < fault_page_start) {
+ -			/*
+ -			 * Zero only the gap below the faulting page. The read
+ -			 * fault populated its folio and iomap_page_mkwrite()
+ -			 * will dirty it.
+ -			 */
+ -			err =3D exfat_prepare_valid_range(inode, zeroed_size,
+ -					fault_page_start);
+ -			if (err < 0) {
+ -				inode_unlock(inode);
+ -				return vmf_fs_error(err);
+ -			}
+ -		}
+ -
+ -		/*
+ -		 * Track zeroed_size by block, not page, because writeback stops
+ -		 * at i_size recording blocks wholly beyond it could skip a
+ -		 * later required zeroing.
+ -		 */
+ -		exfat_advance_zeroed_size(ei,
+ -				round_up(new_valid_size, i_blocksize(inode)));
+ -		exfat_set_valid_size(ei, new_valid_size);
+ -		mark_inode_dirty(inode);
+ -	}
+ +	if (unlikely(exfat_forced_shutdown(inode->i_sb)))
+ +		return VM_FAULT_SIGBUS;
+ =20
+  	sb_start_pagefault(inode->i_sb);
+ -	file_update_time(vmf->vma->vm_file);
+ +	error =3D file_update_time(vmf->vma->vm_file);
+ +	if (error) {
+ +		ret =3D vmf_fs_error(error);
+ +		goto out_pagefault;
+ +	}
+ +	filemap_invalidate_lock_shared(mapping);
+ +
+ +	if (folio->mapping !=3D mapping || fault_start >=3D i_size_read(inode)) {
+ +		ret =3D VM_FAULT_NOPAGE;
+ +		goto out_unlock;
+ +	}
+ +
+ +	/* The faulting folio is already populated; initialize only its gap. */
+ +	gap_start =3D max(exfat_get_valid_size(ei), exfat_get_zeroed_size(ei));
+ +	error =3D exfat_prepare_range(inode, gap_start, fault_start, true);
+ +	if (error) {
+ +		ret =3D vmf_fs_error(error);
+ +		goto out_unlock;
+ +	}
+ =20
+ -	filemap_invalidate_lock_shared(inode->i_mapping);
+  	ret =3D iomap_page_mkwrite(vmf, exfat_iomap_next, NULL);
+ -	filemap_invalidate_unlock_shared(inode->i_mapping);
+ +	if (ret =3D=3D VM_FAULT_LOCKED) {
+ +		/* Buffered write may have grown EOF before we locked the folio. */
+ +		new_valid_size =3D min(folio_next_pos(folio), i_size_read(inode));
+ +		exfat_advance_zeroed_size(ei,
+ +				round_up(new_valid_size, i_blocksize(inode)));
+ +		if (exfat_advance_valid_size(ei, new_valid_size))
+ +			mark_inode_dirty(inode);
+ +	}
+ +out_unlock:
+ +	filemap_invalidate_unlock_shared(mapping);
+ +out_pagefault:
+  	sb_end_pagefault(inode->i_sb);
+ -	inode_unlock(inode);
+ =20
+  	return ret;
+  }
+
+--FEHNDqfV+pAX9hFL
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWuN8ACgkQJNaLcl1U
-h9Co6Qf+IWhJlpYCgxlzwC2rzcaMgLnscu6cthdFiw5RWSTh3XnEdXFlTMfIRGTq
-S0bqZhh8tolrN/1OxhcllAzigq2KBycdlhTe1csQYQgd9RZ4DlT6eYBEEW9ltU28
-6xJ6gMI0YYVBX0sJ9oJJCtmXk9Sj8lgTdxthPFF60NPAVEtFrVE684Bnjs9Mh5FQ
-TTaxZ011+P/ANdnEU61vWZoYl5SR5Y2Pz4OXQ+tF3OYBPEgxcEFa9tif2ff8uzYP
-Erf0XrLKSlZR7y2pfamQc/wRF+CaJNYzmkU2sXmFNyuP/c2t48IJ7UXGMm+bNoLV
-UQUGwUXbOxJoC8ytwvtCvPoGChZosQ==
-=2Jpf
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWuOkACgkQJNaLcl1U
+h9ABVwf/dldHatmeaAn8a/CRTnj5XJ6yQVhWmfmZoeBMUSSwQqjiWxHuHF4csZsD
+n/3Qy32TRPiTjk0QPymEwVpr/RfdTJ8tDkXUsBWNnt8R3EtrFmNK7pD4GjlZeJvF
++a6c5OpM+D13hXJPGITFn9bY2KiDR4WkF233B8IqYYXXX+DhADNBuNZgfXtHWEDt
+eVum0RY2gndgAoNhBHjFjeypLfBdP8FlDzWsXz4lf2vO0IlyZcmR7Uf/l5GvAR8t
+G2C7Q8iXg35J67ftquUvUiEIzwqLpo09DKHIVTjfF8/Qdyzx3VD8SlPaGiQHV5Ey
+wQiYuvqzC3Y/m/a2pchpm2TeX2s/Kg==
+=mFwe
 -----END PGP SIGNATURE-----
 
---qTWIOO3DjVGHcbiG--
+--FEHNDqfV+pAX9hFL--
