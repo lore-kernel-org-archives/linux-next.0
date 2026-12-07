@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669386;
-	b=vsBMAmu2QgYdy41IQmwDHKoIY1ZqFLQj7w9ElErObH3UxHHbH5EL8kE/Oflh09wmjeGb
-	 O+W0cARK5dIBSKCFeWGVycQMM0O4SzIZCL0HYCwiEvwcWjCeyJCV3uXJXcIyquH9VfJHJ
-	 JO0sJ6VvHI5UptaizQngqsw3ZLl132u/2KOTr9ANdOoiPi0fYo7iJfWx7ruLCLMlSb59h
-	 Y2Ub4UsWWERyfN6DSobyKyV5yCYeStn9eYtXeigxaPoO0b5oLJGZnSmbBnjGEZKofGqis
-	 0DrKoHzVF/A9O0nphaDFScjgtUcrteuuX0QfN50B+H/KZ+miYWYk8v4Z0qw9WXwfgMw==
+	t=1796670087;
+	b=yj984gKAlgP+6Kux1CAX2zmcbDER5WN2aFQa9ZLMSNl9wBmBRorxBryvOeqhI2OHsV3a
+	 5j3yG39PGQ+p3n2dqa9fenRdNSCshe+9khTR9OH+CcAFe3DxT9/avSfC4JNJ2yk5LHK+x
+	 efXDp3TksweDRmAmConJjEcoxZogjtSAwIH/jYX8KFekLss5nNCN05jf+dXd+f/52Wzrb
+	 05UCEsUnc8LwzLXf9gMu9Ptla2UTpjoNSTjldhoow7et/u2y4NAOUxh7t0mtdS7xQN4tG
+	 o4QZbdYk+2KQrMTXeI1Ix2OJidPylxbK4p57JpKmUrlRzSWF5fcGBM3FugKE0AxhtPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669386;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=JAbs1MSsqqEo+LcN++d01whDUH1BTS2EUJJ2ThBAn0A=;
-	b=z370eVmIDLfE+hbCWh0nyCb30sTtNVhF5A83no37809r/6UANXvoeVADDsBg46McQI7U
-	 4kU9RaGiGwb9ZGolMtx0fhFpQGFrT5DtDahnetDGIYOH3l0mTMpYwEscKrB2VNMzNJ9QY
-	 RSqQorfcb+eUEZe8Yl5DtM+LmjfZvxwIFFxISquLLaFHTU0LWAyx6J2Tk9gHBOKAX/AyG
-	 pCbSZnxaoHN79wIBtRixsXh7KQFYbRrfwPLoTh/+R3Jj+z3/nzGeNbCXt+PiLGBfVO4FB
-	 mNFL1p43vQ2zcQG4D5mhrB79EbHiuQsRavCrLG/JJ6LP2iO/QJKNRIJ4AiaT3nFooBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670087;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=TlKh0TTLYbbrxvJJjQfaw6DbMShPMDQX9UDi9I/X+y4=;
+	b=VoWsHEoGiAEode0RvFryAq618VEBqi44aX9pZHMXe8VKmh0lRB1jf6GIc2Lq1jUmfF3U
+	 gdQlyGSdFZSAzhNb37xuJ1mIifOG+/3LZ1Gm/3P2XJbZSLi0t07rO22z1UcmrPcmeZIAI
+	 lz8uHfiK/Ido9A7KO3rLTZnPkjBzJKFJNFVdNwfjJS+KvkDmx66eiCusvCi5TqksDwqnh
+	 GY/EaGYeJWJ+s58CEQ5ZS6tcrIRtg3NmSWMt7jfcgNzUzpwHMjvfy0khgvlGDnaF2h54i
+	 uPcqJ6jsvGnlzU2Mq7zOcOH5Et3VzUeTH4aGPEE66mmh2OXirGazNVL2e0XvxvvN8CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksICVrKL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vxi2p8uU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B23606A338;
-	Mon,  7 Dec 2026 18:49:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 322C3606A330
+	for <linux-next@vger.kernel.org>; Mon,  7 Dec 2026 19:01:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksICVrKL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C69AB1F00936;
-	Mon,  7 Dec 2026 18:49:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vxi2p8uU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D56E51F00A04
+	for <linux-next@vger.kernel.org>; Mon,  7 Dec 2026 19:01:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796669385;
-	bh=JAbs1MSsqqEo+LcN++d01whDUH1BTS2EUJJ2ThBAn0A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ksICVrKLvYTGHF2aNbDVCn4aBCmnQDneEKNBxKHFKHj0hE+M8TWbLbg0/J+erONlO
-	 hBFPvlGKSRhjcpv7lHi3dx6I7cL6fSsIp6N3M2jhDBj/GEx9kbipqldiCxhTtTMXcp
-	 8eJEiQlyTje9R8gxTDIVZTluT0TsXC1TL9Gkh2LiHSXpdRW5u9tbRCZutgWtTRyrv1
-	 mT0XWltJ8L/s50OtknN3Nk8sQdinqEWeKgpJAp0ZZNiuFKeVQuOyTsb8JWMpFqV3AB
-	 vTO6VppnJsc561OW2iiakDPZL59dEVxF6aI/85CWGv0b6H5woyghuaRfOkg/KDYF1x
-	 13rSVWb64MAyQ==
-Date: Mon, 7 Dec 2026 18:49:42 +0000
-From: Mark Brown <broonie@kernel.org>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@kernel.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, linux-kernel@vger.kernel.org,
-	linux-next@vger.kernel.org
-Subject: Re: Missing signoff in the mediatek tree
-Message-ID: <5cb58689-7317-4e8b-8b0f-66f10ef4ce7a@sirena.org.uk>
-References: <avw2yoxCfKfHK9Hv@sirena.org.uk>
- <a7337b3d-2621-4c68-b165-904f7b88e4dd@kernel.org>
- <4388067b-a139-4893-b5b6-e4604404d66e@sirena.org.uk>
+	s=k20260515; t=1796670086;
+	bh=TlKh0TTLYbbrxvJJjQfaw6DbMShPMDQX9UDi9I/X+y4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Vxi2p8uU6XT7kH3TlQbHJ6QURnDOS9nHmr8WXz8hGHia9/NkQS98IxQY7A90JOJyr
+	 AE3vbpyHhlEimF/i/ym+sdFeI2Oy6a4zVtNhVd4wLQeT7HTJ4g2zy/h6iv+tELYjrD
+	 KmDJex0leAX7bwGGCsgFO6Q38zUbBYDnJXvgcCnxczc0lB7mMbfvXHWhhGmkGMHJdF
+	 VxaViWSfUqxec43EGAPOvzbe9ifrniFZ5k4kBS+X2sx0pD/wAP9AJTmSNOC6bjKtkj
+	 Sum5t2ztDwPWZMj4q9JHMlwFaftsZ0uWXU1QOS88Tr2DcGT/w7uYFFTE9D5FeZ6jKN
+	 micnXLLW826og==
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b035644debso645001fa.3
+        for <linux-next@vger.kernel.org>; Mon, 07 Dec 2026 11:01:26 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGLnmhs8oLRqxew59BpiDl9dJhh4xXUI4DfPXgHs0nIp64ZrpVucGq+ehRv/UHJhJszBZAWL5W1IWmm@vger.kernel.org
+X-Gm-Message-State: AB4q+uFmxEmLM1P1uZaDODk3B+oxzxh5vLNKEs1IWEICtsQoWaasJspJ
+	EF+6Sgccijkyu7/e0A1ImuRkRetO0+keBET/EhCOnMGVp/IZ59U3bwjugOz8kFfnDspxokrSFaN
+	HIlgr/gehs8yTAdCOMpDf0Bva6lKH8w8=
+X-Received: by 2002:a05:651c:b2a:b0:3b0:2dc7:6386 with SMTP id
+ 38308e7fff4ca-3b02dc7662fmr6886741fa.22.1796670085280; Mon, 07 Dec 2026
+ 11:01:25 -0800 (PST)
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -59,95 +59,84 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="CjZZfu5ymXHmCoK+"
-Content-Disposition: inline
-In-Reply-To: <4388067b-a139-4893-b5b6-e4604404d66e@sirena.org.uk>
-X-Cookie: You can't get there from here.
-
-
---CjZZfu5ymXHmCoK+
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <axbjAoMbHVuGtNJS@sirena.org.uk>
+In-Reply-To: <axbjAoMbHVuGtNJS@sirena.org.uk>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Mon, 7 Dec 2026 20:01:12 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0j8zWzg4cGfn6sesi+XKY8kWDpy27a1BP1b8r2_EpYGiA@mail.gmail.com>
+X-Gm-Features: Aa3M54o7HDVDxypH4wBcnzA7EbIEQM6WfwU67j4CQvoUmLDdUppFXf8JQkIrNDE
+Message-ID: <CAJZ5v0j8zWzg4cGfn6sesi+XKY8kWDpy27a1BP1b8r2_EpYGiA@mail.gmail.com>
+Subject: Re: linux-next: manual merge of the usb tree with the pm tree
+To: Mark Brown <broonie@kernel.org>
+Cc: Greg KH <greg@kroah.com>, Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
+	Linux Next Mailing List <linux-next@vger.kernel.org>, 
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, "Rafael J. Wysocki" <rafael@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 23, 2026 at 06:21:18PM +0000, Mark Brown wrote:
-> On Tue, Nov 17, 2026 at 12:50:14PM +0100, AngeloGioacchino Del Regno wrot=
+On Mon, Dec 7, 2026 at 5:47=E2=80=AFPM Mark Brown <broonie@kernel.org> wrot=
 e:
-> > On 11/17/26 12:13, Mark Brown wrote:
-> > > Commits
-> > >=20
-> > >    af557feaed1f9 ("clk: mediatek: mt7981: fix "emmc_400m_sel" clock m=
-ux sources")
-> > >    6fe7aa32b1063 ("clk: mediatek: pllfh: clear state data in mtk_clk_=
-cleanup_pllfhs")
-> > >    a3ef44f33667d ("clk: mediatek: Move fhctl_parse_dt call into mtk_c=
-lk_register_pllfhs")
-> > >    2def5260f4be1 ("clk: mediatek: pllfh: Add ops for PLLs using set/c=
-lr regs")
-> > >    4587b6170ea5f ("clk: mediatek: pllfh: Add configurable clock ops t=
-o mtk_pllfh_data")
-> > >    7cbf375f78def ("clk: mediatek: pll: Add ops for PLLs using set/clr=
- regs")
-> > >    b7285135ac890 ("clk: mediatek: pll: Add PLL stabilization delay de=
-finition")
-> > >    efa27fb633420 ("clk: mediatek: pll: Factorise pll power on/off seq=
-uences")
-> > >    696eb5f8af066 ("clk: mediatek: pll: Add BAR reset register offsets=
+>
+> Hi all,
+>
+> Today's linux-next merge of the usb tree got a conflict in:
+>
+>   drivers/usb/core/usb-acpi.c
+>
+> between commits:
+>
+>   5a8a240aac4e2 ("ACPI: glue: Rename struct acpi_bus_type to acpi_dev_typ=
+e")
+>   ae3da129e3ce4 ("ACPI: glue: Change (un)register_acpi_dev_type() to void=
+ functions")
+>   e0e0122f628b1 ("ACPI: glue: Simplify struct acpi_dev_type and its usage=
 ")
-> > >    e998b6e82a481 ("clk: mediatek: Harmonize mtk_pll_fenc related symb=
-ol names")
-> > >    294637d60bc0d ("dt-bindings: clock: mediatek: Add MT8189 system/ba=
-se clocks and resets")
-> > >    dc3a6ae2eeab9 ("dt-bindings: clock: mediatek: regroup MT8195 dt-bi=
-ndings into MT8186")
-> > >    833dc5fe7832f ("dt-bindings: clock: mediatek: regroup MT8192 dt-bi=
-ndings into MT8186")
-> > >    09b156611b0a8 ("dt-bindings: clock: mediatek: regroup MT8188 dt-bi=
-ndings into MT8186")
-> > >    3b372542144aa ("dt-bindings: clock: mediatek: reorder MT8186 compa=
-tibles")
-> > >    cb47a7976bb5e ("dt-bindings: clock: mediatek: Make '#clock-cells' =
-required for MT8195")
-> > >    1a2b86804febe ("dt-bindings: clock: mediatek: Make '#clock-cells' =
-required for MT8192")
-> > >    51928be3081a2 ("dt-bindings: clock: mediatek: Make '#clock-cells' =
-required for MT8186")
-> > >    24bf5189aadf3 ("clk: mediatek: Reserve missing MT8516 top clock ID=
-s")
-> > >    8779893558124 ("clk: mediatek: Reserve missing MT8196 MDP clock ID=
-s")
-> > >    afd8231b5a434 ("clk: mediatek: Reserve missing MT8173 topckgen IDs=
-")
-> > >    3ccbdb37d10af ("clk: mediatek: Reserve missing MT8167 clock ID")
-> > >    dbed26f4c4895 ("clk: mediatek: Fix MT6797 clock onecell IDs")
-> > >    8dcfe9e6b3cc7 ("clk: mediatek: Fix MT6779 clock onecell IDs")
-> > >    336f7db3af40c ("clk: mediatek: mt6795: fix the FHCTL DDS mask widt=
-h")
-> > >    351444cd006ef ("clk: mediatek: mt8173: fix the FHCTL DDS mask widt=
-h")
-> > >=20
-> > > are missing a Signed-off-by from their committers
-> >=20
-> > No idea how this happened, but it's fixed.
->=20
-> Still seeing this today.
+>
+> from the pm tree and commit:
+>
+>   11800e08493b5 ("usb: acpi: Get correct location data for Apple macs")
+>
+> from the usb tree.
+>
+> I fixed it up (see below) and can carry the fix as necessary. This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
 
-And today.
+Thanks for taking care of this, the resolution looks good to me.
 
---CjZZfu5ymXHmCoK+
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsW/8UACgkQJNaLcl1U
-h9A0mgf/e2QFHjgrNEe4hNIjM/PBGBaUqOvjkC+X4D1iMgkQZgxcR9nfRh+ZLnN3
-sOEkDiBp+Zuxo8hVVwSjVHUBmJnfws0NrGzEOcoptv+FlNq1h6bLUyqbGkoi0DDh
-f1yAkqh8vyysuNJLEGI8wnB+ZOginKeFShIMc2W7tB1SUCmMl/CKZyTylHxlTinQ
-3wsSLQO5db5xmXZK+4k89FrYaETWvEqc9QbipySJTudNPIH6o+GLNolgfKKMSGBn
-z8bIeSwtRbobdqyNdI79r8HEtVK/liNEURKlQNAbUO6qqxAxfFKkNt11kWVU1dcn
-VxtvFrMMkCba5eDtp7J3ksDLoz7ofw==
-=z+D1
------END PGP SIGNATURE-----
-
---CjZZfu5ymXHmCoK+--
+> diff --cc drivers/usb/core/usb-acpi.c
+> index d12eda1760344,f1462327334ba..0000000000000
+> --- a/drivers/usb/core/usb-acpi.c
+> +++ b/drivers/usb/core/usb-acpi.c
+> @@@ -326,18 -462,8 +462,24 @@@ static struct acpi_device *usb_acpi_fin
+>         return usb_acpi_get_companion_for_port(port_dev);
+>   }
+>
+>  -static struct acpi_device *usb_acpi_find_companion(struct device *dev)
+>  +static struct acpi_dev_type usb_dev_acpi_dev_type =3D {
+>  +      .dev_type =3D &usb_device_type,
+>  +      .find_companion =3D usb_acpi_find_companion_for_device,
+>  +};
+>  +
+>  +static struct acpi_dev_type usb_port_acpi_dev_type =3D {
+>  +      .dev_type =3D &usb_port_device_type,
+>  +      .find_companion =3D usb_acpi_find_companion_for_port,
+>  +};
+>  +
+>  +void usb_acpi_register(void)
+>   {
+> ++      acpi_handle xhc1;
+> ++
+> ++      if (x86_apple_machine &&
+> ++          ACPI_SUCCESS(acpi_get_handle(NULL, "\\_SB.PCI0.XHC1", &xhc1))=
+)
+> ++              usb_acpi_apple_detect_ssp(xhc1);
+> ++
+>         /*
+>          * The USB hierarchy like following:
+>          *
