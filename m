@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651246;
-	b=J9jOq2aTiQA3ijpE+eZXhJ0BXGUA7W6UIEmY8Fu91IknSqZvX7zoOn8jzAlxtrKoGxSS
-	 BSHJZ2LT+hSoluV7A11m7qvfw08Gg9vKO1dkip1Um2In2N19bch2WXl+sDD8h8SM7bRWP
-	 /Kq5+gm6JzrulnHGdcsevkGvaP1IcWnhYlBBd0tYx/sk7HjHLEzbW5Sm2c0El+31/yTCO
-	 HpbsXW18mrsCcgspjQu71dKzDo3ii26vkmJQpvcA9XBD7UFv3tiGUq2cYO3PV47bRQe3r
-	 joTSvKG0YOkbfm6g1ihg4d4PqO83KZ4l54ITgetEcRfKeCJRxHiAMfUiA2fNnna/3Lg==
+	t=1796651585;
+	b=zbCr1V1QJGDYIxqAGrcMudpqywVX2M6By6aaUZRSvObImGH1xM/QTwJCEAGnnpjkiHyG
+	 qysXQAd4tm4/Dr8iqvXSux4/tC9yEsyRGXFqQZSvOprNxsTJ/MaEcqv1SEC6ZC+RGL3p9
+	 fQn+l4AE63sjgIaYTXR8nqFP4L/8nclGTLV7lba2mLEgf6FwbyLgeTpBzvCjl7JtS5eC0
+	 bchnfKVG+bvC9XstPWjwUG98yVmlHfu5zrmXuUEHcpYeH3FuAdvRqHGu3Gw6I4gCUnDiK
+	 9cZ2DXxebDgsAwT4Xz4SJ5LO5cVCYArq8b1Tbw/nNjt1KVoWRcw1vJayeSoxG61f4BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651246;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=SQFrBGuMZzlWN+KJZQSvfq1UKDP9uaaI/39hVK6DeSw=;
-	b=aF1ItSxdqTvegamEwV7MtuQ9v0TSAp+GZj8AQxSCBAhI3AaOk0Tjofy/kQyS9BuCgl2R
-	 K0qpEpTTma1MEeGuVSPVTcmNgaL6mJCmbgwoCPdRa/4W+uVo9fH6m/0IQA+uzXJ7Dm3rx
-	 8CEdNP+n9L0N/vi5gqR11wyVmZ2JPbghxweB2liSylr/h6a0x9Ffoiagbqa3OD3uFRGVz
-	 6zrT6Pri8QMmIqLV8OWb2gdcj+9UGxBawzZxpmTto1UV1Qr65Vt9C1YkZkftpagCbyNi8
-	 KYTVDJQ+1We+DSDLg4oApM/76T2fbuja2Wp49IXd2ys6eidizFabES+y3poAkMDZVJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651585;
+	h=Received:DKIM-Signature:Date:From:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition;
+	bh=NRaMxRv5LafXuULOG7I9uRSSwg4vF0x+oKX7NskXuxc=;
+	b=zeB1uiK12Qjt/qL/ZkMiijMsZfRhQnEc03Ty6SxC5HQJfywvgdmNvvoaU0vkXH6PTgbG
+	 Lp58GDJL7Z5xJmphLmbRlXfPiE1tms8GrjWd9Qb8+Z4jhNFT8sMZRDjIC6xqdhLAabiVQ
+	 lpF+MWFFBNdPAjk88UGIC1Btxs4/VI/ue64jyRp3cQwmGgMWPfarvFjmGLPfofTQA0+mX
+	 Utbpd6Kwh0DkWm6QTchMGnlkYdwfF4pWePhiviXR0EgDzhVHy8yA7NUmveNwen3CvOvGH
+	 VeTmXbYr0D5rXSKVId/TlQVqJV9vmKAsRi+sY3T/vOXvNRCtBRSKTHBK7bIUvbkmbDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DoI8HwsS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeN9JVHv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9ED7606A31D;
-	Mon,  7 Dec 2026 13:47:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E2A4606A31D;
+	Mon,  7 Dec 2026 13:53:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DoI8HwsS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 383331F0093B;
-	Mon,  7 Dec 2026 13:47:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeN9JVHv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28EB31F0093B;
+	Mon,  7 Dec 2026 13:53:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796651246;
-	bh=SQFrBGuMZzlWN+KJZQSvfq1UKDP9uaaI/39hVK6DeSw=;
-	h=Date:From:To:Cc:Subject;
-	b=DoI8HwsSAJuibKBx4Pst+xWi1qJVJYRpG1aUIdAyssYRNKriP/el1bFrBHcXx3bCH
-	 hcFPfnz4MKfprePni4dJNgox+yChAP8W3ixAAimrgJQpV5a8+JYYL12ygOdsUeZW6y
-	 kodWMlOgDst+rLcdlvCYjH9AoiD7AJ+jS7A7xXqUeqeTFXvGXTq/a6y9l0tuLNxTRQ
-	 OW8XMH67uGIWmjcobamWC359eve+iXFMXHYl/qK+6slpeUwrlVCZgqZWq7kZsqR21A
-	 t9ND4rRd3HXe58Ay05qy6x+oycMoyAYOUJxH9SfTpIvvgXNH89nPnQkBBADDnRpd3B
-	 O9Z7By2ubZFvw==
-Date: Mon, 7 Dec 2026 13:47:22 +0000
+	s=k20260515; t=1796651584;
+	bh=NRaMxRv5LafXuULOG7I9uRSSwg4vF0x+oKX7NskXuxc=;
+	h=Date:From:Cc:Subject;
+	b=QeN9JVHvqfExl+dn3WwQUqToV2vQRSuYh/ZQLIkLalJaA3L4BCrjdvQqLx4+rABnj
+	 85wEONHHvDgPfaDZjMwxkA3X2BFc04wwgbsZg7CMfUTomtsXX+Rjt75hPYGj53CkDC
+	 xknN3YdQcPdwGVnroEOonyRaW4hjeqdvKbxrBIMCOjp761oyO+B/i5ESyE99fqg2wy
+	 jjWOOnmiWzzplFLcX1d/5K1oyJjID0Qm4MYx4wxW23fvqG0B5t5rAgGBadHIuwRbL0
+	 kcvnIQfGhNfr8sYd7Vwgp5nGNf9ht8dhwe/rL9xYVw6RarTTDkwWxbt75c796THyWO
+	 IMe8QO6FF4COA==
+Date: Mon, 7 Dec 2026 13:53:00 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Chi Zhiling <chizhiling@kylinos.cn>, Hengyu Liang <hengyul@cs.unc.edu>,
+Cc: Christian Brauner <brauner@kernel.org>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Namjae Jeon <linkinjeon@kernel.org>
-Subject: linux-next: manual merge of the vfs-brauner tree with the exfat tree
-Message-ID: <axa46pHWfKaP6KcP@sirena.org.uk>
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	PowerPC <linuxppc-dev@lists.ozlabs.org>,
+	Thorsten Blum <blum@kernel.org>,
+	Thorsten Blum <thorsten.blum@linux.dev>
+Subject: linux-next: manual merge of the fs-next tree with the powerpc tree
+Message-ID: <axa6PEdeL1kMoX9p@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -58,33 +61,31 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="FEHNDqfV+pAX9hFL"
+	protocol="application/pgp-signature"; boundary="neFNrXgF21x/yxnf"
 Content-Disposition: inline
 
 
---FEHNDqfV+pAX9hFL
+--neFNrXgF21x/yxnf
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the vfs-brauner tree got a conflict in:
+Today's linux-next merge of the fs-next tree got a conflict in:
 
-  fs/exfat/file.c
+  arch/powerpc/kernel/rtas_flash.c
 
-between commits:
+between commit:
 
-  b043a23f33aba ("exfat: do not change the volume label of a read-only moun=
-t")
-  b900c61a3f21b ("exfat: drain dirty pages after forced shutdown")
-  cfdee4e5f5764 ("exfat: coordinate direct writes with mmap faults")
+  1e39e928fdf37 ("powerpc/rtas_flash: Use scnprintf() in rtas_flash_read_nu=
+m()")
 
-=66rom the exfat tree and commit:
+=66rom the powerpc tree and commit:
 
-  788f21d1f1923 ("exfat: don't set SB_RDONLY after filesystem errors")
+  26b921a819466 ("powerpc/rtas: let procfs copy out reads")
 
-=66rom the vfs-brauner tree.
+=66rom the fs-next tree.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -93,159 +94,36 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --cc fs/exfat/file.c
-index fa7e234d36104,b985f4e9b314b..0000000000000
---- a/fs/exfat/file.c
-+++ b/fs/exfat/file.c
-@@@ -687,13 -674,11 +703,17 @@@ static int exfat_ioctl_set_volume_label
+diff --cc arch/powerpc/kernel/rtas_flash.c
+index b442937cda310,5ebaee7683efb..0000000000000
+--- a/arch/powerpc/kernel/rtas_flash.c
++++ b/arch/powerpc/kernel/rtas_flash.c
+@@@ -299,8 -298,8 +299,8 @@@ static ssize_t rtas_flash_read_num(stru
+  	mutex_unlock(&rtas_update_flash_mutex);
  =20
-  	uniname.name_len =3D ret;
- =20
-+ 	ret =3D exfat_emergency_state(sb);
-+ 	if (unlikely(ret))
-+ 		return ret;
-+=20
- -	return exfat_write_volume_label(sb, &uniname);
- +	ret =3D mnt_want_write_file(file);
- +	if (ret)
- +		return ret;
- +
- +	ret =3D exfat_write_volume_label(sb, &uniname);
- +	mnt_drop_write_file(file);
- +	return ret;
+  	/* Read as number */
+ -	sprintf(msg, "%d\n", status);
+ -	return memory_read_from_buffer(buf, count, ppos, msg, strlen(msg));
+ +	len =3D scnprintf(msg, sizeof(msg), "%d\n", status);
+- 	return simple_read_from_buffer(buf, count, ppos, msg, len);
+++	return memory_read_from_buffer(buf, count, ppos, msg, len);
   }
  =20
-  long exfat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
-@@@ -1108,13 -899,10 +1129,14 @@@ static ssize_t exfat_file_write_iter(st
-  	loff_t pos, valid_size, end;
-  	int err;
- =20
-- 	if (unlikely(exfat_forced_shutdown(inode->i_sb)))
-- 		return -EIO;
-+ 	err =3D exfat_emergency_state(inode->i_sb);
-+ 	if (unlikely(err))
-+ 		return err;
- =20
- +	/* Gap initialization and source faults require blocking operations. */
- +	if (iocb->ki_flags & IOCB_NOWAIT)
- +		return -EAGAIN;
- +
-  	inode_lock(inode);
- =20
-  	ret =3D generic_write_checks(iocb, iter);
-@@@ -1213,51 -993,58 +1235,55 @@@ static ssize_t exfat_file_read_iter(str
-  static vm_fault_t exfat_page_mkwrite(struct vm_fault *vmf)
-  {
-  	struct inode *inode =3D file_inode(vmf->vma->vm_file);
- +	struct address_space *mapping =3D inode->i_mapping;
-  	struct exfat_inode_info *ei =3D EXFAT_I(inode);
- +	struct folio *folio =3D page_folio(vmf->page);
- +	loff_t fault_start =3D folio_pos(folio);
- +	loff_t new_valid_size, gap_start;
-  	vm_fault_t ret;
- -	loff_t new_valid_size, mmap_valid_size, fault_page_start;
- -	int err;
- +	int error;
- =20
- -	err =3D exfat_emergency_state(inode->i_sb);
- -	if (unlikely(err))
- -		return vmf_fs_error(err);
-++	error =3D exfat_emergency_state(inode->i_sb);
-++	if (unlikely(error))
-++		return vmf_fs_error(error);
-+=20
- -	if (!inode_trylock(inode))
- -		return VM_FAULT_RETRY;
- -
- -	mmap_valid_size =3D ((loff_t)vmf->pgoff + 1) << PAGE_SHIFT;
- -	fault_page_start =3D ((loff_t)vmf->pgoff) << PAGE_SHIFT;
- -	new_valid_size =3D min(mmap_valid_size, i_size_read(inode));
- -
- -	if (exfat_get_valid_size(ei) < new_valid_size) {
- -		loff_t zeroed_size =3D exfat_get_zeroed_size(ei);
- -
- -		if (zeroed_size < fault_page_start) {
- -			/*
- -			 * Zero only the gap below the faulting page. The read
- -			 * fault populated its folio and iomap_page_mkwrite()
- -			 * will dirty it.
- -			 */
- -			err =3D exfat_prepare_valid_range(inode, zeroed_size,
- -					fault_page_start);
- -			if (err < 0) {
- -				inode_unlock(inode);
- -				return vmf_fs_error(err);
- -			}
- -		}
- -
- -		/*
- -		 * Track zeroed_size by block, not page, because writeback stops
- -		 * at i_size recording blocks wholly beyond it could skip a
- -		 * later required zeroing.
- -		 */
- -		exfat_advance_zeroed_size(ei,
- -				round_up(new_valid_size, i_blocksize(inode)));
- -		exfat_set_valid_size(ei, new_valid_size);
- -		mark_inode_dirty(inode);
- -	}
- +	if (unlikely(exfat_forced_shutdown(inode->i_sb)))
- +		return VM_FAULT_SIGBUS;
- =20
-  	sb_start_pagefault(inode->i_sb);
- -	file_update_time(vmf->vma->vm_file);
- +	error =3D file_update_time(vmf->vma->vm_file);
- +	if (error) {
- +		ret =3D vmf_fs_error(error);
- +		goto out_pagefault;
- +	}
- +	filemap_invalidate_lock_shared(mapping);
- +
- +	if (folio->mapping !=3D mapping || fault_start >=3D i_size_read(inode)) {
- +		ret =3D VM_FAULT_NOPAGE;
- +		goto out_unlock;
- +	}
- +
- +	/* The faulting folio is already populated; initialize only its gap. */
- +	gap_start =3D max(exfat_get_valid_size(ei), exfat_get_zeroed_size(ei));
- +	error =3D exfat_prepare_range(inode, gap_start, fault_start, true);
- +	if (error) {
- +		ret =3D vmf_fs_error(error);
- +		goto out_unlock;
- +	}
- =20
- -	filemap_invalidate_lock_shared(inode->i_mapping);
-  	ret =3D iomap_page_mkwrite(vmf, exfat_iomap_next, NULL);
- -	filemap_invalidate_unlock_shared(inode->i_mapping);
- +	if (ret =3D=3D VM_FAULT_LOCKED) {
- +		/* Buffered write may have grown EOF before we locked the folio. */
- +		new_valid_size =3D min(folio_next_pos(folio), i_size_read(inode));
- +		exfat_advance_zeroed_size(ei,
- +				round_up(new_valid_size, i_blocksize(inode)));
- +		if (exfat_advance_valid_size(ei, new_valid_size))
- +			mark_inode_dirty(inode);
- +	}
- +out_unlock:
- +	filemap_invalidate_unlock_shared(mapping);
- +out_pagefault:
-  	sb_end_pagefault(inode->i_sb);
- -	inode_unlock(inode);
- =20
-  	return ret;
-  }
+  /* We could be much more efficient here.  But to keep this function
 
---FEHNDqfV+pAX9hFL
+--neFNrXgF21x/yxnf
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWuOkACgkQJNaLcl1U
-h9ABVwf/dldHatmeaAn8a/CRTnj5XJ6yQVhWmfmZoeBMUSSwQqjiWxHuHF4csZsD
-n/3Qy32TRPiTjk0QPymEwVpr/RfdTJ8tDkXUsBWNnt8R3EtrFmNK7pD4GjlZeJvF
-+a6c5OpM+D13hXJPGITFn9bY2KiDR4WkF233B8IqYYXXX+DhADNBuNZgfXtHWEDt
-eVum0RY2gndgAoNhBHjFjeypLfBdP8FlDzWsXz4lf2vO0IlyZcmR7Uf/l5GvAR8t
-G2C7Q8iXg35J67ftquUvUiEIzwqLpo09DKHIVTjfF8/Qdyzx3VD8SlPaGiQHV5Ey
-wQiYuvqzC3Y/m/a2pchpm2TeX2s/Kg==
-=mFwe
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWujsACgkQJNaLcl1U
+h9CEAwf/Wpt5tSdOKFvloqjvYJmgHZu0Zyfgd7wObV/Ly+8poy8Y9/cZILbNeckB
+XnaViPuGp9oCRtCCaTQ7qgTEyeWva0euXpljdyu6f2GI5v0K7hPVK6a+fqLZwSso
+63yVkYvAHzXPrLNlZ+qeUMpWJqlayFV0kQCTm/Gy6vdETkoy3D5OQa65AjzO0SjM
+9OHSTgX71GXqtHXoyiqCNesjSd4WEgCncohjc51UP1dJ8pQfR39/yzTwrrC/CAF/
+yZG50smWnLk1lknI7q0TRDa1BFaGzN18h6VAp0s4MVVDLh8+4EQDf6jByNdzOOE0
+HBcHYBBG3GbUd6tUXaX9tr5d7ZSq8Q==
+=xrey
 -----END PGP SIGNATURE-----
 
---FEHNDqfV+pAX9hFL--
+--neFNrXgF21x/yxnf--
