@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.59.206.189
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638763;
-	b=hmj3bK1LE3cEAJC2UGtPE0ho88FxfdKZ3QHf51aaI0dnFJkASwS/n0bkjoH+xZFWUmYW
-	 +/Q3B/fMlQGLJz19/Ntxxw9T8t02fhWMs+r5qDAxUmaItoM84VY+GmUJlHpY7mlEWDJIn
-	 BokDH4SIIXbtUjwg2tcNc7gmWh28j2lpJYZ9aNdeCvpYrpTRH8+hNNnVnFFJOAKB24sVi
-	 5ENDLeXtAzoW8Z7D/LeqOv9cFhY3IEfos9drTIsdFYnCmigky9Q32v04+pQtfdnnq4bMK
-	 xkeVkrPY1fY4NH+JYibRNtdErZ9zIS8hxY0krqg88MVXIBwJg9IoZJclZhxosc2gN9Q==
+	t=1796642860;
+	b=LoANA0rzEo8mEXOqZixOH5f6urTbUDBjsp8e8lcmrYE/OyP+iOUd9t+MsoSz/UXIPWFD
+	 /VjH7S/dyejp2NobC92qUfPQ0e89uhw+ivO8tlHyrRMNIr0Z5UM/dV/eEeSXVbyxVCQ7g
+	 LwwMsOJ9dSxlyG8747el8VLlJnMsE5jXG4rW8P4bRXR8fcrW12ByGenrdNOq0cb9BfO+T
+	 I1+RGdV4mE6hh/GczDMHLYp1WvYg3lTQkFZuIveqa7CXUToMIz9JQ3Oijhe6lCgvmkst0
+	 2hJBPmiz5HlTKhzehQpDJP+TOPLXM9bmeswy8qYYG4LhOFRL8Y7CkPPyK02ePwWSz1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638763;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GujFjj1xhRZcqBvxLUGd5AV17oJnViw3+F0u2Bo5Hpo=;
-	b=Cgteq83kuWy2vocrxR9K+7KhhUw3/1SWn3fvmqWz9XMV31VrZ1Ivwm/0vuUdi5Zir1Sn
-	 WMNglib5tW3UeB8u/2+jXzr1pffk/M7pdOIoxNrBh3x/fzRf430XNSlcj1gWbYOYGAMPG
-	 tInl37Rz5agWxLzVSXfFOfa1hXnRY9Hy04Enh0ZnZ1CJAHvw0jBsktzAS45bNwJNAX6KA
-	 uhw90HI/Fj2gjBwGMumKJ2S5oBgbX6yTMzVS2k+xxECB4X4LjEFY+di2odsvsbPFHX1wh
-	 c8m19UoegAU3+9M+mNa4kQZKU6746WCwPPcSKkWlqZY5i48OJoJ5471RXMef6Uka5EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642860;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=OF33MZD9m8XzLxk8eyJCWh1ikbad4AODRgju4zAQVg8=;
+	b=BpK6J8ktwid89WjHa2+IWJ1TqNmW2gdPw68u9YDN9BMi6ktxjyo6ZdrY0wVHq2T7Vhr5
+	 KVM/POc8VRfp7errKkGRQQcri6gcYKqJUy6AXfDmakJnSXK/q8S/0WS5iUGl8BAVW9+Ao
+	 cQ75lyFrMD9wJ8APS8f/s+ixmy+aUHChcKjAZ877uuZO4XpfM1WlcvESfwgdLPxpl+QZG
+	 tUVaL4Y15JxiwJq9YRQ4DYctiVe3wEQsXUMRxHi4Ncch1P4pNU63fRQuTqXtkpvZaN0Fh
+	 n7zwAN12g/eZQQXTrDWqROhmZgHHyae9qbkOWrNorB/KF2Jn0jK9ztJo6OnCYK6mx0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXAexgbe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Mmlai6gr;
+	arc=none smtp.remote-ip=194.59.206.189
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [194.59.206.189])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E562B606A322;
-	Mon,  7 Dec 2026 10:19:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD7B606A31F
+	for <linux-next@vger.kernel.org>; Mon,  7 Dec 2026 11:27:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBD7B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXAexgbe
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E461D1F00A07;
-	Mon,  7 Dec 2026 10:19:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796638762;
-	bh=GujFjj1xhRZcqBvxLUGd5AV17oJnViw3+F0u2Bo5Hpo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cXAexgbevG9gDoGxW1t5Zex9L6hdWLBZR0W6tU6h/BYUzPaoRar/bgxnDY/FIYmwf
-	 zHqGGrBJ2uZ4VSxb0QWbc8hMdYrr6kUXhWC6b2O9wNo36OBWI+8iEE0X1ZLm+BUgWH
-	 A1BiL0kzvEDT5H6RLR4PKvp1jCKLVKW5hdVuPXtx+bTwtE41KJv4LkipJGqHnCRKAm
-	 rD8LViEdzGHc+UuKDz9BdPemF1SkE5DoaC9m6Skcc+X0duXza8lgUbY0jaEo9w/+q1
-	 UNRg+29R94PsHz+nRPDmn54WhN+aqAfkFNCkUBBlZAFjCcnGIjOBjZqEveuS7cSx/L
-	 k2RRxKrUIn4lg==
-Date: Mon, 7 Dec 2026 11:19:18 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, James Hilliard <james.hilliard1@gmail.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Mark Brown <broonie@kernel.org>, 
-	Linux Next Mailing List <linux-next@vger.kernel.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] nvmem: core: drop the leftover kfree(ops) from
- nvmem_unregister()
-Message-ID: <yblu74d5xagbsa6watwuzdw6ovm3me2errquj3zjjddi3p3bxv@uevmvmz76xph>
-References: <20261203003428.2867091-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Mmlai6gr
+Received: from relay02-mors.netcup.net (localhost [127.0.0.1])
+	by relay02-mors.netcup.net (Postfix) with ESMTPS id 4jjfw40Tx6z4bZC;
+	Mon,  7 Dec 2026 12:27:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796642852;
+	bh=NQlshnOhGwNWHGOO4j7pjG5eFfp3GFtp1HLWsDQFqFo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Mmlai6gr9T3+xwKAIsBGScrsv4e65XEvpGcikgZEen1wPDqX6eFr9FMkV+ti/366t
+	 tZScMWNcN80MWK67p9lDlS/NsarPXCFsi7NJ2GoJAmbXhvab3H2glW5hZ/hqiM6zGW
+	 Drv4dWH0fXBnc76KcsvBxzvfjC757tImzSPGp6mni+H8qNC1cjuEtVqWDo32Etfeag
+	 xTOLg/PI44vGZoTTfuBiqNC5HsIfcV7QtMMvMFL34bVY3K5iE4RdcIfBxwSEXWO+Ph
+	 j8Sqfsss5fghjF0HcitpMNMinUDmniNF46cVUKsr8kdPKHo8g/4+fAKHgWKpyevfAx
+	 sVKks/HqwjUJQ==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by relay02-mors.netcup.net (Postfix) with ESMTPS id 4jjfvq2t2qz7xFy;
+	Mon,  7 Dec 2026 12:27:19 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jjfvp4Bfjz8vKp;
+	Mon,  7 Dec 2026 12:27:18 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 3E1575FA0C;
+	Mon,  7 Dec 2026 12:27:10 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <308d8c8a-263b-4576-980b-f89cd9a9afe5@leemhuis.info>
+Date: Mon, 7 Dec 2026 12:26:53 +0100
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -59,27 +79,35 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203003428.2867091-1-sashal@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] next/master: (build)variable 'data' is uninitialized
+ when used here [-Werror,-Wuninitia...
+To: kernelci@lists.linux.dev, kernelci-results@groups.io
+Cc: regressions@lists.linux.dev, linux-next@vger.kernel.org
+References: <179571594356.162775.14762570358001870919@kernelci.org>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <179571594356.162775.14762570358001870919@kernelci.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: 
+ <179664283050.1805792.13610973417066768500@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 3E1575FA0C
+X-NC-CID: kfEJ8O0cBRYlw2rKJGarOki0cg2jWzMXqG5CX+hbTUntZO64SBg=
 
-On Wed, Dec 02, 2026 at 07:34:28PM -0500, Sasha Levin wrote:
-> drivers/nvmem/core.c does not compile in the nvmem for-next branch:
+On 11/26/26 18:59, KernelCI bot wrote:
+> Cc from: regression/next.yaml
 > 
->   drivers/nvmem/core.c:1147:8: error: use of undeclared identifier 'ops'
+> New build issue found on next/master:
 > 
-> Commit 4508485e8156 ("nvmem: exclude disconnected providers from
-> callback admission") moved the teardown of nvmem->ops from
-> nvmem_unregister() to nvmem_disconnect(), which frees the operations
-> itself, and removed the local variable. Commit 96139b973a2a ("nvmem:
-> don't use devres in subsystem code") added a call to
-> nvmem_sysfs_remove_cells() right above the old kfree(ops). The merge of
-> the two kept both lines from the second side, kfree(ops) included.
-> 
-> Remove it. nvmem_disconnect() has freed the operations by then.
-> 
-> Fixes: 3a4c3aaebfe4 ("Merge branch 'nvmem-for-v7.5' into nvmem-for-next")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
 > ---
+> variable 'data' is uninitialized when used here [-Werror,-Wuninitialized] in drivers/gpu/drm/amd/amdgpu/imu_v13_0.o (drivers/gpu/drm/amd/amdgpu/imu_v13_0.c) [logspec:kbuild,kbuild.compiler.error]
+> ---
+#regzbot resolve: fixed squashed into the original patch
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+For details, see
+https://lore.kernel.org/all/CADnq5_OR0EgTxhs=XjeeDhKbZ2FBHrzVv8sDRRPi4h=w=DOr=A@mail.gmail.com/
+
+Ciao, Thorsten
+
