@@ -1,50 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666227;
-	b=AkbIULUHhLKU8/vMtj3CdTWh++H6Y3/8+iHFSYpafbwpRzG4CFMvI7cdksgfeqecEQ1Y
-	 xinyQVruX/sgF06RP/43v65VgYliSiyna2qINWdM4DzC9Hw8be4r4ZAkSYsuwg32uUJOE
-	 CwxQqob5RqTQSp4OeYgBbQuZMztAaQjN/QmL+O8taNRvB20Lut9qg9Qe5i3S3dK5tKY6v
-	 vaUwEAdEaOOniRnGegEmuH4IhO9quU+G+ffqVa3cA8kd81qE7bUj7NaGAo9GftvuXgBy5
-	 0Rt4YYHtRUHH5VW3o4jpuPDjef10/8kv3BZ7oWdFwZJFY6Mcwcml1BM0e1aFiEdY6mQ==
+	t=1796667277;
+	b=PjgsJtx8qvV4e4ioFUMVtSwlFVr/a0r34SbKFMkjl+Sqzw3YvipJ1opgWM4nm7rP4XjF
+	 EEYK4Y5pBG2jGVZo3CV3/YcTpgHfyCQ030U9E86NtVIXVchITKr0GUAEf3P2kc9YbjLFA
+	 rDNczu48uaHdEd0pWoQSeo7b0cMHurlbCLjpmpYLn1fKEWRTBgZeYCqMnTWZ4eOzPudMO
+	 3v8p4bCOXSBPpXYZ+EnVsO/mFR6TzqcQD7F0wy/dcX1UXv6amsWUydFMFweYi/qpf8vS5
+	 bkiBChc81wmUQIVSr6zkoJtVUwKxD0r0rf+g+0XPwZ3/xqHhFnIWLdiLU0YV4SSaAiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666227;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=xLfbOaBZrWNxTfK8+ud/70teUaPJfqbc3m9dj6NeyyE=;
-	b=WhJcuI5XSBzQfp3eixTGO3L+eQ25nBTUNG7SJ3jbEEKx2ABSTuVuSxB34L2w3eAukzBb
-	 AUwxrgPJdwZuNGSsXZYkT0GlnwfXcNpCK+Yy5F2UYPHgFM3J8dVLAyoUjkp5UhxdZR8bY
-	 ro5M/venmKjpRDFXyVORWHpXKfssZFEsB9fgdDm8d4J1ZR9VcXz2Mfw9ZCzH8SViCCnHZ
-	 GUYrlq9e/w+ZBHHpJulRzyouKjU0qcZIFQaZ4xmi+5irBqdigsAc7dgKoAms4EmOgtU0R
-	 k6puRIrUeGFjwvHEnPmNB0gPWDd28k1vZtF80qsLua/BjXC7wYUGespa2AbIzwIAZWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667277;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=AygHNwnpM62FrmmKOjNlsDebSPcwB9jUthpMTVg/R18=;
+	b=xPEsMLJdsSaU0+awOMVlNHlh9zNWSrOqYEkCBsQ+ed+ZhNUL2MmEAGLplvBwRLvsMzRi
+	 wOslPezGOim2mMXCFwWd7fwFTUynj6MxDk48t5KbF4Zq6RdYriLZ1gk2NsNjoZVTzadjQ
+	 c7cmm1rzRv2FM7pZz8ttdunbEXB4CEsTDBTIDBOa5A40Nu35OMfHv2HMMBQcGn5VxWQLQ
+	 Ia8YR/XJAmB+6yk3LoiIpJTAYYWL2fQuQY+ldJwy55jjKLCrundL8GFzF4Moq7FVj9MdN
+	 QkTF3wflzgkt45fg+nHHS/Hz71x9SH34EabRhjrv+oQ88xv/o/eDsgyWFqKDQovikuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQ4WCTfb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tqsc7WCE;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BEE606A31D;
-	Mon,  7 Dec 2026 17:57:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D279606A31D;
+	Mon,  7 Dec 2026 18:14:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D279606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQ4WCTfb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D950D1F00936;
-	Mon,  7 Dec 2026 17:57:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666226;
-	bh=xLfbOaBZrWNxTfK8+ud/70teUaPJfqbc3m9dj6NeyyE=;
-	h=Date:From:To:Cc:Subject;
-	b=AQ4WCTfb+gcTdo0KA5e2XW7ys5STBfrt+7TqvP13m1mUlpZYBcewMar9X07Kod9t+
-	 dzt9AUSyNb2aIbt1fCEQ+e0Ie6FkQhhvj0/DaTRQoZgKLnA74mLXkJ0Wh11FLPbC5D
-	 l/o+m4cvQ9r5c8lRJ7RAUMGphdu3X5NnHsKE2vOawpet1zpoM/+6gBZ7LR/5VSg2X+
-	 PSr0qfYafiVFGBGUOmb1pZYt59ZP3S6wfcwzXwHIHgq0VPW8wZIVWb6g//ORJGx82h
-	 ZwblrrREmMBsucH+qmuubAjr6PqaY9rWSd0yURjHKEGYU4ma7dAuT4GNTSXV7XZn9u
-	 /xAd5VoRYb1sw==
-Date: Mon, 7 Dec 2026 17:57:03 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Linux Next Mailing List <linux-next@vger.kernel.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
-Subject: linux-next: Tree for Dec 7
-Message-ID: <axbzbym3ZoxD150q@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tqsc7WCE
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=AygHNwnpM62FrmmKOjNlsDebSPcwB9jUthpMTVg/R18=; b=tqsc7WCEqOTN/2/b4LuwMviazX
+	R3ycCJwGNUeCzABM30lycZrE+zO0PCA/ld27aLBdKre8wN6gP3XSa8IKhsM0oaUdSC8I4VpCi+UGp
+	gFQgyXBvKilRKhQDxqK1d99A05IKmPcFU92jHazUehsNDy3Yi9Bkuq4jvNG6k8Dq0qx8fCspdhUmw
+	kGjiUZ88pqJzNZTXUA/c+bY7KJiS2C+IYSaHT4ie6/YBtAeXkcHxHjunmt4VlC5wLtFsnmXkNK5XL
+	h5DjZ+ruRLdrgCTRKu1MfQyl+bbaTLdH1EXCLaiZvq/qFHLXcTsri6sCsAZNRjAEg4iq1O5MLC3re
+	j/Ir0Fhg==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xadEM-00000006qiY-2vAn;
+	Mon, 07 Dec 2026 18:14:30 +0000
+Message-ID: <5530708f-04ca-4248-9a78-9414aa3c546b@infradead.org>
+Date: Mon, 7 Dec 2026 10:14:23 -0800
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -54,100 +58,36 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="hEwTLsHT8pB8mLEM"
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: linux-next: Tree for Dec 7 (usb: kernel-doc warning)
+To: Mark Brown <broonie@kernel.org>,
+ Linux Next Mailing List <linux-next@vger.kernel.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+ linux-usb@vger.kernel.org,
+ Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+References: <axbzbym3ZoxD150q@sirena.org.uk>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <axbzbym3ZoxD150q@sirena.org.uk>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
 
---hEwTLsHT8pB8mLEM
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
-Hi all,
+On 12/7/26 9:57 AM, Mark Brown wrote:
+> Hi all,
+> 
+> Changes since 20261204:
+> 
 
-Changes since 20261204:
+> The usb tree acquired a conflict with the qcom tree.
+The usb tree acquired a kernel-doc warning:
 
-The vfs-brauner tree acquired a conflict with the exfat tree.
+WARNING: drivers/usb/dwc3/core.h:1462 struct member 'skip_phy_init' not described in 'dwc3'
 
-The tegra tree acquired a conflict with the origin tree.
 
-The vfs-brauner tree acquired a conflict with the powerpc tree.
+-- 
+~Randy
 
-The net-next tree acquired a conflict with the net tree.
-
-The net-next tree acquired a conflict with the vfs-brauner tree.
-
-The bluetooth tree acquired a conflict with the thead-dt tree.
-
-The iwlwifi-next tree lost it's build failure.
-
-The drm tree acquired multiple conflicts with the origin tree.
-
-The kvm-x86 tree acquired a conflict with the origin tree.
-
-The usb tree acquired a conflict with the qcom tree.
-
-The pm tree acquired a conflict with the pm tree.
-
-The usb-serial tree lost it's build failure.
-
-The phy tree acquired a conflict with the usb tree.
-
-The scsi-mkp tree acquired a conflict with the scsi tree.
-
-The landlock tree acquired a conflict with the net-next tree.
-
-The tty tree acquried a build failure, I used hte version from
-next-20261204 instead.
-
-Non-merge commits (relative to Linus' tree): 16177
-
- the information provided will be safe.
-----------------------------------------------------------------------------
-
-I have created today's linux-next tree at
-https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-(patches at https://www.kernel.org/pub/linux/kethat are being provided
-rnel/next/ ).  If you are tracking the linux-next tree using git, you
-should not use "git pull" to do so as that will try to merge the
-linux-next release with the old one.  You should use "git fetch" and
-checkout or reset to the new
-master.
-
-You can see which trees have been included by looking in the Next/Trees
-file in the source.  There is also the merge.log file in the Next
-directory.  Between each merge, the tree was built with a defconfig
-for arm64, an allmodconfig for x86_64, a multi_v7_defconfig for arm,
-an arm64 build of various kselftests, a KUnit build and run on arm64,
-and a native build of tools/perf.  After the final fixups (if any), I do
-an x86_64 modules_install followed by builds for x86_64 allnoconfig,
-arm64 allyesconfig, powerpc allnoconfig (32 and 64 bit),
-ppc44x_defconfig and pseries_le_defconfig and i386, s390, sparc and
-sparc64 defconfig and htmldocs.
-
-Below is a summary of the state of the merge.
-
-I am currently merging 438 trees (counting Linus' and 135 trees of bug
-fix patches pending for the current release).
-
-Stats about the size of the tree over time can be seen at
-http://neuling.org/linux-next-size.html .
-
-Thanks to Paul Gortmaker for triage and bug fixes.
-
---hEwTLsHT8pB8mLEM
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsW824ACgkQJNaLcl1U
-h9CmTwf9GnXai73Lwd7iSQItejV1deh01Yvyuz/F9UqUcEsTNSCms1PghEj2inkd
-XcPJmxjT0o+fLbjty9KlGjqGT45LosEUr7MKwaOlZqDIN/SjdpGdqFzob5YuMuMY
-Fl1on+X2C9+w1oO6+KDY5BOSiPYfps8H9lT3pRFlaQmdXaUr6oXM6cRfGAh4u+Hs
-lypg8r3RuX6sfJ6haJF8Dd03N8rVFjUceCezUM3Q+0msNdW8tBt4B/uphtZhp0r7
-m0GbPbYUlrMdFLtqL0erRf3Q9qENbw8fL9pDgnl3tX0I619pi4s3GqlOudRqaEV7
-4RWQl7+paNLkNECcGCWhT32fL3aysg==
-=MdZ0
------END PGP SIGNATURE-----
-
---hEwTLsHT8pB8mLEM--
