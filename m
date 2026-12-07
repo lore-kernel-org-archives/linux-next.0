@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796656609;
-	b=uCe6dH5NzZQDtUQZF8jDNIwwz5e2YzKJ3NkgY4LREJr/G8efm88cCt6HdTTE5Ec5qdqD
-	 xk+GxzoDYOao9IVVJ8W661vnOCQPqk7NCEfMbn+/sH4FdjT89hMR6kBGawDDQ4unxmvX2
-	 JulilzXguKlPvhxoO2Kiuwn6h7mPJOShUF9ziOpngXq+zI40FRq/Pzm826ZixybirUGvg
-	 BeCICJhoTOd139MGeD947UZGj3ajUHLDvfWZ5d2fOXqby5JcTJ2BjjMAxYM+h6cBiCjjV
-	 E0oO2YoHb44aLH+6/6BcCxvckjfzZR0RrlZKbpOxF/BEb7bueri4xMvSulP/jUzTbdg==
+	t=1796659980;
+	b=29yiYmjKsbQjIKjOAWnRrhXHj9Nn0yGnHTLTi9w1XHjSnA8UyzTuKejk4BmoYugX1Eg5
+	 8Lgk97+1AheWqfc8CqCDZVc3zJEf81c/77J44oaPRxAx07vsdBF039vrolndkhoNftFLB
+	 NX/BWNV7FjaH71PO/6EXznk7ASG5KS9GMrXEBauTg60PtHbW3sH04qKTeldLr0/ayKzF8
+	 ulJVNNvyXt78b50POXNyOT2wtWIYQPfLiFLPEBxHm78yb1qrR96uVbYLL7PFypS81LVLq
+	 EbaLQwi+q9KPdvhauat/U3KZKL6Y4IRkzEOg0s425vPY1mH2HFvSuwc5/mp0iMjJgCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659980;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=/N6erj2fBzk21iwX0wzzAONCwLrWIOMzvyAuzht5ifI=;
-	b=Rb6kf9de5zI1/5XKg/zScYwgwd8q1V0hr4yXArWLPKVyuObgD/XwUGZ/kEEna+lFUMpF
-	 Xu2ktNDaYBVfr/7USA168KBgYdpiWt/fCc57PV/HY+UaNcRBnVW2zL9OyPAnXm2BJHVs7
-	 dossMzeGVigVg/Ke0R324Hm2o8VRzl6VP2RxjctH+/52PcIMcVTwDqeWWUw6r/M8UTpgs
-	 7xiRkk5V3+G434ObLEX4iT3xbdQnMP2dy+ahYiogJL7gCl+oNY+2BYU6omulKzTp9JL9B
-	 WhXDLUG9pZGKGu6QNGC5OZms8sN9B19Pb6mEgo5PSpCF0EylNbrEdg2TQOGez/Fv5kQ==
+	bh=bvW5WNfp48bf9eVY85EzWhGnUUItbwSVivdouON0G0k=;
+	b=2x6Q642pzEU0cNUNcjgWFBQCdCcWJRspVOa7yHQWHn9jXkEwag2BIuLgJo02cMscHWMU
+	 p2eu9//dkd4QVJ3KoLvfoxx/YA15pDJdOgdqI01oJESruvoL43dPmbUrquP3d8bUMHwN8
+	 RBiinaMCFqFZ3pVlLfPIxqBN0KchN5GMYyw719KN/203iZ7UzYfdY7U0Wl4/u0MWUKFMA
+	 0ZMex0EaF71F+uFtErDmnilbOvg8C+kiwykgHX8U7ZfGmqbMDJxOyTlx2UTN4easNHMCG
+	 75fcRT78MOb7/JgHskkff1yk+8dncemv0FNQL83PAeBZ7jN8VTrClQeRHP+guEln6mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jv1PX5s8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GAQK/21p";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5A2606A68E;
-	Mon,  7 Dec 2026 15:16:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD351606A33C;
+	Mon,  7 Dec 2026 16:13:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jv1PX5s8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B2B41F0093B;
-	Mon,  7 Dec 2026 15:16:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAQK/21p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15DA61F00936;
+	Mon,  7 Dec 2026 16:12:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656609;
-	bh=/N6erj2fBzk21iwX0wzzAONCwLrWIOMzvyAuzht5ifI=;
+	s=k20260515; t=1796659980;
+	bh=bvW5WNfp48bf9eVY85EzWhGnUUItbwSVivdouON0G0k=;
 	h=Date:From:To:Cc:Subject;
-	b=Jv1PX5s8AiOq5yJ0p8+IXIc0JZ+F7/FD1XO5hiD7tilkNzRMArWWkVC+ytStvudOg
-	 J/TGH+RsngEgYH53Nnh+nZCb2a1fz08+NHrgZ/4oI2awxRetSxjvuvvh2wkh+PGPXd
-	 2x2uDu3EPoovTZ3xFyPzT+5FdT4pI07pRIU/mOeKeGtXM6xulVcmVDPIfGzKxCNyMI
-	 x+eL1SGpaVBj4Yj/dHX/F1IyhXnPrpZtRhy2Ya9i9b3cT0ye8bOkK5FKse3Vn1vbUn
-	 zr8CvWXxFwggpDKeLfxE1zAZrnyPUGlyY0eFHQOmIjJwq5VoYV43/FA2vWBLOAKPNg
-	 NRnJdHNxNjx6A==
-Date: Mon, 7 Dec 2026 15:16:45 +0000
+	b=GAQK/21pfun4562LBn0EzGe0DlDogZjWrL6brrB/79Cd769q4/xiAQsJtjjGrQsrr
+	 xIkZRzEdxuXAkF304S2EvM+cYVwBQzDhyTmwS0kf36845nwc//Bx7mUCGTQF22VYoV
+	 i0R0r7s7/GMYZJpyBIlrPxEI/BmTj4kZZ/m9f5sBt5e6iiMbQlcutZ9sWGCINj6xHy
+	 fPzn+ZNE7tBScagcp5hZ4zmVg6me+3bAfmJcWS86zOJ8XxXnuNj67AvSieFLl5gJ9F
+	 r2wu0QpVYmZac+QkF06QBcwIFCRsU4evDq4wBQ5QJjP3ACEKQnR65X4bwcyvQ/jhln
+	 8s6koFY4wWrRg==
+Date: Mon, 7 Dec 2026 16:12:56 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Sean Christopherson <seanjc@google.com>
+To: Maxime Ripard <mripard@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Rob Clark <robdclark@gmail.com>, Sean Paul <seanpaul@chromium.org>
 Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Subject: linux-next: manual merge of the kvm-x86 tree with the origin tree
-Message-ID: <axbN3eKahCVhnErQ@sirena.org.uk>
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: build failure after merge of the drm-msm tree
+Message-ID: <axbbCNgsoaf8zFof@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -57,114 +58,87 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="D4W5hDCICVSGzM5L"
+	protocol="application/pgp-signature"; boundary="LrBZJNKSok5eOjM+"
 Content-Disposition: inline
 
 
---D4W5hDCICVSGzM5L
+--LrBZJNKSok5eOjM+
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the kvm-x86 tree got a conflict in:
+After merging the drm-msm tree, today's linux-next build
+(arm64 defconfig) failed like this:
 
-  virt/kvm/kvm_main.c
+/tmp/next/build/drivers/gpu/drm/msm/msm_kms.c: In function 'msm_drm_kms_ini=
+t':
+/tmp/next/build/drivers/gpu/drm/msm/msm_kms.c:332:17: error: label 'err_msm=
+_uninit' used but not defined
+  332 |                 goto err_msm_uninit;
+      |                 ^~~~
 
-between commits:
+Caused by commit
 
-  fca5e4804655f ("KVM: Set mn_active_invalidate_count when the VM's mm is r=
-eleased")
-  fd00a80aa395b ("KVM: WARN if there are in-flight memslot updates when a V=
-M's process exits")
+   53556096b6e5e (drm/msm: Switch to drm_mode_config_create_initial_state)
 
-=66rom the origin tree and commit:
+interacting with
 
-  70659bd090ecd ("KVM: Destroy memslots immediately after mmu_notifiers are=
- unregistered")
+   cb59a53567c8d (drm/msm: unwind msm_drm_kms_init() on failure)
 
-=66rom the kvm-x86 tree.  This really needs double checking, especially
-the ordering.
+I have applied the fixup below and can carry as needed.
 
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
+=46rom 67b732277dd8cabf2a73d4745f9f5130cee08fec Mon Sep 17 00:00:00 2001
+=46rom: Mark Brown <broonie@kernel.org>
+Date: Mon, 7 Dec 2026 15:29:01 +0000
+Subject: [PATCH] drm: msm: Fix up semantic conflict with
+ drm_mode_config_create_inital_state()
 
-diff --cc virt/kvm/kvm_main.c
-index 926040ed39644,88a131b13735c..0000000000000
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@@ -1325,32 -1352,27 +1366,30 @@@ static void kvm_destroy_vm(struct kvm *
-  	}
-  	kvm_coalesced_mmio_free(kvm);
-  	mmu_notifier_unregister(&kvm->mmu_notifier, kvm->mm);
- +
-  	/*
- -	 * At this point, pending calls to invalidate_range_start()
- -	 * have completed but no more MMU notifiers will run, so
- -	 * mn_active_invalidate_count may remain unbalanced.
- -	 * No threads can be waiting in kvm_swap_active_memslots() as the
- -	 * last reference on KVM has been dropped, but freeing
- -	 * memslots would deadlock without this manual intervention.
- -	 *
- -	 * If the count isn't unbalanced, i.e. KVM did NOT unregister its MMU
- -	 * notifier between a start() and end(), then there shouldn't be any
- -	 * in-progress invalidations.
- +	 * Sanity check KVM's tracking and internal use of start()+end(), e.g.
- +	 * to detect a unpaired start() or end().  KVM increments the count in
- +	 * kvm_mmu_notifier_release(), so the count must be at least 1; and
- +	 * if kvm->mmu_invalidate_in_progress is set, then KVM unregistered
- +	 * its MMU notifier between kvm_mmu_invalidate_range_start() and
- +	 * kvm_mmu_invalidate_range_end(), so kvm->mn_active_invalidate_count mu=
-st
- +	 * have been elevated further by kvm_mmu_notifier_invalidate_range_start=
-().
-  	 */
- -	WARN_ON(rcuwait_active(&kvm->mn_memslots_update_rcuwait));
- -	if (kvm->mn_active_invalidate_count)
- -		kvm->mn_active_invalidate_count =3D 0;
- -	else
- -		WARN_ON(kvm->mmu_invalidate_in_progress);
- +	WARN_ON_ONCE(kvm->mn_active_invalidate_count < 1 + !!kvm->mmu_invalidate=
-_in_progress);
- +
- +	/*
- +	 * Squash the invalidate count so that arch code can update memslots
- +	 * as part of VM destruction.
- +	 *
- +	 * TODO: Drop this once KVM x86 no longer relies on setting internal
- +	 *       memslots to munmap() the corresponding VMAs.
- +	 */
- +	kvm->mn_active_invalidate_count =3D 0;
-+ 	kvm_destroy_memslots(kvm);
-+=20
-  	kvm_arch_destroy_vm(kvm);
-  	kvm_destroy_devices(kvm);
-- 	for (i =3D 0; i < kvm_arch_nr_memslot_as_ids(kvm); i++) {
-- 		kvm_free_memslots(kvm, &kvm->__memslots[i][0]);
-- 		kvm_free_memslots(kvm, &kvm->__memslots[i][1]);
-- 	}
-  	cleanup_srcu_struct(&kvm->irq_srcu);
-  	srcu_barrier(&kvm->srcu);
-  	cleanup_srcu_struct(&kvm->srcu);
+/tmp/next/build/drivers/gpu/drm/msm/msm_kms.c: In function 'msm_drm_kms_ini=
+t':
+/tmp/next/build/drivers/gpu/drm/msm/msm_kms.c:332:17: error: label 'err_msm=
+_uninit' used but not defined
+  332 |                 goto err_msm_uninit;
+      |                 ^~~~
 
---D4W5hDCICVSGzM5L
+Signed-off-by: Mark Brown <broonie@kernel.org>
+---
+ drivers/gpu/drm/msm/msm_kms.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/msm/msm_kms.c b/drivers/gpu/drm/msm/msm_kms.c
+index 9c68a4b394af8..9fa770db7a480 100644
+--- a/drivers/gpu/drm/msm/msm_kms.c
++++ b/drivers/gpu/drm/msm/msm_kms.c
+@@ -329,7 +329,7 @@ int msm_drm_kms_init(struct device *dev, const struct d=
+rm_driver *drv)
+=20
+ 	ret =3D drm_mode_config_create_initial_state(ddev);
+ 	if (ret)
+-		goto err_msm_uninit;
++		goto err_destroy_event_threads;
+=20
+ 	msm_mmu_set_fault_handler(to_msm_vm(kms->vm)->mmu, kms, msm_kms_fault_han=
+dler);
+=20
+--=20
+2.47.3
+
+
+--LrBZJNKSok5eOjM+
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWzd0ACgkQJNaLcl1U
-h9B0TAf8DYeVeHBeUQQtqOapRyGvku83uccImj8v2Ljl71h1Xkn16gpMTFGOomxW
-QzeKgw7y3/3teh4n2eP3aqNL2GVaQD0bJY+NJa2xSHzqyaxXWqa07X5aMq2s3zb2
-bVJgZ7ZcSCHIAEGnl4mWchDzPAz8gvK5IqK18KHcJQ1vd56W8hNUu5fEDGhfJomF
-XsULMl9UrdBcRp3towDsJ6zd+ZXxmbbf9o0g34271LkDAwI17cL926P1KdF1OrOV
-r5almoQoXjGkXj9veksFOizY808uiARhym9E2eSCIkvKenofY5kHqBbLgus5dt3f
-bzuYpkxm9ZOBHC/YCAnOwnoMggWStQ==
-=r0nG
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsW2wcACgkQJNaLcl1U
+h9CBywf+P+qK/0X27WylWAHRfC7oOywDyN4mJ970dextHFFQ120lKVoJ41dof5dE
+eHC9V8EXnQBG8k2mur9QYWkrxoGXHhAOw43rEUooQYh+gtXDfmwdMDEPDaYP4jR/
+A/mtxHYin2vW1NHk0ryv9AS+p7CuCoB/wRxjED1HFET69ioN1rwnRqs0leeHA+N2
+SwHBpnFI6jjXjgq3eXIR+2GEzxaci6m0rB/AT+oNNC0D+5YaRhuQ4sufGRfjZbBt
+pDTqxnWSe3EBgMH5NYM+Ld4eMY8tsRtLI9LoPMANQ9Wv5AdZn/PCOEvGU25SjrMJ
+yp/VFqhYGCXMjQF8c2OQdwbbeVOPUg==
+=i9jg
 -----END PGP SIGNATURE-----
 
---D4W5hDCICVSGzM5L--
+--LrBZJNKSok5eOjM+--
