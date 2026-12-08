@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736113;
-	b=mXsKPqnwGtRJWjRdefeC6heHTOl4YaZlmRxGUp8qsZ19LAiP/bUeF24CsB0rvW0PU9bx
-	 zEsPo9xnTvalDqH4tmPZQbMEy7NKH6Qv+hARkNXHadLurCl6HlkZu59ZtiyWrZQzIbZMX
-	 zPnDP1PHYDfOqbLUKU12IpmY79zcfigYii/yPtHQtMVzbWK5f1pUZkbeAPwR6dCl4NXNQ
-	 OUtDWXS3Dp1D43Qv38abCsuJa65yaWesSZzzmVzhUdoQS7puOvV0Bov79dVY5L2/2kE3n
-	 HJcUIjJEA2RML0jzBpR3A/0qq3FocLaZRF0CZe0GaJm9wIKaQxHMGWsgogOnNq0w8tQ==
+	t=1796736861;
+	b=HVcJx+fqDtxdlEEoJxk6hGTo3W1ogPoqdCMVXqosHkq1OWJmRvJGhxQrlYHpYycfO8dD
+	 o+S2Q9pNWmINCXP87F3WoMwSHL+oVwW7sMHJ2vKioQYHo3hOYa2dBs99qaalozawnX/Rb
+	 IcPJwPd2YupxJVInsPPWrA31WFyMYrhSxqvpoJDRNE/9nsfe/w1Kfc90VGmFF4PISC2/R
+	 lhebWQhfdf5vLwUccd3srGwoFGNrnuas7ucWTKW+wvs6mWLzbZccUexcws0/BYZOf/Fuo
+	 xsSArlsI6YVkqcmhKMUimyJFGnKdm7d/gox0CsseW+ra/qOORV8N0ff9J3rcIKU9kCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736861;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=snzkLcJ+EeyeHUqYSE3yovoVg4oJtJGQuGB+cCkr+AI=;
-	b=nYN5C+6h9esT6Nios66AwJ81mam5rwV9YSmk4ZfTRaijUaJaU6AbBJHFdXSOubDfGedp
-	 spWJeXZZgnMmjSjxu7IBbYk0Qo5IQ8iqniW5amnsYUGxQb4GJk3rATBokTdjrZsnqi1/u
-	 jsskOiG5Re+Fqspr+FTxMtbRY1M7oRC2xnTXIOVUTFZqUrlAteDtH8hYtohyRG1xrNgAb
-	 brFnKM2oDooRl9X1du7ZiZDM8xOsBfDSGxdzL/3+ehbSqELrqhNeNkSNnVmPJP8dNV2/Y
-	 6FxqumM8ThEGHJrTF9m/ZU+aqEL5/19FAls6CuvS+DYqNqiUGJUzvXtEiLekzNq0pEA==
+	bh=l9zozv5JyqBcbbXcH2U71IGjr4cE3F6E7V8WFwY7tT4=;
+	b=obiuxdGrWRsxt6zo/6GuqOODqJlqSbilfsnjDLtVxzZAMYWVm7t54MW+Pe/ZJH62if3h
+	 V3apkAtcLUBWae0d/a7es6EuqhZhNxqoleyQRa8vRaBne0Sgw4QQBnsAo1Rr4KJ2EJgnJ
+	 7V6MH2L9uR6g46to3N32avblx53UIhe2GkvbClGorjzj4LILGCaKP6zk3x2yFZL+uxIP4
+	 GpMKP/0DAiw9PRXYG/lYslylvbm12g+A2H5M3Bg2ge/zzXQkOqFaSdliQlKWuhg8UUrFp
+	 b5BJrweY1BfOO+GrDMAQJdsRmEbNu7vkuKqyHGocRxSppoCamq2lviXwoi6FVaan2hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hoceJADg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ1mnmCw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9D85606A31D;
-	Tue,  8 Dec 2026 13:21:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CB8606A32D;
+	Tue,  8 Dec 2026 13:34:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hoceJADg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E42621F00A11;
-	Tue,  8 Dec 2026 13:21:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ1mnmCw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D873F1F00A06;
+	Tue,  8 Dec 2026 13:34:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796736113;
-	bh=snzkLcJ+EeyeHUqYSE3yovoVg4oJtJGQuGB+cCkr+AI=;
+	s=k20260515; t=1796736860;
+	bh=l9zozv5JyqBcbbXcH2U71IGjr4cE3F6E7V8WFwY7tT4=;
 	h=Date:From:To:Cc:Subject;
-	b=hoceJADg9CUC+JLm6eQMZO5KL3DmMMNXEF2XJPvRuofbtxjaGv9h/o0uvFxa2PEVQ
-	 FyPQ3lAGk06D6kfWBHMnTs+pxXroBCgehE31agRYHacTg4pOiVeUOV22EfRFBW5NzV
-	 pz2vF2ovucrAbYmf/YCwt/9RA2GsQ3+T6ChAilCa4juXEGPE5h6BMCvxSnN45z/TKb
-	 Yhb491945KWWTngS04Bd0A8ABi9eDCc5Y5kBbMwWEXW4xPhQL16PyH7Pc01+dbCQKs
-	 nsoX9aI6d8oZEqob8CHMvQt/40xv7NQGC7BylCFYa5+ieuA8OT9Tu4DuVJyB0YSmtI
-	 h1VBGGgj/Wgww==
-Date: Tue, 8 Dec 2026 13:21:49 +0000
+	b=oQ1mnmCw/VBJezQGFJMMwa1opQ7LpEdQ1gDfHgS4w94G8o8caPtnu1uFHaeoq/Qdz
+	 73cnjxoV3pPhDl0IZqNgqH3axb5a2AGnMQKPtcOPc/TxI89Oj2a1FNLJEHjFSTY0DT
+	 DVFoEMeWn8lPwKQZY5CA8C/N8Rcwmb3JbFCfSs0HP/ubAviijmISmg6JVwc5d/C+KC
+	 jAGo2exlRKR81A61Cy5bhM3gqR/VpqJXDN20ahlTSiesXrXS0tRVYhTqV8YIMv7yuM
+	 YS87sPJwuFbx5hUeISfdz9WtGSD3H4vk2CsmlKnKpKeoJ6zqqsFFAAjbPG3zqs1Kk4
+	 l1hcrYBzlPFdQ==
+Date: Tue, 8 Dec 2026 13:34:15 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: David Sterba <dsterba@suse.com>, David Sterba <dsterba@suse.cz>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Networking <netdev@vger.kernel.org>
+Cc: Daniel Zahka <daniel.zahka@gmail.com>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: manual merge of the vfs-brauner tree with the btrfs tree
-Message-ID: <axgEbddbe6gUOU7X@sirena.org.uk>
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Todd Freed <toddfreed@meta.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: linux-next: manual merge of the net-next tree with the net tree
+Message-ID: <axgHV6Q8up5BHe5L@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -58,32 +61,31 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="9Zp9CjTVftTBwzIS"
+	protocol="application/pgp-signature"; boundary="l+nTPn5r6N/Aza5r"
 Content-Disposition: inline
 
 
---9Zp9CjTVftTBwzIS
+--l+nTPn5r6N/Aza5r
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the vfs-brauner tree got a conflict in:
+Today's linux-next merge of the net-next tree got a conflict in:
 
-  fs/btrfs/fs.h
+  tools/testing/selftests/drivers/net/psp.py
 
 between commit:
 
-  a1629a5ca594c ("btrfs: zoned: don't wait for a zone finish after a filesy=
-stem error")
+  4eafd2d7241ba ("selftests: drv-net: psp: test ipv6 tcp socket with extens=
+ion headers")
 
-=66rom the btrfs tree and commit:
+=66rom the net tree and commit:
 
-  268b7090038e8 ("btrfs: don't set SB_RDONLY after filesystem errors")
+  33db05d42abef ("selftests: drv-net: psp: add rekey tests")
 
-=66rom the vfs-brauner tree.  Somewhat dubious of my resolution here,
-please double check.
+=66rom the net-next tree.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -92,46 +94,55 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --cc fs/btrfs/fs.h
-index de6ddb4745846,39fd1a04d25ba..0000000000000
---- a/fs/btrfs/fs.h
-+++ b/fs/btrfs/fs.h
-@@@ -1212,16 -1232,12 +1221,13 @@@ static inline bool btrfs_is_shutdown(co
-  static inline void btrfs_force_shutdown(struct btrfs_fs_info *fs_info)
-  {
-  	/*
-- 	 * Here we do not want to use handle_fs_error(), which will mark the fs
-- 	 * read-only.
-- 	 * Some call sites like shutdown ioctl will mark the fs shutdown when
-- 	 * the fs is frozen. But thaw path will handle RO and RW fs
-- 	 * differently.
-- 	 *
-- 	 * So here we only mark the fs error without flipping it RO.
-+ 	 * A shutdown isn't an error, so don't use btrfs_handle_fs_error().
-+ 	 * BTRFS_FS_STATE_RO doesn't touch SB_RDONLY, so it's fine while the
-+ 	 * filesystem is frozen, e.g. for the shutdown ioctl.
-  	 */
-  	WRITE_ONCE(fs_info->fs_error, -EIO);
- +	clear_and_wake_up_bit(BTRFS_FS_NEED_ZONE_FINISH, &fs_info->flags);
-+ 	set_bit(BTRFS_FS_STATE_RO, &fs_info->fs_state);
-  	if (!test_and_set_bit(BTRFS_FS_STATE_EMERGENCY_SHUTDOWN, &fs_info->fs_st=
-ate)) {
-  		btrfs_crit(fs_info, "emergency shutdown");
-  		fserror_report_shutdown(fs_info->sb, GFP_KERNEL);
+diff --cc tools/testing/selftests/drivers/net/psp.py
+index 9c1d4c59b1aca,67577f722b3b8..0000000000000
+--- a/tools/testing/selftests/drivers/net/psp.py
++++ b/tools/testing/selftests/drivers/net/psp.py
+@@@ -22,14 -22,16 +22,18 @@@ from lib.py import KsftSkipEx, KsftFail
+  from lib.py import NetDrvEpEnv, NetDrvContEnv
+  from lib.py import Netlink, NlError, PSPFamily, RtnlFamily
+  from lib.py import NetNSEnter
+ -from lib.py import bkg, rand_port, wait_port_listen
+ -from lib.py import ip
+ +from lib.py import bkg, ctl_file_write, rand_port, wait_port_listen
+ +from lib.py import ip, tc
+ =20
+  TCP_ULP =3D 31
+ +IP_MTU_DISCOVER =3D 10
+ +IP_PMTUDISC_OMIT =3D 5
+ =20
+ =20
++ _PSP_MAX_KEY_LEN =3D 32
++ _PSP_ASSOC_MSG =3D f'!IBB2x{_PSP_MAX_KEY_LEN}s'
++=20
++=20
+  def _get_outq(s):
+      one =3D b'\0' * 4
+      outq =3D fcntl.ioctl(s.fileno(), termios.TIOCOUTQ, one)
+@@@ -1432,7 -1436,7 +1672,8 @@@ def main() -> None
+                                                           timeout=3D1)
+ =20
+                  cases =3D [data_basic_send, data_mss_adjust,
+-                          data_send_ipv6_exthdr]
+++                         data_send_ipv6_exthdr,
++                          rekey_rx_basic, rekey_tx_basic, rekey_both_sides]
+ =20
+                  if has_cont:
+                      cases +=3D [
 
---9Zp9CjTVftTBwzIS
+--l+nTPn5r6N/Aza5r
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYBGwACgkQJNaLcl1U
-h9AE0wf8C/P5H9jnups5z4nJcl1lug6JY+QznxBu0uyiZcgf5c3v9CmTXbxM50Bi
-P1x75PaZJDk/J/U2WXdxV3ObZed41yqJ/lL7nwgmLQn/ukqtBUVnzBzJlc1PTdgs
-gGF8/ThjVrS5tce7lqLJQx6ynYChZl6+dMpKz1eK+fZdjxGjASSJutii6X70i9Kc
-Jbjugj/N8+P7Oxq07H9x/bHkuDMxQ14tUvbwSvtz0KquhafrGFX+av/0Nm0G4OTV
-BoCtsl9etiv7bqJKsXge+34ohvqHnf7UYFs2U5FC0sQEiE/EteGYlEXSVMa7Xb6I
-P2a/irVVq83DEx9nKCidOVu/SrJhSA==
-=w+di
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYB1cACgkQJNaLcl1U
+h9AB9Qf/ZYzufsqxmKPamFmUXYGPqxZAxaOHGXSvUwhTcaqM8HedPzD7AUaVgJ1d
+q/1+tNRADluaPcLweE0MYEVlxQdmXP5XAQJKJZWIkYk33PPPR3UzDdEi9bQtx/JB
+Q6T3jGMWH4xUlrBCsXnrOKvT8Nd+odFTqges7mpk/TGymvUD5GatJwX4zMSCQLYr
+sEm+Ws5rcBMa+bPL/2Vxp5pahp33R31A66k5mDKUO5Ar0fF+cjBbqWaZHJEutPZd
+oasNnEKMLaH831R+Bsu1IhcPByx8Sb1m0lD8QN2tGz6uPUOde2XNWlWl5RP63mLx
+KRxqHI2nQ6fRS5H8g3GHbqivCP6X5A==
+=tahk
 -----END PGP SIGNATURE-----
 
---9Zp9CjTVftTBwzIS--
+--l+nTPn5r6N/Aza5r--
