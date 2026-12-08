@@ -1,54 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738698;
-	b=hNsdMlwDyuG4ycxBEgTeGO6wY6BcRZwJtYAoCIrb8KIjf6kVSxOx7k00L4Uc12m4dJF3
-	 2MIG3h5w7BURe+ed5nggn6GiwQ8EaK7jOo4Gj5mOaSDYI0WbJm8ltViM/VWQHfr2mha5M
-	 9YjhBQI5Ht4MZJTsIjKffysASzujWhq47SkU8wj6SBqtkUv715q57px7cXV50yo3VfrB6
-	 +Ks4/Ll+b9T2eN06xMuaicarwK1Y2Oz5GS/J6zLGEjB6KJa8R1APJkYWsWQLLOa8wuB/i
-	 He69B0zCjHx+pjStxW5Tysk3hXmKYrADMvtvkJcAikkHK7MH3bubGI88CjslTGRuKkQ==
+	t=1796739045;
+	b=djmL0h8vHcDZP6hiDAGWCvKqsAzEZMrHKZZ+H9y/YrRKKPfwO+gpcZkppyGhlTZTZTHO
+	 0qFaiP3GgN7WkZv9Mz5QZ+QwPpIZ6CraOFRSxiubZAxTN0V4qfQzyN2xlYao4By9xCFSH
+	 7ZUmf6NtNBxC25+bamsY9IDKMdWdk/8vDxDVyuQn32vb8DE59MNeEwO0TJx9k2y3L8H0o
+	 lykEAKVsJwPfP2jwzRYAwqDNAkgqCmQkCxGjcJtFKxoVdZ4Bw+2JAXEwl6t9RwCeF0vcD
+	 10kxyackt7FDKG88oM8he2nunXeqeOYboeP9+8vOA3eX590OASM1W8aFTSXaI1xW7WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738698;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=09dOvf3M6wedeVq3Hj/bse48tMZ3mUHDleUGpUCFcNw=;
-	b=Pf2wOTzO1JrXgYITt4ggQFlupMUII0Uj/v/MR+7g3jNQEVB+o01+mREiSNEP6ZINf3pY
-	 jq3XWH1skurMXgIcKfHiAT2dCLMVi7CMdEI9AhH2v5A2rMIwkKCEJgMqVcWzjuDCwCCCO
-	 6pdNp555f2HMdJmf20z7HOR0rvljMW5oKdltlQ4KxfswfnapuxlkIXAQfVQi5PbnKNtkp
-	 jaUYwj3qv/6taHevIJDy0VAiNd5EhtGGZl+71IQpJGSoOJgvdd5VUbtwFIE582jfMHMqQ
-	 clt+GuXlub8ntuJRQI2GM1Aeq14k9VfIZTZLxuESOsovIaRp1/iuf92uW0yQsoi5hzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739045;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8JLFMQUDeNEYX3KavqtabAlYs1i6xZQSFGKDM0lGzC8=;
+	b=ezXm5giouju+h5ENwOnBcUq5f+q41PnbAnjvuCys3ABxu1gRkZ/yCE7cbNBNopr9mX7h
+	 1+UltXt2GcLR44EOvTra69kyQZDPfWfcOZor8nQpupdL8ZqS2JI/zG7FM1bbswMhv6eAL
+	 toWtXT7HGohXcqTJFekMCKe/A4D1YmTKMiFqbgctQPJppPK2OCL4C0bjX7mTgiuiq8jvC
+	 YzUVAZbkBN4OiNyJ+uUFJuuaI8D+4Fpo18oV9eO+Oa2W9OXECTAdCPrp5TGFbuqs4CMaF
+	 WKBb+xszpyf2clzVj3NdFfGKgnj0FYKVmFvhCQNxVYI9Vd5IDTCCNCLSJrpOlsIbpqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fy4Whaq0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRxia8ve;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FA5606A330;
-	Tue,  8 Dec 2026 14:04:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 091D2606A686;
+	Tue,  8 Dec 2026 14:10:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fy4Whaq0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C4D41F00A04;
-	Tue,  8 Dec 2026 14:04:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRxia8ve
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65DF31F0092B;
+	Tue,  8 Dec 2026 14:10:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796738698;
-	bh=09dOvf3M6wedeVq3Hj/bse48tMZ3mUHDleUGpUCFcNw=;
-	h=Date:From:To:Cc:Subject;
-	b=Fy4Whaq0ZLnIlPPtUSZDJeg4I27Ku4WWZtVjz/h3T5p1R5aQ9yIqzozYnxQHd5Omp
-	 xRa/Xp4LcGEm1y3TrM4+kMVrRYT+0SLfoZJ7jv29CdzTcTH8tDGlzWCf23WxcgGAmy
-	 6rWSKSz0ypukBkBXzL6y4B/vKhwH+DhhzPmoDh/M9W8vnqoHLwzIsVZLqd8/eKoMJG
-	 t/M/QDLkkdoyzzTsK86Em329RQp2iRQ5o2o7qApTN8V32AKD1ebamimcUh2vdK1MUC
-	 w/PzKLQAqR/9Wu5aiCiGUqZRcyRQjUCueD0zs9cFVtbKhhtn4AAH+1x5QNEXIJGaeX
-	 eCbPzVvopSf/Q==
-Date: Tue, 8 Dec 2026 14:04:54 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: manual merge of the tpmdd-keys tree with the vfs-brauner
- tree
-Message-ID: <axgOhllFmMLhPlyz@sirena.org.uk>
+	s=k20260515; t=1796739044;
+	bh=8JLFMQUDeNEYX3KavqtabAlYs1i6xZQSFGKDM0lGzC8=;
+	h=From:To:Cc:Subject:Date;
+	b=dRxia8veojxBleAr5yXm/HJVF3trL99hkgTle8kkzuynTi3YfW4AucQnMNY+gOC3N
+	 AlRX7vijMQ9zkKuYaBysVfQYDeX03cRLTZ3HC/IRH8z3AI2wI5Uv5c8RPzn9R2cuIh
+	 YfS9HRyuFbIJd6LZIvPYBf9fqD0mrvdTB6EQXq/8B81PLfD+Dyw7uChPQffMM1Ypis
+	 UAcYPumupycGrijeGCXf5yxutTDtrKI0ZUZtNOJkj353cb2yHoBGQFHMx9P6VImrEI
+	 VAeRHPkP1a5dVTtJlKLB3VVbiyjLf4m82ED6/0H6b6sFk28incY6VYv7bDChAu7U0y
+	 gNRFAhk5QZpMw==
+From: Sasha Levin <sashal@kernel.org>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Mark Brown <broonie@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-next@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] iio: temperature: max30210: include linux/interrupt.h
+Date: Tue,  8 Dec 2026 09:10:42 -0500
+Message-ID: <20261208141042.2466839-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -58,68 +63,51 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="AC3tUmgsfhcvEabi"
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
+The driver uses irqreturn_t, synchronize_irq() and
+devm_request_threaded_irq() but does not include <linux/interrupt.h>.
+It gets the header indirectly, through <linux/regulator/consumer.h>,
+<linux/suspend.h> and <linux/swap.h>.
 
---AC3tUmgsfhcvEabi
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+The pagemap-headers tree in linux-next removes the swap.h include from
+<linux/suspend.h> ("headers: Remove swap.h from suspend.h"). With the
+two trees merged, an x86_64 allmodconfig build fails:
 
-Hi all,
+  drivers/iio/temperature/max30210.c:231:8: error: unknown type name 'irqreturn_t'
+  drivers/iio/temperature/max30210.c:241:24: error: 'IRQ_NONE' undeclared (first use in this function)
+  drivers/iio/temperature/max30210.c:825:23: error: implicit declaration of function 'devm_request_threaded_irq'; did you mean 'devm_request_region'? [-Wimplicit-function-declaration]
 
-Today's linux-next merge of the tpmdd-keys tree got a conflict in:
+Include <linux/interrupt.h> directly.
 
-  Documentation/core-api/index.rst
+Fixes: 748813403868 ("iio: temperature: add support for Analog Devices MAX30210")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+The header change is 372c1254a107 ("headers: Remove swap.h from
+suspend.h") in the pagemap-headers tree. next-20261207 has it but not
+the driver yet, so it still builds; togreg (f2cfa0ca0795) merged with
+it does not.
 
-between commits:
+Built the driver on x86_64 allmodconfig with both trees merged and on
+togreg alone.
 
-  d6d5b8979e5d3 ("netfs: Remove folio_queue")
-  ca90a27f2d942 ("iov_iter: Add an API document for the bvecq structure")
+ drivers/iio/temperature/max30210.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-=66rom the vfs-brauner tree and commit:
+diff --git a/drivers/iio/temperature/max30210.c b/drivers/iio/temperature/max30210.c
+index 5f704bf9a8480..d9b5e56998959 100644
+--- a/drivers/iio/temperature/max30210.c
++++ b/drivers/iio/temperature/max30210.c
+@@ -14,6 +14,7 @@
+ #include <linux/delay.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
++#include <linux/interrupt.h>
+ #include <linux/lockdep.h>
+ #include <linux/mutex.h>
+ #include <linux/regmap.h>
 
-  f2ca43e063d16 ("lib: Remove assoc_array")
+base-commit: f2cfa0ca07958bbcfbfba8bce75a79d8cdd6b05a
+-- 
+2.53.0
 
-=66rom the tpmdd-keys tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc Documentation/core-api/index.rst
-index bfc2f1afc2851,d56c60663b0c4..0000000000000
---- a/Documentation/core-api/index.rst
-+++ b/Documentation/core-api/index.rst
-@@@ -38,8 -38,7 +38,7 @@@ Library functionality that is used thro
-     kobject
-     kref
-     cleanup
--    assoc_array
- -   folio_queue
- +   bvecq
-     xarray
-     maple_tree
-     idr
-
---AC3tUmgsfhcvEabi
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYDoUACgkQJNaLcl1U
-h9Al5wf9HUoxPgeLwVn2KXTb3L+FzqSUd9BJk7cm/QJ6hGQAU4QFiqrrl8ApW8cu
-zNRDDTNJH504tKMTZUN2jlFV0Kv9aUGqGy18LVmAnc+MJIz4asGEgv+t8JMz7ki8
-QEeDJ2lRMn1XJZanrNDudyKKnZ6+MJYW17BwbjnhVReyOjNpTJ3PlS2lYSbVFEcj
-LzYpoK8Fk6730gDKd/Ke61cty+1wW7yMg1G6bjgIL4Dcm/hWvEaGABa2B0caLMA6
-OjTzw8La8wDYf4O/cm9Z1Vv/4hMx4CaS5U2cbMy37JK6Am6ukh2XDdj9J+O1X9W+
-oXQS18vzLpDvPEH+pSqdHfNKiLXfZA==
-=7x2k
------END PGP SIGNATURE-----
-
---AC3tUmgsfhcvEabi--
