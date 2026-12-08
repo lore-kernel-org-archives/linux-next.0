@@ -1,60 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743324;
-	b=m7YRO0k5Z630dR0L+ejmCeNc8zNH4rEdPcEQj4/jQFrMH6V/TKbV7Qi3er3rMq/E2tMT
-	 WWzBLG7VcOLNaC2loemWl5h71AA8KtD9+JGKjGBMl/IvJsYNVtO5t1LHryr2i/b70vSFQ
-	 pWrhrKNS3Iz3Lx49YaP6L38Ew+QNzBhQJywlpeV7uLmIZhcpnh1fclUmc+rGspX6Y6kfY
-	 TptZ+0VHJkpKtiroFWJZGsD5VehjhukD66ehS3m2l9HLq/BUiaKwbT5N57ByLcs6XjhC/
-	 9LXk9JUzjwUjsVka/QPVNvKEceKdLAHo26IH4sFPtne4G1Wflfm6Rhpz3PUPXDiVJ5g==
+	t=1796743335;
+	b=lDL4MMnPKAmLs3S3DoxYHhxOTAXmyGOnSNnPEmvjtIyFqaF0f50rDIZBORtOoYn5OipL
+	 q5sOfbG+CyO8c6XCI6J239p+RZjVqRnw6OzkARO8yXuAa5udHgiT40dQAsEtZzDqbGDM1
+	 fkM7MwydVJrqXBPFlvbbNoF1BIfwXpupWmV4IOxeNY4CQTxq0bcX0hY1IENePfgyyjUpz
+	 Yae2taPkrLnojzmxFYKJndgP+f9uxF8bN4Pv+RzhFTAl4DxTniN6CYPXTMa+b0V5NensZ
+	 elUQc/7wJhQ2oJx65v7LMVMW42wieZFFBC4Hv3TJrmmVBT7ifX5tx75CSLJ7SxwE6Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743335;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=EbzS/JJKE4NClFSIYFfWsDtIUERAxO2cGCWuih1/tOs=;
-	b=5pIY+ZS2Qln9eMP9EzWbmr27D4cgHBd+ETWlTtBGri4X2t57OZtzw4YbOJ+ka9JBul1M
-	 Znn/eNDjNHwGQUuFMXnQhpGxeYwM4uVWQ8cogNzVCKVNZZwaR2ubQzqe+SiJwBAX5kQEl
-	 0xe6RYQNh/r8570v2oztSMbLoEbmfEtj7md2vf6nXnpkcfDX5mVH9V9ttaIV9pX/K9x72
-	 UpaPeDreHPiP36rS0SsQSffZmE4yvYtC28jvWDGNZayDBOAhwCJIaYjG42YDCChcK64Ky
-	 zgpgyx5FyRmjVupfir54hWrbfBOWm5UMRM/HxW9oCdn6gyEVk+lPOLkRQF2cfR2PQsA==
+	bh=iwLjxrOzpXOKhiWU6YCpF6IxtM2THZ2XTrVvNXS+Vmw=;
+	b=4/2aT+nD8Hmbc5cX0pPk8Ou+91/1IuYitVbWWPDa+jJVOOLn8qxwmmN4k6nhbEY7i7oN
+	 VPuf/LoucKsRM9385QWdOQeTSrcX193uGQ/vBHuF32L20hO6vu0srFIkDRBsh41ZQ0NZD
+	 iJOKO2qLyWhyEmI2xJSwd8QCYrsvhB9aF+/R/UKqSh+wPIqoOKHcypj+1zrm71FRR4h0A
+	 1WqMiiuYFKkfcpoJXUeZqMvrlKDR0FMtSVm/2J2fLNdTI/+H9eZOq1TzLa1ddKowGaxl6
+	 WtFFyjBKNlOZr8JZYoIy0wsLQsXe3AFRMg4ZqeYTOHu7Qnp9ZXcpeU1oFwJLGivQtdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R/9DxPc2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8oyF8Am;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E08F7606A338;
-	Tue,  8 Dec 2026 15:22:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1019F606A31D;
+	Tue,  8 Dec 2026 15:22:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R/9DxPc2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 161671F00A04;
-	Tue,  8 Dec 2026 15:22:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8oyF8Am
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CF0D1F0092B;
+	Tue,  8 Dec 2026 15:22:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743323;
-	bh=EbzS/JJKE4NClFSIYFfWsDtIUERAxO2cGCWuih1/tOs=;
+	s=k20260515; t=1796743334;
+	bh=iwLjxrOzpXOKhiWU6YCpF6IxtM2THZ2XTrVvNXS+Vmw=;
 	h=Date:From:To:Cc:Subject;
-	b=R/9DxPc2OWe+nJMF+wos01KIXZeAxOqj+5yGXOMUNDxhzcBtggLFTcYVXPt0izMTx
-	 fF6igqRgr6kv0+hmd8thftV/u1cUojV3DhEnt4vsUDkVKqf1kBjcQYAl5VQaTgWThm
-	 s3zVAANsH1hd2W0kw1RX9DIcsW12e85osdAJ/svNAXuzkeg0U5gPavbtvVCDLzJepn
-	 6AKVzdGI94C9KDSVAQ4TB0JOBfYR1zVh8iN32rTumNwzcqZhXFiyyPXZ5InWdL8wPd
-	 3onP1esA+Vx6tX6we9NRpUoGsPuqFTI10EYXlm3O8Oq8XYgvbVqXAk20r2SO9SWRaa
-	 8nMcEjlZZ9WkQ==
-Date: Tue, 8 Dec 2026 15:21:58 +0000
+	b=F8oyF8AmZsEJXq5NYkohKPqnLrY5BhxdW0osHM9CewIrvE1GqXtSNm6coDaWLX61M
+	 LuFm/O/N8jmsCboZa2AVSqhg0tYKJWPzqWrzhMrLKDTZSct0L1s6ezj1KrIj/oBq9R
+	 ayWWGikGQMXgIjhtBSH8I0t8ooIzcTuL6fQ3lnOznOZ8ZsGYPE0Pwc4RqmZu6lv1m4
+	 D6Vhs42kzsE0ye65qF5GLX8g1rl47Mh/nO9TtaHDCh0Uo0TeVENAZbkOerIjiZJ180
+	 kpZUmuZCH6R7HRk9z6tJCaApvDs5jPhB+x3aMQ9EWuuF3vOxoX/ZmT0CAt3z0RSnWM
+	 BFlDZKYyNaf2g==
+Date: Tue, 8 Dec 2026 15:22:11 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Mike Rapoport <rppt@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	David Matlack <dmatlack@google.com>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>
-Subject: linux-next: manual merge of the liveupdate tree with the pci tree
-Message-ID: <axgglpA1eMFONd3T@sirena.org.uk>
+To: Matthew Wilcox <willy@infradead.org>,
+	John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: build failure after merge of the pagemap-headers tree
+Message-ID: <axggo5HRgDjcvrZ8@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -65,69 +58,175 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="FRGzC8c/06t2H1Z9"
+	protocol="application/pgp-signature"; boundary="Db3wGcvYL+z5ovjc"
 Content-Disposition: inline
 
 
---FRGzC8c/06t2H1Z9
+--Db3wGcvYL+z5ovjc
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the liveupdate tree got a conflict in:
+After merging the pagemap-headers tree, today's linux-next build (x86_64
+allmodconfig) failed like this:
 
-  drivers/pci/probe.c
+/tmp/next/build/drivers/iio/temperature/max30210.c:231:8: error: unknown ty=
+pe name 'irqreturn_t'
+  231 | static irqreturn_t max30210_irq_handler(int irq, void *dev_id)
+      |        ^
+/tmp/next/build/drivers/iio/temperature/max30210.c:241:10: error: use of un=
+declared identifier 'IRQ_NONE'; did you mean 'TT_NONE'?
+  241 |                 return IRQ_NONE;
+      |                        ^~~~~~~~
+      |                        TT_NONE
+/tmp/next/build/include/linux/restart_block.h:18:2: note: 'TT_NONE' declare=
+d here
+   18 |         TT_NONE         =3D 0,
+      |         ^
+/tmp/next/build/drivers/iio/temperature/max30210.c:248:10: error: use of un=
+declared identifier 'IRQ_NONE'; did you mean 'TT_NONE'?
+  248 |                 return IRQ_NONE;
+      |                        ^~~~~~~~
+      |                        TT_NONE
+/tmp/next/build/include/linux/restart_block.h:18:2: note: 'TT_NONE' declare=
+d here
+   18 |         TT_NONE         =3D 0,
+      |         ^
+/tmp/next/build/drivers/iio/temperature/max30210.c:255:10: error: use of un=
+declared identifier 'IRQ_NONE'; did you mean 'TT_NONE'?
+  255 |                 return IRQ_NONE;
+      |                        ^~~~~~~~
+      |                        TT_NONE
+/tmp/next/build/include/linux/restart_block.h:18:2: note: 'TT_NONE' declare=
+d here
+   18 |         TT_NONE         =3D 0,
+      |         ^
+/tmp/next/build/drivers/iio/temperature/max30210.c:274:9: error: use of und=
+eclared identifier 'IRQ_HANDLED'
+  274 |         return IRQ_HANDLED;
+      |                ^
+/tmp/next/build/drivers/iio/temperature/max30210.c:645:2: error: call to un=
+declared function 'synchronize_irq'; ISO C99 and later do not support impli=
+cit function declarations [-Wimplicit-function-declaration]
+  645 |         synchronize_irq(st->irq);
+      |         ^
+/tmp/next/build/drivers/iio/temperature/max30210.c:825:9: error: call to un=
+declared function 'devm_request_threaded_irq'; ISO C99 and later do not sup=
+port implicit function declarations [-Wimplicit-function-declaration]
+  825 |                 ret =3D devm_request_threaded_irq(dev, client->irq,=
+ NULL,
+      |                       ^
+/tmp/next/build/drivers/iio/temperature/max30210.c:826:29: error: use of un=
+declared identifier 'IRQF_ONESHOT'
+  826 |                                                 max30210_irq_handle=
+r, IRQF_ONESHOT,
+      |                                                                    =
+   ^
 
-between commit:
+Caused by commit
 
-  a9bc2749955f8 ("PCI: Free device name when pci_setup_device() fails")
+   748813403868b (iio: temperature: add support for Analog Devices MAX30210)
 
-=66rom the pci tree and commit:
+interacting with the pagemap-headers tree.  I have applied the fixup
+below which I can carry as needed.
 
-  829409039d8fb ("PCI: liveupdate: Track incoming preserved PCI devices")
+=46rom f6fe43d2985289a7076c7bd7a365352a93c9011c Mon Sep 17 00:00:00 2001
+=46rom: Mark Brown <broonie@kernel.org>
+Date: Tue, 8 Dec 2026 15:05:48 +0000
+Subject: [PATCH] iio: max320210 Fix missing header in max30210
 
-=66rom the liveupdate tree.
+The new driver implicitly relies on linux/interrupt.h:
 
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
+/tmp/next/build/drivers/iio/temperature/max30210.c:231:8: error: unknown ty=
+pe name 'irqreturn_t'
+  231 | static irqreturn_t max30210_irq_handler(int irq, void *dev_id)
+      |        ^
+/tmp/next/build/drivers/iio/temperature/max30210.c:241:10: error: use of un=
+declared identifier 'IRQ_NONE'; did you mean 'TT_NONE'?
+  241 |                 return IRQ_NONE;
+      |                        ^~~~~~~~
+      |                        TT_NONE
+/tmp/next/build/include/linux/restart_block.h:18:2: note: 'TT_NONE' declare=
+d here
+   18 |         TT_NONE         =3D 0,
+      |         ^
+/tmp/next/build/drivers/iio/temperature/max30210.c:248:10: error: use of un=
+declared identifier 'IRQ_NONE'; did you mean 'TT_NONE'?
+  248 |                 return IRQ_NONE;
+      |                        ^~~~~~~~
+      |                        TT_NONE
+/tmp/next/build/include/linux/restart_block.h:18:2: note: 'TT_NONE' declare=
+d here
+   18 |         TT_NONE         =3D 0,
+      |         ^
+/tmp/next/build/drivers/iio/temperature/max30210.c:255:10: error: use of un=
+declared identifier 'IRQ_NONE'; did you mean 'TT_NONE'?
+  255 |                 return IRQ_NONE;
+      |                        ^~~~~~~~
+      |                        TT_NONE
+/tmp/next/build/include/linux/restart_block.h:18:2: note: 'TT_NONE' declare=
+d here
+   18 |         TT_NONE         =3D 0,
+      |         ^
+/tmp/next/build/drivers/iio/temperature/max30210.c:274:9: error: use of und=
+eclared identifier 'IRQ_HANDLED'
+  274 |         return IRQ_HANDLED;
+      |                ^
+/tmp/next/build/drivers/iio/temperature/max30210.c:645:2: error: call to un=
+declared function 'synchronize_irq'; ISO C99 and later do not support impli=
+cit function declarations [-Wimplicit-function-declaration]
+  645 |         synchronize_irq(st->irq);
+      |         ^
+/tmp/next/build/drivers/iio/temperature/max30210.c:825:9: error: call to un=
+declared function 'devm_request_threaded_irq'; ISO C99 and later do not sup=
+port implicit function declarations [-Wimplicit-function-declaration]
+  825 |                 ret =3D devm_request_threaded_irq(dev, client->irq,=
+ NULL,
+      |                       ^
+/tmp/next/build/drivers/iio/temperature/max30210.c:826:29: error: use of un=
+declared identifier 'IRQF_ONESHOT'
+  826 |                                                 max30210_irq_handle=
+r, IRQF_ONESHOT,
+      |                                                                    =
+   ^
 
-diff --cc drivers/pci/probe.c
-index adf29201acb9e,222ad696a1581..0000000000000
---- a/drivers/pci/probe.c
-+++ b/drivers/pci/probe.c
-@@@ -2215,11 -2212,6 +2221,12 @@@ int pci_setup_device(struct pci_dev *de
- =20
-  	/* We found a fine healthy device, go go go... */
-  	return 0;
- +
- +free_name:
- +	kfree_const(dev->dev.kobj.name);
-++	pci_liveupdate_cleanup_device(dev);
- +	pci_release_of_node(dev);
- +	return err;
-  }
- =20
-  static void pci_configure_mps(struct pci_dev *dev)
+Signed-off-by: Mark Brown <broonie@kernel.org>
+---
+ drivers/iio/temperature/max30210.c | 1 +
+ 1 file changed, 1 insertion(+)
 
---FRGzC8c/06t2H1Z9
+diff --git a/drivers/iio/temperature/max30210.c b/drivers/iio/temperature/m=
+ax30210.c
+index 5f704bf9a8480..d9b5e56998959 100644
+--- a/drivers/iio/temperature/max30210.c
++++ b/drivers/iio/temperature/max30210.c
+@@ -14,6 +14,7 @@
+ #include <linux/delay.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
++#include <linux/interrupt.h>
+ #include <linux/lockdep.h>
+ #include <linux/mutex.h>
+ #include <linux/regmap.h>
+--=20
+2.47.3
+
+
+--Db3wGcvYL+z5ovjc
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYIJUACgkQJNaLcl1U
-h9A0VQf/R4UluBMRA0+6xr0hsj2basvc4kg6BLdMDblUNrmK2/R5H00Nnhzw6v0L
-ZCOEk9vjBXiAfMPHzhjUZNuFsZ5HfWdKGoy671Z51BTOo2Jfxkxc5nl9z0KRI750
-XmRLc1vyqXwWrJs/YNx9YnNzpr2PdPlGR5IXQp3DxXHzM6dY5YOQV4hP/efhYoRf
-e8HjvwzLrOA/Oh0kP063qq93MvFg4nCGIQZZhRktjqq4DnEO5OKeJdVLsYNo1jOt
-XiB0A4sZ6p6lE9I5dT/OonWC/WmrqJDnJ6vHdW7Ww5Y4bRMJLTf9KpgOYaksDFUI
-wh17+ABJUtVPQpAvuFo/y5KIVi/eUw==
-=UndC
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYIKIACgkQJNaLcl1U
+h9Bg8gf/fuLo7k1pQ4arqW8hsfxzFQdnIiHIN+FTmToE8c6t/Wzci1u8au4iM553
+bJPCBqYQQyih6W7mg64qoX+IMJSpjN6GOJ5vLl9WkguCfBSBkbAqWJgwPF+MB6r0
+Cczgr2WiBW7XZeF5Kkn64oOUwRVfbhbEMrb5M+pInFn06E7FwQYiL0QZVHfk4bq0
+T1usmZbE4cRnKlU1Be0f/IvUMxoa3ExRD8CpxF1R4QhX9/4MgJi97a9fMPhnsifF
+u97jf1boMsclgHGxJHNxRsO8Iw4aq6RDpoHiZrDRnT+Y2ykfhjjAs7fBSc9xLuDh
+GR/MKzCE2KJ5u0MTLXut3jIHc3aubQ==
+=Sa6y
 -----END PGP SIGNATURE-----
 
---FRGzC8c/06t2H1Z9--
+--Db3wGcvYL+z5ovjc--
