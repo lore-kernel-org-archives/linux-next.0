@@ -1,47 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754081;
-	b=1LAiL5/BYYu3HgajkGeVa5tyGONPjmlQY5kCdmAXUiw+CinQ61Tb1dQNnU9riZ0XGY2Q
-	 h6HoPPuBX9/SVTl/LWCEoku+Fg5YXZ7DCg5+LuJT8f9k/mMF5syVAQxOFIUeuGTPyMeGj
-	 RephIJYZ71YbffV8Wyz+dYVxaM5l+taWeZzW9tCIcGYM+Sful7MljQUna0DDVeRTvkXMW
-	 6ALGrPLWDrvwDHLe0GfbNXSOlhjZLM1zCPRA0HNC1OIJPPhT3lM87/Utbao9kUsXS54Vo
-	 qAdsWsJGijxsG2xnuky+qKxYSFKD3MeUV0CA6ZpoLKE4Ch03EwKig/1HUrRw8leX/wQ==
+	t=1796757452;
+	b=mSHuW8lYz4+SiEyJxIvxyJ7H/IkhQCsx6602udzpZgCZYDAF25uaPW6taEUo2xNyQKFK
+	 DgbVqD2KWpuYPei3AiwftaIABUNtmfPUqAREZRjcYh75R855MCFJLikxeuOVWmQ3xDhhA
+	 bQQOU7x70xU49qhT5bzb/fM9jO1Wu+c9SvO4ND5H6e4fczshHrljl/+bLFQ/1362kupf4
+	 YaSkSJkfpaqye3qI6iuZFj1ZaD+HyGzIzURm6p761VyUvlZPcdG9puEg5uO8RyAPPOIii
+	 6g5XwU3ug/OCIy773leMDp6fCGcQrIxiobOvmqtABzF+O/Giw/Fdz/o6snc581I7kAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754081;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=luYkm7J7RUykGZF47Knu5aF+9il1la9NPlKCRqdF7j0=;
-	b=Iqh1oVOGySTXDrL5YWu86mZ7FwDl5yLQvMabjs3llOAy2zmtW3MweQR8ZtvX8h/LPWMM
-	 EdGJ/tHtuKZuzl07KoDs9wtmR7fra4k4CZRbEdhqtiuvDQB7BRX2Vjl5UTMbJV6rrDI1L
-	 rzzmmPFvD5AfSgpHb7bDEaxWXAuRnR8xFfc0eymMBhp2K+uMDJhbBQzJ/MM+0IK73720L
-	 2TClhtYlkZ5jRLkvUGyx+uDF5gUw5xOUNriJCvTuLM9rLAbZRD20xHpgikjCYiEJNUb+B
-	 vc2xaGtgWQ/t1+PzhUSghb287Tbtde7kUmy4c04NJ502H13D/dQOQwZSDVuUN05nPTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757452;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=VRMkoMHTffdSWzn/HsWiMOkhROcDg35+K/QmoyWFUdk=;
+	b=MGl54xSEGuZJyaOL5WS0HQAg2cK25CncGVpeeerW+pDLuVJAT4JeBvD5jBt8E9TBcGqK
+	 V/Y390bDBQcduC7gLmHt4un9szhieQb7alM0lIxaIlBt989T9bX7OUVhX/4U0sTgx/fNv
+	 p8LN5eb1lZPkLcZxRtLYOsbF7pOTOsLBMfVqms/te+7jPnsbv9CxNycUSjXramrwYLSpZ
+	 rDOHhc6e02K3h+rzMZoe6FPS577NPGLOhkiG3np/sqZ+3wetkRq+9d2UkIvC750BTBArW
+	 PG+ZT8nk96e+gJZ6u2mP57y2dvajZNQvQY6SWc4DLf+lYa2XKfrfD6fbQetOTE9pCDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D50rfY0P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkR9lo+0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D345606A31D;
-	Tue,  8 Dec 2026 18:21:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 868A5606A333;
+	Tue,  8 Dec 2026 19:17:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D50rfY0P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2FA91F00936;
-	Tue,  8 Dec 2026 18:21:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkR9lo+0
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E594E1F00A06;
+	Tue,  8 Dec 2026 19:17:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796754081;
-	bh=luYkm7J7RUykGZF47Knu5aF+9il1la9NPlKCRqdF7j0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=D50rfY0PtWKoR5yhyBHXpiS8qqpWsi4OlwWyeHou2nVP+KefzrMKLbeiKAtgVe38H
-	 My7doHVdA5ymd8AObxMVNdf5Ep3d5MNOXyfiv9SUB+wneRrLAIRUSZnQkZl9RQfaNt
-	 Z4GqwOtazh2mwnxXSbuYtiC9EIxSTzexnrO/j7CXrXy71oDZRYdFfwrQIUZPHYiSuZ
-	 Y7XUSkZ0NeVFu9pjb042UwUzLI/dsFi33+iqJ3HTU3fZyxBxtRtHq4NcltNPYAdzgc
-	 WBnAhgqCyH+PGYfym8Ju4PnaxuqKMgGVSfsLz6LWUBSNwBQndLetADFcLqOtVVex+Q
-	 HOR4ZWrwCuf1A==
-Message-ID: <05d89705-9018-4e61-95ab-4450e86cc588@kernel.org>
-Date: Tue, 8 Dec 2026 19:21:14 +0100
+	s=k20260515; t=1796757452;
+	bh=VRMkoMHTffdSWzn/HsWiMOkhROcDg35+K/QmoyWFUdk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CkR9lo+0gNwhwaeNz5iHqr7zCOFVm28QbXhNNKlTHdc0+jo1uNrqr7T9CTgDZ6vRA
+	 JQKYmmN3gL3N/4dUC+H4cblGM1hkz72gUsU/AjTJoNYr/SKEeH79thBQMhCSJro1b8
+	 szHMvKDjywVv6p+1qYPMRjJC7SwjsoTSX+83rkwt/qmtIrVW6bAsOf8ZkeR0v5ErPX
+	 6Gr3+NqnuJt+0NyUCBAiIQARAteHdmvE4puMbY31CUkuLuDPAlhISt9W15e6opd5Gr
+	 KwXAkv6M5venJ0m7v7JhnT++W7hFntBdtfpxAuJXUt3f1SKRnDht1wY1ZTLKvnjYmI
+	 nRfCnQgflun0A==
+Date: Tue, 8 Dec 2026 20:17:21 +0100
+From: Nicolas Schier <nsc@kernel.org>
+To: Greg KH <greg@kroah.com>
+Cc: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>,
+	ChunAn Wu <an.wu@canonical.com>,
+	Nathan Chancellor <nathan@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-next@vger.kernel.org
+Subject: Re: linux-next: build failure after merge of the tty tree
+Message-ID: <axhXwbxl2zFsK0yj@levanger>
+Mail-Followup-To: Nicolas Schier <nsc@kernel.org>, Greg KH <greg@kroah.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>,
+	ChunAn Wu <an.wu@canonical.com>,
+	Nathan Chancellor <nathan@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-next@vger.kernel.org
+References: <axbnubwZEwq3UnyG@sirena.org.uk>
+ <20261207205946.962696-1-sashal@kernel.org>
+ <2026120839-debunk-ducktail-ce82@gregkh>
+ <20261208144949.2562130-1-sashal@kernel.org>
+ <axg1EsXcg5uv1Cud@monoceros>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -51,59 +72,79 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iio: temperature: max30210: include linux/interrupt.h
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
- John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Mark Brown <broonie@kernel.org>, linux-iio@vger.kernel.org,
- linux-next@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261208141042.2466839-1-sashal@kernel.org>
- <4311f58d-9479-490e-a484-defc407995eb@kernel.org>
- <20261208180520.1c32ea80@jic23-hlaptop>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261208180520.1c32ea80@jic23-hlaptop>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="X8PPNBSG9Pvu2XW1"
+Content-Disposition: inline
+In-Reply-To: <axg1EsXcg5uv1Cud@monoceros>
 
-On 08/12/2026 19:05, Jonathan Cameron wrote:
-> On Tue, 8 Dec 2026 15:26:42 +0100
-> Joshua Crofts <crofts@kernel.org> wrote:
-> 
->> On 08-Dec-26 15:10, Sasha Levin wrote:
->> > The driver uses irqreturn_t, synchronize_irq() and
->> > devm_request_threaded_irq() but does not include <linux/interrupt.h>.
->> > It gets the header indirectly, through <linux/regulator/consumer.h>,
->> > <linux/suspend.h> and <linux/swap.h>.
->> > 
->> > The pagemap-headers tree in linux-next removes the swap.h include from
->> > <linux/suspend.h> ("headers: Remove swap.h from suspend.h"). With the
->> > two trees merged, an x86_64 allmodconfig build fails:
->> > 
->> >   drivers/iio/temperature/max30210.c:231:8: error: unknown type name 'irqreturn_t'
->> >   drivers/iio/temperature/max30210.c:241:24: error: 'IRQ_NONE' undeclared (first use in this function)
->> >   drivers/iio/temperature/max30210.c:825:23: error: implicit declaration of function 'devm_request_threaded_irq'; did you mean 'devm_request_region'? [-Wimplicit-function-declaration]
->> > 
->> > Include <linux/interrupt.h> directly.
->> > 
->> > Fixes: 748813403868 ("iio: temperature: add support for Analog Devices MAX30210")
->> > Signed-off-by: Sasha Levin <sashal@kernel.org>
->> > ---  
->> 
->> Reviewed-by: Joshua Crofts <crofts@kernel.org>
->> 
-> 
-> Ah.  Whilst Sasha's patch was first, I saw Mark's version first and already
-> picked that up!  Thanks though for quick fix for this.
 
-Huh, I just realized I reviewed both patches without noticing they are the
-same. Oops.
+--X8PPNBSG9Pvu2XW1
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
--- 
-Kind regards,
-Joshua Crofts
+On Tue, Dec 08, 2026 at 05:51:36PM +0100, Uwe Kleine-K=F6nig wrote:
+> On Tue, Dec 08, 2026 at 09:49:49AM -0500, Sasha Levin wrote:
+> > On Tue, Dec 08, 2026 at 09:40:19AM +0900, Greg KH wrote:
+> > > So I shoudl apply this to the tty tree, right?  Let me go do that,
+> > > thanks!
+> >=20
+> > Sorry, I should have said: it won't apply to tty, Uwe is right. The
+> > list of device-id includes in scripts/mod only exists in the kbuild
+> > tree. tty still has the mod_devicetable.h catch-all there and builds
+> > fine by itself.
+> >=20
+> > It's only needed once the two trees meet, so it has to be a fixup in
+> > Mark's merge, and a note to Linus in whichever of the two pull requests
+> > goes in second.
+>=20
+> Alternatively if one of the two commits is considered stable (or can be
+> made stable) that one can be merged into the other tree to reduce the
+> burden on Linus and the one creating the PR description because then git
+> gets it right by its usual magic.
 
+Thanks for the suggestion!
+
+
+Greg, I pushed tag
+
+  kbuild-mod-devicetable-deprecation-cont-7.5
+
+to
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git
+
+which could be merged into your tree and then Sasha's fix can be
+applied.
+
+
+Otherwise, if you can provide something stable from the tty tree, I can
+happily pre-merge this into kbuild for v7.5 instead.  I think that would
+be even cleaner than using the kbuild tag mentioned above, as we should
+get better bisecting compatibility.
+
+
+--=20
+Nicolas
+
+--X8PPNBSG9Pvu2XW1
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsYV8AACgkQB1IKcBYm
+Eml3qRAArwwNr1lan762/bXtqLSB2AzHpu+xZamdbtyZM095lNj5h6cA1McqCgtP
+RRbGMUYMhOp2hY5/hyN1a0nIIvwM9c+AfB2DU7FjnykDg6OLluUzH6VoD6in2oED
+aXX2mR80utPJwHpTVUVaEDfbtvRHqOeTgFlhUdoF6nEsEiOjU5iPzcMSdbjpLk6t
+OkBc+Ry+Z/1Rlt/2SDWfeaP55gIR1zxLt9Py7+5/Zp+vuZtrCH4KSE7672unEgXo
+wPl58jJWsH2I1tXTmhG+1Fgqzh9VXY4fJLtQaS4uWVpdQkMKnmTwD1KVLEVDs6zq
+FxJEItlJnuABFey3qjxbxS5/draxuT8PEAzxwcL4ENvmLa8LOOzzI0Cna3AB1SFL
+CBLQYdqmFlvqTdGedH4x6E1ypBZp4WZldhnz0NiDFyBl+GsKBoSefPrwf62bxyol
+gJ8h3HgmnjRgA2/vOGn6xrcQ9TBuL+JfrUSYernUlhQuomsIOWEd9NbQu7wMe7HR
+AKmANLVhqLaZYH8fbOXAnTkQIOmYaHxLsX78lNEZ+SPuQ89MZ8yapOB6dXlCo08L
+inS0K9GKfUpTO/AbOvFqVqnsyKzA9Q4KYNKFOQH7C2HCetwiDbED7r72wD9ycVxY
+hTxMkEqNofOPwn9Y57PiZiBRHiyfnPe6Eo2kaKmkYJ8PajH3Dbw=
+=XPkc
+-----END PGP SIGNATURE-----
+
+--X8PPNBSG9Pvu2XW1--
