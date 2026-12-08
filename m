@@ -1,68 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757452;
-	b=mSHuW8lYz4+SiEyJxIvxyJ7H/IkhQCsx6602udzpZgCZYDAF25uaPW6taEUo2xNyQKFK
-	 DgbVqD2KWpuYPei3AiwftaIABUNtmfPUqAREZRjcYh75R855MCFJLikxeuOVWmQ3xDhhA
-	 bQQOU7x70xU49qhT5bzb/fM9jO1Wu+c9SvO4ND5H6e4fczshHrljl/+bLFQ/1362kupf4
-	 YaSkSJkfpaqye3qI6iuZFj1ZaD+HyGzIzURm6p761VyUvlZPcdG9puEg5uO8RyAPPOIii
-	 6g5XwU3ug/OCIy773leMDp6fCGcQrIxiobOvmqtABzF+O/Giw/Fdz/o6snc581I7kAQ==
+	t=1796770817;
+	b=rQQp2Jrk74dEfeC4WqxtyiWwrCJL/HtBWB5STI9hhBqdGmotpoV716dvf9HD2DY7VB7a
+	 C87jSPTp3VYGT2WbkyJPW1wZ/p6XktJQTTCtt2uehWLX0WGW+rJnqfvJl9A/0S3CQLPZb
+	 t96KjUj/FeVbQ7kR5s2J/fMRiwSbof+lIVlWroXkTeuTmUi/pQGVHqyJdw8JhylynWKS1
+	 jdNVkkePm84Ntet84mJJp+5eRt1d9hhu3av00tkuLsCUka5INXwEynL7ftkaWkfG26ofM
+	 qGkjiyu8aJ5qBM5aqzjrHOtT9LgpLJWg2EYXIjWZEeILwYepoa1BxoeroffT9yJcnlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796770817;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=VRMkoMHTffdSWzn/HsWiMOkhROcDg35+K/QmoyWFUdk=;
-	b=MGl54xSEGuZJyaOL5WS0HQAg2cK25CncGVpeeerW+pDLuVJAT4JeBvD5jBt8E9TBcGqK
-	 V/Y390bDBQcduC7gLmHt4un9szhieQb7alM0lIxaIlBt989T9bX7OUVhX/4U0sTgx/fNv
-	 p8LN5eb1lZPkLcZxRtLYOsbF7pOTOsLBMfVqms/te+7jPnsbv9CxNycUSjXramrwYLSpZ
-	 rDOHhc6e02K3h+rzMZoe6FPS577NPGLOhkiG3np/sqZ+3wetkRq+9d2UkIvC750BTBArW
-	 PG+ZT8nk96e+gJZ6u2mP57y2dvajZNQvQY6SWc4DLf+lYa2XKfrfD6fbQetOTE9pCDw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=YTsO4V9252Z48/PumrfoL6l+b5eW3nhncHKfpstRHuA=;
+	b=0vceiqj27XFHURHR7AJaS0okV9B5DyKBNVGgCkqgTot6AS36kZzys2opM77MpbJq+yoK
+	 Z4Z5RsZ1tEcnasn2eDUu2DmpXXgMxPep7xGpzpK49TMtSVAEoHCP2Ou0Fwf9xmFBclx9M
+	 8dK8CK95Ib64ozZZnx+/jszSugVtMnDQdd8kRpPB9aHXEBQX2hG3gl7ck76EwOkLCOb7j
+	 WLSahjoU9MGE0gb2RDr1T+L/cMEIyFXRO7Xev0OoLzLG6i7HPUOfdT3cwtV5O1egbnsqm
+	 X3r1EwmrlYXmJJoc7fv7NsupdUmEDeKAXYedvjlpYMrbvzCws+WBeXbSSuaj7K/06JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkR9lo+0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0SVIR30;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 868A5606A333;
-	Tue,  8 Dec 2026 19:17:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0AD27606A32D;
+	Tue,  8 Dec 2026 23:00:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkR9lo+0
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E594E1F00A06;
-	Tue,  8 Dec 2026 19:17:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0SVIR30
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id EB7B11F00A07;
+	Tue,  8 Dec 2026 23:00:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757452;
-	bh=VRMkoMHTffdSWzn/HsWiMOkhROcDg35+K/QmoyWFUdk=;
+	s=k20260515; t=1796770816;
+	bh=YTsO4V9252Z48/PumrfoL6l+b5eW3nhncHKfpstRHuA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CkR9lo+0gNwhwaeNz5iHqr7zCOFVm28QbXhNNKlTHdc0+jo1uNrqr7T9CTgDZ6vRA
-	 JQKYmmN3gL3N/4dUC+H4cblGM1hkz72gUsU/AjTJoNYr/SKEeH79thBQMhCSJro1b8
-	 szHMvKDjywVv6p+1qYPMRjJC7SwjsoTSX+83rkwt/qmtIrVW6bAsOf8ZkeR0v5ErPX
-	 6Gr3+NqnuJt+0NyUCBAiIQARAteHdmvE4puMbY31CUkuLuDPAlhISt9W15e6opd5Gr
-	 KwXAkv6M5venJ0m7v7JhnT++W7hFntBdtfpxAuJXUt3f1SKRnDht1wY1ZTLKvnjYmI
-	 nRfCnQgflun0A==
-Date: Tue, 8 Dec 2026 20:17:21 +0100
-From: Nicolas Schier <nsc@kernel.org>
-To: Greg KH <greg@kroah.com>
-Cc: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>,
-	ChunAn Wu <an.wu@canonical.com>,
-	Nathan Chancellor <nathan@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-next@vger.kernel.org
-Subject: Re: linux-next: build failure after merge of the tty tree
-Message-ID: <axhXwbxl2zFsK0yj@levanger>
-Mail-Followup-To: Nicolas Schier <nsc@kernel.org>, Greg KH <greg@kroah.com>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>,
-	ChunAn Wu <an.wu@canonical.com>,
-	Nathan Chancellor <nathan@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-next@vger.kernel.org
-References: <axbnubwZEwq3UnyG@sirena.org.uk>
- <20261207205946.962696-1-sashal@kernel.org>
- <2026120839-debunk-ducktail-ce82@gregkh>
- <20261208144949.2562130-1-sashal@kernel.org>
- <axg1EsXcg5uv1Cud@monoceros>
+	b=g0SVIR30eDnPAbkDvwQuSjWm6vJf3+DVCadPknzboc/do+ztsbGOG4FZGVjEaQMjF
+	 DuRNiHPG7Rz887u4xOrh85zcxgIWQKONYu/g9JYZZkSkDO5EosQk02Nd5Uh4IDOTvc
+	 jgEQcZmbUA01eQkT05aAzEuOKNyv//kjABJVtbzS0n/i4RKhGcNeX/WD/wbRQQOejW
+	 ne1fWCXY7sWhHHTdj9pwyZS4e+ninfU4I5jZ2e+z3BfhRKT/nuWI8rz5K3Y4NUJeDh
+	 zWmz2T3qQc+qErBwdXDmBJ3ZzZyJSbdYe+ArXBPdhKjcYhKGmIwmjcloEdJSf1wUsP
+	 Cz9VK7ZNkaHEw==
+Date: Wed, 9 Dec 2026 01:00:12 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: Re: linux-next: manual merge of the tpmdd-keys tree with the
+ vfs-brauner tree
+Message-ID: <axiL_AruMXTsPcjz@kernel.org>
+References: <axgOhllFmMLhPlyz@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -72,79 +59,51 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="X8PPNBSG9Pvu2XW1"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axg1EsXcg5uv1Cud@monoceros>
+In-Reply-To: <axgOhllFmMLhPlyz@sirena.org.uk>
+
+On Tue, Dec 08, 2026 at 02:04:54PM +0000, Mark Brown wrote:
+> Hi all,
+> 
+> Today's linux-next merge of the tpmdd-keys tree got a conflict in:
+> 
+>   Documentation/core-api/index.rst
+> 
+> between commits:
+> 
+>   d6d5b8979e5d3 ("netfs: Remove folio_queue")
+>   ca90a27f2d942 ("iov_iter: Add an API document for the bvecq structure")
+> 
+> from the vfs-brauner tree and commit:
+> 
+>   f2ca43e063d16 ("lib: Remove assoc_array")
+> 
+> from the tpmdd-keys tree.
+> 
+> I fixed it up (see below) and can carry the fix as necessary. This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
+> 
+> diff --cc Documentation/core-api/index.rst
+> index bfc2f1afc2851,d56c60663b0c4..0000000000000
+> --- a/Documentation/core-api/index.rst
+> +++ b/Documentation/core-api/index.rst
+> @@@ -38,8 -38,7 +38,7 @@@ Library functionality that is used thro
+>      kobject
+>      kref
+>      cleanup
+> -    assoc_array
+>  -   folio_queue
+>  +   bvecq
+>      xarray
+>      maple_tree
+>      idr
 
 
---X8PPNBSG9Pvu2XW1
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Lemme check this, will be right back...
 
-On Tue, Dec 08, 2026 at 05:51:36PM +0100, Uwe Kleine-K=F6nig wrote:
-> On Tue, Dec 08, 2026 at 09:49:49AM -0500, Sasha Levin wrote:
-> > On Tue, Dec 08, 2026 at 09:40:19AM +0900, Greg KH wrote:
-> > > So I shoudl apply this to the tty tree, right?  Let me go do that,
-> > > thanks!
-> >=20
-> > Sorry, I should have said: it won't apply to tty, Uwe is right. The
-> > list of device-id includes in scripts/mod only exists in the kbuild
-> > tree. tty still has the mod_devicetable.h catch-all there and builds
-> > fine by itself.
-> >=20
-> > It's only needed once the two trees meet, so it has to be a fixup in
-> > Mark's merge, and a note to Linus in whichever of the two pull requests
-> > goes in second.
->=20
-> Alternatively if one of the two commits is considered stable (or can be
-> made stable) that one can be merged into the other tree to reduce the
-> burden on Linus and the one creating the PR description because then git
-> gets it right by its usual magic.
-
-Thanks for the suggestion!
-
-
-Greg, I pushed tag
-
-  kbuild-mod-devicetable-deprecation-cont-7.5
-
-to
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git
-
-which could be merged into your tree and then Sasha's fix can be
-applied.
-
-
-Otherwise, if you can provide something stable from the tty tree, I can
-happily pre-merge this into kbuild for v7.5 instead.  I think that would
-be even cleaner than using the kbuild tag mentioned above, as we should
-get better bisecting compatibility.
-
-
---=20
-Nicolas
-
---X8PPNBSG9Pvu2XW1
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsYV8AACgkQB1IKcBYm
-Eml3qRAArwwNr1lan762/bXtqLSB2AzHpu+xZamdbtyZM095lNj5h6cA1McqCgtP
-RRbGMUYMhOp2hY5/hyN1a0nIIvwM9c+AfB2DU7FjnykDg6OLluUzH6VoD6in2oED
-aXX2mR80utPJwHpTVUVaEDfbtvRHqOeTgFlhUdoF6nEsEiOjU5iPzcMSdbjpLk6t
-OkBc+Ry+Z/1Rlt/2SDWfeaP55gIR1zxLt9Py7+5/Zp+vuZtrCH4KSE7672unEgXo
-wPl58jJWsH2I1tXTmhG+1Fgqzh9VXY4fJLtQaS4uWVpdQkMKnmTwD1KVLEVDs6zq
-FxJEItlJnuABFey3qjxbxS5/draxuT8PEAzxwcL4ENvmLa8LOOzzI0Cna3AB1SFL
-CBLQYdqmFlvqTdGedH4x6E1ypBZp4WZldhnz0NiDFyBl+GsKBoSefPrwf62bxyol
-gJ8h3HgmnjRgA2/vOGn6xrcQ9TBuL+JfrUSYernUlhQuomsIOWEd9NbQu7wMe7HR
-AKmANLVhqLaZYH8fbOXAnTkQIOmYaHxLsX78lNEZ+SPuQ89MZ8yapOB6dXlCo08L
-inS0K9GKfUpTO/AbOvFqVqnsyKzA9Q4KYNKFOQH7C2HCetwiDbED7r72wD9ycVxY
-hTxMkEqNofOPwn9Y57PiZiBRHiyfnPe6Eo2kaKmkYJ8PajH3Dbw=
-=XPkc
------END PGP SIGNATURE-----
-
---X8PPNBSG9Pvu2XW1--
+Br, Jarkko
