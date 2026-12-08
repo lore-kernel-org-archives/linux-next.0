@@ -1,85 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749147;
-	b=Ao+GvckcwLhei5SXhR6yWX0gdM7nw7i+LW6D4KVk1UVKRXlVy5aU2SDhB1rwg4CHZTEv
-	 ndKhlHm+8L1qtufWWbQAeF8cZj6w/uPoaKEe0XRHlMqzO76+/zPJrSAr/Q9Iqx+c9WNue
-	 WDqgjkHyNofVOBBXzfT7ZPRfIIEmF64/gsRRFG9VDWzxwjZ9JNstyo96c7+TIDcinWcvE
-	 HMWqBuKBZRA+RZvn1mc+XfBgx/Scy31CqbIpk1LFWXfkj13yGDE8kVhuPTHTV3Ru3HuB4
-	 6t3wZCdO1oX9J9dq0sCKjK1jUem1sO5XQxfbVIfuweg2FuZInyUOn3ORneCIufD4dVg==
+	t=1796753122;
+	b=RFZFu4mRKmB21qw61flpjJeZtbZ1pZUPks53SMdQgmu7ROYnyLU00DNUKPY4+lDP5iKi
+	 BH2ifoVS1ui5SDwIflkCuQfSZ6sqpZhS4jdM/jEuQ50/+hW/rEEv+OTcZRxTzBqsPLTlY
+	 wwkabrdn2ICHVkd6O+Pbzi1FdMqJ1KC75I4F0cSpO/uQgT0YBaLMh+09tbaZNKuYqTdnh
+	 ZLXmO3E6LSH8Vj/hYxRxEShVxrzEJph41ooHhtP4Y70sjzN0GLmWQKPPkrdXXjgpb5QNG
+	 AJ2w7DairlQYmhoSMPLrX1xEwWH7DJhZAeVNC5SePaqwqdWudlhmLuDibTvS7E56eBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749147;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:Reply-To:Date:Message-ID;
-	bh=dS8GrqqfZbFnh8CzrRmSnMVWebVSXbm0muSyYm5+EBk=;
-	b=cb/TjAzF5ZAcpvQBX9kdY/oTyyf2g1EIsu+9TSbYD206canrWifSAYp8sY/9T6CaOyMF
-	 ghe/6TvrvXiuNuPjMPl62+lxQFrFaKjk+B9F3Fr9tYlUAY4HPWmpxu4YkBoE5sSczztp0
-	 w+tojAcuO7f77HIRC3aqB5PkGfObxq/lscF+iAb84PBagnoK+zv2VMH1rw7WpTzCQ/iMS
-	 UvmOOOtpMR3dSTmu9+r2OaYccxz4btE577tfpjvD0T4cIvZBGSQhVMkXJO0a3SBGPdHlz
-	 0fpovC595o0XRXY9lUJwh6FDMcpyedns+qlbVELU9YyiC+GMzO7X23ihf0uRGaGr9HQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753122;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1a2o8rFw9SqQ8guLbDvskRx3LlLQuQhr7sZkDndhvdE=;
+	b=oXfgopDDNxm6dd53gmG4hR6u0ZSCKANWmFeXIqekdMGLCqAFryvhBIuyFI0Q/xWFEKV6
+	 x+md485B04+t2vbAXq9/R9I1R45u+a1yKvFyFtXBNCeA2eKqnJ8ug0UXHuOzp0YcMWs50
+	 1O0mL8k0Uw3YWSX6gbr9O0TeqniH5JpgDO/FJB2S7jjW2k4YiErgcTUukyQP5Z4sWcjgK
+	 3PZP/31b8ooFl/GCexsuJQSYgRCe/hCXe/FJQRsVk1nEV8zxGYYbHfiXlzs/njZDsE84A
+	 KlltqE81Xwi2732R8RdAQiva/g4OnKfygPfYENfD/tnP1tItvizfm+IiUjeIgqlAnoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelci.org;
-	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=Fr23Fg7t;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkW1zGZa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 395E4606A334
-	for <linux-next@vger.kernel.org>; Tue,  8 Dec 2026 16:59:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 395E4606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 970C8606A31D;
+	Tue,  8 Dec 2026 18:05:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=Fr23Fg7t
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so5702800c88.0
-        for <linux-next@vger.kernel.org>; Tue, 08 Dec 2026 08:59:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1796749146; x=1797353946; darn=vger.kernel.org;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=dS8GrqqfZbFnh8CzrRmSnMVWebVSXbm0muSyYm5+EBk=;
-        b=Fr23Fg7tUTZ6IqIVYNIXONIBKkBSn3lAYU4hejQVoMw2vbqxauEXN1XshJcPWPh2wk
-         D2gmRCjrXYreI3p4XsKLSbYPM9EmH2S11U7Cv2Cnj4P2xpqao5nlY3PWEi2A+1ohAOaj
-         qoMBU7zP6Eo0E0j/gxTmdeGz5Bvral8BWe1DWArJtaBtXTmvilTf0gWWdVULKiPjCNLI
-         YzKv5yRKHiY9Ikz4hgBNFjaVn3LxqabKkMN+pl/YoAFXwokXIHjzI1azcQ6Nhb5HyhMz
-         rXAAQ6GMZPhllBDzCGJ2onGrTvJXvRuToHRVt6KGsFCBPVqapYsx5zjN9bUKPDbH5tnF
-         JZ9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796749146; x=1797353946;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dS8GrqqfZbFnh8CzrRmSnMVWebVSXbm0muSyYm5+EBk=;
-        b=Ws0Q3OduDU7Vwzehgj5ne6zCbgqgbyngowO7ahvL1MyHwoM6/uzLo0vF0xEhJZF5eP
-         4uvVYXpZh7/hZlcK6DdqmW717yDqnyBPcwS/2j3k/uubST31sn9K8HhxUAJLFMUdesN1
-         dgYydVhHvUzSl6AJoKS+cyAGCns8W1IPPh9MI99+CecsS9x7ljg0WJqwEpj6pCLgckVQ
-         2nPcrqXzN5qyKma/j4jhFyjPU22xwvqcZYdN/QMZujeZNnHl3TdMdThuUpvyBbKaI0f7
-         yoBzvC3ahjfotSX0xS3EBDHtJAxy63qUsXNkT6DWfl7C9rFMI7T/qo9tYmH62schHS7o
-         ZfYw==
-X-Forwarded-Encrypted: i=1; AL+hErEAjqWjZyZa1zCtrr1lZghXcZzG0bdaZsiGJG/CRa4vvekqiOXs18/phbPNLSWtBaLwxogJYXBbEt3D@vger.kernel.org
-X-Gm-Message-State: APuU4Z+xwVbAPZ9tqv8xvXbO2uoTsyKWQyaEs3KWwqoGXOsKtEWyh9ht
-	a018XJFGX+GvF0K4vk30/ROCSkdRyodGLmarvWvcmnjZ3bBEsJuEv1vc0MMNksqTr+w=
-X-Gm-Gg: AZFdTZc3tRNDmFtYyNBjZx0GRndIL4Xg7mFMIMJ6auAWZ/a/QF/BsZ6r+FNBDb+tluT
-	CBXiD56T9+eKZzJrwG2Vo/YIHoQ7t8DtaKraSUW/Gs2uCq2+eguGklmrj6YGEgqtNCvmzejsrT2
-	YfToSB1UZl1u98nqgw9k+p5A81BkYM9oh5QPVQ0QbJqN1y2RA9ghnuP6r3rxsIrMJv2Tshda70y
-	ihHkkC1aV7oycBeWxs06ZOVNFuRzTCPZQB/BdnHLuXa0SGyHrr5QQwPV/xCLtQf4Kh2Hs2jrg6k
-	ibTgsiuNKBqS2qlAxvU5jymaVLglwgi+jrQeuof4Z7bEyOyiITxRr84xb9ReAR8AOjF2CF37LzZ
-	Rm1t6CUraOI8OL8WIU6OcLyoix5q9/NXcFw9aDeScv95o2zcinFuQRMpeQg4FSZbXhU7gwCKgQQ
-	uh9+b7O2oC9OMfR/pZ2ZYJAenG/nuwiykezY2mKwe+Vq5BtF/cfw12V0AwezUu9dI7quiZTu/gE
-	SDE22lDZTSLZ8rHSIlA7cvYwCkPfmZZllZFQV68mynF7K1y4eZ1+xxXouPQZCugzhJMv6LeiJo8
-	ASvrEopLPnguJOcbbXzukg==
-X-Received: by 2002:a05:701b:204a:10b0:1b2:3497:5998 with SMTP id a92af1059eb24-1b5d7239187mr14544972c88.36.1796749146173;
-        Tue, 08 Dec 2026 08:59:06 -0800 (PST)
-Received: from 52d83ede7c60 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644171bsm45581913c88.7.2026.12.08.08.59.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:59:05 -0800 (PST)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkW1zGZa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC97B1F0092B;
+	Tue,  8 Dec 2026 18:05:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796753122;
+	bh=1a2o8rFw9SqQ8guLbDvskRx3LlLQuQhr7sZkDndhvdE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=dkW1zGZafiVU2a1LQksEJVyKVF9fHzD6KTuHvc4SRLW/UfYZLiIZ7j52uLYM3Pxlh
+	 CN2l/0YPKBPU8OIACk/ECSkOnAS9JdJY02z+9wfKrXf+8BgPvGZGMKBmRGmIGOdmpS
+	 kE4vAPlPIB9ErEvfYuQfSzD18MENUmgBEP3YBQdYjN4yzXKmnbrY9WZMXBqHGQNbdL
+	 bgs6E0/RK0w2JwCrmnyjdsEzKBUpPg9YexmTbLhCFE3hPja0NGTYCPZmDmHn5YW3sG
+	 Uc13amQu9d8JJIJcNNv+u4KGMSurkKG6yDl0m4JF8idoUdQnJChZX+O+o3BUC4S7eI
+	 Hxh5tUlLjiS5g==
+Date: Tue, 8 Dec 2026 18:05:20 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>, John Erasmus Mari Geronimo
+ <johnerasmusmari.geronimo@analog.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, "Matthew Wilcox (Oracle)"
+ <willy@infradead.org>, Mark Brown <broonie@kernel.org>,
+ linux-iio@vger.kernel.org, linux-next@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iio: temperature: max30210: include linux/interrupt.h
+Message-ID: <20261208180520.1c32ea80@jic23-hlaptop>
+In-Reply-To: <4311f58d-9479-490e-a484-defc407995eb@kernel.org>
+References: <20261208141042.2466839-1-sashal@kernel.org>
+	<4311f58d-9479-490e-a484-defc407995eb@kernel.org>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -89,61 +65,36 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Subject: [REGRESSION] next/master: (build)call to undeclared function
- 'pci_bus_assign_resources'; ISO C99 and...
-From: KernelCI bot <bot@kernelci.org>
-To: kernelci-results@groups.io
-Cc: regressions@lists.linux.dev, linux-next@vger.kernel.org
-Reply-To: kernelci@lists.linux.dev
-Date: Tue, 08 Dec 2026 16:59:05 -0000
-Message-ID: <179674914399.807319.7897220021848678242@kernelci.org>
 
-Cc from: regression/next.yaml
+On Tue, 8 Dec 2026 15:26:42 +0100
+Joshua Crofts <crofts@kernel.org> wrote:
 
-New build issue found on next/master:
+> On 08-Dec-26 15:10, Sasha Levin wrote:
+> > The driver uses irqreturn_t, synchronize_irq() and
+> > devm_request_threaded_irq() but does not include <linux/interrupt.h>.
+> > It gets the header indirectly, through <linux/regulator/consumer.h>,
+> > <linux/suspend.h> and <linux/swap.h>.
+> > 
+> > The pagemap-headers tree in linux-next removes the swap.h include from
+> > <linux/suspend.h> ("headers: Remove swap.h from suspend.h"). With the
+> > two trees merged, an x86_64 allmodconfig build fails:
+> > 
+> >   drivers/iio/temperature/max30210.c:231:8: error: unknown type name 'irqreturn_t'
+> >   drivers/iio/temperature/max30210.c:241:24: error: 'IRQ_NONE' undeclared (first use in this function)
+> >   drivers/iio/temperature/max30210.c:825:23: error: implicit declaration of function 'devm_request_threaded_irq'; did you mean 'devm_request_region'? [-Wimplicit-function-declaration]
+> > 
+> > Include <linux/interrupt.h> directly.
+> > 
+> > Fixes: 748813403868 ("iio: temperature: add support for Analog Devices MAX30210")
+> > Signed-off-by: Sasha Levin <sashal@kernel.org>
+> > ---  
+> 
+> Reviewed-by: Joshua Crofts <crofts@kernel.org>
+> 
 
----
-call to undeclared function 'pci_bus_assign_resources'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration] in arch/arm/mach-orion5x/pci.o (arch/arm/mach-orion5x/pci.c) [logspec:kbuild,kbuild.compiler.error]
----
+Ah.  Whilst Sasha's patch was first, I saw Mark's version first and already
+picked that up!  Thanks though for quick fix for this.
 
-Log excerpt:
-=====================================================
-/tmp/kci/linux/arch/arm/mach-orion5x/pci.c:1016:4: error: call to undeclared function 'pci_bus_assign_resources'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
- 1016 |                         pci_bus_assign_resources(bus);
-      |                         ^
-1 error generated.
-
-=====================================================
-
-When fixing this issue, please attribute this report according to the
-patch submission rules:
-
-Reported-by: kernelci.org bot <bot@kernelci.org>
-Link: https://lore.kernel.org/all/179674914399.807319.7897220021848678242@kernelci.org/
-
-For complete logs and details about the environment used, see the issue
-on the KernelCI dashboard:
-
-- dashboard: https://d.kernelci.org/i/maestro:17cacf360c2264946d1e7dc66e7d241b4ef4ee11
-- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-- commit HEAD:  9506959bd8b31926e29de94eb4edadf4ff2b1653
-- tags: next-20261208
-
-# Builds where the incident occurred:
-
-## multi_v5_defconfig on (arm):
-- compiler: clang-21
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b182cd51849c4b872cf14d1
-
-#regzbot introduced: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf..9506959bd8b31926e29de94eb4edadf4ff2b1653
-#regzbot link: https://d.kernelci.org/i/maestro:17cacf360c2264946d1e7dc66e7d241b4ef4ee11
-
-#kernelci issue maestro:17cacf360c2264946d1e7dc66e7d241b4ef4ee11
-
---
-This is an experimental report format. Please send feedback in!
-Talk to us at kernelci@lists.linux.dev
-
-Made with love by the KernelCI team - https://kernelci.org
+Jonathan
