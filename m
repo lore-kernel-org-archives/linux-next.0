@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743335;
-	b=lDL4MMnPKAmLs3S3DoxYHhxOTAXmyGOnSNnPEmvjtIyFqaF0f50rDIZBORtOoYn5OipL
-	 q5sOfbG+CyO8c6XCI6J239p+RZjVqRnw6OzkARO8yXuAa5udHgiT40dQAsEtZzDqbGDM1
-	 fkM7MwydVJrqXBPFlvbbNoF1BIfwXpupWmV4IOxeNY4CQTxq0bcX0hY1IENePfgyyjUpz
-	 Yae2taPkrLnojzmxFYKJndgP+f9uxF8bN4Pv+RzhFTAl4DxTniN6CYPXTMa+b0V5NensZ
-	 elUQc/7wJhQ2oJx65v7LMVMW42wieZFFBC4Hv3TJrmmVBT7ifX5tx75CSLJ7SxwE6Hg==
+	t=1796745170;
+	b=xtsCAlF1Vg0IiP1e7OA57B/YWhSGqUYdyzVlk+v8Csd441wfD4ZO1mDkAReGs92JMhmf
+	 q08YmqLEi70MLQT0S3Jw/nKXOSh2D74Pc9SP2gjRHjTPHSr60uO7KuchyevTdb7GZQ+gl
+	 TP9BGfR98/5ymBqYLVlysNjTYFU2+WCIsSol/R+lBr8CC8RL8Z1HlVaX27V7ghjv6UnmY
+	 QI5oxucNyK5VOpLjI5TBCaNJjy7u0qOdCl1N7fKzkAXZ3O5cIEmwwfXmrHVWiIYWfwfBq
+	 8yMIxBMGdZbT8Gfc6PjmY3MXmbycKuZoPezWIg4hI3EESA7s/mpu60W8kH+COfWQ+hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745170;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=iwLjxrOzpXOKhiWU6YCpF6IxtM2THZ2XTrVvNXS+Vmw=;
-	b=4/2aT+nD8Hmbc5cX0pPk8Ou+91/1IuYitVbWWPDa+jJVOOLn8qxwmmN4k6nhbEY7i7oN
-	 VPuf/LoucKsRM9385QWdOQeTSrcX193uGQ/vBHuF32L20hO6vu0srFIkDRBsh41ZQ0NZD
-	 iJOKO2qLyWhyEmI2xJSwd8QCYrsvhB9aF+/R/UKqSh+wPIqoOKHcypj+1zrm71FRR4h0A
-	 1WqMiiuYFKkfcpoJXUeZqMvrlKDR0FMtSVm/2J2fLNdTI/+H9eZOq1TzLa1ddKowGaxl6
-	 WtFFyjBKNlOZr8JZYoIy0wsLQsXe3AFRMg4ZqeYTOHu7Qnp9ZXcpeU1oFwJLGivQtdQ==
+	bh=x87/V6MtfeJAqPUx8s1tbsg7npxBiZwGzKbT/QBo7Fw=;
+	b=N0BG6AoynY5Dk8uLNF9ikuaLuO1pvlovpbcwsFxtGGHRiEILHeXSr5EuUAqeOYD5VjhX
+	 xQcuPGv7T0Ouh0lZq0gHYMyt7SS3S2lwffO6b0ltTDB/G/a/FhGvedynUIrEbi+mHrA28
+	 HXGK87zYrJ0WVeqWEEHsK+dIUV/IOHbAB3W6dISkz5cmK3laR6VHNRS24c2XIwcgjxpi8
+	 Q4Yt6djoXyxBbExyHD9c1Vmho+tF9NKFcSpqayH5Ji2VQscLEIO+NtAIH+m/qvekRYY+5
+	 HY+Bx77IvWpMEGd4oar0M4yCE3piswOybWqm+gXTCNYaKn91Pm6+jRGMYRfiGKcTp7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8oyF8Am;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hHcxxoLL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1019F606A31D;
-	Tue,  8 Dec 2026 15:22:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E73D5606A31D;
+	Tue,  8 Dec 2026 15:52:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8oyF8Am
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CF0D1F0092B;
-	Tue,  8 Dec 2026 15:22:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hHcxxoLL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 231BA1F00936;
+	Tue,  8 Dec 2026 15:52:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743334;
-	bh=iwLjxrOzpXOKhiWU6YCpF6IxtM2THZ2XTrVvNXS+Vmw=;
+	s=k20260515; t=1796745169;
+	bh=x87/V6MtfeJAqPUx8s1tbsg7npxBiZwGzKbT/QBo7Fw=;
 	h=Date:From:To:Cc:Subject;
-	b=F8oyF8AmZsEJXq5NYkohKPqnLrY5BhxdW0osHM9CewIrvE1GqXtSNm6coDaWLX61M
-	 LuFm/O/N8jmsCboZa2AVSqhg0tYKJWPzqWrzhMrLKDTZSct0L1s6ezj1KrIj/oBq9R
-	 ayWWGikGQMXgIjhtBSH8I0t8ooIzcTuL6fQ3lnOznOZ8ZsGYPE0Pwc4RqmZu6lv1m4
-	 D6Vhs42kzsE0ye65qF5GLX8g1rl47Mh/nO9TtaHDCh0Uo0TeVENAZbkOerIjiZJ180
-	 kpZUmuZCH6R7HRk9z6tJCaApvDs5jPhB+x3aMQ9EWuuF3vOxoX/ZmT0CAt3z0RSnWM
-	 BFlDZKYyNaf2g==
-Date: Tue, 8 Dec 2026 15:22:11 +0000
+	b=hHcxxoLLM7Itp3gBVesw4UKVM0xpDf/lE8DwL4gm8mK25kkplFwvkaQsDPu8r3vvd
+	 2ibJRmTVrRcJW26By3AtTXeDH7I9vL02XbjPWIFR0NNNPbRKqnmZDvNS+bbCW1CNoO
+	 1iPGLuuvhUA3mXbbOp+GBHeiyzVlLX4MxGuIWuQ0q3g3cZmS6wsxykx7sQSiNS6rIb
+	 TtOOgi+AxyWynCvn3PsKenzv3mbhLEmEqmV/WLuWp+lKSmReNIrTtA+DOq3YIv4gA0
+	 6Pee/tu4VQg8vjMx9yicMrDGn4DJgqHXQf0Z0vAmRE+crnsL76He5YeyiXgzAPJdhM
+	 jlI/UlEbmHclg==
+Date: Tue, 8 Dec 2026 15:52:46 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Matthew Wilcox <willy@infradead.org>,
-	John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: build failure after merge of the pagemap-headers tree
-Message-ID: <axggo5HRgDjcvrZ8@sirena.org.uk>
+To: Linux Next Mailing List <linux-next@vger.kernel.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
+Subject: linux-next: Tree for Dec 8
+Message-ID: <axgnzp__HT7tb6ds@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -58,175 +55,80 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Db3wGcvYL+z5ovjc"
+	protocol="application/pgp-signature"; boundary="Org3jyFmcNuSj/u3"
 Content-Disposition: inline
 
 
---Db3wGcvYL+z5ovjc
+--Org3jyFmcNuSj/u3
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-After merging the pagemap-headers tree, today's linux-next build (x86_64
-allmodconfig) failed like this:
+Changes since 20261207:
 
-/tmp/next/build/drivers/iio/temperature/max30210.c:231:8: error: unknown ty=
-pe name 'irqreturn_t'
-  231 | static irqreturn_t max30210_irq_handler(int irq, void *dev_id)
-      |        ^
-/tmp/next/build/drivers/iio/temperature/max30210.c:241:10: error: use of un=
-declared identifier 'IRQ_NONE'; did you mean 'TT_NONE'?
-  241 |                 return IRQ_NONE;
-      |                        ^~~~~~~~
-      |                        TT_NONE
-/tmp/next/build/include/linux/restart_block.h:18:2: note: 'TT_NONE' declare=
-d here
-   18 |         TT_NONE         =3D 0,
-      |         ^
-/tmp/next/build/drivers/iio/temperature/max30210.c:248:10: error: use of un=
-declared identifier 'IRQ_NONE'; did you mean 'TT_NONE'?
-  248 |                 return IRQ_NONE;
-      |                        ^~~~~~~~
-      |                        TT_NONE
-/tmp/next/build/include/linux/restart_block.h:18:2: note: 'TT_NONE' declare=
-d here
-   18 |         TT_NONE         =3D 0,
-      |         ^
-/tmp/next/build/drivers/iio/temperature/max30210.c:255:10: error: use of un=
-declared identifier 'IRQ_NONE'; did you mean 'TT_NONE'?
-  255 |                 return IRQ_NONE;
-      |                        ^~~~~~~~
-      |                        TT_NONE
-/tmp/next/build/include/linux/restart_block.h:18:2: note: 'TT_NONE' declare=
-d here
-   18 |         TT_NONE         =3D 0,
-      |         ^
-/tmp/next/build/drivers/iio/temperature/max30210.c:274:9: error: use of und=
-eclared identifier 'IRQ_HANDLED'
-  274 |         return IRQ_HANDLED;
-      |                ^
-/tmp/next/build/drivers/iio/temperature/max30210.c:645:2: error: call to un=
-declared function 'synchronize_irq'; ISO C99 and later do not support impli=
-cit function declarations [-Wimplicit-function-declaration]
-  645 |         synchronize_irq(st->irq);
-      |         ^
-/tmp/next/build/drivers/iio/temperature/max30210.c:825:9: error: call to un=
-declared function 'devm_request_threaded_irq'; ISO C99 and later do not sup=
-port implicit function declarations [-Wimplicit-function-declaration]
-  825 |                 ret =3D devm_request_threaded_irq(dev, client->irq,=
- NULL,
-      |                       ^
-/tmp/next/build/drivers/iio/temperature/max30210.c:826:29: error: use of un=
-declared identifier 'IRQF_ONESHOT'
-  826 |                                                 max30210_irq_handle=
-r, IRQF_ONESHOT,
-      |                                                                    =
-   ^
+The vfs-brauner tree acquired a conflict with the btrfs tree.
 
-Caused by commit
+The pci tree acquired a conflict with the arm-soc tree.
 
-   748813403868b (iio: temperature: add support for Analog Devices MAX30210)
+The net-next tree acquired a conflict with the net tree.
 
-interacting with the pagemap-headers tree.  I have applied the fixup
-below which I can carry as needed.
+The drm tree acquired multiple conflicts with the origin tree.
 
-=46rom f6fe43d2985289a7076c7bd7a365352a93c9011c Mon Sep 17 00:00:00 2001
-=46rom: Mark Brown <broonie@kernel.org>
-Date: Tue, 8 Dec 2026 15:05:48 +0000
-Subject: [PATCH] iio: max320210 Fix missing header in max30210
+The tpmdd-keys tree acquired a conflict with the vfs-brauner tree.
 
-The new driver implicitly relies on linux/interrupt.h:
+The liveupdate tree acquired a conflict with the pci tree.
 
-/tmp/next/build/drivers/iio/temperature/max30210.c:231:8: error: unknown ty=
-pe name 'irqreturn_t'
-  231 | static irqreturn_t max30210_irq_handler(int irq, void *dev_id)
-      |        ^
-/tmp/next/build/drivers/iio/temperature/max30210.c:241:10: error: use of un=
-declared identifier 'IRQ_NONE'; did you mean 'TT_NONE'?
-  241 |                 return IRQ_NONE;
-      |                        ^~~~~~~~
-      |                        TT_NONE
-/tmp/next/build/include/linux/restart_block.h:18:2: note: 'TT_NONE' declare=
-d here
-   18 |         TT_NONE         =3D 0,
-      |         ^
-/tmp/next/build/drivers/iio/temperature/max30210.c:248:10: error: use of un=
-declared identifier 'IRQ_NONE'; did you mean 'TT_NONE'?
-  248 |                 return IRQ_NONE;
-      |                        ^~~~~~~~
-      |                        TT_NONE
-/tmp/next/build/include/linux/restart_block.h:18:2: note: 'TT_NONE' declare=
-d here
-   18 |         TT_NONE         =3D 0,
-      |         ^
-/tmp/next/build/drivers/iio/temperature/max30210.c:255:10: error: use of un=
-declared identifier 'IRQ_NONE'; did you mean 'TT_NONE'?
-  255 |                 return IRQ_NONE;
-      |                        ^~~~~~~~
-      |                        TT_NONE
-/tmp/next/build/include/linux/restart_block.h:18:2: note: 'TT_NONE' declare=
-d here
-   18 |         TT_NONE         =3D 0,
-      |         ^
-/tmp/next/build/drivers/iio/temperature/max30210.c:274:9: error: use of und=
-eclared identifier 'IRQ_HANDLED'
-  274 |         return IRQ_HANDLED;
-      |                ^
-/tmp/next/build/drivers/iio/temperature/max30210.c:645:2: error: call to un=
-declared function 'synchronize_irq'; ISO C99 and later do not support impli=
-cit function declarations [-Wimplicit-function-declaration]
-  645 |         synchronize_irq(st->irq);
-      |         ^
-/tmp/next/build/drivers/iio/temperature/max30210.c:825:9: error: call to un=
-declared function 'devm_request_threaded_irq'; ISO C99 and later do not sup=
-port implicit function declarations [-Wimplicit-function-declaration]
-  825 |                 ret =3D devm_request_threaded_irq(dev, client->irq,=
- NULL,
-      |                       ^
-/tmp/next/build/drivers/iio/temperature/max30210.c:826:29: error: use of un=
-declared identifier 'IRQF_ONESHOT'
-  826 |                                                 max30210_irq_handle=
-r, IRQF_ONESHOT,
-      |                                                                    =
-   ^
+The pagemap-headers tree acquired a semantic conflict with the iio tree
+for which I applied a patch.
 
-Signed-off-by: Mark Brown <broonie@kernel.org>
----
- drivers/iio/temperature/max30210.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/iio/temperature/max30210.c b/drivers/iio/temperature/m=
-ax30210.c
-index 5f704bf9a8480..d9b5e56998959 100644
---- a/drivers/iio/temperature/max30210.c
-+++ b/drivers/iio/temperature/max30210.c
-@@ -14,6 +14,7 @@
- #include <linux/delay.h>
- #include <linux/gpio/consumer.h>
- #include <linux/i2c.h>
-+#include <linux/interrupt.h>
- #include <linux/lockdep.h>
- #include <linux/mutex.h>
- #include <linux/regmap.h>
---=20
-2.47.3
+Non-merge commits (relative to Linus' tree): 16923
 
 
---Db3wGcvYL+z5ovjc
+----------------------------------------------------------------------------
+
+I have created today's linux-next tree at
+https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+(patches at https://www.kernel.org/pub/linux/kernel/next/ ).  If you
+are tracking the linux-next tree using git, you should not use "git pull"
+to do so as that will try to merge the new linux-next release with the
+old one.  You should use "git fetch" and checkout or reset to the new
+master.
+
+You can see which trees have been included by looking in the Next/Trees
+file in the source.  There is also the merge.log file in the Next
+directory.  Between each merge, the tree was built with a defconfig
+for arm64, an allmodconfig for x86_64, a multi_v7_defconfig for arm,
+an arm64 build of various kselftests, a KUnit build and run on arm64,
+and a native build of tools/perf.  After the final fixups (if any), I do
+an x86_64 modules_install followed by builds for x86_64 allnoconfig,
+arm64 allyesconfig, powerpc allnoconfig (32 and 64 bit),
+ppc44x_defconfig and pseries_le_defconfig and i386, s390, sparc and
+sparc64 defconfig and htmldocs.
+
+Below is a summary of the state of the merge.
+
+I am currently merging 439 trees (counting Linus' and 135 trees of bug
+fix patches pending for the current release).
+
+Stats about the size of the tree over time can be seen at
+http://neuling.org/linux-next-size.html .
+
+Thanks to Paul Gortmaker for triage and bug fixes.
+
+--Org3jyFmcNuSj/u3
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYIKIACgkQJNaLcl1U
-h9Bg8gf/fuLo7k1pQ4arqW8hsfxzFQdnIiHIN+FTmToE8c6t/Wzci1u8au4iM553
-bJPCBqYQQyih6W7mg64qoX+IMJSpjN6GOJ5vLl9WkguCfBSBkbAqWJgwPF+MB6r0
-Cczgr2WiBW7XZeF5Kkn64oOUwRVfbhbEMrb5M+pInFn06E7FwQYiL0QZVHfk4bq0
-T1usmZbE4cRnKlU1Be0f/IvUMxoa3ExRD8CpxF1R4QhX9/4MgJi97a9fMPhnsifF
-u97jf1boMsclgHGxJHNxRsO8Iw4aq6RDpoHiZrDRnT+Y2ykfhjjAs7fBSc9xLuDh
-GR/MKzCE2KJ5u0MTLXut3jIHc3aubQ==
-=Sa6y
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYJ80ACgkQJNaLcl1U
+h9Dxcwf8DMtWEkCySS/GrqIgeFVQ9OfP5vinASvVcegzvl/IAp9ZLWj57oluiGy7
+bGzndw6eGAyyszclqU/q0d77hlxN7qH/lNc76Dho0cAmY7MXKE2HrsrBLXxPD3O7
+qMDpNJZ74YKChJivvUQ2FfcxwhAS8Aulrn8fLNnuNDC8m7ZSPh6FsHIvx6FULPg8
+S/nKKQScd5QEJ3q9wn2e4eegp1bFaGW0IULW/ENR5hFAbu6ZRCqv6chdmfjP2eO+
+/OMD+a6JLhIifIhYRCaFXQ5WWCTPXAYgihwfdtZRfFqclqJ5kH2oqOdO8mKwlx6R
+4lQLSpjVe7Uq5b95Dlbq7sRZ6YTIKw==
+=8vng
 -----END PGP SIGNATURE-----
 
---Db3wGcvYL+z5ovjc--
+--Org3jyFmcNuSj/u3--
