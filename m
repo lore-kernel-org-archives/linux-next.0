@@ -1,74 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684211;
-	b=B1rJvto/NIsDi7DTm0Lfq964JWxm0HZ4X7wf6K98/N3jE2kR6KCWxrLBM+mVHDZohPGi
-	 pvwy5mUY8cR41f07VnC52Fb5nTPzx3sC5EddxGKRr27Wxqufqw43wSynDdfPDb7dT+ZyZ
-	 DhJu3A07ECdV7RBvdfAQLxgKqQu0R3PBGhuhZHlOH8M7FYEQ4Sv78DX25w12VPQvfLMoB
-	 9vJ9cE8XjNDhOIZWxXizpQG32OWX5UWZVqTzaN0LPn7E2Po+RCUXeNUeT3c+JNQlWC9Br
-	 pnzE/eHuwR93uz9nkubs0r+x+dowcaMo2Z07g3tEypLlOXqzKkhStHNp8mTS5HReq+A==
+	t=1796690427;
+	b=TMyKCa7OtPyCSPWrG48vDzKJpg8kW8Jh5ku2m6JziOWZa3UthoKE9vUoE9OSQNgx6sRF
+	 UummGk2UR7FgeSnJK+gd0nqqlm+2V2nW4jz2OQMU3IwN4SNpotcIuxeRjB04TCvbY2cHb
+	 BleM7G8B4o689Cbx/ZuFxRjbArRSNswZzs/JKgkTPwte8JRNfqoP9W96tuXWDiGk15edz
+	 RYZ8oLx27OWa7HRA1WiZFi2lMIlGyESu0nWrB0mkKE68Ku3nn/jxbpwL5pzB0VS7k6K9D
+	 OVp9E2ai0ubcIC+2oyHksKFPkel8mQPe3INFk0SXrCdaRMLAl7y2ngpanBSZ67R63dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684211;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ujtW9UtVDvXzqFZ0fKJnfTYCSVZQGLMaPfUkM9wJsiM=;
-	b=rddNxg9rievXiRmzoiWgEM+s2UgXezGQxQKTcUidh73kSNbXwcBnj5YXiwMS+8xsvrp7
-	 NpRVvi2+dJ+4mIgSX1JAFZcAQSZaht9GI7qilFKqA96XXQMZOOcd23MW9Z4emFAYuJVj+
-	 30VPK+1aT0cgSx/jJpjEjPbQnzq/BZj6f1TgDaRVsTGiPFeNzi3Zaa8ll3VFPpqbxSYSI
-	 9oqhL+vzP6d19G9UHBLTyEcnfgGu8c/aSAQhMNu3bNsuLXBEoxB79QIJiiVQBht+dTgxK
-	 +eUIKAGHNpWBYDAGVUGipa/RsSKKChn/ojn5jBbgA4hY1MLn1zcJSc3kvTiwoeFZJYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690427;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=iErYeBgwPPaWQ+YGzkXXJpgIil/OOgfL5oau0EnXHi0=;
+	b=rGrmqgvaR5Al660c7Y46c5T31dbQsiaS6rcr2hTIOPkXBA/1zQ3Gov68rINqpiZsF5h3
+	 M+5NN02VMGVWLlu2eR4Msz5lk7ral/RdY2TtPmNSmVlpPSxcZm5kapLu6IBOvpMqD4pPj
+	 ucLJaca1+pbd2CR6QzbUoRmUUeYjwp5/EersXWcfilV1xQktrx3ieT0wE9BEPkpS2y8bx
+	 YN7NOHdD3yhKv0bjzmsxzpW/+akXv33jczMxosSN0SYNcWyp/JkTHFAayafgGIVkt5EWd
+	 83y7588OgzQupjz+tqTSz7h9USqwgfvfwUf99n2TwPMHJY8j7tPXb/ju9FGMgPhZ5Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cahW+HPY;
-	arc=none smtp.remote-ip=209.85.216.72
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=kroah.com;
+	spf=pass smtp.mailfrom=kroah.com;
+	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=NDHszGqB;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WJ5grBW+;
+	arc=none smtp.remote-ip=103.168.172.156
+Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1310606A335
-	for <linux-next@vger.kernel.org>; Mon,  7 Dec 2026 22:56:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1310606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C318A606A330
+	for <linux-next@vger.kernel.org>; Tue,  8 Dec 2026 00:40:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C318A606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cahW+HPY
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b427e5a37dso3607576a91.2
-        for <linux-next@vger.kernel.org>; Mon, 07 Dec 2026 14:56:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796684210; x=1797289010; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ujtW9UtVDvXzqFZ0fKJnfTYCSVZQGLMaPfUkM9wJsiM=;
-        b=cahW+HPYxb5E5lYp76XWj43FnuPFm3274JWUPsiW7WAHz+dxVv13Ifpm7A6e/srX5H
-         quazrOF3RxhmdCiiQ7oOuZioIfAhmnFL5Sr3k12/JDySoDY/f3UmW2tv03mIcvoM3b7q
-         QSPMw2nHZlqahsiyfphtZoTSXlELrfiQRc4aIqBYaS7hzzFqfNFrrJ0uux9+y9jhsAQn
-         ywF2Doixv9n4sfKCPkyn36v564C3WogG7v+jbJ1Wxqva9HAdrxvZUk/llhpV7aZnnJMe
-         9XbgznNMt7QlIsUI4XMVxhfltzJHwU8z0qEQZ/9QhNx5k7Q+0dx8lo1FEVzrrLX0Yj+B
-         f3bQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796684210; x=1797289010;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ujtW9UtVDvXzqFZ0fKJnfTYCSVZQGLMaPfUkM9wJsiM=;
-        b=WwmuSJBIsBSuavJCapgjNruR6jtcciYIW/WuHule6w8opxl6F4E3FxvWQNaYuivs4A
-         h2MeRqU3wQdHJRgEDaHx1f2hWxVRyWxuNU2kMcSIBSxT9bomzjdRWGRkgTIm/7RoPDEs
-         SpSMnFXTh2E7M1tzvhz71xd92dncjeXq1WjRAK0sGKRNWYF4U0Xlu7hndLE13OYwPjC8
-         DRpo7+7SAGCsfiI/jVPr38bog4eJ/H5GGDG8rqu23OtVfrKAXL0lYWuqTam5jOnj5HQb
-         lxpVkHwp14IOs3HACA2uu+H63WAlPVtR6BuIWd/xJ8PgoKgNAoKhPG04CtAg9fDjNCK0
-         97pg==
-X-Forwarded-Encrypted: i=1; AL+hErEozz3XFI0bY3MDyhbPlm+qbUZKc4Goscy6/nd5mhU+OloanOFbYrpyxFGYuQp1do/a8uOTW1ln2jK+@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuMA+gZ/P2ZeU/XWA4dyLvjNHmXSy4XgsHCegC2VyYJpoeB21V
-	QVD6z5APG5SE1GS0kBrRm89mOJqLVnlKErgeF++S8jSoVBOprthJSlrhhhweamCyhud8SRBJhaO
-	gLiQUgA==
-X-Received: from pjbos11.prod.google.com ([2002:a17:90b:1ccb:b0:3b6:3258:ba79])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:2ccb:b0:3ab:1481:69e5
- with SMTP id 98e67ed59e1d1-3b5e0659504mr11757981a91.11.1796684210204; Mon, 07
- Dec 2026 14:56:50 -0800 (PST)
-Date: Mon, 7 Dec 2026 14:56:49 -0800
-In-Reply-To: <axbN3eKahCVhnErQ@sirena.org.uk>
+	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=NDHszGqB;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WJ5grBW+
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 01901140012A
+	for <linux-next@vger.kernel.org>; Mon,  7 Dec 2026 19:40:25 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 19:40:25 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1796690424; x=1796776824; bh=iErYeBgwPP
+	aWQ+YGzkXXJpgIil/OOgfL5oau0EnXHi0=; b=NDHszGqBeUDWwduRYamijFtSoC
+	YdAJNAWMQUz2+hQxW9qqFf3v+jnSQeNzIJxQJ8h4A/gUz3PVxqIOYiJ/bdwnI/Tl
+	r60e7D/dZGjYqkF4RUIMSVaReA4gjFv/WP1HdmuY+OFVdrMG6dOi6PPU171p+cNn
+	SsESYZWL+IPP9+SLQWUR45lkoMydQkSCKfZM0/etk3/Fdbpxc1iU1RnyEahqm00r
+	U/Ba8f5SYHZm+II0NP4dZpDSrMA3zGDznNqeux6LaDjlJgErvw5s4L3WhdGaQTVH
+	DN3HQZGn/N1vx9tVvNab1k2cB7g5xmvVEb0feDspBgG/3wu4rgPU8HknU+8Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796690424; x=1796776824; bh=iErYeBgwPPaWQ+YGzkXXJpgIil/OOgfL5oa
+	u0EnXHi0=; b=WJ5grBW+fcVmUibqTlqc1GyktfMDELN4GB9rcInoeq7FzYKF2XO
+	k99lkZP1q0jSbkLogoJb13dgRTpTvuwk0SzWwZuUDdqBtWje/B0cDTQOKLQqmYyw
+	ZYXylxTPhJDGfzTQWj3TwG2rzWMsFcjEVv6I4WGf28dfqFSwZXfrccoyacg02rvu
+	KTAruhLenE3SQo8MIaNm+JKXKnqAynHvnT/QNtgrLj927bvQIeY6HZYZiuvt12gE
+	j6kOUpz9BYrupCXx8khMVAzbTOzfbxixukK8GNsfz18d0YgKq3jbycRnwtXwkhSi
+	DVKR/XaOj5w2bOJ0tcw1Xe2MN1j3Fd+rQxA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=kroah.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796690424; d=kroah.com;
+	mf=PGdyZWdAa3JvYWguY29tPg==;
+	rt=PGxpbnV4LW5leHRAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:Q56GjZWMDuNu0dQZx1J4uQRCw6LD/3RWWMLkSi4Hz+saEFW
+	ldnDEV0AaHFnxCCasqrCFnizUjdmN6lyDSGrIwkewm+TWT3roRhijjcxMl56Wgfp
+	EXSKel+enwHr0GeOy7MC7xLSXiyavX5CgaSprSErb9o5FjKWOjqWTHLsK1VWtJAd
+	hriAgfQtCJMOhBTmfSewT3uu7z/XgfmqDRczmZmHQS8MXR7tRk+ZHSos8rp/1m/u
+	+16DRmpYStIMqqcDDxlCqYZHkyxaBJnhG20AyF/Naa8IaQf2Ps2pvOY3c5bgEchu
+	wEfdi07hXojd33N9gtlLk/iPP8bfIMRQkbyCliA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:IkV44uoBybUI9acyck2sET7Ahmp5JRoz8APw2I/7F3E=:0DeSyO1Ydkp2CQZvgTxoJTujli94zhoZ6MrCNRxxSDM=;
+X-ME-Sender: <xms:-FEXa-qFPya8EiXqmoQoYZuuzttiNba-9_c3nf2ScglK_PRiojcFBw>
+    <xme:-FEXa9_x5VhD5OuJdv8m9gnt5WaqeRjInS2Qa7PtNfwcGHjyfOJMuAwJzkAmub_Z9
+    gLjVeWU-COxvYfk8dhNJ-zhx_PUMzQWY1RQRHCt75NgnhLwtZM>
+X-ME-Received: <xmr:-FEXa31a-WeQRmmAzBzGWoOGQNsklEjZhr4rwvQfqlYN3l3KB6FYYoJO-hFGvHHSy6uenwp-uO4FW0NvkfpJooT82g>
+X-ME-Proxy-Cause: dmFkZTEcfWUVx77iLvu4eDS5fnDbwdYKuaxAqRmP8kOJw5M51yaiLz/bMdwcQzcpQxwdNp
+    KsI3eRc/Pd12GOBVOapX2sDmgB+nKxBMtYGS7630o8He+FGED9m0FyXMfZsior/8DH+yLk
+    58ZWeY4+h8+T4ef/oRzdu+Ed70y5DzX344pkU1OlQpyPAI9NpHuEHyIkn8Xg306rUIm00n
+    ALlqrrqDxx1la/ZNnI3I9e/Rc1UqX7s9+LuXz4rwUNTk81NPNMXOt9F9lKDAikfNRj1bIr
+    A/V21iMUhTsc573OUzzPkPnt111SCGoUDD8khDMkanhjMOa+jdAHgYFhE9PkJfba8cYhKC
+    OVezz3LLuMYm/UzQIk3D8R7mDA+h45F1zxsxfx4h8khFNmbBaTUC/gxnCn4lImQSarUaga
+    Hcz4DvFgV1DjU7SA64YWSVUffot/rUsUKCZ8DHE39IFmssktky3Qxq+KWJyrLmjHmh4NVz
+    F/yoKqDfgCDZDi/v/2N98TLUvp9RGtRicq1chl/KnRHj3BiJPmkL7dwFGUoq9vQVqo60fM
+    rBxaSxJpGzqAyO2tFa0whAAI8skjdpoTy0ZULE9b3A4VVt6VKwXQeYxsR2goskgdCayLAp
+    J8/+Gxjm4WEZcBAI4mKVGLvT1A5Iiix6GOb3kpEMULo3bdry0P0/teZ+eC1Q
+X-ME-Proxy: <xmx:-FEXawl9b8hZYNh8MSd8Jv1tmuqyOJUgvuKsk7u3i67MLicWygswyw>
+    <xmx:-FEXa03wP9oggDvcjckyxhQAgPj5xv-U6t_gU2X2KF79huEJExy8QA>
+    <xmx:-FEXa_hFh8e41J91LVu0UHxjV0MJChgUUVM0nivHpMTZjcp4QxWtrw>
+    <xmx:-FEXayXe0-IoGFNOoDf-WT34jOkIntKt4YYrgOKJG0YEULJBA1KQlg>
+    <xmx:-FEXa6MMffIzO-W_Y5v-9xzO4r9g-g2dcvK90FkmffJGhFPkhoRQv8Dq>
+Feedback-ID: i787e41f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 19:40:23 -0500 (EST)
+Date: Tue, 8 Dec 2026 09:40:19 +0900
+From: Greg KH <greg@kroah.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Mark Brown <broonie@kernel.org>, ChunAn Wu <an.wu@canonical.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	linux-serial@vger.kernel.org, linux-kbuild@vger.kernel.org,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: Re: linux-next: build failure after merge of the tty tree
+Message-ID: <2026120839-debunk-ducktail-ce82@gregkh>
+References: <axbnubwZEwq3UnyG@sirena.org.uk>
+ <20261207205946.962696-1-sashal@kernel.org>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -77,101 +126,55 @@ List-Subscribe: <mailto:linux-next+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <axbN3eKahCVhnErQ@sirena.org.uk>
-Message-ID: <axc5sWnD-f_jr9ma@seanjc-mac.roam.internal>
-Subject: Re: linux-next: manual merge of the kvm-x86 tree with the origin tree
-From: Sean Christopherson <seanjc@google.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
-	Linux Next Mailing List <linux-next@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207205946.962696-1-sashal@kernel.org>
 
-On Mon, Dec 07, 2026, Mark Brown wrote:
-> Hi all,
+On Mon, Dec 07, 2026 at 03:59:46PM -0500, Sasha Levin wrote:
+> On Mon, Dec 07, 2026 at 05:07:05PM +0000, Mark Brown wrote:
+> > Caused by commit
+> >
+> >    d3b245616fff4 (serdev: handle devices without an ACPI or device tree node)
+> >
+> > I have used the tree from next-20261204 instead.
 > 
-> Today's linux-next merge of the kvm-x86 tree got a conflict in:
+> This is a semantic conflict with the kbuild tree. Since 3727d0f61858
+> ("devicetable-offsets: Include the needed device-id headers instead of
+> the catch-all") and the matching file2alias change, scripts/mod lists
+> the device-id headers one by one, and the new serdev.h isn't on the
+> list.
 > 
->   virt/kvm/kvm_main.c
+> Adding it in the merge fixes arm64 allnoconfig here:
 > 
-> between commits:
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 > 
->   fca5e4804655f ("KVM: Set mn_active_invalidate_count when the VM's mm is released")
->   fd00a80aa395b ("KVM: WARN if there are in-flight memslot updates when a VM's process exits")
-> 
-> from the origin tree and commit:
-> 
->   70659bd090ecd ("KVM: Destroy memslots immediately after mmu_notifiers are unregistered")
-> 
-> from the kvm-x86 tree.  This really needs double checking, especially
-> the ordering.
-> 
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
+> diff --git a/scripts/mod/devicetable-offsets.c b/scripts/mod/devicetable-offsets.c
+> index 1ff2fdac71eb3..8aa00a2cd32ed 100644
+> --- a/scripts/mod/devicetable-offsets.c
+> +++ b/scripts/mod/devicetable-offsets.c
+> @@ -43,6 +43,7 @@
+>  #include <linux/device-id/scmi.h>
+>  #include <linux/device-id/sdio.h>
+>  #include <linux/device-id/sdw.h>
+> +#include <linux/device-id/serdev.h>
+>  #include <linux/device-id/serio.h>
+>  #include <linux/device-id/slim.h>
+>  #include <linux/device-id/spi.h>
+> diff --git a/scripts/mod/file2alias.c b/scripts/mod/file2alias.c
+> index 0f1c93e8cfe80..fbebd441f275a 100644
+> --- a/scripts/mod/file2alias.c
+> +++ b/scripts/mod/file2alias.c
+> @@ -162,6 +162,7 @@ typedef struct {
+>  #include "../../include/linux/device-id/scmi.h"
+>  #include "../../include/linux/device-id/sdio.h"
+>  #include "../../include/linux/device-id/sdw.h"
+> +#include "../../include/linux/device-id/serdev.h"
+>  #include "../../include/linux/device-id/serio.h"
+>  #include "../../include/linux/device-id/slim.h"
+>  #include "../../include/linux/device-id/spi.h"
 
-LGTM, this is what I've been using for local resolutions as well.  FWIW, after
-all the dust settles, the TODO and squashing of mn_active_invalidate_count can
-be dropped, but I'll send a separate patch for that.
+So I shoudl apply this to the tty tree, right?  Let me go do that,
+thanks!
 
-Thanks!
-
-> diff --cc virt/kvm/kvm_main.c
-> index 926040ed39644,88a131b13735c..0000000000000
-> --- a/virt/kvm/kvm_main.c
-> +++ b/virt/kvm/kvm_main.c
-> @@@ -1325,32 -1352,27 +1366,30 @@@ static void kvm_destroy_vm(struct kvm *
->   	}
->   	kvm_coalesced_mmio_free(kvm);
->   	mmu_notifier_unregister(&kvm->mmu_notifier, kvm->mm);
->  +
->   	/*
->  -	 * At this point, pending calls to invalidate_range_start()
->  -	 * have completed but no more MMU notifiers will run, so
->  -	 * mn_active_invalidate_count may remain unbalanced.
->  -	 * No threads can be waiting in kvm_swap_active_memslots() as the
->  -	 * last reference on KVM has been dropped, but freeing
->  -	 * memslots would deadlock without this manual intervention.
->  -	 *
->  -	 * If the count isn't unbalanced, i.e. KVM did NOT unregister its MMU
->  -	 * notifier between a start() and end(), then there shouldn't be any
->  -	 * in-progress invalidations.
->  +	 * Sanity check KVM's tracking and internal use of start()+end(), e.g.
->  +	 * to detect a unpaired start() or end().  KVM increments the count in
->  +	 * kvm_mmu_notifier_release(), so the count must be at least 1; and
->  +	 * if kvm->mmu_invalidate_in_progress is set, then KVM unregistered
->  +	 * its MMU notifier between kvm_mmu_invalidate_range_start() and
->  +	 * kvm_mmu_invalidate_range_end(), so kvm->mn_active_invalidate_count must
->  +	 * have been elevated further by kvm_mmu_notifier_invalidate_range_start().
->   	 */
->  -	WARN_ON(rcuwait_active(&kvm->mn_memslots_update_rcuwait));
->  -	if (kvm->mn_active_invalidate_count)
->  -		kvm->mn_active_invalidate_count = 0;
->  -	else
->  -		WARN_ON(kvm->mmu_invalidate_in_progress);
->  +	WARN_ON_ONCE(kvm->mn_active_invalidate_count < 1 + !!kvm->mmu_invalidate_in_progress);
->  +
->  +	/*
->  +	 * Squash the invalidate count so that arch code can update memslots
->  +	 * as part of VM destruction.
->  +	 *
->  +	 * TODO: Drop this once KVM x86 no longer relies on setting internal
->  +	 *       memslots to munmap() the corresponding VMAs.
->  +	 */
->  +	kvm->mn_active_invalidate_count = 0;
-> + 	kvm_destroy_memslots(kvm);
-> + 
->   	kvm_arch_destroy_vm(kvm);
->   	kvm_destroy_devices(kvm);
-> - 	for (i = 0; i < kvm_arch_nr_memslot_as_ids(kvm); i++) {
-> - 		kvm_free_memslots(kvm, &kvm->__memslots[i][0]);
-> - 		kvm_free_memslots(kvm, &kvm->__memslots[i][1]);
-> - 	}
->   	cleanup_srcu_struct(&kvm->irq_srcu);
->   	srcu_barrier(&kvm->srcu);
->   	cleanup_srcu_struct(&kvm->srcu);
-
-
+greg k-h
