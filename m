@@ -1,65 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854833;
-	b=XSWY7BzVJnPo1BwDhQ7Rt5l7LqCsw2JQVqfO7T1GlMR/JDKp7fFQ1SevrE5Q4TFWu0U5
-	 wRdVm1yxZ5eif4sQKKIl04IwKHq8x2soNain3IOVZHFKlIhC5aJwfJhujuL+5Z5TmXmkK
-	 ZUVeAnw/awoe3bdSNBjfrhnWk30mawVlzZcYfXRP2+el1WExyVUEJNmmbMKiRRv/vGgrP
-	 p5EvcXA6g6PiEHgfOH3MBfFYD0NGwcPUBys554cUIgPNAns0q8EN/h4N0r87TllEnSy4a
-	 wllztmCuLHdHOcFn5vNpKjMfOdaYnYu5OTHxNM95LyWbn6YDRg7uZ5AxjcnSnWjqaFQ==
+	t=1796855358;
+	b=gFRA0KJohEU5ruPMVJYOySruCabpxkZ0EkJ6k7zk/yTzVTwty+RNUEFqdusxL5OU10dM
+	 elHN5RifXpoAPTXsVUYALlXjLB+cR40I3HnIknf5EbNsSfMGQe4XBb3thyjfWSuZM0xEx
+	 Dl9HbI88TwKOyEDORbUTBmvosHoLs61aYWtQ0k2N7aNBAL251X2PKa+GbjjH+NnufGOFP
+	 YcL6i7cjV+mFaY8quesYg+tL0FHb7NWiCe673YVXogHkZ2nrV3me3x84oWMEqlup9dL6j
+	 Nzyyc3fMWbYc7BIA5lPJpKGcWpyiQCtx+ObKuw09fu8hz581Up4UKv6qO7rou14LDpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854833;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=icRlzJyPBeJRd7u0B2in8x9ekeQ1nWAiMDVZ5Tz2NNc=;
-	b=wRRVqTxcHwMcGAE7HStVKtMvJv0BZ2SEzwLsZ6Z5GhJ0VO7t8xRFgcRtWJTHh/27D6ba
-	 qIEdNAA30VCsHMfweeZt3PajphjG94o9kgq2AnDsRzcSduxu9+0aamR6nWTZW/hg5wXOR
-	 hL7wwMzgjN1/JLfmuzE5o1Sb7oBJkK0D3UsRXJ0F9JAynzNZ+xYwevo/bVvHqX05q3DuY
-	 i0wQgVepxdkDS9fBYCQozhr895tvva56f4/tWo2XoHLNTsKxlgACpcpX0mbuHnsOAq+6V
-	 fhmdWAZmVqkqCdV1YsOVYbHjLxZm8ENZf8KIfMk5gK+ISbVE2qu8qPjtCTZ8Z3M1rvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796855358;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=//84olOTE4Ay8tNfTFMfdpsMZ3toh+GXiR2MPz0ofUc=;
+	b=4tTJxAGjHR00mi/kP5dSMG89B6W0VRsNJLi06JmLcEV0qHlcjXFyoyaE1mRXZiOq8p6A
+	 BVqAgCa37uBz9b6jY2355SbRTT9xJNcVoLDaRIHEYk3ZDBrh9tQwdHe8CiP17BJ90eAZS
+	 1nHoYzEoY11bIshj4PvZPzOelAaBlGChRRX6NfVNZ3o0JHKf2ACI6AbIeGbwD4euoKsGt
+	 jEx0LjLZSHHWY+uF7vt77MobHzvoSxRyAUsCYIDhMGglxmI23m/u2NfOIDMFNy7ajr3QB
+	 qn4/w1w1g8Pc2Vfp/yqqSW2r9EtV0nB34a7eCTQzFO5RSn5YFJUDcOUzQ1EGpjEKNDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lcfw+gtg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nyyln+wp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC591606A338
-	for <linux-next@vger.kernel.org>; Wed,  9 Dec 2026 22:20:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC979606A31D
+	for <linux-next@vger.kernel.org>; Wed,  9 Dec 2026 22:29:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lcfw+gtg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27CA21F00A12;
-	Wed,  9 Dec 2026 22:20:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nyyln+wp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEA151F00A04;
+	Wed,  9 Dec 2026 22:29:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796854833;
-	bh=icRlzJyPBeJRd7u0B2in8x9ekeQ1nWAiMDVZ5Tz2NNc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Lcfw+gtgJlYswbd7B9LoSMGZqBTRUgXDiMkiYSQveMRvqsC3U1O1H3mxpOG/2fif4
-	 W4nEyz4TqoC23MPpINp4svOp23TnHVJN4ZO6Fa74tIbO+pxawqg39jrT8Cgxx3GINn
-	 y1zHL1xBvsw6JWTHiSzHaObhw4bX6zPa2s2sXzAThSC8Gy0N57DQJhy/lzIDBQySDt
-	 TR5XJVJNuGtZYIvghuEGeiOtTelbL4XTl1B51OZIjHiQqeZ6E9Q2RB5oKXtJRr3P4G
-	 RYFNjyDl976eIkZrqMq9nK9j213k/sQGaWY4a5oXKv0+3mYr698ln+11je0N164TqA
-	 wEWOjyF/nWQ1w==
-Date: Wed, 9 Dec 2026 22:20:27 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Jani Nikula <jani.nikula@linux.intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	dri-devel@lists.freedesktop.org, linux-next@vger.kernel.org
-Subject: Re: linux-next: switch to the unified DRM branch
-Message-ID: <00b92f8c-7540-417b-ae16-76cf29bffa40@sirena.org.uk>
-References: <DNGA1JWKRPCI.2X73OFTZLEEZR@kernel.org>
+	s=k20260515; t=1796855358;
+	bh=//84olOTE4Ay8tNfTFMfdpsMZ3toh+GXiR2MPz0ofUc=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=Nyyln+wpfH9Q3SPQHK8O4lZmgG/WJQK3r1vCBia2Qg937M+E+ffAOI1+9VFi2L7Ay
+	 pxMNBe+rKHwuXqUody1H6YuSmCwUxIom28WdeHUQr0HSHYO5kTcMgdBR4BkMW2d9Vz
+	 adO3FpXDVoHMbCcGquslqXBcnC26GCPsmR/HGyGbBZhrGS/3iykkB4jGQU8KFEFMMe
+	 bFHShbYPJjNydPHmzIdNJull+VAo/iWpEevpKaKRBGVwOIunSkhQJJ+8ur2iheedAN
+	 iPOGClyC16w5JXq2rhbEvOWrdA5ODUKZNbvNDuPHalr4QtDMWcx3A6H2DtjcAbXKpg
+	 /RpJ/27gOPYhw==
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -68,75 +48,73 @@ List-Subscribe: <mailto:linux-next+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Qg75EwNI/wpndpUx"
-Content-Disposition: inline
-In-Reply-To: <DNGA1JWKRPCI.2X73OFTZLEEZR@kernel.org>
-X-Cookie: glibido:
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 09 Dec 2026 23:29:14 +0100
+Message-Id: <DNGK2A0YKKKN.FM3Z63UHOI24@kernel.org>
+Subject: Re: linux-next: switch to the unified DRM branch
+Cc: "Dave Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
+ "Rodrigo Vivi" <rodrigo.vivi@intel.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "Jani Nikula"
+ <jani.nikula@linux.intel.com>, "Joonas Lahtinen"
+ <joonas.lahtinen@linux.intel.com>, "Tvrtko Ursulin" <tursulin@ursulin.net>,
+ "Matthew Brost" <matthew.brost@intel.com>,
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ "Alice Ryhl" <aliceryhl@google.com>, "Alex Deucher"
+ <alexander.deucher@amd.com>, =?utf-8?q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, <dri-devel@lists.freedesktop.org>,
+ <linux-next@vger.kernel.org>
+To: "Mark Brown" <broonie@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <DNGA1JWKRPCI.2X73OFTZLEEZR@kernel.org>
+ <00b92f8c-7540-417b-ae16-76cf29bffa40@sirena.org.uk>
+In-Reply-To: <00b92f8c-7540-417b-ae16-76cf29bffa40@sirena.org.uk>
 
+On Wed Dec 9, 2026 at 11:20 PM CET, Mark Brown wrote:
+> On Wed, Dec 09, 2026 at 03:38:06PM +0100, Danilo Krummrich wrote:
+>
+>> The unified DRM branch discussed in [1] is now in place, with drm-rust a=
+s the
+>> first tree fully covered by it.
+>
+> For want of a name I have followed the name of the git repo and called
+> this drm-tip.
+>
+>> Could you please remove drm-rust/for-linux-next and drm/drm-next from li=
+nux-next
+>> and add drm-for-linux-next from the drm-tip repository [2] instead?
+>
+>> Please wait for an ACK from the corresponding DRM maintainers.
+>
+> I have added the drm-tip tree, but given your comment about acks I've
+> left the drm and drm-rust trees for now (hopefully this doesn't go too
+> badly).  I have listed you, David and drm-devel as contacts for the
+> drm-tip tree.
 
---Qg75EwNI/wpndpUx
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+For drm-rust/for-linux-next feel free to remove it; for drm I talked to Dav=
+e and
+he seemed fine with that too, but I rather have him or Sima reply here.
 
-On Wed, Dec 09, 2026 at 03:38:06PM +0100, Danilo Krummrich wrote:
+Keeping both shouldn't cause any issues, the drm and drm-rust merges should=
+ just
+become a no-op.
 
-> The unified DRM branch discussed in [1] is now in place, with drm-rust as the
-> first tree fully covered by it.
+>> Please keep drm/drm-fixes and drm-rust/for-linux-next-fixes for pending-=
+fixes.
+>> If you prefer, we can also provide a drm-tip/drm-for-linux-next-fixes br=
+anch
+>> analogous to drm-tip/drm-for-linux-next, but containing only fixes for t=
+he
+>> current release.
+>
+> While it doesn't typically generate problems with conflicts it seems as
+> well to have your fixes branch if you're building one anyway, we should
+> definitely keep the fixes expose to pending-fixes as Thorsten mentioned.
 
-For want of a name I have followed the name of the git repo and called
-this drm-tip.
+Ok, I will add drm-tip/drm-for-linux-next-fixes and let you know once it is
+ready.
 
-> Could you please remove drm-rust/for-linux-next and drm/drm-next from linux-next
-> and add drm-for-linux-next from the drm-tip repository [2] instead?
-
-> Please wait for an ACK from the corresponding DRM maintainers.
-
-I have added the drm-tip tree, but given your comment about acks I've
-left the drm and drm-rust trees for now (hopefully this doesn't go too
-badly).  I have listed you, David and drm-devel as contacts for the
-drm-tip tree.
-
-> Please keep drm/drm-fixes and drm-rust/for-linux-next-fixes for pending-fixes.
-> If you prefer, we can also provide a drm-tip/drm-for-linux-next-fixes branch
-> analogous to drm-tip/drm-for-linux-next, but containing only fixes for the
-> current release.
-
-While it doesn't typically generate problems with conflicts it seems as
-well to have your fixes branch if you're building one anyway, we should
-definitely keep the fixes expose to pending-fixes as Thorsten mentioned.
-
-Thanks for adding your subsystem tree as a participant of linux-next.  As
-you may know, this is not a judgement of your code.  The purpose of
-linux-next is for integration testing and to lower the impact of
-conflicts between subsystems in the next merge window.
-
-You will need to ensure that the patches/commits in your tree/series have
-been:
-     * submitted under GPL v2 (or later) and include the Contributor's
-        Signed-off-by,
-     * posted to the relevant mailing list,
-     * reviewed by you (or another maintainer of your subsystem tree),
-     * successfully unit tested, and
-     * destined for the current or next Linux merge window.
-
-Basically, this should be just what you would send to Linus (or ask him
-to fetch).  It is allowed to be rebased if you deem it necessary.
-
---Qg75EwNI/wpndpUx
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsZ1CoACgkQJNaLcl1U
-h9CosQf7BVLICM5heuLMPyUMqaCfeGzDtyXONzuXII6gyJdsSn7ykt/RkHfjnQZL
-KZJlOBg9kkmTRnjjcWESwXixPSAnHm76hyTukiEDxS2TDzT/FKHXBmoZdeKaD8hP
-VRJrLVr7H9T5ZVr4ZZP7rQ7VAOl9FseUdDDoUky9m2R+eQ9d+AQagcEK1jLwHIoO
-856QmlWr264sB5gxFUbC35baByVj+3ZcF0PKYrdNE2YHG4xqExhb1mNlkLfnzJy5
-s2nGIl6ru2P/v1dLAJWg9yiu/DLFRBBTn2H+gOg8QrR/madTVfMGQtlCzy68YRes
-TUfcJrpxkPQERzHSjg2k9IFTxILdjA==
-=6ck3
------END PGP SIGNATURE-----
-
---Qg75EwNI/wpndpUx--
+Thanks,
+Danilo
