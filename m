@@ -1,131 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820180;
-	b=YTvRrCC3/7JWfNGU60M3GaJcMfGra/xLl/m7TDgJCfxJvfdwe93Jhggyb1rBR9iRu9bG
-	 zCEHUQuXxsYL4LO9O+TOY6OWBaB2hdK2kgBE0q/BgP3lL3lCy3dFbuYZDGFxc2Af5undp
-	 xSy8bP85f8e9vH+FjbXXZ8cfwkrIZ3e+LJRjhP6CmReqqIvrRUWqjzdCkgV5Qbd/dY8S+
-	 OieQsufvRnDy8ucRVT+Lx+R5sBLBzO/SJxAPqlmqo2rPC0GvOCsjW6X7RdeuabFCqzeZe
-	 Tex8kPdDINdHDlw8o6w2Fzmgb6ET123atx4f306+4VpEFNjmhw0qpxSFxT6YDOEQdVQ==
+	t=1796823476;
+	b=t7JZshp1WWl8hut8kbaYqrV07g51POU/XIxlZkPXocFxguCyFB//XzqSdhCcbobqs9t9
+	 SsWjRNLiyZi+hrEzNEp5tlg9D/47nGHiAW2pX9i5wDZpDs2Ud5K53wJrp897jMKpn1BMj
+	 tAAt0ycQvgw7fo87sECsWmBB/UPDcYb7Lzc5Uf8T95vuSDqo4gpuc6Rx6I2QwtYUk0KGO
+	 euzNgz20MITSj50A22lsQXwhGd6N9lMsht3LgRt21kpAC3ermsKPyHiIG3thlQ3irYJsa
+	 Z+Jqq7fwqW06t7IpstQgE9w9jIRSCPDX+fHbzJcAz58c+zQC0G0LYsC95jPs1NKELkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820180;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=dlfHULElsNBQqFvZDpbOiCszfM0Xe8pMxW7GQFacAM8=;
-	b=3tUlizmiga0pqdGzHYZR8yhb0lKOqQfcpo/LNd1/0sSHnBospfoz5q5nfS/J/icGFzhL
-	 sfozLtoVhPl9vXs74/U/Xuyf6Ew2IE4+cCPQcTLCg4qAP7ObUpxFYWxH4e7f/LSWTFdfU
-	 JQkO3q6A/8VQy1qL97TcTNOKKZ6xyTHPaKlFTB1Mrti4JsF86qFBXAQvcvssm6l9J6QaX
-	 y6YN+5foUj7UDHg5M7PAwloTuTcDYbk1KT6h5gbhzQnNldea+It2HpgUMjoOnjquYS60E
-	 QL11O9JxLfL2L4iFJ2C/U+I5ABoEqgXuX8YQfYM92GZJJ/w+DwjGnTCI8KWPQ0uw+xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823476;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=jwdX5+dLwIJ/pIYs6t3g3qEJzo+AZKHHpm1HTB67AlY=;
+	b=pIb1XDRK+I+XzTytdgA0kzjTngrSjTHGhtwsokJX5ry0fCtZw5iiQG+XLrd0MJJ/M874
+	 Xh88opCBNI2KEmtiLbkghneSIatua3scKxUS6YMvzjNGiu+JSgY+IoNjrrtY/JtFg8fX5
+	 FnCMxhif8KmCKpv16SfYBKnus62MWsz5g1KwM5m0GoKwcDosdappMZwi+dlzslTaBVbIJ
+	 9bnbVBe0bcFADr9oTFrrD2OznCq4IpGlDQ1D7dd3WwGtN05ShdfNUF/aaBzBfc6sJY3yE
+	 NMWgYH+PCHEdHwSvXogZ39nNi3hUlGDgrwpCTnjnUxXWxvsNtZisHmvmhbvqHPQ9LTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kroah.com;
-	spf=pass smtp.mailfrom=kroah.com;
-	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=JtOjrHdd;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iwIjIZVf;
-	arc=none smtp.remote-ip=202.12.124.155
-Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M9fO0z+N;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36EA8606A32F
-	for <linux-next@vger.kernel.org>; Wed,  9 Dec 2026 12:43:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36EA8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E92B606A31D;
+	Wed,  9 Dec 2026 13:37:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=JtOjrHdd;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iwIjIZVf
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 576E07A0324
-	for <linux-next@vger.kernel.org>; Wed,  9 Dec 2026 07:42:59 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Wed, 09 Dec 2026 07:42:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796820177;
-	 x=1796906577; bh=dlfHULElsNBQqFvZDpbOiCszfM0Xe8pMxW7GQFacAM8=; b=
-	JtOjrHddHRzwF35oOn0NQMC8JO85reMZIWHU1zGZjD2kQ+FMNM/zqhedRPIZvJ3Z
-	k7Rd9SspO8XxH8Izb5bRUCDZjyIfnXwYxb8s9GdcFCEMpGuRi6RhkUqDUpg/zsBa
-	WbMm8cGy8Pr2c3wvQzM/2CyaE3fmckpqw3CsI9p8cHFQmVdxhQzeZH8QwbmyQl3v
-	JdcbCXGt6X3j6T83qGL0G2H3++yd1ZZPo8S+2S3IdfaIWunpHAQWyXKOU0hDQKGD
-	JZinCpJyY12iCwAmhiDuC8ehLUw9tiN7vUNo9s52rbtmwv87Epiqq6EQfrEw9IhS
-	QrZ5HG3yVCRY65tpanZE6g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796820177; x=
-	1796906577; bh=dlfHULElsNBQqFvZDpbOiCszfM0Xe8pMxW7GQFacAM8=; b=i
-	wIjIZVfVOEY13CMIYg86uLyl9Bg36JsQauDnqRlBFXnQNUBoH/PZymsrNfVpx3lc
-	1fwDjVjM4/tF0nWLkrauTl54lGZwX6ElcmX7fxni3skuv8uUC3/FEsKa2DPUNhsi
-	+D9A2N3q+LJn93y8TZ0FlFbqTkLrSi2Hskl4/e+su0Ry77nIG3Z5yiTZGV+8+Izb
-	Ka+1TEF0S9WGFbtG2V62tbJwP7Dq9qaJFOGHrWTkNENDxHM+2/CJfLyNVp/WY/Vt
-	X75+aa0VXuqiA7Ar79nlGSYKw/77QiyvsoQ7RtT8dsU8sXKt3ttIH7BUJMMtjDJ/
-	5uwqFFUQ21UeYzSSr6tUw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=kroah.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796820177; d=kroah.com;
-	mf=PGdyZWdAa3JvYWguY29tPg==;
-	rt=PGxpbnV4LW5leHRAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:CDsspvmjK4jfUBLWJD4tIvM0HXgyMboADNbZicVZNxGLLTC
-	DqQANdz5VQhpV1DLRZoY5GjOAZ70tLP/XIbNg+3VHKoG1ulHXOL8cN+vH+GcO+A6
-	N1emIF7zEQw1upU+vmiqf/BlWCa1aleAVPwMXuDXxIoJHElvq6M9cMc1bnJ9Af8h
-	GTP0kTsJRJzLm1Zy3K/W4WxSmXMyf5eJy9XWKAB7wLCAm4iAmsJjKaS46Ew7kdpT
-	WE+GVK5YOCQ4D23tMoQfzFxpn2X+qslMN/adkqqM9Kmm/9FLdr2ye+1D/cpF3vBW
-	97G1m13NI3eIComa74kgIvzpifQUcPRi0IzQn4A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:J3edaZuTqR0cppeAFRnFYP6SlviDnLEv6xtSZF7HSHA=:5TqKSAXFOIVMv8e9DbxJXymMhLYFuoNObjuBpr2+a6c=;
-X-ME-Sender: <xms:0UwZaySoSMiblADBU5TliYtivJt_iAjm8Z5U_SyybZ-7WOEtHsOYMw>
-    <xme:0UwZa5GgAWWpbA43xzrtricMOB03tYi6UN2V2u34AH803cvVx9F6lODpbsvl2UHzR
-    H6OLHh1Sm_v7d1TaTmRRjIwdQWvlj5d8VXCu3_2Nz5EbRi1Vgs>
-X-ME-Received: <xmr:0UwZa0eoztYuY9VY-IAdpmrpBEzKGr-zj8KsHG14yzI17nX6bsXMj2PsGHo4nq_hVu-OEumGvNyyn65mjejmryG02IE>
-X-ME-Proxy-Cause: dmFkZTGxmqPE7XK9m/+o81pc3PnEk9tKBk73Gc/0k/qiRrsHnpCoUvVYqNdPCuMcUUYIYS
-    ViCsNdLA6UeNcy3PeeX//p72UCVDEpU6KnBhP1cH0g49QBEKh5CQHR2goT+WkoMVS0PlT3
-    YJipPzKbUo8UYHOaW5smBNX/b35HnqrYkWGwOgdBUGQQUmoIbX1YlZOxbJBpE7GaEpiqPM
-    IS2tspvCxj1s0PbRV188L5O5Dk41l3bG9v++539ZThTLGM4ssVjN1xcDi3gysVXOzk/w7Z
-    YDAsbJtmhcPFWTulvo1K2mqgh1s+enyD+p8RRQruUJYWalZIPZyCpFDh8f7h2z/dJ68Hr5
-    //QHJrSrddpaIQ1u2fAzG9V1EFMXxTafkTK8/fAbEyUCOn8hxzz9re9h19xk8C0jDJ9d9I
-    pruMbAoy+KKw62WOyuPvEscNNvHNKrNTDnZJOm7q6ItZR29Dly4b8GetASeExnueVUyXED
-    YbkUqmW0k+1watP6TPQkuJsOMKTJm/b87kaNEX3T9HOuZk/1zG9niOaJsh0O1CJCsgCsjD
-    D6zwIYKfRN95xhvJoiNG8vpYmdetIqKlynYc5RNNE7jZNrzHdqKSHjzQ31Eu+JaMD+VVkO
-    bxF37fmeqm3t7YIW3vuwnoHTmdPvitEmLO5l6Pas0t9sNeJ65RSAc2KaexRQ
-X-ME-Proxy: <xmx:0UwZawsYXX-2qjuwIdRi2PnioEtd2dtHI3GqcmdgjqiD6Ng-cOUrIA>
-    <xmx:0UwZaye8htiVrPOEDgcKHxMCFEeRttUF75AIxResST6mchiPWDZpfw>
-    <xmx:0UwZa8rtyZ_7332zkhuiBr9wp6c9BzDnB4X3-p9yM0o3TZwoo_Zw1Q>
-    <xmx:0UwZa4_-k6v2KSZtUJmS_QzTmnCSNujDICy5OWXHIZfS5eS40xRDHw>
-    <xmx:0UwZaw0ktICkeJEdIojdE3QFJLKiZ6GeEOJYNVoY23JIZf5V0UPsNORe>
-Feedback-ID: i787e41f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 07:42:56 -0500 (EST)
-Date: Wed, 9 Dec 2026 21:42:51 +0900
-From: Greg KH <greg@kroah.com>
-To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Nicolas Schier <nsc@kernel.org>, Sasha Levin <sashal@kernel.org>,
-	Mark Brown <broonie@kernel.org>, ChunAn Wu <an.wu@canonical.com>,
-	Nathan Chancellor <nathan@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-next@vger.kernel.org
-Subject: Re: linux-next: build failure after merge of the tty tree
-Message-ID: <2026120913-primate-smooth-1dfd@gregkh>
-References: <axbnubwZEwq3UnyG@sirena.org.uk>
- <20261207205946.962696-1-sashal@kernel.org>
- <2026120839-debunk-ducktail-ce82@gregkh>
- <20261208144949.2562130-1-sashal@kernel.org>
- <axg1EsXcg5uv1Cud@monoceros>
- <axhXwbxl2zFsK0yj@levanger>
- <2026120938-crease-earful-1602@gregkh>
- <axkHistG7qn2a3JX@monoceros>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M9fO0z+N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 458BE1F0092B;
+	Wed,  9 Dec 2026 13:37:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796823475;
+	bh=jwdX5+dLwIJ/pIYs6t3g3qEJzo+AZKHHpm1HTB67AlY=;
+	h=Date:From:To:Cc:Subject;
+	b=M9fO0z+NqHAeYsRZA1UlKUzVJC7cpri4V0g6b8EEnadIgb4qIEV+hEOhC9tnrgdXn
+	 9/w8rbBK2NBu5/UL9xL+dECSGaA/1EKQ2M0uZCQoDGEbWtSZ+s3KZ6D2ZLI2qfIOHE
+	 xLlWyQ5VBUr1cWdvf09Xb0jRg2c+nTuUA5YryXJkcMkljL8EGLnJGv2+Fu8YsNTaoR
+	 1qEVgEBS0xZQYiBKI3kq523u8T9NKxZeEG9q9Oye4wEH/6CiFOh1ZMeOB1bT+AwJq0
+	 z/iAKdKuUAibyMz7UHyQxUC6D5E1rRIhvIYz/JDJh0xtqRF//2w1wcoWDJR42SwhkS
+	 Ph5o/bKnARB3w==
+Date: Wed, 9 Dec 2026 13:37:51 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Kees Cook <kees@kernel.org>, Kees Cook <kees+treewide@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: manual merge of the drivers-memory tree with the origin
+ tree
+Message-ID: <axlZr4qaPcFAxqY5@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -135,74 +58,177 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="hL6T6CSqIG/0qx5q"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axkHistG7qn2a3JX@monoceros>
 
-On Wed, Dec 09, 2026 at 08:52:59AM +0100, Uwe Kleine-König wrote:
-> Hello,
-> 
-> On Wed, Dec 09, 2026 at 03:51:59PM +0900, Greg KH wrote:
-> > On Tue, Dec 08, 2026 at 08:17:21PM +0100, Nicolas Schier wrote:
-> > > On Tue, Dec 08, 2026 at 05:51:36PM +0100, Uwe Kleine-König wrote:
-> > > > On Tue, Dec 08, 2026 at 09:49:49AM -0500, Sasha Levin wrote:
-> > > > > On Tue, Dec 08, 2026 at 09:40:19AM +0900, Greg KH wrote:
-> > > > > > So I shoudl apply this to the tty tree, right?  Let me go do that,
-> > > > > > thanks!
-> > > > > 
-> > > > > Sorry, I should have said: it won't apply to tty, Uwe is right. The
-> > > > > list of device-id includes in scripts/mod only exists in the kbuild
-> > > > > tree. tty still has the mod_devicetable.h catch-all there and builds
-> > > > > fine by itself.
-> > > > > 
-> > > > > It's only needed once the two trees meet, so it has to be a fixup in
-> > > > > Mark's merge, and a note to Linus in whichever of the two pull requests
-> > > > > goes in second.
-> > > > 
-> > > > Alternatively if one of the two commits is considered stable (or can be
-> > > > made stable) that one can be merged into the other tree to reduce the
-> > > > burden on Linus and the one creating the PR description because then git
-> > > > gets it right by its usual magic.
-> > > 
-> > > Thanks for the suggestion!
-> > > 
-> > > Greg, I pushed tag
-> > > 
-> > >   kbuild-mod-devicetable-deprecation-cont-7.5
-> > > 
-> > > to
-> > > 
-> > >   git://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git
-> > > 
-> > > which could be merged into your tree and then Sasha's fix can be
-> > > applied.
-> > 
-> > Very cool, I've taken this in my tty tree now, along with Sasha's fix,
-> > so all should be good going forward.
-> 
-> The history looks as follows there now:
-> 
-> 	$ git fetch https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
-> 	...
-> 	$ git log --oneline --graph --decorate --boundary next/master..FETCH_HEAD
-> 	* 0fc23d8d9db8 Fix build failure after merge of the tty tree
-> 	*   eadf17512399 Merge tag 'kbuild-mod-devicetable-deprecation-cont-7.5' of ssh://gitolite.kernel.org/pub/scm/linux/kernel/git/kbuild/linux into tty-next
-> 	|\  
-> 	| * 89e9e9d94b9d file2alias: Include the needed device-id headers instead of the catch-all
-> 	| * 011c25a11656 devicetable-offsets: Include the needed device-id headers instead of the catch-all
-> 	| * 019f9dc4b0d2 Move struct cpu_feature to a <linux/device-id/cpu_feature.h>
-> 	| * 44b3ba9aa197 s390/pkey: Include <linux/device-id/ap.h> for struct ap_device_id
-> 	* | 5bcb6363c45c serial: sunzilog: remove unused linux/circ_buf.h include
-> 	* | c7aad0a0dc0a serial: sunsu: remove unused linux/circ_buf.h include
-> 	...
-> 
-> So eadf17512399 still has the build failure. IMHO the build fix by Sasha
-> should be squashed into the merge commit to make every commit buildable.
 
-Understood, but as the tree is now public, I can't rebase it sorry.
-Let's live with the "merge point can not build" problem.
+--hL6T6CSqIG/0qx5q
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-thanks,
+Hi all,
 
-greg k-h
+Today's linux-next merge of the drivers-memory tree got a conflict in:
+
+  drivers/memory/atmel-ebi.c
+
+between commit:
+
+  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
+oc_obj() family")
+
+=66rom the origin tree and commit:
+
+  4ac6fc45a6295 ("memory: atmel-ebi: Use non-devm allocations for of_update=
+_property()")
+
+=66rom the drivers-memory tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --combined drivers/memory/atmel-ebi.c
+index 2ab79d9231392,89a5b5e8a334e..0000000000000
+--- a/drivers/memory/atmel-ebi.c
++++ b/drivers/memory/atmel-ebi.c
+@@@ -18,6 -18,7 +18,7 @@@
+  #include <linux/platform_device.h>
+  #include <linux/property.h>
+  #include <linux/regmap.h>
++ #include <linux/slab.h>
+  #include <soc/at91/atmel-sfr.h>
+ =20
+  #define AT91_EBI_NUM_CS		8
+@@@ -332,7 -333,8 +333,7 @@@ static int atmel_ebi_dev_setup(struct a
+  		return -EINVAL;
+  	}
+ =20
+ -	ebid =3D devm_kzalloc(ebi->dev, struct_size(ebid, configs, numcs),
+ -			    GFP_KERNEL);
+ +	ebid =3D devm_kzalloc_flex(ebi->dev, *ebid, configs, numcs);
+  	if (!ebid)
+  		return -ENOMEM;
+ =20
+@@@ -492,26 -494,43 +493,43 @@@ static const struct of_device_id atmel_
+  	{ /* sentinel */ }
+  };
+ =20
+- static int atmel_ebi_dev_disable(struct atmel_ebi *ebi, struct device_nod=
+e *np)
++ static int atmel_ebi_dev_disable(struct device_node *np)
+  {
+- 	struct device *dev =3D ebi->dev;
+  	struct property *newprop;
++ 	int ret;
+ =20
+- 	newprop =3D devm_kzalloc_obj(dev, *newprop);
++ 	newprop =3D kzalloc_obj(*newprop);
+  	if (!newprop)
+  		return -ENOMEM;
+ =20
+- 	newprop->name =3D devm_kstrdup(dev, "status", GFP_KERNEL);
+- 	if (!newprop->name)
+- 		return -ENOMEM;
++ 	newprop->name =3D kstrdup("status", GFP_KERNEL);
++ 	if (!newprop->name) {
++ 		ret =3D -ENOMEM;
++ 		goto err_free_prop;
++ 	}
+ =20
+- 	newprop->value =3D devm_kstrdup(dev, "disabled", GFP_KERNEL);
+- 	if (!newprop->value)
+- 		return -ENOMEM;
++ 	newprop->value =3D kstrdup("disabled", GFP_KERNEL);
++ 	if (!newprop->value) {
++ 		ret =3D -ENOMEM;
++ 		goto err_free_name;
++ 	}
+ =20
+  	newprop->length =3D sizeof("disabled");
+ =20
+- 	return of_update_property(np, newprop);
++ 	ret =3D of_update_property(np, newprop);
++ 	if (ret)
++ 		goto err_free_value;
++=20
++ 	return 0;
++=20
++ err_free_value:
++ 	kfree(newprop->value);
++ err_free_name:
++ 	kfree(newprop->name);
++ err_free_prop:
++ 	kfree(newprop);
++=20
++ 	return ret;
+  }
+ =20
+  static int atmel_ebi_probe(struct platform_device *pdev)
+@@@ -523,7 -542,7 +541,7 @@@
+  	struct clk *clk;
+  	u32 val;
+ =20
+ -	ebi =3D devm_kzalloc(dev, sizeof(*ebi), GFP_KERNEL);
+ +	ebi =3D devm_kzalloc_obj(dev, *ebi);
+  	if (!ebi)
+  		return -ENOMEM;
+ =20
+@@@ -602,7 -621,7 +620,7 @@@
+  			dev_err(dev, "failed to configure EBI bus for %pOF, disabling the devi=
+ce",
+  				child);
+ =20
+- 			ret =3D atmel_ebi_dev_disable(ebi, child);
++ 			ret =3D atmel_ebi_dev_disable(child);
+  			if (ret)
+  				goto err_disable_clk;
+  		}
+@@@ -622,7 -641,7 +640,7 @@@ err_put_clk
+  	return ret;
+  }
+ =20
+- static __maybe_unused int atmel_ebi_resume(struct device *dev)
++ static int atmel_ebi_resume(struct device *dev)
+  {
+  	struct atmel_ebi *ebi =3D dev_get_drvdata(dev);
+  	struct atmel_ebi_dev *ebid;
+@@@ -637,14 -656,14 +655,14 @@@
+  	return 0;
+  }
+ =20
+- static SIMPLE_DEV_PM_OPS(atmel_ebi_pm_ops, NULL, atmel_ebi_resume);
++ static DEFINE_SIMPLE_DEV_PM_OPS(atmel_ebi_pm_ops, NULL, atmel_ebi_resume);
+ =20
+  static struct platform_driver atmel_ebi_driver =3D {
+  	.probe =3D atmel_ebi_probe,
+  	.driver =3D {
+  		.name =3D "atmel-ebi",
+  		.of_match_table	=3D atmel_ebi_id_table,
+- 		.pm =3D &atmel_ebi_pm_ops,
++ 		.pm =3D pm_sleep_ptr(&atmel_ebi_pm_ops),
+  	},
+  };
+  builtin_platform_driver(atmel_ebi_driver);
+
+--hL6T6CSqIG/0qx5q
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsZWa4ACgkQJNaLcl1U
+h9DGWwf/ai0VjbCPZxQMXr6I5h36x6y1gJ2NTXqWehTrdeWpqCTuYHP1hA0hYPu6
+rLInKoUcmZKl1HEDzKhLgJw7Z29vzhuBi0eySg/QimSiEOA2YlYJS/tNI0reoHDC
+kAw8uxbB4YjI3s37UhDGm05swrtS5pg1ZDglAm1eGVz0JIaYSDLGarwUO2bqKy0j
+ZnrYSUXaYKRE7ge4KT2oUTa0kRB46pmfTAWJkBcUAdG4jRFuRBRKlmvNn/dGjVCV
+2nlwGtzRfEO2KUjuOAjZas7pZu5oAbjZBW3q6zGBzewWRzgekqsh2xV9Ne1SaMhP
+Eeb+4E5w0Jd+0FGRnFQrG/MC8zi+pA==
+=Mm27
+-----END PGP SIGNATURE-----
+
+--hL6T6CSqIG/0qx5q--
