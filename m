@@ -1,101 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796860004;
-	b=DuLZE56RI9qEOHibM/Hb8Fl7C2oq3cJuLxIyiwuOJkfAtdI4Y8H2GZaY+WpJCXbz3IgQ
-	 FipzMWfZXqN4wGVCGVSeKNrwjzckb/9/eK0btfe0cLJ3vXfIDXHO8HN+MbFYiKscKuzXu
-	 9lROezxaAmmCDjc62OcX988LTqn0u8lBKs4FvzW0BarIHc9NRz1m+PY1HQ3r2Ps3csIYR
-	 +RFNamWFxqHs3D2feWQWTUTHA9yWj07ga+at/UfxofXhsehbbPUMIGyb+NlbCu3njzcQn
-	 ECcLUokEiYOmAP3HLLhFlH07UZfL3N7zgliU1RDDwWx+KtkFzc7WzrzbOuurrlsMgmQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860004;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796869819;
+	b=KpEBD+4eIAAFGoMxtHKMLdcTu4VR8AEIwciPk8Uty70ck+5aZFH8Hy/G6KJY4trG+BKQ
+	 ZljrVxyUrVeL2kQ7SEsZ0PFqMUe5VgHo5gyBFxKsP2UvfCG3gQPFy1jlFTeKl/FlCjuqP
+	 QcbFwu8y0Jd1KNH34oG/qPJSMMHuL98+jx7/7thQF+M+/6jR8WTiQtONwtwgQj8GlRHdN
+	 ESxd50yGZwa+483e6RyIfhlDh6om8fZW28hc7wAfqXTxYWKYwJooVVNDyUD9GZR9Miys6
+	 nWrb4lll3Po5ijZ4e1BWZzvBJaZrW0x+z4OwHjKTyoQeA7EHm7zQDVnyYrAolMTG2nw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869819;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=h47qBD5DSKvdwF5QxitK25Pwr0kjDwgdUfGkRBgzSg4=;
-	b=We+v5aRn3UFZipLgqGQeSE4HSlJzuOC7P0YpD/OsOy3/2UrFmb4kszGlI5WezMilCtO8
-	 l+nKv91sE6Xynjt2Z2rJKbafRbmQyyNyK5//Q3Gw6FDEOV764l3ycoYyeN67C28thh1j+
-	 Td24VX4sPpAHjRvfpL4c8010dLVdgONMpTgOyJAbhM08g0A/BNegQi3UsLtj2dPLxVsN5
-	 WU0Hzftz4/UpZwKDLjkGRga2SkUz6U3bl9cmhokCHL2qHtxiT4wmDsn67HZ+T28A2wYG4
-	 Gd6fSvIAoCftlHz11TDw+zFXTANROLq2I7SiABSG5tr9GrSkTggBLZqPgg97jGQYmbA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="J/g9pvx2";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
+	 Date:Message-ID;
+	bh=0cVVk7NOzL8Ht/rWE2vFDh92ix+WJVuZ4LcIkRl+ZXM=;
+	b=FtBjDgXS177ByEZhv7f0RmEC5dI5QS21naD/iHYI5UAwr4/UCrdJkRQ/H+quuvjS3vmo
+	 fo58fjQtsc6lomZBv2nfNa9QYik4rqLDjnIfH/uV38pGReLDSLgXpV77dUyhZdt9h/iSF
+	 U1KrQGXTwsCX4h+oea57V/KqK2sf+2kyqxjLKHGSsN8ET6z6PhaU1TuXdLRJ31qgtaRxk
+	 l10Uy21084VsiAdvrVtzAxBCAkIxt7FJOLjAYsIJe73ZTrrvN3vA65vimBILER3sPPawX
+	 P6SNzjrlhcsBSKAqpYiURwvzHCE9JWWe/UJeMwicb8QeqPDsKQRdGRdMnbwLwtZyEgw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernelci.org;
+	spf=pass smtp.mailfrom=kernelci.org;
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=IKWBwltc;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0333B606A323
-	for <linux-next@vger.kernel.org>; Wed,  9 Dec 2026 23:46:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0333B606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1EF5606A33F
+	for <linux-next@vger.kernel.org>; Thu, 10 Dec 2026 02:30:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1EF5606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J/g9pvx2
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5272b99fabso204222766b.2
-        for <linux-next@vger.kernel.org>; Wed, 09 Dec 2026 15:46:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796859997; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cMl/BYyHCRqi9fv1E+NAmYkCyKBUZaqnGRMvpC+ZGySMH8yp3RM5qVawcqETYKdw6p
-         b+NTowcef1/r7xQbGdgGul9lQAxNNHyfhFNfj7ElYI0qZQQ4nWT6VfpufPVcGsPso0ev
-         DdRTOTuSyKW69n2a8LIWuM32tScRTgzB6nWWykkM64j/8tNhHhHMPZIZx3fHrILJaAVN
-         NQK6ErpyPBbFl3Ho+BNw5wn6Brf6JVh6Huf3LnxALvdS4XprFFncFuyckxaeXI0nAxlX
-         vKjKepxrvhTZ2EmRx4fTnsBRxhW2k3w9AH5s1aGyHYxuSu1K//iMQDzYHj5i102bo6yY
-         dJtw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=h47qBD5DSKvdwF5QxitK25Pwr0kjDwgdUfGkRBgzSg4=;
-        fh=4DZdQ6YmqDW7RlicHKv+AREy9I98c4RhBT6eKzXw0XM=;
-        b=nwfQzBKECClCRpb0Nl8qAkMWmXjUv+W4Qs3rwecDLCtW/Vq9T0O1mBx7GYgwOnc82s
-         ztz8nJOFQn5aSei2A+DMNBkjFbLmPysB256q8LNGUJ1Q+mdMom7dZY6NNLb/8d2vQCuO
-         F9KNrmBPCCYz4rKHo87ktctfXYTasj//9CUxlqQegeMmGJpOdmcTb2uV2r+L9GLSAsBL
-         8iZPEQIKwTIm+0sZjaeSN38ifdFLrSUecDm0qS/sZZ41GNIGPARiXEAJIjqO+vVTmlXY
-         oBTrpS+af7JNscvqZ+Vey64ajxCEuyAb1f2mHRu6/QyMF4+BiBMFn1aM4jkPQ0y4lD06
-         gzXA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=IKWBwltc
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-386ab9ab619so2791330eec.1
+        for <linux-next@vger.kernel.org>; Wed, 09 Dec 2026 18:30:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796859997; x=1797464797; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=h47qBD5DSKvdwF5QxitK25Pwr0kjDwgdUfGkRBgzSg4=;
-        b=J/g9pvx2ECM8GfDslYodHbcxpgo40C8XRHbnQ1nPyToNwIZ+woP5curlm2DLN3ai4b
-         VfljO4BQWlo0XJEX5zBouO+zivPabq7EWMu8JqGLRyaqDqTYn9cXzpKrcwpGnGbG2PwH
-         ea+iCrTDF4feSiquqDEZ8nGlDdV3YrZMiKfjWW/zsz9/MuV/SQJC4HOonOas9eJg+WRy
-         Jd5LZx/Kq59E9UM0jN31KbnvvJht1158Tb3nsXMxWQ2GEmIdUZxWRrkF3d18Lvv3RWiU
-         7gC4bRw1g0vbfid2VnBd9m2pBlYqywa3Kja+jfCufEKGXdSgOY0NEa0HH79jk6EvKw3O
-         h+6w==
+        d=kernelci.org; s=google; t=1796869818; x=1797474618; darn=vger.kernel.org;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=0cVVk7NOzL8Ht/rWE2vFDh92ix+WJVuZ4LcIkRl+ZXM=;
+        b=IKWBwltct3ktxxZrqkT78vtsZ4TxkK5W9QjA+GPtbxlPYR3uinooIK0dBg3ugQEwnz
+         NPuzntjxTgrmXJEZITyNCygn7GDKuGkbGI/1dYyU0E1fwlRWvLLFZWCEyT8bDsEiLCMd
+         mCf05Tt5PsGUgM/igRwXjiT1lZKeHQdKWFYWqgml8SG96dZN+jyjAYG4RS/t7VpYdXyd
+         2qeCBGfVMlBrmps1T+RqW69k9Z1/afF52tHExW8iw9g0H2K+hvH5EX1NgGDaOm5jajoQ
+         pf0xT1YUx0tKu/rGKMAHt0DBUpwkpPtGHj7fQOudJNYH4AsI4uyHWpt8YwiQP+h6L1YE
+         zNWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796859997; x=1797464797;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796869818; x=1797474618;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=h47qBD5DSKvdwF5QxitK25Pwr0kjDwgdUfGkRBgzSg4=;
-        b=Moy5e2j7itmOfqMzg30jGfeqr9IVNIdI9IcjV35dQQddGiE2KE918h+3cxyzxaIBuS
-         TBKOhnUmJ+YvqbSSJpZ/aH5isEwgSJJPTsE1N5ISN5t/XCoKfU0By7oW/hE5R/eip6E0
-         uTNnMKZ+2MBTJw/X1MtrejB1DLX3gQo2v5jEXpyfM6HDP3UgqF3y6VW/fOj1fJqXjE8r
-         5ctiDtjoVfMg1SipP+kacgiE5GWfIOUeahdpt/g8mTIXgX448mJruOBW5EJupqTrnEvV
-         jqjWAe1S1dPoO5c/J5EnAzG71QpVqlrKMyM9bFoNEyxbqjyXCR4d3r2avy8VeD+6cBva
-         r/KA==
-X-Forwarded-Encrypted: i=1; AL+hErGBPNhK4WiqiTfAFYwz180tTCHeoZhHaJ5dsVEoLfAVuMgy4vUc9BzFs4OyZQ+RK/k9M7ENEn69Ytmg@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRb7Bs3Pw9sLVHcy1+Q0MrVqclljt02fNZ2LMGzGje8lfRLJF0
-	oi8fkxD9bd724dzlMEKf0bI1N4/q0V03ed9UJX0SAzYPSkHNWF0HLfQhgvBshV3/SIR2c164Efc
-	7F9cyhwWNtTwm9VYqwISR0RwDft6U74PpW9CzZ+5c
-X-Gm-Gg: AZFdTZfgsHm+KQdfgVXHTEeqrUCoLWGwo1MCvwPmip193iKaHtVAvlv3CrBnVhQxOFY
-	XnHWm+URm9oldnTIzL4FQyxoCHyd0/WppvfNSwxNfKwzIk8RZtBkAb6GTWQx69TR9t4XOn27fWc
-	ejmzkdMyh2dULHOzwPZPWoKoqgQVeNrbDlFmkWxI9qGiaTQNGqtNNh9PnkaY7tPZKUzWswT+teG
-	LszHY0valc24+n1OGct58wLBedHVweBZumBYpRGuf1oG549gIL4ajOlYg0uQj2TkvvgdYS2vW09
-	NBvx62shQHklxDYxLd9lVHVO8lEAZJ4fs8hRrfybHeZAZ1eXNgLFcAXLw6DG8bmgiBXF5DtXCp2
-	JE2RIoovPtA9hSM85g44EgSSuZBfmH2QTTQMBBucIEm9ecSmoYbXytl0ErzLOaRjx/fuzcpV26G
-	oMTfmplNKqzGlx
-X-Received: by 2002:a17:907:9615:b0:c55:88c3:bf86 with SMTP id
- a640c23a62f3a-c5595992b61mr321374666b.5.1796859997088; Wed, 09 Dec 2026
- 15:46:37 -0800 (PST)
+        bh=0cVVk7NOzL8Ht/rWE2vFDh92ix+WJVuZ4LcIkRl+ZXM=;
+        b=etig+DpM2NJfiGdPKeM6YG3G7Te3loVLgAkQglss2St+lRcSktbetC6akj4DEg5SX+
+         03AlbllXCZhBwJbGykD299ECR4E91bKzgNflxBX8HlzwH0ZgCXO7JvDbFvJqm8kvsSXd
+         eLsxVPtCiYbBehtvCEkJgsBMkQc6UgpvGJAoQA4N9g2EF1dRbwKkamIM0BbQtTlRV2za
+         WD9WWagc0G95L0fTXdCYyYsvGqDUAvsNs3clcp9TT25SbfpqoDQW1ZkgO1NaYvghVLgZ
+         VVHtVLxcbqp6XTmcPEuqtxUTBffOyXJ4yHa9B6yxTrwHoxuhV3K+4a87VgUC5u/fJntC
+         Jf8w==
+X-Gm-Message-State: AB4q+uH66aNhS7gkk6omPt/kS+tyqkNBWRxUH0rCFNvR9KRvPcd7K8NW
+	JPWCJ5isJXnI1n99ZfeL3+7oIQB6v68dBfThDETjHXXjfO76na8pY1CD7vcVtfB4NeKGVVMX7BM
+	Qigg7
+X-Gm-Gg: AZFdTZcIHdcUT5HKL2v4ntQOA8MwiHlpeXTiMm0cKPA1dgccvqq/Bie8Y3ow4Ev2nQ9
+	AUaXE/Vm6DKc/WH6Y5f1vCOstMYfXNf73MedShAt1/qIOvgC6mU2DUUu9QusLmhwL8/1ZTZGNWT
+	7O6y5Iv8BSM7A6dvCcmxDY5HBRnZNe5K8kgR8dTk78eValKm4cCHqJu0c8n16IDz+97jDCX2Adm
+	9/r1fQESpxf0NprWqb5DjAjSHX3wDffDnWgab66gABRQb85YLQlZoxD7M6oV0pTHNixJ52lQmbw
+	08v6yji5T84hUmIJdk3qniYB0vtAmyUfTF+0QdCvLtbsPsE+0U6kPWhRbJVgkk9oD8K7hbcq/vV
+	JqQm8ZU/2ltGOno0rKrRgBgUbKgYwq4/NhIedNNYXGjd+dFMbkNq7zb8vEttV0nkSM+9NXIdfru
+	3I/M/SVbXtozDMrL7XXhGyRG0gFoQlEvmHnPZ5UiJHDeMSLehx4UXgdmshwE/HjdnKaxCKapvLM
+	8h/FKAK7dEgknUxzyRLqW0f9yBQK8he8BuDC3sI6lA9A5FsbTYsj1Kor9LnlADbjTvrV3ZRe0N/
+	tMXnvDkrCKguuBJBia/dnA==
+X-Received: by 2002:a05:7301:5091:b0:386:ab5a:d3f6 with SMTP id 5a478bee46e88-389bc354ed7mr4360163eec.19.1796869817588;
+        Wed, 09 Dec 2026 18:30:17 -0800 (PST)
+Received: from 87d7d9e895fb ([20.38.40.137])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef9b84bsm12081013eec.19.2026.12.09.18.30.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 18:30:16 -0800 (PST)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -105,69 +89,443 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <axgglpA1eMFONd3T@sirena.org.uk>
-In-Reply-To: <axgglpA1eMFONd3T@sirena.org.uk>
-From: David Matlack <dmatlack@google.com>
-Date: Wed, 9 Dec 2026 15:46:08 -0800
-X-Gm-Features: Aa3M54r9JwyndJFEksGpG2KyAjIk96CL7xprxnaStD3jA2FTtLhouWthXxJVeFo
-Message-ID: <CALzav=e=uyZ_2n17VvvnPzKoMA1ShyTDMGX2rOUj0E-+LbAk2A@mail.gmail.com>
-Subject: Re: linux-next: manual merge of the liveupdate tree with the pci tree
-To: Mark Brown <broonie@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
-	Bjorn Helgaas <bhelgaas@google.com>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	=?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
-	Linux Next Mailing List <linux-next@vger.kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Subject: [STATUS] next/master - 15908e5a31434d8e401f705a065ad534c8a6b22a
+From: KernelCI bot <bot@kernelci.org>
+To: kernelci-results@groups.io
+Cc: linux-next@vger.kernel.org
+Reply-To: kernelci@lists.linux.dev
+Date: Thu, 10 Dec 2026 02:30:16 -0000
+Message-ID: <179686981590.12637.6742158345927655616@87d7d9e895fb>
 
-On Tue, Dec 8, 2026 at 7:22=E2=80=AFAM Mark Brown <broonie@kernel.org> wrot=
-e:
->
-> Hi all,
->
-> Today's linux-next merge of the liveupdate tree got a conflict in:
->
->   drivers/pci/probe.c
->
-> between commit:
->
->   a9bc2749955f8 ("PCI: Free device name when pci_setup_device() fails")
->
-> from the pci tree and commit:
->
->   829409039d8fb ("PCI: liveupdate: Track incoming preserved PCI devices")
->
-> from the liveupdate tree.
->
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
->
-> diff --cc drivers/pci/probe.c
-> index adf29201acb9e,222ad696a1581..0000000000000
-> --- a/drivers/pci/probe.c
-> +++ b/drivers/pci/probe.c
-> @@@ -2215,11 -2212,6 +2221,12 @@@ int pci_setup_device(struct pci_dev *de
->
->         /* We found a fine healthy device, go go go... */
->         return 0;
->  +
->  +free_name:
->  +      kfree_const(dev->dev.kobj.name);
-> ++      pci_liveupdate_cleanup_device(dev);
->  +      pci_release_of_node(dev);
->  +      return err;
->   }
->
->   static void pci_configure_mps(struct pci_dev *dev)
 
-Thanks Mark, this looks right to me.
 
-Bjorn (PCI) and Pasha, Mike, Pratyush (Live Update): How do you want
-to handle this for 7.5?
+Hello,
+
+Status summary for next/master
+
+Dashboard:
+https://d.kernelci.org/c/next/master/15908e5a31434d8e401f705a065ad534c8a6b22a/
+
+giturl: https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+branch: master
+commit hash: 15908e5a31434d8e401f705a065ad534c8a6b22a
+origin: maestro
+test start time: 2026-12-09 17:01:59.061000+00:00
+
+Builds:	   72 ✅    2 ❌    0 ⚠️
+Boots: 	  192 ✅   19 ❌    0 ⚠️
+Tests: 	40339 ✅ 1966 ❌ 6350 ⚠️
+
+### POSSIBLE REGRESSIONS
+    
+Hardware: acer-cbv514-1h-34uz-brya
+  > Config: x86_64_defconfig+lab-setup+x86-board+kselftest
+    - Architecture/compiler: x86_64/gcc-14
+      - kselftest.cpufreq.hibernate
+      last run: https://d.kernelci.org/test/maestro:6b19a5531849c4b872dd3f1e
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.cpufreq.hibernate.cpufreq_main_sh
+      last run: https://d.kernelci.org/test/maestro:6b19a62c1849c4b872dd4a91
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+Hardware: acer-cp514-2h-1130g7-volteer
+  > Config: x86_64_defconfig+lab-setup+x86-board+kselftest
+    - Architecture/compiler: x86_64/gcc-14
+      - kselftest.cpufreq.hibernate
+      last run: https://d.kernelci.org/test/maestro:6b19a5551849c4b872dd3f2a
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.cpufreq.hibernate.cpufreq_main_sh
+      last run: https://d.kernelci.org/test/maestro:6b19a6591849c4b872dd4c7c
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+Hardware: acer-cp514-2h-1160g7-volteer
+  > Config: x86_64_defconfig+lab-setup+x86-board+kselftest
+    - Architecture/compiler: x86_64/gcc-14
+      - kselftest.cpufreq.hibernate
+      last run: https://d.kernelci.org/test/maestro:6b19a5571849c4b872dd3f2d
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.cpufreq.hibernate.cpufreq_main_sh
+      last run: https://d.kernelci.org/test/maestro:6b19a6621849c4b872dd5106
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+Hardware: acer-cp514-3wh-r0qs-guybrush
+  > Config: x86_64_defconfig+lab-setup+x86-board+kselftest
+    - Architecture/compiler: x86_64/gcc-14
+      - kselftest.cpufreq.hibernate
+      last run: https://d.kernelci.org/test/maestro:6b19a55a1849c4b872dd3f5b
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.cpufreq.hibernate.cpufreq_main_sh
+      last run: https://d.kernelci.org/test/maestro:6b19a65f1849c4b872dd4e98
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+Hardware: acer-R721T-grunt
+  > Config: x86_64_defconfig+lab-setup+x86-board+kselftest
+    - Architecture/compiler: x86_64/gcc-14
+      - kselftest.cpufreq.hibernate
+      last run: https://d.kernelci.org/test/maestro:6b19a5591849c4b872dd3f52
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.cpufreq.hibernate.cpufreq_main_sh
+      last run: https://d.kernelci.org/test/maestro:6b19a6941849c4b872dd5b94
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+Hardware: asus-CM1400CXA-dalboz
+  > Config: x86_64_defconfig+lab-setup+x86-board+kselftest
+    - Architecture/compiler: x86_64/gcc-14
+      - kselftest.cpufreq.hibernate
+      last run: https://d.kernelci.org/test/maestro:6b19a55c1849c4b872dd3f64
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.cpufreq.hibernate.cpufreq_main_sh
+      last run: https://d.kernelci.org/test/maestro:6b19a6591849c4b872dd4bdc
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+Hardware: asus-CX3402CVA-brya
+  > Config: x86_64_defconfig+lab-setup+x86-board+kselftest
+    - Architecture/compiler: x86_64/gcc-14
+      - kselftest.cpufreq.hibernate
+      last run: https://d.kernelci.org/test/maestro:6b19a5581849c4b872dd3f30
+      history:  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.cpufreq.hibernate.cpufreq_main_sh
+      last run: https://d.kernelci.org/test/maestro:6b19a6291849c4b872dd4a5c
+      history:  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.exec
+      last run: https://d.kernelci.org/test/maestro:6b19a6701849c4b872dd5380
+      history:  > ✅  > ✅  > ✅  > ✅  > ❌  
+            
+Hardware: dell-latitude-3445-7520c-skyrim
+  > Config: x86_64_defconfig+lab-setup+x86-board+kselftest
+    - Architecture/compiler: x86_64/gcc-14
+      - kselftest.cpufreq.hibernate
+      last run: https://d.kernelci.org/test/maestro:6b19a55d1849c4b872dd3f8b
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.cpufreq.hibernate.cpufreq_main_sh
+      last run: https://d.kernelci.org/test/maestro:6b19a6961849c4b872dd5bba
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.exec
+      last run: https://d.kernelci.org/test/maestro:6b19a6b31849c4b872dd62ed
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+Hardware: hp-x360-14a-cb0001xx-zork
+  > Config: x86_64_defconfig+lab-setup+x86-board+kselftest
+    - Architecture/compiler: x86_64/gcc-14
+      - kselftest.cpufreq.hibernate
+      last run: https://d.kernelci.org/test/maestro:6b19a55e1849c4b872dd3f90
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.cpufreq.hibernate.cpufreq_main_sh
+      last run: https://d.kernelci.org/test/maestro:6b19a6871849c4b872dd565d
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+Hardware: lenovo-TPad-C13-Yoga-zork
+  > Config: x86_64_defconfig+lab-setup+x86-board+kselftest
+    - Architecture/compiler: x86_64/gcc-14
+      - kselftest.cpufreq.hibernate
+      last run: https://d.kernelci.org/test/maestro:6b19a5601849c4b872dd3f93
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.cpufreq.hibernate.cpufreq_main_sh
+      last run: https://d.kernelci.org/test/maestro:6b19a6a81849c4b872dd5e3f
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+Hardware: qcs615-ride
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.breakpoints
+      last run: https://d.kernelci.org/test/maestro:6b1998f81849c4b872dc1657
+      history:  > ✅  > ❌  > ❌  
+            
+      - kselftest.breakpoints.breakpoints_step_after_suspend_test
+      last run: https://d.kernelci.org/test/maestro:6b1998f81849c4b872dc172e
+      history:  > ✅  > ❌  > ❌  
+            
+Hardware: sun50i-a64-pine64-plus
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.alsa.alsa_utimer-test
+      last run: https://d.kernelci.org/test/maestro:6b199a031849c4b872dc219d
+      history:  > ✅  > ✅  > ❌  > ❌  
+            
+Hardware: sun50i-h5-libretech-all-h3-cc
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.alsa
+      last run: https://d.kernelci.org/test/maestro:6b1997c21849c4b872dc0a79
+      history:  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.alsa.alsa_utimer-test
+      last run: https://d.kernelci.org/test/maestro:6b199a2f1849c4b872dc2796
+      history:  > ✅  > ✅  > ❌  > ❌  
+            
+Hardware: mt8195-cherry-tomato-r2
+  > Config: defconfig+lab-setup+arm64-chromebook+CONFIG_MODULE_COMPRESS=n+CONFIG_MODULE_COMPRESS_NONE=y
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.cpufreq.hibernate
+      last run: https://d.kernelci.org/test/maestro:6b19958a1849c4b872dbd7ca
+      history:  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.cpufreq.hibernate.cpufreq_main_sh
+      last run: https://d.kernelci.org/test/maestro:6b1996b01849c4b872dbee0e
+      history:  > ✅  > ✅  > ❌  > ❌  
+            
+Hardware: mt8183-kukui-jacuzzi-juniper-sku16
+  > Config: defconfig+lab-setup+arm64-chromebook+CONFIG_MODULE_COMPRESS=n+CONFIG_MODULE_COMPRESS_NONE=y
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.cpufreq.hibernate
+      last run: https://d.kernelci.org/test/maestro:6b1995891849c4b872dbd7c6
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.cpufreq.hibernate.cpufreq_main_sh
+      last run: https://d.kernelci.org/test/maestro:6b1996cc1849c4b872dbf5b1
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+Hardware: sc7180-trogdor-kingoftown
+  > Config: defconfig+lab-setup+arm64-chromebook+CONFIG_MODULE_COMPRESS=n+CONFIG_MODULE_COMPRESS_NONE=y
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.cpufreq.hibernate
+      last run: https://d.kernelci.org/test/maestro:6b1995861849c4b872dbd77e
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.cpufreq.hibernate.cpufreq_main_sh
+      last run: https://d.kernelci.org/test/maestro:6b1996bc1849c4b872dbeef7
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+Hardware: sc7180-trogdor-wormdingler-rev1-boe
+  > Config: defconfig+lab-setup+arm64-chromebook+CONFIG_MODULE_COMPRESS=n+CONFIG_MODULE_COMPRESS_NONE=y
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.cpufreq.hibernate
+      last run: https://d.kernelci.org/test/maestro:6b1995871849c4b872dbd7c3
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.cpufreq.hibernate.cpufreq_main_sh
+      last run: https://d.kernelci.org/test/maestro:6b19980f1849c4b872dc0ec8
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+Hardware: acer-chromebox-cxi5-brask
+  > Config: x86_64_defconfig+lab-setup+x86-board+kselftest
+    - Architecture/compiler: x86_64/gcc-14
+      - kselftest.cpufreq.hibernate
+      last run: https://d.kernelci.org/test/maestro:6b19a5541849c4b872dd3f21
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+      - kselftest.cpufreq.hibernate.cpufreq_main_sh
+      last run: https://d.kernelci.org/test/maestro:6b19a68a1849c4b872dd586d
+      history:  > ✅  > ✅  > ✅  > ❌  > ❌  
+            
+
+
+### FIXED REGRESSIONS
+    
+Hardware: lemans-evk
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.device-error-logs
+      last run: https://d.kernelci.org/test/maestro:6b1993eb1849c4b872dbb6b8
+      history:  > ❌  > ❌  > ❌  > ❌  > ✅  
+            
+Hardware: purwa-evk
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.proc.proc_proc-remove-polled
+      last run: https://d.kernelci.org/test/maestro:6b199cb01849c4b872dc46ec
+      history:  > ❌  > ✅  > ✅  > ✅  > ✅  
+            
+      - kselftest.proc.proc_proc-remove-polled_global_epoll_wakes_on_removal
+      last run: https://d.kernelci.org/test/maestro:6b199cb01849c4b872dc46ed
+      history:  > ❌  > ✅  > ✅  > ✅  > ✅  
+            
+      - kselftest.proc.proc_proc-remove-slow-sysctl_proc_sys_slow_getdents
+      last run: https://d.kernelci.org/test/maestro:6b199cb01849c4b872dc46da
+      history:  > ❌  > ✅  > ✅  > ✅  > ✅  
+            
+      - kselftest.proc.proc_proc-remove-slow-writer
+      last run: https://d.kernelci.org/test/maestro:6b199cb01849c4b872dc46c9
+      history:  > ❌  > ✅  > ✅  > ✅  > ✅  
+            
+      - kselftest.proc.proc_proc-remove-slow-writer_host_remove_while_writer_faults
+      last run: https://d.kernelci.org/test/maestro:6b199cb01849c4b872dc46ca
+      history:  > ❌  > ✅  > ✅  > ✅  > ✅  
+            
+      - kselftest.timers.timers_nsleep-lat
+      last run: https://d.kernelci.org/test/maestro:6b199fe91849c4b872dc9511
+      history:  > ❌  > ✅  > ✅  > ✅  
+            
+Hardware: qcs6490-rb3gen2
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.devices-exist
+      last run: https://d.kernelci.org/test/maestro:6b1994641849c4b872dbbaa4
+      history:  > ❌  > ❌  > ❌  > ✅  
+            
+
+
+### UNSTABLE TESTS
+    
+Hardware: acer-cbv514-1h-34uz-brya
+  > Config: x86_64_defconfig+lab-setup+x86-board+kselftest
+    - Architecture/compiler: x86_64/gcc-14
+      - kselftest.exec
+      last run: https://d.kernelci.org/test/maestro:6b19a57e1849c4b872dd403d
+      history:  > ✅  > ✅  > ❌  > ✅  > ✅  
+            
+Hardware: asus-CX3402CVA-brya
+  > Config: x86_64_defconfig+lab-setup+x86-board+kselftest
+    - Architecture/compiler: x86_64/gcc-14
+      - kernelci_sleep
+      last run: https://d.kernelci.org/test/maestro:6b19a5bb1849c4b872dd43dd
+      history:  > ✅  > ✅  > ❌  > ✅  > ✅  
+            
+      - kselftest.dmabuf-heaps
+      last run: https://d.kernelci.org/test/maestro:6b19a5751849c4b872dd401f
+      history:  > ✅  > ✅  > ✅  > ❌  > ✅  
+            
+Hardware: glymur-crd
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_pcie_1bf0000
+      last run: https://d.kernelci.org/test/maestro:6b1997581849c4b872dc0314
+      history:  > ❌  > ✅  > ❌  > ❌  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_pcie_1bf0000_pcie_0
+      last run: https://d.kernelci.org/test/maestro:6b1997581849c4b872dc0312
+      history:  > ❌  > ✅  > ❌  > ❌  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_pcie_1bf0000_pcie_0_wifi_0
+      last run: https://d.kernelci.org/test/maestro:6b1997581849c4b872dc0311
+      history:  > ❌  > ✅  > ❌  > ❌  
+            
+Hardware: hamoa-crd
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.timers
+      last run: https://d.kernelci.org/test/maestro:6b19942f1849c4b872dbb9e8
+      history:  > ❌  > ❌  > ❌  > ✅  > ❌  
+            
+      - kselftest.timers.timers_rtcpie
+      last run: https://d.kernelci.org/test/maestro:6b199bf71849c4b872dc396e
+      history:  > ❌  > ❌  > ❌  > ✅  > ❌  
+            
+Hardware: kaanapali-mtp
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_clock-controller_3d64000
+      last run: https://d.kernelci.org/test/maestro:6b1999f71849c4b872dc1f33
+      history:  > ✅  > ❌  > ✅  > ✅  > ✅  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_display-subsystem_9800000_dsi_9ac0000_panel_0
+      last run: https://d.kernelci.org/test/maestro:6b1999f71849c4b872dc1f22
+      history:  > ✅  > ❌  > ✅  > ✅  > ❌  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_iommu_3da0000
+      last run: https://d.kernelci.org/test/maestro:6b1999f71849c4b872dc1efb
+      history:  > ✅  > ❌  > ✅  > ✅  > ❌  
+            
+      - kselftest.timers
+      last run: https://d.kernelci.org/test/maestro:6b1994371849c4b872dbba03
+      history:  > ❌  > ❌  > ✅  > ❌  > ❌  
+            
+      - kselftest.timers.timers_rtcpie
+      last run: https://d.kernelci.org/test/maestro:6b199d4c1849c4b872dc5154
+      history:  > ❌  > ❌  > ✅  > ❌  > ❌  
+            
+Hardware: lemans-evk
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.coredump
+      last run: https://d.kernelci.org/test/maestro:6b1993e11849c4b872dbb68f
+      history:  > ❌  > ✅  > ❌  > ❌  > ✅  
+            
+Hardware: purwa-crd
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.timers
+      last run: https://d.kernelci.org/test/maestro:6b1994301849c4b872dbb9eb
+      history:  > ❌  > ❌  > ❌  > ✅  > ❌  
+            
+      - kselftest.timers.timers_rtcpie
+      last run: https://d.kernelci.org/test/maestro:6b199c351849c4b872dc3c11
+      history:  > ❌  > ❌  > ❌  > ✅  > ❌  
+            
+Hardware: purwa-evk
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.devices-probe
+      last run: https://d.kernelci.org/test/maestro:6b1994711849c4b872dbbad4
+      history:  > ❌  > ❌  > ✅  > ❌  > ❌  
+            
+      - kselftest.proc
+      last run: https://d.kernelci.org/test/maestro:6b19942c1849c4b872dbb946
+      history:  > ❌  > ✅  > ❌  > ✅  > ✅  
+            
+      - kselftest.proc.proc_proc-remove-slow-sysctl
+      last run: https://d.kernelci.org/test/maestro:6b199cb01849c4b872dc46d9
+      history:  > ❌  > ✅  > ❌  > ✅  > ✅  
+            
+      - kselftest.proc.proc_proc-remove-slow-sysctl_proc_sys_slow_write
+      last run: https://d.kernelci.org/test/maestro:6b199cb01849c4b872dc46db
+      history:  > ✅  > ✅  > ❌  > ✅  > ✅  
+            
+      - kselftest.timers.timers_set-timer-lat
+      last run: https://d.kernelci.org/test/maestro:6b199fe91849c4b872dc9510
+      history:  > ✅  > ❌  > ✅  > ✅  
+            
+Hardware: qcs615-ride
+  > Config: defconfig+lab-setup+kselftest
+    - Architecture/compiler: arm64/gcc-14
+      - kselftest.device-error-logs
+      last run: https://d.kernelci.org/test/maestro:6b1993ed1849c4b872dbb6c1
+      history:  > ❌  > ❌  > ✅  > ❌  > ❌  
+            
+      - kselftest.devices-probe
+      last run: https://d.kernelci.org/test/maestro:6b1994721849c4b872dbbad7
+      history:  > ❌  > ❌  > ✅  > ❌  > ✅  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_display-subsystem_ae00000
+      last run: https://d.kernelci.org/test/maestro:6b199f9b1849c4b872dc8fd4
+      history:  > ❌  > ✅  > ❌  > ❌  > ❌  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_display-subsystem_ae00000_display-controller_ae01000
+      last run: https://d.kernelci.org/test/maestro:6b199f9b1849c4b872dc8fd3
+      history:  > ❌  > ✅  > ❌  > ❌  > ❌  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_display-subsystem_ae00000_displayport-controller_ae90000
+      last run: https://d.kernelci.org/test/maestro:6b199f9b1849c4b872dc8fd1
+      history:  > ❌  > ✅  > ❌  > ❌  > ❌  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_display-subsystem_ae00000_dsi_ae94000
+      last run: https://d.kernelci.org/test/maestro:6b199f9b1849c4b872dc8fcf
+      history:  > ❌  > ✅  > ❌  > ❌  > ❌  
+            
+      - kselftest.dt.dt_test_unprobed_devices_sh_soc_0_display-subsystem_ae00000_phy_ae94400
+      last run: https://d.kernelci.org/test/maestro:6b199f9b1849c4b872dc8fcd
+      history:  > ❌  > ✅  > ❌  > ❌  > ❌  
+            
+Hardware: qemu-arm64
+  > Config: defconfig+netdev+nfs-root-boot+ltp+crypto+ima
+    - Architecture/compiler: arm64/gcc-15
+      - ltp
+      last run: https://d.kernelci.org/test/maestro:6b1996121849c4b872dbe1df
+      history:  > ✅  > ✅  > ❌  > ✅  > ❌  
+            
+
+
+
+This branch has 1 pre-existing build issues. See details in the dashboard.
+
+Sent every day if there were changes in the past 24 hours.
+Legend: ✅ PASS   ❌ FAIL  ⚠️ INCONCLUSIVE
+
+--
+This is an experimental report format. Please send feedback in!
+Talk to us at kernelci@lists.linux.dev
+
+Made with love by the KernelCI team - https://kernelci.org
