@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911518;
-	b=1f5AQRJU2h9K2TN2BJSLiADu9qX16/i4IKMtGrwUImPVAU23JgcmMvd+fSR5zkJ4hSCy
-	 hh+7kCDt2J3793vpmdFUEzYiiU6Bm81Z2OKBBH0CfN/Rf5ZT5cKtd0p2dh1Bp6MA53kQV
-	 CmVk7v5OkfxHFOnmKqGXy+YuirYD/yb+FZ+HZesIF5DFfbwMyJtpeH0vod/slyRLJ1CIn
-	 Z/IKxaF/RAbiv7RRV18ePeQQ2fclx0MvjgkTXSy/86ybx4CemtYSGBkK9PY53baM0/5zH
-	 +gKHyxsN8S+lYzHayaxuSqTGoAzJiVLwve2wNehAqLoddob/eOc+OZVFmx3b83PHZjg==
+	t=1796912951;
+	b=QN8Sfy1jbVEOsBqUpckYUSawkdzXZsIATdI1HUK/uQXqc7kNQbCtc8BQ0v6gQX3ohoCj
+	 aMlyfqpV5AXC7KZ6CmOsAFR08Owq1DnPlQFi3PeWgEaJqcCEG9Ga/AyP1tfDDFvfWvk2i
+	 pKwY7f2V7FcBb76w/rda5n0UkYYSlM4DfinlxPYN9Cm9uiP3xs/UMMg6Eau+qaz/Ktdpj
+	 g6yd9+p4RL/jkyfs/BzkigIusv1hy4tet2JUdJWsRWeQBP9YkvFE6F7ZJh2VT8hC/uyja
+	 k0pUjGeieKKWMNbpMFGDIDOm0f12D33IlXEYLXCkHHdbSguV5oLSbqdZGQRgSXxuDzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912951;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=vTgNrb9Kz/RzofEXyRJ3kWXfUGPrwJ7xTENOJSf/aVg=;
-	b=T+FI4sZ5tZCQEWveWJtyf1wdGZwjr7GgmCPjnhUme/kpi/DqpA8A3h0hvxByzbL5RgSY
-	 VJlv5L29Je3vhGD40AdSbaTV/5dZRJ5rq4/QeZ5kwoJPcGh+hOAFID8hk5FzmesEZfzvn
-	 mzldObwooQ4fugTbTjPUH6lFgjFuUwtBkrf59HThSy+CXFTo5o1xCBi8f8Rd7Ev33N5Vj
-	 T232+5MBZO7XHA0dcTHW7okutHpThiBsIkBr6X8nVRSFf+69PXERrEg+yJwE0Mj4l9rC/
-	 uSiyK4KVXqYTu+crQb7naTegYqL23zrAAAEBmNJLYWMOLiVvjvo7+fRv7V4Qv2mn5ug==
+	bh=7BrB8MC0Ho0an1TMySUYOEQyleSmEKqn8dQrRPDOpkg=;
+	b=USuJQrTxUq8HPoPjgUP5CypdMsE5ggOno9e04AlqoOzbUXzsx+nAsYG1a/WZwzGAhVUF
+	 blBxeybCvWMHH2Ut2+ajSEa68q1yqrDqApo79dyvu7wLA3GiQLCV5cZxLGwLLHu9jBYd4
+	 YU/9z6irsJkqVD0Ebt3TX6OHRnFxVvwF99If5raWFyumGcfFD48db+1sKf6f+CSZdmmr0
+	 6P+gT47IksONKTIJ8anoSifDA9t5f5al08r8qPCEMJmo0yKAl6AhhR5A0ouXZqAn3D0ZQ
+	 UsHqVJv9INWq+LOICmrI7WBXYjN6FOSBSoKfmgCqYS2ZAyPuswJCJgs5Yhdto7dmCfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jy3bW9VF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TiYqDMne;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36684606A69A;
-	Thu, 10 Dec 2026 14:05:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27198606A325;
+	Thu, 10 Dec 2026 14:29:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jy3bW9VF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCF981F0181B;
-	Thu, 10 Dec 2026 14:05:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TiYqDMne
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39CAA1F0092B;
+	Thu, 10 Dec 2026 14:29:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911517;
-	bh=vTgNrb9Kz/RzofEXyRJ3kWXfUGPrwJ7xTENOJSf/aVg=;
+	s=k20260515; t=1796912950;
+	bh=7BrB8MC0Ho0an1TMySUYOEQyleSmEKqn8dQrRPDOpkg=;
 	h=Date:From:To:Cc:Subject;
-	b=Jy3bW9VFna646IgM/8UUtu9tx7UVvEatPjL6+nTcpLCINBjd22z5x6wCIyZWcoWL1
-	 5h5jQR0roUTxlJW73W6osRdjojwJ1tIrc6HtzWu0UT/MCLmh69++wDXk9XUtW5hQ+e
-	 ZRSHECEjJcQST/NFGDYYdm9TYoRmz4t/T4+8qgmojrJurTCEUL6eSjHZNwtcFQO/1t
-	 CwrpGfgZl9Rl8oaNCTfjapkrzl8ErltDNFR6AsfeyUm3G9XCPkRN/oUnDY2tiqvFs7
-	 oGhS0lfEWRIhie3L84C6zFLygb6W4DtLed0qU/orxvka/b1ElIApSP6vCfPR6F8hoN
-	 HxR8WKX8yfElQ==
-Date: Thu, 10 Dec 2026 14:05:13 +0000
+	b=TiYqDMneRH9UGEOsuAcJtJDV+Q5BtFkriJtGLCBXafRGuTealK7+ZJ8mibFx5ScQD
+	 qCW4U6PgHgE1SIY2HEdt/CQfrgqkW8D6M41EjWQCYV6zhFzXhaBIsPRqzHgdqPkcq2
+	 vyuCmc26Ni+dqQgSRIJZgrhBSCzRiiz+qaJ6rPEQGeSqfCSsnQ9x3GevfuD4wGhJlU
+	 yLig+6jDfN4lmuJNYJBBpiCz16TpX7Rq0V+GLx+LNrr/3bojQ7857LAjYyAfmQ4ouN
+	 O11/bl9DmXr9+Uwl/8u8ptVlQTyjuJx2diLMz04UHpliEQbL8IvpZuL/0dN2KEk5n7
+	 np1fJkV2mqxsQ==
+Date: Thu, 10 Dec 2026 14:29:06 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>, Dave Airlie <airlied@redhat.com>,
+	DRI <dri-devel@lists.freedesktop.org>
 Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Niklas Cassel <cassel@kernel.org>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>
-Subject: linux-next: manual merge of the pci tree with the pci-current tree
-Message-ID: <axqxmXuzjytz9WFA@sirena.org.uk>
+	Pengpeng Hou <hppiscas@163.com>,
+	=?iso-8859-1?Q?Rapha=EBl?= Gallais-Pou <raphael.gallais-pou@foss.st.com>
+Subject: linux-next: manual merge of the drm-tip tree with the drm tree
+Message-ID: <axq3MliwtNjjHPNt@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -62,31 +59,33 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Zse2pecmWDPlT/So"
+	protocol="application/pgp-signature"; boundary="YyIf7Zr0my9aeEKC"
 Content-Disposition: inline
 
 
---Zse2pecmWDPlT/So
+--YyIf7Zr0my9aeEKC
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the pci tree got a conflict in:
+Today's linux-next merge of the drm-tip tree got conflicts in:
 
-  drivers/pci/controller/dwc/pcie-dw-rockchip.c
+  drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
+  drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
 
 between commit:
 
-  8e6f678dfd09b ("PCI: dw-rockchip: Clear stale link down interrupt before =
-unmasking it")
+  500905638f35e ("Merge tag 'drm-rust-next-2026-12-08' of https://gitlab.fr=
+eedesktop.org/drm/rust/kernel into drm-next")
 
-=66rom the pci-current tree and commit:
+=66rom the drm tree and commit:
 
-  7c7fdcb6bb28d ("PCI: dw-rockchip: Add helper function for DLL interrupts")
+  35501a67cc239 ("drm/stm: select REGMAP_MMIO")
 
-=66rom the pci tree.  This is a bit gnarly...
+=66rom the drm-tip tree.  This went wose than I'd hoped, I think I might
+merge drm-tip before drm tomorrow, that seems more likely to DTRT.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -95,200 +94,164 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --cc drivers/pci/controller/dwc/pcie-dw-rockchip.c
-index 2ef7ae97eb10b,10c508f96ec50..0000000000000
---- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-+++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-@@@ -690,11 -752,29 +752,31 @@@ static void rockchip_pcie_enable_enhanc
+diff --combined drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
+index bce1ff1d00a47,1410476da4b77..0000000000000
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
+@@@ -119,20 -119,79 +119,20 @@@ int get_brightness_range(const struct a
+  }
+  EXPORT_IF_KUNIT(get_brightness_range);
+ =20
+ -/* Rescale userspace [0..max] to the firmware curve's [0..255]. */
+ -static inline u32 scale_input_to_fw(int max, u64 input)
+ -{
+ -	return DIV_ROUND_CLOSEST_ULL(input * AMDGPU_MAX_BL_LEVEL, max);
+ -}
+ -
+ -/* Rescale from [0..AMDGPU_MAX_BL_LEVEL] to [0..max] */
+ -static inline u32 scale_fw_to_input(int max, u64 input)
+ -{
+ -	return DIV_ROUND_CLOSEST_ULL(input * max, AMDGPU_MAX_BL_LEVEL);
+ -}
+ -
+ -static u32 backlight_signal_to_luminance(const struct amdgpu_dm_backlight=
+_caps *caps,
+ -					 u32 signal)
+ -{
+ -	u32 lower_signal, upper_signal;
+ -	u32 lower_lum, upper_lum;
+ -	int i;
+ -
+ -	if (!caps->data_points)
+ -		return DIV_ROUND_CLOSEST(signal * 100, AMDGPU_MAX_BL_LEVEL);
+ -
+ -	if (signal < caps->luminance_data[0].input_signal) {
+ -		lower_signal =3D 0;
+ -		lower_lum =3D 0;
+ -		upper_signal =3D caps->luminance_data[0].input_signal;
+ -		upper_lum =3D caps->luminance_data[0].luminance;
+ -	} else if (signal >=3D
+ -		   caps->luminance_data[caps->data_points - 1].input_signal) {
+ -		lower_signal =3D caps->luminance_data[caps->data_points - 1].input_sign=
+al;
+ -		lower_lum =3D caps->luminance_data[caps->data_points - 1].luminance;
+ -		upper_signal =3D caps->max_input_signal;
+ -		upper_lum =3D 100;
+ -	} else {
+ -		for (i =3D 1;
+ -		     i < caps->data_points &&
+ -		     signal > caps->luminance_data[i].input_signal;
+ -		     i++)
+ -			;
+ -
+ -		lower_signal =3D caps->luminance_data[i - 1].input_signal;
+ -		upper_signal =3D caps->luminance_data[i].input_signal;
+ -		lower_lum =3D caps->luminance_data[i - 1].luminance;
+ -		upper_lum =3D caps->luminance_data[i].luminance;
+ -	}
+ -
+ -	if (upper_signal =3D=3D lower_signal)
+ -		return upper_lum;
+ -
+ -	return lower_lum + DIV_ROUND_CLOSEST((upper_lum - lower_lum) *
+ -					     (signal - lower_signal),
+ -					     upper_signal - lower_signal);
+ -}
+ -
+ +/*
+ + * The power module maps the percentage to nits or, through its LUT built=
+ from
+ + * the ATIF curve, to PWM, so pass userspace's [0..max] through linearly.
+ + */
+  STATIC_IFN_KUNIT
+  u32 convert_brightness_to_millipercent(const struct amdgpu_dm_backlight_c=
+aps *caps,
+  				       u32 user_brightness)
   {
-  	u32 val;
+  	unsigned int min, max;
+ -	u32 signal, luminance;
  =20
-- 	rockchip_pcie_writel_apb(rockchip, PCIE_LINK_REQ_RST_NOT_INT,
-- 				 PCIE_CLIENT_INTR_STATUS_MISC);
-+ 	/* Enable the enhanced control mode of signal app_ltssm_enable */
-+ 	val =3D FIELD_PREP_WM16(PCIE_LTSSM_ENABLE_ENHANCE, 1);
-+ 	if (delay_link_training_after_reset)
-+ 		val |=3D FIELD_PREP_WM16(PCIE_LTSSM_APP_DLY2_EN, 1);
-+ 	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_HOT_RESET_CTRL);
-+ }
+  	if (!get_brightness_range(caps, &min, &max))
+ -		return DIV_ROUND_CLOSEST_ULL((u64)user_brightness * 100000,
+ -					     MAX_BACKLIGHT_LEVEL);
+ +		max =3D MAX_BACKLIGHT_LEVEL;
  =20
-- 	/* unmask hot reset/link-down reset */
-+ static void rockchip_pcie_set_controller_mode(struct rockchip_pcie *rockc=
-hip, u32 mode)
-+ {
-+ 	rockchip_pcie_writel_apb(rockchip, PCIE_CLIENT_SET_MODE(mode), PCIE_CLIE=
-NT_GENERAL_CON);
-+ }
-+=20
- -static void rockchip_pcie_unmask_dll_interrupts(struct rockchip_pcie *roc=
-kchip, bool link_event)
-++static void rockchip_pcie_unmask_dll_interrupts(struct rockchip_pcie *roc=
-kchip)
-+ {
-+ 	u32 val;
-+=20
-+ 	/* unmask hot reset/link-down reset event */
-  	val =3D FIELD_PREP_WM16(PCIE_LINK_REQ_RST_NOT_INT, 0);
-+=20
- -	/* unmask DLL link up/down event */
- -	if (link_event)
-++	if (rockchip->data->mode =3D=3D DW_PCIE_EP_TYPE)
-+ 		val |=3D FIELD_PREP_WM16(PCIE_RDLH_LINK_UP_CHGED, 0);
-++	else
-++		rockchip_pcie_writel_apb(rockchip, PCIE_LINK_REQ_RST_NOT_INT,
-++					 PCIE_CLIENT_INTR_STATUS_MISC);
-+=20
-  	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_INTR_MASK_MISC);
+ -	user_brightness =3D clamp(user_brightness, min, max);
+ -	if (amdgpu_dc_debug_mask & DC_DISABLE_CUSTOM_BRIGHTNESS_CURVE)
+ -		return DIV_ROUND_CLOSEST_ULL((u64)user_brightness * 100000, max);
+ -
+ -	signal =3D scale_input_to_fw(max, user_brightness);
+ -	luminance =3D backlight_signal_to_luminance(caps, signal);
+ -
+ -	return min_t(u32, luminance * 1000, 100000);
+ +	return DIV_ROUND_CLOSEST_ULL((u64)min(user_brightness, max) * 100000, ma=
+x);
+  }
+  EXPORT_IF_KUNIT(convert_brightness_to_millipercent);
+ =20
+diff --combined drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backl=
+ight_test.c
+index dcbfbca607f1f,1feb82d85722c..0000000000000
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
+@@@ -1335,29 -1335,6 +1335,29 @@@ static void dm_test_brightness_to_milli
+  	KUNIT_EXPECT_EQ(test, convert_brightness_to_millipercent(NULL, 32768), 5=
+0001U);
   }
  =20
-@@@ -751,7 -824,7 +826,7 @@@ static int rockchip_pcie_configure_rc(s
-  		return ret;
-  	}
- =20
-- 	rockchip_pcie_rc_unmask_link_down(rockchip);
- -	rockchip_pcie_unmask_dll_interrupts(rockchip, false);
-++	rockchip_pcie_unmask_dll_interrupts(rockchip);
- =20
-  	return ret;
-  }
-@@@ -810,10 -871,7 +873,7 @@@ static int rockchip_pcie_configure_ep(s
- =20
-  	pci_epc_init_notify(rockchip->pci.ep.epc);
- =20
-- 	/* unmask DLL up/down indicator and hot reset/link-down reset */
-- 	val =3D FIELD_PREP_WM16(PCIE_RDLH_LINK_UP_CHGED, 0) |
-- 	      FIELD_PREP_WM16(PCIE_LINK_REQ_RST_NOT_INT, 0);
-- 	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_INTR_MASK_MISC);
- -	rockchip_pcie_unmask_dll_interrupts(rockchip, true);
-++	rockchip_pcie_unmask_dll_interrupts(rockchip);
- =20
-  	return ret;
-  }
-@@@ -957,7 -1027,6 +1031,7 @@@ static int rockchip_pcie_rc_reset_root_
- =20
-  	/* Ignore errors, the link may come up later */
-  	dw_pcie_wait_for_link(pci);
-- 	rockchip_pcie_rc_unmask_link_down(rockchip);
-++	rockchip_pcie_unmask_dll_interrupts(rockchip);
-  	dev_dbg(dev, "Root Port reset completed\n");
-  	return ret;
- =20
-@@@ -969,6 -1038,97 +1043,97 @@@ deinit_phy
-  	return ret;
-  }
- =20
-+ static int rockchip_pcie_suspend(struct device *dev)
-+ {
-+ 	struct rockchip_pcie *rockchip =3D dev_get_drvdata(dev);
-+ 	struct dw_pcie *pci =3D &rockchip->pci;
-+ 	int ret;
-+=20
-+ 	if (rockchip->data->mode =3D=3D DW_PCIE_EP_TYPE)
-+ 		return 0;
-+=20
-+ 	ret =3D dw_pcie_suspend_noirq(pci, false);
-+ 	if (ret)
-+ 		return ret;
-+=20
-+ 	rockchip->intx =3D rockchip_pcie_readl_apb(rockchip, PCIE_CLIENT_INTR_MA=
-SK_LEGACY);
-+ 	rockchip->intx &=3D PCIE_INTR_MASK;
-+=20
-+ 	gpiod_set_value_cansleep(rockchip->rst_gpio, 0);
-+ 	rockchip_pcie_phy_deinit(rockchip);
-+ 	clk_bulk_disable_unprepare(rockchip->clk_cnt, rockchip->clks);
-+ 	reset_control_assert(rockchip->rst);
-+ 	if (rockchip->vpcie3v3)
-+ 		regulator_disable(rockchip->vpcie3v3);
-+=20
-+ 	return 0;
-+ }
-+=20
-+ static int rockchip_pcie_resume(struct device *dev)
-+ {
-+ 	struct rockchip_pcie *rockchip =3D dev_get_drvdata(dev);
-+ 	struct dw_pcie *pci =3D &rockchip->pci;
-+ 	int ret;
-+=20
-+ 	if (rockchip->data->mode =3D=3D DW_PCIE_EP_TYPE)
-+ 		return 0;
-+=20
-+ 	if (rockchip->vpcie3v3) {
-+ 		ret =3D regulator_enable(rockchip->vpcie3v3);
-+ 		if (ret) {
-+ 			dev_err(dev, "regulator enable failed: %d\n", ret);
-+ 			return ret;
-+ 		}
-+ 	}
-+=20
-+ 	ret =3D rockchip_pcie_phy_init(rockchip);
-+ 	if (ret) {
-+ 		dev_err(dev, "phy init failed: %d\n", ret);
-+ 		goto err_disable_regulator;
-+ 	}
-+=20
-+ 	ret =3D reset_control_deassert(rockchip->rst);
-+ 	if (ret) {
-+ 		dev_err(dev, "reset deassert failed: %d\n", ret);
-+ 		goto err_deinit_phy;
-+ 	}
-+=20
-+ 	ret =3D clk_bulk_prepare_enable(rockchip->clk_cnt, rockchip->clks);
-+ 	if (ret) {
-+ 		dev_err(dev, "clock init failed: %d\n", ret);
-+ 		goto err_assert_reset;
-+ 	}
-+=20
-+ 	rockchip_pcie_writel_apb(rockchip, FIELD_PREP_WM16(PCIE_INTR_MASK, rockc=
-hip->intx),
-+ 				 PCIE_CLIENT_INTR_MASK_LEGACY);
-+=20
-+ 	rockchip_pcie_enable_enhanced_ltssm_control_mode(rockchip, 0);
-+ 	rockchip_pcie_set_controller_mode(rockchip, PCIE_CLIENT_MODE_RC);
-+=20
-+ 	ret =3D dw_pcie_resume_noirq(pci);
-+ 	if (ret) {
-+ 		dev_err(dev, "failed to resume: %d\n", ret);
-+ 		goto err_reassert_rst;
-+ 	}
-+=20
- -	rockchip_pcie_unmask_dll_interrupts(rockchip, false);
-++	rockchip_pcie_unmask_dll_interrupts(rockchip);
-+=20
-+ 	return 0;
-+=20
-+ err_reassert_rst:
-+ 	gpiod_set_value_cansleep(rockchip->rst_gpio, 0);
-+ 	clk_bulk_disable_unprepare(rockchip->clk_cnt, rockchip->clks);
-+ err_assert_reset:
-+ 	reset_control_assert(rockchip->rst);
-+ err_deinit_phy:
-+ 	rockchip_pcie_phy_deinit(rockchip);
-+ err_disable_regulator:
-+ 	if (rockchip->vpcie3v3)
-+ 		regulator_disable(rockchip->vpcie3v3);
-+=20
-+ 	return ret;
-+ }
-+=20
-  static const struct rockchip_pcie_of_data rockchip_pcie_rc_of_data_rk3568=
- =3D {
-  	.mode =3D DW_PCIE_RC_TYPE,
-  };
+ +/**
+ + * dm_test_brightness_to_millipercent_aux - Test AUX brightness to millip=
+ercent
+ + * @test: The KUnit test context
+ + *
+ + * Over AUX the user level runs over 0..1000 * aux_max_input_signal and m=
+aps
+ + * linearly to 0..100%, with no curve even when ATIF gives one
+ + */
+ +static void dm_test_brightness_to_millipercent_aux(struct kunit *test)
+ +{
+ +	struct amdgpu_dm_backlight_caps caps =3D {};
+ +
+ +	caps.aux_support =3D true;
+ +	caps.aux_min_input_signal =3D 1;
+ +	caps.aux_max_input_signal =3D 512;
+ +	caps.data_points =3D 1;
+ +	caps.luminance_data[0].input_signal =3D 128;
+ +	caps.luminance_data[0].luminance =3D 10;
+ +
+ +	KUNIT_EXPECT_EQ(test, convert_brightness_to_millipercent(&caps, 0), 0U);
+ +	KUNIT_EXPECT_EQ(test, convert_brightness_to_millipercent(&caps, 256000),=
+ 50000U);
+ +	KUNIT_EXPECT_EQ(test, convert_brightness_to_millipercent(&caps, 512000),=
+ 100000U);
+ +}
+ +
+  /**
+   * dm_test_millipercent_to_user_pwm - Test PWM millipercent back to brigh=
+tness
+   * @test: The KUnit test context
+@@@ -1962,7 -1939,6 +1962,7 @@@ static struct kunit_case dm_backlight_t
+  	KUNIT_CASE(dm_test_brightness_to_user_midpoint_pwm),
+  	/* convert_brightness_to_millipercent / convert_millipercent_to_user */
+  	KUNIT_CASE(dm_test_brightness_to_millipercent_pwm),
+ +	KUNIT_CASE(dm_test_brightness_to_millipercent_aux),
+  	KUNIT_CASE(dm_test_millipercent_to_user_pwm),
+  	KUNIT_CASE(dm_test_brightness_to_user_above_max),
+  	KUNIT_CASE(dm_test_brightness_range_zero_signals),
 
---Zse2pecmWDPlT/So
+--YyIf7Zr0my9aeEKC
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsasZgACgkQJNaLcl1U
-h9DuUAf/XQ8uL24iB6kXH0HmUJ/kNEzVnVcy2jWHNHUAe4fDMHoDmeu3750qbXHW
-FheZAR88Eqig1uVy/UyWy69S7Y+MKZwHtRd4wtjuRF9gG79FcYY+zgnTurbIuYB4
-UuB+4snqjGHSAgMUxRpt8CYWFbLJrg5zyigNDc5o/43Nkw6xQEqApdLJRvx2UKNR
-obYddkSyuQXI9mSJjk05xS4QGPhoXJ+0ceK/9vSGD5Ztpu+Ti/Uq5y4LG/2Jfn8l
-iXT/BY7JpbEUOb3xEFdsHf/Rt791sev5kjF4NOdSIYRUPgzz2+wZyVXF6Tv8Bg4a
-20EvTDmxUWQMkuJsY2zxK5Y429UCGQ==
-=ub7T
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsatzEACgkQJNaLcl1U
+h9Bl2Qf/dhquskMSTEIKrwpTLZ1msHoKSRNrmw0bBlL77YYTgLAqIk/oWPkq71Qv
+1dHwu94li6pK9saXO2+ysyDq+qEZ7m66DWZZD2zvKYqYeYDcNpUWrTocbSRpnAe7
+QOq62jguFB436j32OX0f6tsjKfOcwEDp8v9BvkuHNjc/q21xi2AHEYt3czTF1atG
+2gH6/gUTQYe54SBDqEGLHOJUGDnmEpOmF8oZZaEkC/AAlAOUrxcLiNjDn7UZ1NXE
+sGs1bCYeEk7NLEIyPg19CNDl0mtgi8ZO3J3m9YO3/PnwHglfypLp7McY17lTrmq/
+NyHPXXR6+NRy6OjNSliylrKbVDvwtQ==
+=9KRQ
 -----END PGP SIGNATURE-----
 
---Zse2pecmWDPlT/So--
+--YyIf7Zr0my9aeEKC--
