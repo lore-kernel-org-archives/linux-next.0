@@ -1,53 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915853;
-	b=gt5Ljel4mOqUki2REKuZfrpmVKcsJxiZ4GEzWRghhkTrHtIRG0HhvkmyEVJMr7KXXxC2
-	 Si09urV4rGYPuZpmA9JatHgr/gbseOCcFMZTsbyJPzb+xEwNugzNvRcM7vlHs8gCO/I65
-	 6rU7MJA6Hdp9XmNvP5S+SCY4/kKrta0Cjr9VVaPta8w1YoS8skzwN32GXWgn6pTzzKZUc
-	 THCbzDUzh1jIyG+sS2h/dbuOibTc/RbU52i/Nw6Tpo+evyU0JwezJVGB8yd/wVu/bwMzD
-	 ALNXxjNrP1/J0dQ1W9TQWjeVgsXeVf40AtkLRYyHLYC43CGWVh3g1KqTn0qIe2MZW8w==
+	t=1796915895;
+	b=pWDSvhEnUk3fiv9m+2SUGZOTnpP8F3drRScIFL70eBlDodZTEWq9U8qcsSSP8dPLGPIW
+	 2WQyjvIkpjw6MtWs6OBIyNB66t9reUWVmt7MBgqZGQue7PP1T8ynTkYRFxgo7k2tut6pd
+	 WvmkaKe+3IVa7wBe48E8dgji3H18l75CkHPa/2GXYt8LbJH3/5Q1UGi3IgrZZ70e4yvut
+	 SnNONjYhtplFJSsQ7EvxGlCY12bMVaQtYenScNBLoLHzli9YT/wt/u70BBfQTIPixz3pQ
+	 44RyH/70J9kB8gbP+RkjJhS3CrRpOS4Z4SiJZ+dlc/w6NMc9Uuk7EKmgpPbAbeOh1SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915853;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=F1tLglFTa+m+qeSaJHW597YSGejL8wI0oNCapwTTrMQ=;
-	b=D8lkQoSFDVU2i9X9qlvwGrlQieYWCJqMIzgENmBPtiFhHtaYCehUhzW0PI8+S5GXbMtm
-	 ELTaWBfN0XKPh0usVf/4LwX90E8nkRIwWP4Y/w8UQJwr9bYfJNnzdfamRZiHzUHoahuM3
-	 D94lJ6fp65Q7Dv7y9Wc7K4ZBS9hn+mkQsnr81GfCy/A6AEAH2sgwXPZ/RhgC7kvy/uP+C
-	 ReVTz2b3c/hjsEMdPVYbnfUEMbC2mWF/ippVIqiDr5/so4o/XH5jBWDqz5ormViyOkMoc
-	 M4/ES8uo2p3xV21cMEufos8x8NTrL3n9ypKVhE2XwLVHLdF8npqCShnp0GYEroxa3xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915895;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=5m1isFM0wd6395uiqSd41liXbu/0ko/h4u0+/+pECj8=;
+	b=IosCdJ3U4zn5xYHFqpk/Qi3e29Sa0VGadqnOATtPOadCvVjx4A3ImgxozNRcCPMEZ6Xf
+	 I2tl2idOyH4tuQdkRwy6efJ24CdXnYPlQzn3Wp/a/rA2Luhz0Q2DkS5kGmXs2yjrsY9XC
+	 UbkOZSVShw7nbOGCVm3zIjUsKJepSqq+QWREeLQb56N0ObueCQrPs4TKOcPElBEIK+tRH
+	 6h9sXiloqz7lEtzvt3zeSAX94+YO/jBtJTzyD+Wsg3c+aGvJwRDso1bhLk5OL9aqUkwnR
+	 QPPQspMVqhoG6OW99VF4DjthZaczP8ygc8b5xxZiz/4uqu9TU3S5V46KLtnKVjuXpXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVBa8Xpz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A97606A6B1;
-	Thu, 10 Dec 2026 15:17:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVBa8Xpz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B65A1F00A10;
-	Thu, 10 Dec 2026 15:17:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796915852;
-	bh=F1tLglFTa+m+qeSaJHW597YSGejL8wI0oNCapwTTrMQ=;
-	h=Date:From:To:Cc:Subject;
-	b=lVBa8Xpzzgm9HBcVdBhM7ScNP6fEzXLsHJkV9wFCnsSo0K4lYoo/G8cI3GkAO0kvX
-	 Pe4AoFHVoTM7+3wk/wYIetJC7UQS9MgNojqpno3EYpEVJei27dMQlFjE+ni73+pAb7
-	 sxM7JWBnsoxEuQXMqn9zRu4vsEKrIOZVsW1lHA2COXI1sKEiz8JAdAr1MqyVcr77Uj
-	 tccJPxLu9IgXttlFT/zsrEQRcv+aqfRjaPczs7skpLgWOtrfj3le0oBQRtYJexktI1
-	 2xM4E+FYRgawN7z++rGZhBJTkUWd2EATVtEfbtLgFWyap5DNz/kraGCFZUD/KVbsT5
-	 jqK/qdVMSRzcg==
-Date: Thu, 10 Dec 2026 15:17:29 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: Helge Deller <deller@gmx.de>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Mikhail Rudenko <xyzzy@yandex-team.ru>
-Subject: linux-next: manual merge of the efi tree with the fbdev tree
-Message-ID: <axrCiQ5R1gyLI4RT@sirena.org.uk>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F9A606A327;
+	Thu, 10 Dec 2026 15:18:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01F9A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 34F2968D0D; Thu, 10 Dec 2026 16:18:10 +0100 (CET)
+Date: Thu, 10 Dec 2026 16:18:10 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Daejun Park <daejun7.park@samsung.com>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Mark Brown <broonie@kernel.org>, linux-nfs@vger.kernel.org,
+	linux-next@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] pnfs/blocklayout: include linux/pagemap.h in
+ extent_tree.c
+Message-ID: <20261210151810.GA8698@lst.de>
+References: <20261208012755.2570332-1-sashal@kernel.org>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -57,129 +53,15 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="41hBlgc9PCrqxUDr"
-Content-Disposition: inline
-
-
---41hBlgc9PCrqxUDr
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261208012755.2570332-1-sashal@kernel.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-Hi all,
+Looks good:
 
-Today's linux-next merge of the efi tree got conflicts in:
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
-  drivers/firmware/efi/earlycon.c
-  include/linux/efi.h
+I don't remember having seen that pagemap.h removal on any list,
+btw.
 
-between commit:
-
-  bdf5b55387ed3 ("video: aperture: hand off EFI earlycon on aperture ackqui=
-sition")
-
-=66rom the fbdev tree and commit:
-
-  b95189484f932 ("Revert "efi: earlycon: Reprobe after parsing config table=
-s"")
-
-=66rom the efi tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc drivers/firmware/efi/earlycon.c
-index 9d65777d225e1,997f69ce46cbf..0000000000000
---- a/drivers/firmware/efi/earlycon.c
-+++ b/drivers/firmware/efi/earlycon.c
-@@@ -229,37 -216,6 +229,25 @@@ efi_earlycon_write(struct console *con
-  	}
-  }
- =20
-- static bool __initdata fb_probed;
--=20
- +static void __init efi_earlycon_parse_options(const char *opt)
- +{
-- 	/* Reprobe has no options; retain those parsed on the first attempt. */
-- 	if (!opt)
-- 		return;
--=20
- +	fb_wb =3D false;
- +	fb_handoff =3D false;
- +
-- 	while (*opt) {
-++	while (opt && *opt) {
- +		size_t len =3D strcspn(opt, ",");
- +
- +		if (len =3D=3D 3 && !strncmp(opt, "ram", len))
- +			fb_wb =3D true;
- +		else if (len =3D=3D 7 && !strncmp(opt, "handoff", len))
- +			fb_handoff =3D true;
- +
- +		opt +=3D len;
- +		if (*opt)
- +			opt++;
- +	}
- +}
- +
-- void __init efi_earlycon_reprobe(void)
-- {
-- 	if (fb_probed)
-- 		setup_earlycon("efifb");
-- }
--=20
-  static int __init efi_earlycon_setup(struct earlycon_device *device,
-  				     const char *opt)
-  {
-@@@ -278,6 -230,8 +262,8 @@@
-  	if (si->capabilities & VIDEO_CAPABILITY_64BIT_BASE)
-  		fb_base |=3D (u64)si->ext_lfb_base << 32;
- =20
- -	fb_wb =3D opt && !strcmp(opt, "ram");
-++	efi_earlycon_parse_options(opt);
-+=20
-  	xres =3D si->lfb_width;
-  	yres =3D si->lfb_height;
- =20
-diff --cc include/linux/efi.h
-index 795a7bbeb6fb2,3ac5befcfbc05..0000000000000
---- a/include/linux/efi.h
-+++ b/include/linux/efi.h
-@@@ -719,14 -719,6 +719,13 @@@ efi_guid_to_str(const efi_guid_t *guid
-  }
- =20
-  extern void efi_init (void);
-- extern void efi_earlycon_reprobe(void);
- +#ifdef CONFIG_EFI_EARLYCON
- +void efi_earlycon_unregister(void);
- +#else
- +static inline void efi_earlycon_unregister(void)
- +{
- +}
- +#endif
-  #ifdef CONFIG_EFI
-  extern void efi_enter_virtual_mode (void);	/* switch EFI to virtual mode,=
- if possible */
-  #else
-
---41hBlgc9PCrqxUDr
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsawogACgkQJNaLcl1U
-h9C2Ogf7BgCNloiT23u2ZtrrbsLG0YMNYY86dwORvnZVEzYWGL3Zf9iC+UQJaFLK
-BbDoqMXpRt1xgJGvKZGYSmT+QiU6vPVZaJrSK/O1CDRiVYqOdT3rx+qnA33jEN3Y
-LwqWYZXiyY+9GHoW1ogzA2N2mVxT2jh9L2skFZYq3B2TJAcu4NbBzqvdeV/FIMsN
-JGx7mKDQM1nluB2lQ23NkHZZ5lrx0C8QHn6CUxhWXibazyDe+r1QtI7noKNQrKCo
-uk08dkOBXcRHh4lVlx7BuStrjYnbZsBzWPfuBuXDcCjN7Wz2hjhLI6cOgS44kwWm
-clFJhV9BPgLJoYQ0iLutV5NyxVTVjQ==
-=EFB3
------END PGP SIGNATURE-----
-
---41hBlgc9PCrqxUDr--
