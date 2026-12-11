@@ -1,50 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991636;
-	b=BeyLdnNE1LUK7jqH6Xc56YdiU7iTsgCcHwekVhbgz9IJBJgmugeWbAcNJWZNtnbenjLX
-	 SO00DN1n5whwBNex6Xeb9dgf5CRTcUsvOlUn3wknokDz4NqsydH/UwXppkLmNvxhLQWcV
-	 HH6h3dZ1cVWGpbGC8QMOF5IwZvJ7nj8ThRV+vb4R7mUHe6todRFYM5ng/zsPOVWdHlXiX
-	 ZBTm6YSRQTY6VB8yknbJFiqV0MxhEn2psvIV4gT6mTsFpphacd5ZkleIWgEaXhABbGAS3
-	 eBTJ/yB+O/pnCsk90oV70wNmGKnMGi+zrlNenUIrHWOEQe21uuqvUZf1PNlQvF4SVSA==
+	t=1796992174;
+	b=yOgOZB3E7rAuCCqTx7eTZbU7UL0KCP57pRMXFLJem46Ngn74dTUB1jHMb5+W8FtuHtD4
+	 AD7H9wsK2cNMLugg8qpGgUDH6n4QbAL2g1bMh10l0g8nXc/Zho6X0TzYfkmQpZ8fyNnbH
+	 QeMZ1ZP37ITj7rfXalapxHM7GFMoplQrAGz+zXAgZnyjT9N5bPN73tCc2skdz/R7j1uJP
+	 Ho+AhBfgy+/guyF8mTLuU6rzdr/+ERfCwMaGu5XiU7PnzInZ674sh3Iya9QPq2vnMdsT6
+	 dmzdfAZU9nQ8WUM5bfpk2HGCi0I+uHuQ1Ee4WIoMPFXebOZJn0bTcYz0SiRGux5t1gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992174;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=1QFFN+Ryr7gvOGwxhRrpMeP+GCn4YoB/hWkFh3hPiWU=;
-	b=bMO6p+CLLJyF3faeBTD2CzssiosyXtv3QbJ6GT3pgPfXYYG84lzhRj1+dYzHLvn2Swyu
-	 c6ir3Er2/FXnIpMqnmaWCojeRKhJ7UEuUtkci0qkkFhc13+zsRLFP+hkbVIjyDTe7U4Xu
-	 nOzszpPbS2S7OJZ/eBvI+/iEJ3hvNL2072v1Q37O9UWkkFEvSRta6uS+cvjhNpiPG2ON7
-	 DXzFy2lSSB2e2VwTc8meh9c9GJE0kfBCJ+dfA96is6MsRuYXonXyYORsC5EUriUO8wNa8
-	 Cpj65BFUY76X648T5GEiMIpgcZM6oDKnAFGpuBj5PBRjljUHhiHwFAnkhMLVasFNGAw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=rDiWsW/nDGRq2ABueMxVJwYsWaU0a2g8hLcchFqopqM=;
+	b=XBhbQPsbOZKWbVtmojabhqHtXkmbogMNQNzIPxgsNXImqVl1KOAOkeNgPwqmW6I6jrAM
+	 ykd0Hdv/ukn/ddF2UaR859V7oJ+TgeMeT34iJ/qnuhPKscIUBO9tFoy6zOvU/hH46y1ot
+	 TEBvxl6H+0cy4yYgDs19/c95KiKRSjXHSIBoyLUc+cThJVQ2DW8Hpn2Yt4fOhYl+XeXZt
+	 Rv8zOifStheFpBgphNg/4ey0luWCQNRoK+Eq7JF77DhCpN8MjVV0KsS/HSxS7EDxu1Yjq
+	 kzjPG//fIVcYLC0KRHzA8LdRSRuVUUQdp/CyVL6o+mG+XW+nHQ/2lr2fOv9rBQaBWHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doEkXdQX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jKWXLkqv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2BED606A31A;
-	Fri, 11 Dec 2026 12:20:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B299606A680;
+	Fri, 11 Dec 2026 12:29:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doEkXdQX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E380C1F0092B;
-	Fri, 11 Dec 2026 12:20:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jKWXLkqv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27E541F00A07;
+	Fri, 11 Dec 2026 12:29:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796991636;
-	bh=1QFFN+Ryr7gvOGwxhRrpMeP+GCn4YoB/hWkFh3hPiWU=;
-	h=Date:From:To:Cc:Subject;
-	b=doEkXdQXlvx4aSQru7LXtS/lMlzNloAAfUNxpGtvyJGVM1MUAId0PaS8DPCujX9Fl
-	 mhoYRNsj/ZTUu4whZjpvssmQvrXxiJQ3HFT43B+9oa9oEURdYtP0R/gdZhVJUgQn/F
-	 ti+SISqyw2RKm4YLn3ddqaqVNzHdSbp37YePK/pSf/N1bImKo3haEKTXo1vrDLUiJb
-	 +hP/UkI3qn4M+dUe/7yrXo7OdHUiCar8KdZETKBhZ9sKCs7g6tbrawNtXQkuhRCOL7
-	 pnOMLyH9STeutLQ31RLPNByd/4BwY80RLR3b4HAHcaBoxYPvoDwZv+rP7zVkYKU3a3
-	 IVUIR2cNlXlMg==
-Date: Fri, 11 Dec 2026 12:20:31 +0000
+	s=k20260515; t=1796992174;
+	bh=rDiWsW/nDGRq2ABueMxVJwYsWaU0a2g8hLcchFqopqM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jKWXLkqvFTX19DAS6XDyfuXyEaLJIsE89v+V7CaG+CFRoiF56LhHBcyPwKQiCTEC9
+	 08WeSaa1KkXRsOL8ZE6c5HtrnwwwYHABXKjis51o02rtx3oVOB0yieGgPC/VMAo19r
+	 hT0MAn8y5WPSc50yPoQtjAoVypq60mFWLY1PAsdcwgHIQmYsXVow8FkCzyxApjf5Mp
+	 yIDEuB+1hyRvtz30Yn20JBkG4yfo9WBl7VXiqMREBZm8jK6MMG/shxU5bXaBgBKJEN
+	 6KmuHB6MQZW3BOaF3Jv48I47+2ACrsiQDBZbpIG9RuEDFbNeajOCSWWcqT1yrAJhhi
+	 utf47kRN/ZHdQ==
+Date: Fri, 11 Dec 2026 12:29:29 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
-Subject: Missing signoff in the watchdog-fixes tree
-Message-ID: <axvqj0RbSsk9Qh9o@sirena.org.uk>
+To: Dave Airlie <airlied@gmail.com>
+Cc: Danilo Krummrich <dakr@kernel.org>,
+	Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>,
+	Dave Airlie <airlied@redhat.com>,
+	DRI <dri-devel@lists.freedesktop.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Pengpeng Hou <hppiscas@163.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: Re: linux-next: manual merge of the drm-tip tree with the drm tree
+Message-ID: <93950756-11c7-47c7-9704-ae769cc32b1e@sirena.org.uk>
+References: <axq3MliwtNjjHPNt@sirena.org.uk>
+ <781e98e3-6e0f-4d2d-b454-cc8f30eb4095@foss.st.com>
+ <b160bcb0-0e96-4143-aeb6-3819f9862558@sirena.org.uk>
+ <DNH60F4TZ6TI.3OX2QI54XIKY1@kernel.org>
+ <CAPM=9tykPADTCJCrEDgiSM7xU=4-yyk0TRhCuh6GMtvcyssM8Q@mail.gmail.com>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -55,33 +68,34 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="MRTweyAEcQZtRLtp"
+	protocol="application/pgp-signature"; boundary="B4KpvMwS1NeRVpxU"
 Content-Disposition: inline
+In-Reply-To: <CAPM=9tykPADTCJCrEDgiSM7xU=4-yyk0TRhCuh6GMtvcyssM8Q@mail.gmail.com>
+X-Cookie: Never trust an operating system.
 
 
---MRTweyAEcQZtRLtp
+--B4KpvMwS1NeRVpxU
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-Commit
+On Fri, Dec 11, 2026 at 01:24:37PM +1000, Dave Airlie wrote:
+> Ack for dropping the drm tree in favour of the drm-tip one.
 
-  3ecc88fe847a0 ("watchdog: dw_wdt: Guard shared IRQ handler during system suspend and resume")
+Done.
 
-is missing a Signed-off-by from its committer
-
---MRTweyAEcQZtRLtp
+--B4KpvMwS1NeRVpxU
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsb6o4ACgkQJNaLcl1U
-h9AbBQf9FEQcf+Bg3xGEz7Xm9mlhuXHdC2NnYhSUnDeVD9MNpFy6dP8GP8yuN4LG
-fXMNAqnBAnAxx8MX5mw1BI18kjanVhYcuZXrW7RLeS8/UvtDlmmEQqP7HwjokXCZ
-Vhoj+Y6RyC9iB460xDeAe1A+hwcuCPExWbRVhqK18fT7wzwv97pbS2RDoTC30lbE
-gk7nqpLj4KBa7ybqv2gqCudDgwxxrQ+B6ASdFoKcxj6gIkrQ+6BQXvmKxp/0Ho5z
-0wSCrfdUJvKpbIl0GGeLmGqNCq1+ve3t2Y+3KOeN9UvtFeJnkmQtpZF9eHL2Umyw
-G+xYR+bp4PIDq4kd6Ue9ZlMlalzDgQ==
-=Potm
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsb7KgACgkQJNaLcl1U
+h9CbKwf8DQteV81QzLIJUFErcahAIy5WU+6RjieNKYxPwUAzZdS2Ds+LaJWOeZNi
+FiIi3KmSHPn8lert+2kZ2UYoFXLeoH7p0aZLs2rnmz1qn5efTZo6jKcpctUYpOyQ
+0qN/j/4AuDPtsX3O80s3OOU6whoGWUOT597L0sJZI+9R75I8gWHQvLcDMW/r6kr5
+3lzwS47TX++VjKHwj+EvLk22cOdLYMXWXaLjtLuyIB19Fvx2ttMpE2Av21TJfbrX
+GIDYKzfdiuG4bV7Sg6Nyif7xKY/iHoaRMrl1LNQ6Fodam1G2xtErkCbnVUchTMv1
+fXpA0SfqG22vqmqPn+cMZl1dgWorCA==
+=Fcog
 -----END PGP SIGNATURE-----
 
---MRTweyAEcQZtRLtp--
+--B4KpvMwS1NeRVpxU--
