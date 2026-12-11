@@ -1,50 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005017;
-	b=XrLZyvuYMj9oDlTexu8iykMOKeI6Hw9zykGQLJiGNJ9GRI5gP/9MDYE+adKyvP3PeQRr
-	 sx2UNjOe0oErhav0BAsn42Jhpw6a5IrKrzbBGeag3SN/N+mtR7YFpCGuj/YKpiQNNsyy+
-	 hlP+vMvAvaE81lRw3PZhRJ9U6F003M80ozD8F7HqNX2Jemes3CdK+zLJWMP8plsbOTEeb
-	 5rQ2TURF8dimpp9aFiVmYUj3Ys2xV0fwJuqOxe029ueVJIP9nvooPFkLB1dxXeN3aPXd/
-	 lBownong1w28L8sS4qlvB107114KagrnQTBeetexu9W/S1mDCIdjk5yqzK2swSTac/g==
+	t=1797007010;
+	b=SvJFdlj/LASx+jVawZQjEth90bsUOVuZmfkNvL3teGLbDDEPy2hNYY5CtfckDpuUHC6v
+	 j3l+vkXZ7f6RR+a9lEFr9O4Al+qcMBAYLwXJ36Z40aQU0xrPLTxbtd2yR1vHEq2MlXcph
+	 +6bjT6cMbPTxQzMjmzJICgUiZN9W0CSiPEmQmzHRetTHzYk+4ST4K/0IBh82NkMYd/wEu
+	 91sqo8l8dEwv2N2s6s51FnlnjzSHbW/rWFtuRSadlNdg9+FuqVcBJxk0CzZnYH2KPjYoN
+	 SJN9fg7ygE5HwGOUM9ji5fZcnw+ROZd0puR7Gifmv//YGxlsda9+XEYukKP/ew9fAWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005017;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=0LsyuO/q1947/2zKzbx0Jh8p/Wb09GfEiav+YBTAlsE=;
-	b=Nceqvf6q4Q3+fvxpaen89/pjceUjB49Ter1JkvvnNkKt98nBTR7aM6B/hG7gxwMBKomC
-	 1wOHs3OxhdGSYkYl12NMKdfAe5A8I61VMeVps+A5R0mnbzezfNnnSI2IyIgmLuM9E3nra
-	 u9Af18tQfcYWGIiM0cyvAVzRHXMnldc+GBfhSe/ta7y8IQ3ktjzcMLmRyR+gw8PLcRtLb
-	 201Ps4Gu82BgrC5uFE6VtzNfZguO+BXckSFSqgcCYzPasfLv/DESgERk443aLuzO8o7nt
-	 XE8vkTD7/+X5PrgphlmqMzKfniVCI2Ju9cskUUuF9HPibi8gFf3Xrwvje2NrY3lWYVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007010;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=okX/2WOpJLt9baQTEJqMgKi+RBviqyH4EKusGAqppxg=;
+	b=2mX/KJcsFTwT12hdKHeCHdoxAfwSPjNFPNtHl2QF27oOTGOlOjsJ5zWMGEp+NDUB9ppx
+	 w+BP4a25TO6Fb46pSy4A3TioFIj7Sl8cX+jOI+48ywADG8UGJqPE5KpeaKKbkAqobk9WL
+	 yGgwoNv31uFtFEChJ8AgJen7BBL118FgvRcBygupIB9UKe9GSt3B9GFHetZIqXLvQDzvX
+	 XIFUvyG/s2jj0Uewk6fGkdsT7MCRgZ9lo1Q6Kzdtqb02DR33F04OJjANlEh4+OBkReIqP
+	 coylnz9Jx7r3YrfP2hGzqy/wZgNeiKkjwLiGQaekwaoa5ZdxSSqBZ5UTVd6+EpEPTFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GiPskq1r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRImMTPg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01CC0606A31D;
-	Fri, 11 Dec 2026 16:03:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9169606A31A;
+	Fri, 11 Dec 2026 16:36:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GiPskq1r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB0981F01565;
-	Fri, 11 Dec 2026 16:03:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRImMTPg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEA991F01562;
+	Fri, 11 Dec 2026 16:36:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797005016;
-	bh=0LsyuO/q1947/2zKzbx0Jh8p/Wb09GfEiav+YBTAlsE=;
-	h=Date:From:To:Cc:Subject;
-	b=GiPskq1rjcHZOOafN6FRCNV/hlJxPg4hOHELQNYBLT9x3/9bPMLbtWz2XPlIKSR11
-	 A84WnQpYdTU95dKTjgcCC3rZ8mP67q3o7cK7AiQtmfnmBmVwlQUt511tPvEsaRknrn
-	 kC/gaI9swnV+8MDTtt6fw0atdnNpoC/+knmHMxG71lxSoF6AQal9liqFMuy8ras3Rs
-	 5rGuoI+DlGLDP8SKjK2LsWrmQk3S9T9D52OZ3NeIIlwxG0XcV4o6YNbTENrWhVyh7s
-	 tX+W+jGPMSyhK6LvjqjbPnhO5cV77UcRW62wh65qingYgPd3oHCMTI+N6Ag7IAACKZ
-	 gyjasMtXgXSxA==
-Date: Fri, 11 Dec 2026 16:03:33 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Linux Next Mailing List <linux-next@vger.kernel.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
-Subject: linux-next: Tree for Dec 11
-Message-ID: <axwe1RL2ou-1G-qB@sirena.org.uk>
+	s=k20260515; t=1797007010;
+	bh=okX/2WOpJLt9baQTEJqMgKi+RBviqyH4EKusGAqppxg=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=TRImMTPg8y8XEzZg1PyQK+G2c3PzNphoFOKWEe8W3OwF5hGcZBSaeW4oY2Wj4ITPb
+	 lAAK1na6dt6CnFb06lzyja5udkvwVrS2CpehigmYgyQLfLK+PDjM/eFL/8tAE2s9ff
+	 Qmx2QfwvYBrkerEquiHhHJ6oUNCL6JO5gvR8XzYS9Nz8SBltkS73MgqnOFltNRS9rA
+	 vcqKjsrNCS+/zVH1y/mjVA1O4Jl2UUUSFBewY4F34XwaIa6jA9gt1MraeFpn9IYdcy
+	 x1Zwov76ILRP7vWactHw2oZGJwFLSx0IkEMrClV+AhD2ugB9gq4Dot51BtOG3sftXx
+	 gvTGVip/GNdNw==
+Date: Fri, 11 Dec 2026 17:36:47 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+cc: Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>, 
+    Benjamin Tissoires <bentiss@kernel.org>, 
+    Joshua Leivenzon <hacker1024@users.sourceforge.net>, 
+    linux-input@vger.kernel.org, linux-pm@vger.kernel.org, 
+    Linux Next Mailing List <linux-next@vger.kernel.org>, 
+    Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
+Subject: Re: linux-next: semantic conflict between the hid and pm trees
+In-Reply-To: <CAJZ5v0iup0grrQ56mpAWPW35HP-a7mVhhqJC5WnOk-YRa7ha-A@mail.gmail.com>
+Message-ID: <rn04po9o-4rr2-o647-841r-34rp4oo2q05n@xreary.bet>
+References: <20261120194507.593601-1-sashal@kernel.org> <20261123212630.1203859-1-sashal@kernel.org> <CAJZ5v0gAwqHNkLGkoKx=mSxeC4UuHdpY=71O3UDxBK99WshULQ@mail.gmail.com> <20261124135909.3358923-1-sashal@kernel.org>
+ <CAJZ5v0iup0grrQ56mpAWPW35HP-a7mVhhqJC5WnOk-YRa7ha-A@mail.gmail.com>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -54,92 +62,34 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Xp17+5xgiBiUSbQq"
-Content-Disposition: inline
+Content-Type: text/plain; charset=US-ASCII
 
+On Tue, 24 Nov 2026, Rafael J. Wysocki (Intel) wrote:
 
---Xp17+5xgiBiUSbQq
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+> > >I think I'll create an immutable branch with platform profile changes,
+> > >so that the hid-asus can be rebased on it.
+> > >
+> > >Will that work?
+> >
+> > Yes. Once the hid tree is on top of that branch, the two
+> > CONFIG_ACPI_PLATFORM_PROFILE checks in hid-asus.c can become
+> > CONFIG_PLATFORM_PROFILE there, and linux-next won't need a fixup.
+> 
+> Done.
+> 
+> Jiri,
+> 
+> git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git \
+> acpi-platform-profile
+> 
+> which is an immutable branch, can be pulled into the hid tree which
+> will allow the conflict to be resolved locally via a follow-up patch.
 
-Hi all,
+Now rebased and pushed out, so the conflict in -next should be gone.
 
-I will be on holiday for the last two weeks of the year, I might do some
--next runs if I'm near a suitable computer (I expect things to be quiet)
-but there will doubtless be some missing ones.
+Thanks,
 
-Changes since 20261210:
+-- 
+Jiri Kosina
+SUSE Labs
 
-The drm tree was dropped.
-
-The spmi tree location was changed.
-
-The btrfs tree acquired multiple conflicts with the btrfs-fixes tree.
-
-The f2fs tree acquired a conflict with the origin tree.
-
-The ntfs tree acquired a conflict with the ntfs tree.
-
-The drm-misc tree acquired a conflict with the wireless-next tree.
-
-The drm-misc tree acquired a conflict with the drm-tip tree.
-
-The regulator tree acquired a conflict with the mfd tree.
-
-The tty tree acquired a conflict with the driver core tree.
-
-The pinctrl tree acquired a conflict with the mips tree.
-
-The cxl tree acquired a conflict with the nvdimm tree.
-
-Non-merge commits (relative to Linus' tree): 18390
-
-
-----------------------------------------------------------------------------
-
-I have created today's linux-next tree at
-https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-(patches at https://www.kernel.org/pub/linux/kernel/next/ ).  If you
-are tracking the linux-next tree using git, you should not use "git pull"
-to do so as that will try to merge the new linux-next release with the
-old one.  You should use "git fetch" and checkout or reset to the new
-master.
-
-You can see which trees have been included by looking in the Next/Trees
-file in the source.  There is also the merge.log file in the Next
-directory.  Between each merge, the tree was built with a defconfig
-for arm64, an allmodconfig for x86_64, a multi_v7_defconfig for arm,
-an arm64 build of various kselftests, a KUnit build and run on arm64,
-and a native build of tools/perf.  After the final fixups (if any), I do
-an x86_64 modules_install followed by builds for x86_64 allnoconfig,
-arm64 allyesconfig, powerpc allnoconfig (32 and 64 bit),
-ppc44x_defconfig and pseries_le_defconfig and i386, s390, sparc and
-sparc64 defconfig and htmldocs.
-
-Below is a summary of the state of the merge.
-
-I am currently merging 438 trees (counting Linus' and 135 trees of bug
-fix patches pending for the current release).
-
-Stats about the size of the tree over time can be seen at
-http://neuling.org/linux-next-size.html .
-
-Thanks to Paul Gortmaker for triage and bug fixes.
-
---Xp17+5xgiBiUSbQq
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscHtQACgkQJNaLcl1U
-h9DPNAf7BbFzpBHaqncwb7u5bFZ8RSRPoLDq8mLONazCO46YzfOWaXuIaZay5Vkg
-iuPMwxUuCipAWA1SjHcUcfOQfIZqYV21pp12gZXEsB1YP/5dhLjFyAb/uuSoF+s+
-FRnDf3gdbEoDwfGWDDcS94TOuYybXfkUfpKfQByaizDynXLY85NeeAA5Oyw4rEvA
-gTCpKnYgP9Uh9eHa7DQvHonLp69tIVwlaU66dofq5r/PcAL1vNJWzDONXv19aoKX
-q0l1SBRJQV4wOZHVkb/Tl5huxOTS4SVZNk2+sAkZtcIGt/TOPL7x+SaKrvF5/U+v
-AVQRJwOBtGxzTDtINePKk4rvrLyhaQ==
-=n2tu
------END PGP SIGNATURE-----
-
---Xp17+5xgiBiUSbQq--
