@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001224;
-	b=YMy33FeQre+z7DAOwWI/1Pbpjq4plZDbM8bwwBqR7+Wev3vRQe+KW8bDVNvlEGtEteyg
-	 GSQXz6OpOkAVxxdQL4sPVSLA6lezJCp86br2aLu536uS+0IcFzFyyNmdo5gdIWeAVQ0Mk
-	 lLYjvVkxq+vWjOBDeJEZ559gwcz8Wa+DS8iR1aA6SSLk7x2lEtwuqaBzP+sFvYWu9bH6z
-	 NsUc/cyXFxm96H2WKnQgQb1Z1CrowT9rc1tRyuGK3iK/DhYLfGVEyF/Fyh8n+eMrBbd50
-	 rSjCNTTs7TCdXc+LxpvSo+3LobGFenedAn5nC5VqJDJXEfjmEa6L6MCoU8F38EuCTCQ==
+	t=1797001760;
+	b=X1wSxeRhqmY4k5Bkec4AR59s5MxsFZHyKVAS7lFvHO4McTkRMisVYI1mAgDidBPaTjXc
+	 SsGTk98GWb1q+17G+cL6uDwJI1BdChLxgfOdCgiDPM3TkDZAe/4Vl7WaocvCgThFByyws
+	 piz+93V9q0KAXCtMPCFjo/mjA+fWczK7krrpMhl6r2VS2YSxQHk56Dtaft15LJmKQR9Mg
+	 cnzl52ssXKSXToJ2IUIb/mMdervK3A3CxOgsIGkl+8K+/Xod4MEYHsHNbOc/eYRN2BQ1O
+	 i4ZX7ZGH7XABjq2b+ulZ5cVrvssBJ0kPbUnd9IrLSK11024KaABfInOt67KcC8B7GWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001760;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=m3BxHaiNmalnwhfZc7tOsYT6WdKxRRJ4jIIcnuHJZDQ=;
-	b=4E5MlMDwiiQBE4m2C7JWUfh8x5W58O/RblYLgBDWNaoNfAzQmQXdUjMJ8wwDx/KRTqPY
-	 eylQR9kDekC65xJgWAb9eaxBmFd8jDrIEWPan644+mN5+0QA5nmFZJByYShUCS51s4e5v
-	 OrK2wmgD+FATcVcp2TzhhGdAqNyfnDav7SoMYU5RrXH46ss3hS9Wwt/tPzi/79tMiR/AJ
-	 oHw2yodNF2/hdfSePPqe6DsdRrHxvXho9TbnnyOaewFcpBQDQ54SCqxo9/EpFdZWROG2G
-	 wNrw6eTUE+t0VQ9qefzsA349jQqs+UA8GWxgsIKLkHA+a0x6LcwBqaEV+eHRRj/Te3Q==
+	bh=e7ZIDYg3fkqXg5aYbS/HxqFOHclZip1jfUwXobHFoLA=;
+	b=y9X2DdUMEIX6y2EWcVR4OGj/4r99uz4O2rGlLthRmZXuzB5/p3FJekU5RGDTDkrpO4lf
+	 y14rEy/lu9GG//tP6NvsUfnMDHYEdpqYzjqxZpsc8oxshvYV2pX4xiOqQW1joixEI/sKM
+	 BH/eWYqBdDueBxPbHyMmHOBg3xarvoRkgSjTrX6k8mzDQ2whjSp08YcvZDexMs54/Lj5Q
+	 gBi56UPQ1tbG5HcBpHVpHmdA53Y45gl39Yg7jLJkdTZ+9vebJHb+2t6RQH/4tIG4s6Uq6
+	 0dOW1iC5uHgMQgAKtKSrRvIaIFltVrcx7diOeDSYdfyBoGfTS11MkBcxiOaWL3z0ZHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfVyOqQv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W00hKRHM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDAFF606A329;
-	Fri, 11 Dec 2026 15:00:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9716D606A31A;
+	Fri, 11 Dec 2026 15:09:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfVyOqQv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D61B1F01562;
-	Fri, 11 Dec 2026 15:00:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W00hKRHM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3F071F01562;
+	Fri, 11 Dec 2026 15:09:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797001224;
-	bh=m3BxHaiNmalnwhfZc7tOsYT6WdKxRRJ4jIIcnuHJZDQ=;
+	s=k20260515; t=1797001760;
+	bh=e7ZIDYg3fkqXg5aYbS/HxqFOHclZip1jfUwXobHFoLA=;
 	h=Date:From:To:Cc:Subject;
-	b=nfVyOqQvVEUjCYu/Uz1Z7P52pXA7Dve//rnKv2tBJ824RXG9fT42QkNscQIbN9Od8
-	 aq3YLlXziICgeDD/l+vJ1JaI4YEDxm6R6A9Bg2BW9DL/NGbcBiocwdTB6U3zCq40oy
-	 jW196u+XyIg/nWmQ8F18BCchBVHn9DkLTE6dxEn8V3BQj5MVfyQdqCIFOI+KHiO5l1
-	 KxyQSr0aPoaM1ZsSGaGcNmfkuBVPQUKaPibhshGqTGGp/6pe78mlLMervABpmJilnu
-	 8ZeFRwmYwS8KCTDf9tJ+6Smtm5u3Am68fs5D0XOiZ0M/dHXPSMxceoksrR0EgB63lu
-	 92e4C4OUNqLsQ==
-Date: Fri, 11 Dec 2026 15:00:20 +0000
+	b=W00hKRHMmvu0O3Fd6/pkuRSwjlJ9X0fiaD8ECSEZ+lHAr0mNOphZi92aNdiweSlI3
+	 LCeeb4EGYpFJ8uGRlebUM9PcNW8a/zF3N5Cbjpxn6TioV6gMrvtGWBS5s/5sK98tcv
+	 JKMZ5K+K2MYgRIA0TNy9eXjSRxoL+Dzd9f4snYaNJ21FQanzGs4hv3bhaukfWYvBmj
+	 pxduB6UTpt1F8e/phzEWYXS7AYWaoiWCv0/JoIzm/4BzDbyASOu8TkNVwUQahXXNeL
+	 /wL9vHy/lV2cK9MZUmrkm16UjUAqUF+G8c7A3ULVeBY4jXQoU1NjiLyyYc0EzcHg4h
+	 7mvCk3kRktF7g==
+Date: Fri, 11 Dec 2026 15:09:16 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Joseph Telaak <joseph@telaak.dev>,
+To: Dave Jiang <dave.jiang@intel.com>
+Cc: Alison Schofield <alison.schofield@intel.com>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Subject: linux-next: manual merge of the pinctrl tree with the mips tree
-Message-ID: <axwQBFh2iXtQodrn@sirena.org.uk>
+	Vishal Verma <vishal@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>
+Subject: linux-next: manual merge of the cxl tree with the nvdimm tree
+Message-ID: <axwSHGz4ChdnWMcT@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -58,31 +59,32 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="2MrsxRVVeDREkv9+"
+	protocol="application/pgp-signature"; boundary="OY+jMcEYM2jURhqP"
 Content-Disposition: inline
 
 
---2MrsxRVVeDREkv9+
+--OY+jMcEYM2jURhqP
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the pinctrl tree got a conflict in:
+Today's linux-next merge of the cxl tree got a conflict in:
 
   MAINTAINERS
 
 between commit:
 
-  28a75aacc4d85 ("dt-bindings: mips: Add Siflower SF19A2890 based boards")
+  2af19cbcdb3e5 ("MAINTAINERS: Move Vishal Verma to reviewer for CXL, DAX a=
+nd LIBNVDIMM")
 
-=66rom the mips tree and commit:
+=66rom the nvdimm tree and commit:
 
-  39945b2be2324 ("dt-bindings: pinctrl: Add Siflower SF19A2890 pin controll=
-er")
+  9b5da39088f4d ("MAINTAINERS: Update CXL, NVDIMM, DAX, and others for djbw=
+")
 
-=66rom the pinctrl tree.
+=66rom the cxl tree.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -92,48 +94,81 @@ with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
 diff --cc MAINTAINERS
-index ec42531344b24,fd455958fe721..0000000000000
+index 8831df54b241a,9c2098d36f584..0000000000000
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@@ -26192,16 -25790,13 +26205,23 @@@ N:	sifiv
-  K:	fu[57]40
-  K:	[^@]sifive
+@@@ -6866,8 -6726,7 +6866,7 @@@ M:	Davidlohr Bueso <dave@stgolabs.net
+  M:	Jonathan Cameron <jic23@kernel.org>
+  M:	Dave Jiang <dave.jiang@intel.com>
+  M:	Alison Schofield <alison.schofield@intel.com>
+- M:	Dan Williams <djbw@kernel.org>
+ -M:	Vishal Verma <vishal.l.verma@intel.com>
+ +R:	Vishal Verma <vishal@kernel.org>
+  R:	Ira Weiny <iweiny@kernel.org>
+  R:	Li Ming <ming.li@zohomail.com>
+  R:	Richard Cheng <icheng@nvidia.com>
+@@@ -7748,10 -7623,9 +7748,9 @@@ S:	Maintaine
+  F:	scripts/dev-needs.sh
  =20
-+ SIFLOWER SF19A2890 PINCTRL DRIVER
-+ M:	Joseph Telaak <joseph@telaak.dev>
-+ L:	linux-gpio@vger.kernel.org
-+ S:	Maintained
-+ F:	Documentation/devicetree/bindings/pinctrl/siflower,sf19a2890-pinctrl.y=
-aml
-+ F:	drivers/pinctrl/pinctrl-sf19a2890.c
-+=20
- +SIFLOWER SF19A2890 SOC SUPPORT
- +M:	Joseph Telaak <joseph@telaak.dev>
- +L:	linux-mips@vger.kernel.org
- +S:	Maintained
- +F:	Documentation/devicetree/bindings/mips/siflower.yaml
- +F:	arch/mips/boot/dts/siflower/
- +F:	arch/mips/configs/sf19a2890_defconfig
- +F:	arch/mips/include/asm/mach-siflower/
- +N:	sf19a2890
- +
-  SILEAD TOUCHSCREEN DRIVER
-  M:	Hans de Goede <hansg@kernel.org>
-  L:	linux-input@vger.kernel.org
+  DEVICE DIRECT ACCESS (DAX)
+- M:	Dan Williams <djbw@kernel.org>
+ -M:	Vishal Verma <vishal.l.verma@intel.com>
+  M:	Dave Jiang <dave.jiang@intel.com>
+  M:	Alison Schofield <alison.schofield@intel.com>
+ +R:	Vishal Verma <vishal@kernel.org>
+  L:	nvdimm@lists.linux.dev
+  L:	linux-cxl@vger.kernel.org
+  S:	Supported
+@@@ -15514,10 -15287,9 +15512,9 @@@ F:	include/linux/net/intel/libie
+  K:	libie
+ =20
+  LIBNVDIMM BTT: BLOCK TRANSLATION TABLE
+- M:	Dan Williams <djbw@kernel.org>
+ -M:	Vishal Verma <vishal.l.verma@intel.com>
+  M:	Dave Jiang <dave.jiang@intel.com>
+  M:	Alison Schofield <alison.schofield@intel.com>
+ +R:	Vishal Verma <vishal@kernel.org>
+  L:	nvdimm@lists.linux.dev
+  S:	Supported
+  Q:	https://patchwork.kernel.org/project/linux-nvdimm/list/
+@@@ -15525,10 -15297,9 +15522,9 @@@ P:	Documentation/nvdimm/maintainer-entr
+  F:	drivers/nvdimm/btt*
+ =20
+  LIBNVDIMM PMEM: PERSISTENT MEMORY DRIVER
+- M:	Dan Williams <djbw@kernel.org>
+ -M:	Vishal Verma <vishal.l.verma@intel.com>
+  M:	Dave Jiang <dave.jiang@intel.com>
+  M:	Alison Schofield <alison.schofield@intel.com>
+ +R:	Vishal Verma <vishal@kernel.org>
+  L:	nvdimm@lists.linux.dev
+  S:	Supported
+  Q:	https://patchwork.kernel.org/project/linux-nvdimm/list/
+@@@ -15544,10 -15315,9 +15540,9 @@@ F:	Documentation/devicetree/bindings/pm
+  F:	drivers/nvdimm/of_pmem.c
+ =20
+  LIBNVDIMM: NON-VOLATILE MEMORY DEVICE SUBSYSTEM
+- M:	Dan Williams <djbw@kernel.org>
+ -M:	Vishal Verma <vishal.l.verma@intel.com>
+  M:	Dave Jiang <dave.jiang@intel.com>
+  M:	Alison Schofield <alison.schofield@intel.com>
+ +R:	Vishal Verma <vishal@kernel.org>
+  R:	Ira Weiny <iweiny@kernel.org>
+  L:	nvdimm@lists.linux.dev
+  S:	Supported
 
---2MrsxRVVeDREkv9+
+--OY+jMcEYM2jURhqP
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscEAMACgkQJNaLcl1U
-h9B8rgf+MAbPkAuLjtqc5Ree/JZQfTn/x11R8DnUSE2pn1luR+9E8eIqVokU3C/I
-6j0jeR53M+xh3j/IrtEAB+EZ/gL4obdD5e9e/ToxyL5OOGqvWJoU6kSL74eBL3y7
-ifrjB2Ea6f/gWBtBOGpK1mMqfsedtmnMjV4tHU88D433ir4JRKu2FyQbDwUf00BG
-XS177lbsVB/mZ8dn07IZ/7qIrvPz/aA1Re9SdM8709CHTlTgimMtOhwFSJH5MF42
-ggWY4eDusP2W8zw/3DCwbsc/YrmcasY0RL/Ey+1ahvAbOrHzwmsO0tRZcvIbzQ5i
-VqSnHOYodNMWQj91mEb2DsJ8pzewIg==
-=hl0j
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscEhsACgkQJNaLcl1U
+h9BKQgf/ftXhw47CCtM5kwi63d40fRGr+Bn6jeVd3aMC1gpSpolsEve785iKJVXz
+/451Q/U035cE5aMPPK/sQGsA8MzGakDoXIHlrnrGYtGV/ty6iHJeYXMifSrI2g5n
+R+lApsvKUUUawcyEJFDm7BF3zTTaOtT399ribqBftcubzji7NlSAmVwImMVla8pP
+HsyOeKBdK1BiY0DkiaDuppciHPFTxW3jcd4HFUICT4321F6vSMchR0BL7+imWYzr
+0/9f2Am0Ssj5BmB66jBbrxd1vFv0of8efCdJrmjXYfJjzCea4/dqpzuSHtT4MBa9
+mCsvZY7Btz7sNqDtiHUDrnPSL1BSvA==
+=2NAQ
 -----END PGP SIGNATURE-----
 
---2MrsxRVVeDREkv9+--
+--OY+jMcEYM2jURhqP--
