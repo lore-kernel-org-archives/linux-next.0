@@ -1,58 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007010;
-	b=SvJFdlj/LASx+jVawZQjEth90bsUOVuZmfkNvL3teGLbDDEPy2hNYY5CtfckDpuUHC6v
-	 j3l+vkXZ7f6RR+a9lEFr9O4Al+qcMBAYLwXJ36Z40aQU0xrPLTxbtd2yR1vHEq2MlXcph
-	 +6bjT6cMbPTxQzMjmzJICgUiZN9W0CSiPEmQmzHRetTHzYk+4ST4K/0IBh82NkMYd/wEu
-	 91sqo8l8dEwv2N2s6s51FnlnjzSHbW/rWFtuRSadlNdg9+FuqVcBJxk0CzZnYH2KPjYoN
-	 SJN9fg7ygE5HwGOUM9ji5fZcnw+ROZd0puR7Gifmv//YGxlsda9+XEYukKP/ew9fAWw==
+	t=1797016158;
+	b=l8cMc2kb9r7mVR3CMVKCA4m5reCDM/Ii4z7b+QZ4UGroSVm0YBgDR8DxcfMyiSgt4z0l
+	 H9XmDspkgUhWrSdo2fgSAszKKi46CzuDZ0ekJQQLUOfGYmX8xOMcNi9l0aq7zB+wfdz+8
+	 8teKpl8g9zsOeRvmF0TbIOuctopjB4uL5rsmA+C/UQAK3k/g38B0G6GsDGVahxC5ojvZ+
+	 OZt5MG+YzJ1L+zfHU6YanltJcaQenW6geruL+Hdj8mDpLun4zAmpoThiDtvw0kd5Juld8
+	 ZSh8Z9dAwBRR4RdCgDZK0WoohkD6TQ1qK1m7TaId4QmXZ77XVrOQbJI5E5z9awqX17w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007010;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=okX/2WOpJLt9baQTEJqMgKi+RBviqyH4EKusGAqppxg=;
-	b=2mX/KJcsFTwT12hdKHeCHdoxAfwSPjNFPNtHl2QF27oOTGOlOjsJ5zWMGEp+NDUB9ppx
-	 w+BP4a25TO6Fb46pSy4A3TioFIj7Sl8cX+jOI+48ywADG8UGJqPE5KpeaKKbkAqobk9WL
-	 yGgwoNv31uFtFEChJ8AgJen7BBL118FgvRcBygupIB9UKe9GSt3B9GFHetZIqXLvQDzvX
-	 XIFUvyG/s2jj0Uewk6fGkdsT7MCRgZ9lo1Q6Kzdtqb02DR33F04OJjANlEh4+OBkReIqP
-	 coylnz9Jx7r3YrfP2hGzqy/wZgNeiKkjwLiGQaekwaoa5ZdxSSqBZ5UTVd6+EpEPTFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016158;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=73rsFeEvRi3jIKdTqt0ysRRb7LJ4bCvBhuy7BPu5K6M=;
+	b=fw6ExeCTb1GIfxQNQt6RqbUvoiMtYrn9KmDHSyjWSP/EL7XqHaqxBjTNtd0sPT/rnz7P
+	 BbnZVN80C62++M4HBxLGYOtlv1NNOlt885cDEcYtvhA00FeP3wrovswSH8zRnRWMHukcg
+	 MaR6pN0LrYCIJP3XAH1z8nSN+78zH2+GDsezmO4TC5R6snxI9G3dOmho+W8gQH5OzbvZI
+	 0Rl2d8HagNykBwXnCvEIh2ECEfCFQSp1CNcINmWGtRGSPz9zjd/ZfSLooKYcbAuDvWfKC
+	 pEA3KONpjwE9Ym3XDvC6l2qzOzkUh5qPIKFVEbuKRqImM7uvE6647YSKSc32ficZ/iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRImMTPg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlrW1NaK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9169606A31A;
-	Fri, 11 Dec 2026 16:36:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85340606A31D
+	for <linux-next@vger.kernel.org>; Fri, 11 Dec 2026 19:09:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRImMTPg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEA991F01562;
-	Fri, 11 Dec 2026 16:36:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlrW1NaK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 060431F01562;
+	Fri, 11 Dec 2026 19:09:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007010;
-	bh=okX/2WOpJLt9baQTEJqMgKi+RBviqyH4EKusGAqppxg=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=TRImMTPg8y8XEzZg1PyQK+G2c3PzNphoFOKWEe8W3OwF5hGcZBSaeW4oY2Wj4ITPb
-	 lAAK1na6dt6CnFb06lzyja5udkvwVrS2CpehigmYgyQLfLK+PDjM/eFL/8tAE2s9ff
-	 Qmx2QfwvYBrkerEquiHhHJ6oUNCL6JO5gvR8XzYS9Nz8SBltkS73MgqnOFltNRS9rA
-	 vcqKjsrNCS+/zVH1y/mjVA1O4Jl2UUUSFBewY4F34XwaIa6jA9gt1MraeFpn9IYdcy
-	 x1Zwov76ILRP7vWactHw2oZGJwFLSx0IkEMrClV+AhD2ugB9gq4Dot51BtOG3sftXx
-	 gvTGVip/GNdNw==
-Date: Fri, 11 Dec 2026 17:36:47 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-cc: Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>, 
-    Benjamin Tissoires <bentiss@kernel.org>, 
-    Joshua Leivenzon <hacker1024@users.sourceforge.net>, 
-    linux-input@vger.kernel.org, linux-pm@vger.kernel.org, 
-    Linux Next Mailing List <linux-next@vger.kernel.org>, 
-    Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
-Subject: Re: linux-next: semantic conflict between the hid and pm trees
-In-Reply-To: <CAJZ5v0iup0grrQ56mpAWPW35HP-a7mVhhqJC5WnOk-YRa7ha-A@mail.gmail.com>
-Message-ID: <rn04po9o-4rr2-o647-841r-34rp4oo2q05n@xreary.bet>
-References: <20261120194507.593601-1-sashal@kernel.org> <20261123212630.1203859-1-sashal@kernel.org> <CAJZ5v0gAwqHNkLGkoKx=mSxeC4UuHdpY=71O3UDxBK99WshULQ@mail.gmail.com> <20261124135909.3358923-1-sashal@kernel.org>
- <CAJZ5v0iup0grrQ56mpAWPW35HP-a7mVhhqJC5WnOk-YRa7ha-A@mail.gmail.com>
+	s=k20260515; t=1797016158;
+	bh=73rsFeEvRi3jIKdTqt0ysRRb7LJ4bCvBhuy7BPu5K6M=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=RlrW1NaKxCnSNdPEdo8sN96584CaIXUmJw9tCyhHu1OJ5PUBI7NnT1XCFTXMHGMbD
+	 aEimS7AefUGw44OffveyMhHchSYEg4rT7h0GFPHDWKGIfRVqPrE0mmYneH3ja5VNsM
+	 fVknWGQDgl+V0bj9BXgrrGSPr07aEkcjmImiig2F8ibqVsxgdTl1o0StzcNMwRYtD5
+	 bqlfaZ+fLmW1PtAvEB3Kti73fOsiXT1+w4dy8AFNCcJzXotPzptPuBuPno6tn4Drnb
+	 IU7j1bYB3DAx0Rpzgv8OoDt8QBMAYq2aSoQro+X3NT3777E1wZHyI+auT5em3BGZIl
+	 I6DUeoFTTLa4Q==
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -61,35 +48,68 @@ List-Subscribe: <mailto:linux-next+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 11 Dec 2026 20:09:13 +0100
+Message-Id: <DNI5287FQ23Q.QF99GAFBHUAH@kernel.org>
+Subject: Re: linux-next: switch to the unified DRM branch
+Cc: "Dave Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
+ "Rodrigo Vivi" <rodrigo.vivi@intel.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "Jani Nikula"
+ <jani.nikula@linux.intel.com>, "Joonas Lahtinen"
+ <joonas.lahtinen@linux.intel.com>, "Tvrtko Ursulin" <tursulin@ursulin.net>,
+ "Matthew Brost" <matthew.brost@intel.com>,
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ "Alice Ryhl" <aliceryhl@google.com>, "Alex Deucher"
+ <alexander.deucher@amd.com>, =?utf-8?q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, <dri-devel@lists.freedesktop.org>,
+ <linux-next@vger.kernel.org>
+To: "Mark Brown" <broonie@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <DNGA1JWKRPCI.2X73OFTZLEEZR@kernel.org>
+ <00b92f8c-7540-417b-ae16-76cf29bffa40@sirena.org.uk>
+ <DNGK2A0YKKKN.FM3Z63UHOI24@kernel.org>
+In-Reply-To: <DNGK2A0YKKKN.FM3Z63UHOI24@kernel.org>
 
-On Tue, 24 Nov 2026, Rafael J. Wysocki (Intel) wrote:
+On Wed Dec 9, 2026 at 11:29 PM CET, Danilo Krummrich wrote:
+>> While it doesn't typically generate problems with conflicts it seems as
+>> well to have your fixes branch if you're building one anyway, we should
+>> definitely keep the fixes expose to pending-fixes as Thorsten mentioned.
+>
+> Ok, I will add drm-tip/drm-for-linux-next-fixes and let you know once it =
+is
+> ready.
 
-> > >I think I'll create an immutable branch with platform profile changes,
-> > >so that the hid-asus can be rebased on it.
-> > >
-> > >Will that work?
-> >
-> > Yes. Once the hid tree is on top of that branch, the two
-> > CONFIG_ACPI_PLATFORM_PROFILE checks in hid-asus.c can become
-> > CONFIG_PLATFORM_PROFILE there, and linux-next won't need a fixup.
-> 
-> Done.
-> 
-> Jiri,
-> 
-> git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git \
-> acpi-platform-profile
-> 
-> which is an immutable branch, can be pulled into the hid tree which
-> will allow the conflict to be resolved locally via a follow-up patch.
+drm-tip/drm-for-linux-next-fixes [1] is now available, it combines the foll=
+owing
+trees:
 
-Now rebased and pushed out, so the conflict in -next should be gone.
+  * drm/drm-fixes
+  * drm-misc/drm-misc-fixes
+  * drm-rust/drm-rust-fixes
+  * drm-intel/drm-intel-fixes
+  * drm-xe/drm-xe-fixes
+  * drm-amdgpu/drm-amdgpu-fixes
+
+In contrast to drm-tip/drm-for-linux-next there is no per-tree enablement n=
+eeded
+and drm-tip/drm-for-linux-next-fixes can replace those trees right away.
+
+Currently, from the targets listed above,
+
+  * drm-xe/drm-xe-fixes
+  * drm-amdgpu/drm-amdgpu-fixes
+
+don't feed into linux-next directly, but only appear once they are pulled i=
+nto
+drm-fixes, so it would be good to close this gap.
+
+Well, actually with drm-tip/drm-for-linux-next they have a direct feed into
+linux-next since two days, but pending-fixes lacks them.
 
 Thanks,
+Danilo
 
--- 
-Jiri Kosina
-SUSE Labs
-
+[1] https://gitlab.freedesktop.org/drm/tip/-/tree/drm-for-linux-next-fixes
