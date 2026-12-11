@@ -1,50 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995469;
-	b=0TzBNet0BZ9BAsbj1Q2bx2DW7dM3O3j4OjKvrwGbJ8yzIyjYkygzG8pX50j0tisIAwsA
-	 ORH85oCwrKGeA9N9jgqt1q1JjgkhC00M+nJ4Xa6GllsfoBEK7Cn/eJBfEwMpR0SwQhFag
-	 iy0Et4fATmh2Pa7++wJEo0cvMJXraXHDnTmbQUpUJ6mhTMz6ebm+v+0JHk9AesXdlNXTS
-	 /woV3FNmvVyU8orVfaaUl7bBoTxEP/6jhHGp656DBWghADaL2KrbUXOWxq3r+vdg4Db0K
-	 uGaevGjQaQVfca564OlhX7gYAYmiL27AsZ4JxlLTHPg2jkc2tIgM4z9HHl0WW5xGrUQ==
+	t=1796999191;
+	b=fsdTzqjsB9BBYkVCpHfOuLUKvEct4zHXH8xJnqK/yR2bm5EZROmhvJqJDOY+Jj6zwhIN
+	 EAHMmdNLYvdc8u7C+gSGc5yZy4BpRxIv5Zls2/+zKGXjDO/4zNDkqQB3Ro5Lp4i/209Ul
+	 IG3tO8AE2cOIiPM6i5r5SzU4XUfVMn9DddnsOMAyWr2TiqWn3vhOEObxr9GVDNYorkkMc
+	 Z1CzT+BfNQWm4UqKgbPgEoyP0xB0a6M0tZsfiLWeMvWf6B7KKb1ZU3U37B1kBMpFxQ6uw
+	 0iZJ4DqZwvOFlG9uxttPIfJV8UIpwVT9xbTp2jHAeKqKdVaocPH370kiuTHf9NW2oZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999191;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=YI+dge6700DKwZq0TxxNC+Mx2v5FWLacPWVGVZDkG98=;
-	b=u4ATJZVgUcmeDkfCI1xjWD/6iwY5CE+W4s3AV/mTLYbKX0t05b3OhLpGmYTnGHj2lTWz
-	 xY0pVxO9PYekYq7dC31w9GTF0HJCwjxhcQrRnqncMVRO6qvCrkwJ+ci3pM13zXXoZGqOC
-	 G1zN2DbRmq7uXPpNkvfowWltkNGVDvztgdz2CR8uyPfzBZ8usuPhcYz4dzOcI53r/ZHGB
-	 eg4hh0Mk+l2ApXKI1F9JbWCcfM8lgyVqVqrTMNTi4qrVyW7yBqdxyGjm3g05oiPTBN73H
-	 JbT6w3taG0H/+WHRFj1W5i4g2ONMyMfG2vMNI/S2rt0GxtKZwspYHU1IxOujf2aQCWw==
+	 Mail-Followup-To:MIME-Version:Content-Type:Content-Disposition;
+	bh=p4gk05i0a2bzsLRhicpG4+A8sT1sIAFCR1QicAF5fj4=;
+	b=oTWCE5TqJcqED/c25kYmY77zfmL/HC7VCFHyqkwGEYDPL4JV55kSB7rh0jZ9xMlZm1fc
+	 ZYD9NdoU6t+hY1IL2v4zGSzI5Xq5R3v83d2sX5XUksJCCfMrwm8kHE02OdhhRFzjYwUZV
+	 9DnSHyQlflbJrbwxyLjcXKB8z0hfQyYLHoigpUhcvNySK1xAV5E6aJWlES6Dv5LF3uudm
+	 lwBNunCpbTrDZQU/ME/FmEZTWl/kwZCUCJ+1tZNBb/mhz7Hl38zKxAPv3UCx3htwFWxys
+	 qpbBaNwpiCUWH+dY0N0ySe+8H9YW0NI8W1VY4/qKxe8f3fq3MK3C/7t4W2LLv6VJsnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARL+mh6G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kT3E31nk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DD0606A31D;
-	Fri, 11 Dec 2026 13:24:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52622606A680;
+	Fri, 11 Dec 2026 14:26:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARL+mh6G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2298E1F0092B;
-	Fri, 11 Dec 2026 13:24:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kT3E31nk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DAD71F0156E;
+	Fri, 11 Dec 2026 14:26:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796995469;
-	bh=YI+dge6700DKwZq0TxxNC+Mx2v5FWLacPWVGVZDkG98=;
+	s=k20260515; t=1796999190;
+	bh=p4gk05i0a2bzsLRhicpG4+A8sT1sIAFCR1QicAF5fj4=;
 	h=Date:From:To:Cc:Subject;
-	b=ARL+mh6G+rd64Dp6nY2IAUQx2u/v9AUxEOPqmble8Ik1npAd+mNvTG+z8lpkZaYft
-	 ll7l5jGBICbwuxY8sY/lmrnSQ8QF8RPIbkQudA+JvV30Mg9O06mmPWS6H6cgwA5Jlt
-	 cJOsag+pkSvP+jw7/JX2Dl+ZOrv7spKl9BuoOAY/Qn1GMIfSrRSd6t5ojqGWJRo1Ok
-	 oOFA4OwKPxPL51K8JSu0A9LQ52dm86gkJcy/ln3ijo5UD0AKOpuJTPSbbVwA6J/1ya
-	 3S1eQU0Z/m039xe7rud+pvnpfWT68UPfLeswbTtO/3nqwdkUvwa/JPOLNMdurWgkd0
-	 hrL1rFVhV9OJw==
-Date: Fri, 11 Dec 2026 13:24:25 +0000
+	b=kT3E31nkY/VLYkqf5+KtSnkrLzsU5PkAndv2X+bFa3cD/Ycn4sPSS2/FV2/b8Twur
+	 aJiPlXPq9adCjjXP54D6RkmpPSujtGyhvweBS7/ON8+u1qnG65qpCJG1MwjNm0sTvM
+	 VEuu0bitqMXox6ax4bQQXSLc06ylPSekulnaT4dVB+aTxJ2a29iMwpcg8Ry/LW0ugu
+	 JuT58r+DQ2WOSFHWdy0edXHzFw7oSaNXq9/4gAZ3BJ47wT26mp4dO/qkSmhXWDiUTf
+	 2+GQinAhCu8JdGQ0hHCjt6YAg2K3zR/q3LxNPLW5VjnW8+b7UUrkTSS1x4vlEg4me9
+	 N8006jTV0EmXg==
+Date: Fri, 11 Dec 2026 14:26:25 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Ulf Hansson <ulfh@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
-Subject: Missing signoff in the pmdomain-fixes tree
-Message-ID: <axv5ibLfMjwi6Xg1@sirena.org.uk>
+To: Simona Vetter <simona.vetter@ffwll.ch>,
+	Intel Graphics <intel-gfx@lists.freedesktop.org>,
+	DRI <dri-devel@lists.freedesktop.org>
+Cc: Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Sumit Kumar <sumit.kumar@oss.qualcomm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Sumit Semwal <sumits@kernel.org>,
+	Wireless <linux-wireless@vger.kernel.org>
+Subject: linux-next: manual merge of the drm-misc tree with the wireless-next
+ tree
+Message-ID: <axwIEZtd1EsXIPpF@sirena.org.uk>
+Mail-Followup-To: Simona Vetter <simona.vetter@ffwll.ch>,
+	Intel Graphics <intel-gfx@lists.freedesktop.org>,
+	DRI <dri-devel@lists.freedesktop.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Sumit Kumar <sumit.kumar@oss.qualcomm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Sumit Semwal <sumits@kernel.org>,
+	Wireless <linux-wireless@vger.kernel.org>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -55,33 +78,68 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="/sjKReUkqJ51+X9g"
+	protocol="application/pgp-signature"; boundary="3eg5egQkNDb+6Uv+"
 Content-Disposition: inline
 
 
---/sjKReUkqJ51+X9g
+--3eg5egQkNDb+6Uv+
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Commit
+Hi all,
 
-  2625f1ed25d0a ("pmdomain: rockchip: remove subdomain links before the domains on error")
+Today's linux-next merge of the drm-misc tree got a conflict in:
 
-is missing a Signed-off-by from its committer
+  .mailmap
 
---/sjKReUkqJ51+X9g
+between commit:
+
+  fdab2deb2cfa2 ("mailmap: add entry for Sumit Kumar")
+
+=66rom the wireless-next tree and commit:
+
+  f387ae927d9d8 ("mailmap: Update Sumit Semwal's email address")
+
+=66rom the drm-misc tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc .mailmap
+index b66378dc8080b,8695813114cae..0000000000000
+--- a/.mailmap
++++ b/.mailmap
+@@@ -970,8 -915,8 +970,9 @@@ Sudarshan Rajagopalan <quic_sudaraja@qu
+  Sudeep Holla <sudeep.holla@kernel.org> Sudeep KarkadaNagesha <sudeep.kark=
+adanagesha@arm.com>
+  Sudeep Holla <sudeep.holla@kernel.org> <sudeep.holla@arm.com>
+  Sumit Garg <sumit.garg@kernel.org> <sumit.garg@linaro.org>
+ +Sumit Kumar <sumit.kumar@oss.qualcomm.com> <quic_sumk@quicinc.com>
+- Sumit Semwal <sumit.semwal@ti.com>
++ Sumit Semwal <sumits@kernel.org> <sumit.semwal@linaro.org>
++ Sumit Semwal <sumits@kernel.org> <sumit.semwal@ti.com>
+  Surabhi Vishnoi <quic_svishnoi@quicinc.com> <svishnoi@codeaurora.org>
+  Sven Eckelmann <sven@narfation.org> <seckelmann@datto.com>
+  Sven Eckelmann <sven@narfation.org> <sven.eckelmann@gmx.de>
+
+--3eg5egQkNDb+6Uv+
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsb+YgACgkQJNaLcl1U
-h9Ac7gf/ee8M7FzKmIBTN0hN8kyYNR7F+282ccThhLaP6us/jpiG3CTIvA/GTLNA
-EJkFNCZkADmwJmfPkuCzwzlFYN4E72uTUYdc/i71KT+AK1iAxHtIEHOGvQeIwLPn
-JYTAIT21tVToYzjyqUk+r+bhpN3Rk6qwiNErbqd+rFBQdD66ySG4qwT3KK1yVOQs
-mdine09Hs8tHMGYLH1KhZparXe03oY740K3tTAhdENy1JOZ5Yb14zzwZIeCs6p1f
-8lXApqTw+AzoDW/T9elqmvBznWw45sDW8IbyYMCIlG8KdqvbTKgUg4NrxdkJDSb7
-lIwnnxCPfvKj1eh6P9aGXLcdg13EnQ==
-=3Fpb
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscCBAACgkQJNaLcl1U
+h9DokQf/YjIrE96MNJKAslTHN7KCTz4Jm54KRol6aoT8uvbCCcbd9hZdxiweZPKf
+LlKA8AY2/oyhMxdXhfjS9L5lf9QS+HQl+XcqwAXv70JlN0uHvu7/Wi0W5YJ230+G
+CFRThU/uwO2HevODhB6hTSRCSYWTL1vGq0bh5ilFoJ4+aI9L1apQwbArZftjrEYK
+cjHsVYPLZG/P+vYyUe6ACXv3sKsOH3XAsHm+f4x+yjEPhwX4SkBQoAg+VNYBoKVm
+wPSlAadzEC9S0gqXM+P3EmIcSJwPzaNo7/Y3h0W3iK46E4jTCt8whBW8UI3C3/91
+yC4uS4aJJgH5wGty5J2kzveUMM83ww==
+=jyt9
 -----END PGP SIGNATURE-----
 
---/sjKReUkqJ51+X9g--
+--3eg5egQkNDb+6Uv+--
