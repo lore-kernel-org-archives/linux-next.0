@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994395;
-	b=FKXbEp+aOyAMRsObcrk1E+TbxEKY18sNHikZiwwZrNO6Go4eICmigbEeomSik3Gcfdv9
-	 m7c0gPex6rtQDdWfnBKUf4RvuBZYJUJhjyQZiCc+NsbiTKg4XBAyzfpDmDtxPKEaHycml
-	 R2nlglYMkh+/3LwXSz/iVTF4beFSBWhCFb1PdL9BkFTPkqU+85IVoar1TYX8E/QtfW635
-	 QEtsg+ukhjWOkiZJ7R+1ywicNKKDN7HLpB0c2aX+9edcjbozsiQ5JtPM88dMm+ax3t+79
-	 MMYaKYEDU1h1TAGyD1hr1JFsFsteUz2hTmhktp37rgOF496/g9iqB2SzkWuPA4G6D0A==
+	t=1796995469;
+	b=0TzBNet0BZ9BAsbj1Q2bx2DW7dM3O3j4OjKvrwGbJ8yzIyjYkygzG8pX50j0tisIAwsA
+	 ORH85oCwrKGeA9N9jgqt1q1JjgkhC00M+nJ4Xa6GllsfoBEK7Cn/eJBfEwMpR0SwQhFag
+	 iy0Et4fATmh2Pa7++wJEo0cvMJXraXHDnTmbQUpUJ6mhTMz6ebm+v+0JHk9AesXdlNXTS
+	 /woV3FNmvVyU8orVfaaUl7bBoTxEP/6jhHGp656DBWghADaL2KrbUXOWxq3r+vdg4Db0K
+	 uGaevGjQaQVfca564OlhX7gYAYmiL27AsZ4JxlLTHPg2jkc2tIgM4z9HHl0WW5xGrUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995469;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=8KGaZ2iZV+V5bI2+ozZ3/i1y0slC5W5q74HW5KePSt4=;
-	b=vPyV0aPBx1abTlQm8pakSPUcfaHjSPMtU50wXV7srfrpkF3fbrQVTstFhjoYLbkqnABL
-	 VGeYG9QybaVF/vUROHMHXdqvFFHn358wFpxgcaXGam89D6767/8M1zqYa5ygjn2cCR1nV
-	 pB7rZ1XdtuRI/crXIo0sYRSoMCM4IVvJrLfK7Zv+hVu6Zzt0gGZNgrYMc/PBZycpVWGPj
-	 zFOFlr7MSf2jgnmGi7pOSkcevdRlRfTpwLcVSoItFQD27hcJZu/jFnkjA9RCa8ZqvTaTA
-	 bI2xUt1t9Rlew3tFi5uzLbKvVtaBqOXdwHryLo/UXqWSKCQao95LHphcra6/giujHqQ==
+	bh=YI+dge6700DKwZq0TxxNC+Mx2v5FWLacPWVGVZDkG98=;
+	b=u4ATJZVgUcmeDkfCI1xjWD/6iwY5CE+W4s3AV/mTLYbKX0t05b3OhLpGmYTnGHj2lTWz
+	 xY0pVxO9PYekYq7dC31w9GTF0HJCwjxhcQrRnqncMVRO6qvCrkwJ+ci3pM13zXXoZGqOC
+	 G1zN2DbRmq7uXPpNkvfowWltkNGVDvztgdz2CR8uyPfzBZ8usuPhcYz4dzOcI53r/ZHGB
+	 eg4hh0Mk+l2ApXKI1F9JbWCcfM8lgyVqVqrTMNTi4qrVyW7yBqdxyGjm3g05oiPTBN73H
+	 JbT6w3taG0H/+WHRFj1W5i4g2ONMyMfG2vMNI/S2rt0GxtKZwspYHU1IxOujf2aQCWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhzJanXn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARL+mh6G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB899606A31A;
-	Fri, 11 Dec 2026 13:06:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DD0606A31D;
+	Fri, 11 Dec 2026 13:24:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhzJanXn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85CE31F00A04;
-	Fri, 11 Dec 2026 13:06:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARL+mh6G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2298E1F0092B;
+	Fri, 11 Dec 2026 13:24:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796994395;
-	bh=8KGaZ2iZV+V5bI2+ozZ3/i1y0slC5W5q74HW5KePSt4=;
+	s=k20260515; t=1796995469;
+	bh=YI+dge6700DKwZq0TxxNC+Mx2v5FWLacPWVGVZDkG98=;
 	h=Date:From:To:Cc:Subject;
-	b=mhzJanXnOVgWGw0ZH6xo7T9V+2ihzOkgzMFMGJ7P5E4NYtQWMCmw7BPDLPlU3ps66
-	 4gIXelW75k/sv5n/VZpBD3k9s+V5kotD3+1sA9Q/VOWOPpy6GdxHwPvY5cnQPfmHVL
-	 cKiW7NcsTpSOQlfhpFcAr++07bY2EhJTONAPSbOn1vpY61ajNEIjSvcVquD4dnkpZN
-	 f3qBnfH03WxvTqsh1AhXeL9sv18yxSCbKZOvx/H/OVdUOCFLvcHvoKYd+Y8gJitD/K
-	 Xc0PhC1edtsHu2EG33LFCU0wj9Et169ROtPbKZnCX2SrdjzM9JSCC2dqD/PGaLmAFu
-	 KrBAnDIICGSdA==
-Date: Fri, 11 Dec 2026 13:06:31 +0000
+	b=ARL+mh6G+rd64Dp6nY2IAUQx2u/v9AUxEOPqmble8Ik1npAd+mNvTG+z8lpkZaYft
+	 ll7l5jGBICbwuxY8sY/lmrnSQ8QF8RPIbkQudA+JvV30Mg9O06mmPWS6H6cgwA5Jlt
+	 cJOsag+pkSvP+jw7/JX2Dl+ZOrv7spKl9BuoOAY/Qn1GMIfSrRSd6t5ojqGWJRo1Ok
+	 oOFA4OwKPxPL51K8JSu0A9LQ52dm86gkJcy/ln3ijo5UD0AKOpuJTPSbbVwA6J/1ya
+	 3S1eQU0Z/m039xe7rud+pvnpfWT68UPfLeswbTtO/3nqwdkUvwa/JPOLNMdurWgkd0
+	 hrL1rFVhV9OJw==
+Date: Fri, 11 Dec 2026 13:24:25 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Guenter Roeck <linux@roeck-us.net>
+To: Ulf Hansson <ulfh@kernel.org>
 Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
-Subject: Missing signoff in the watchdog tree
-Message-ID: <axv1V9t03NVxvFEg@sirena.org.uk>
+Subject: Missing signoff in the pmdomain-fixes tree
+Message-ID: <axv5ibLfMjwi6Xg1@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -55,33 +55,33 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="aEA+GGg+Sr2BoOCx"
+	protocol="application/pgp-signature"; boundary="/sjKReUkqJ51+X9g"
 Content-Disposition: inline
 
 
---aEA+GGg+Sr2BoOCx
+--/sjKReUkqJ51+X9g
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 Commit
 
-  3ecc88fe847a0 ("watchdog: dw_wdt: Guard shared IRQ handler during system suspend and resume")
+  2625f1ed25d0a ("pmdomain: rockchip: remove subdomain links before the domains on error")
 
 is missing a Signed-off-by from its committer
 
---aEA+GGg+Sr2BoOCx
+--/sjKReUkqJ51+X9g
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsb9VcACgkQJNaLcl1U
-h9APJgf/XI2EyyhkswlcLOlrJbUpQp7/QJnjFFFrbgH/0ILZ7mrpXd96f5wqrrSm
-PCV2M39EtIRXukL9fdDbCc83TQwzLD68cZGUIhT10rh/ekbko9Tj3JOSgrYzyBQm
-A4twqhT4FXlhkhpNX8h8VvCmCn7GVhAbq9ABNAsMp76GyMFSVqHW4u7aLz01lZYs
-UJ36L/WU/vP85RexH2jy0ruh9DEZIYeA2MJsZWx+9NB1BqpE2wOoinItO+77T1bT
-uW/8Yl+Tc8tlO//pN0gfwxiJhEiw6e1EV9Fg4R3YafXDcNrDg6DwlT+EkrzTwT2w
-H18TS2nPr9rn952KkRUBefyMz5372w==
-=wAB8
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsb+YgACgkQJNaLcl1U
+h9Ac7gf/ee8M7FzKmIBTN0hN8kyYNR7F+282ccThhLaP6us/jpiG3CTIvA/GTLNA
+EJkFNCZkADmwJmfPkuCzwzlFYN4E72uTUYdc/i71KT+AK1iAxHtIEHOGvQeIwLPn
+JYTAIT21tVToYzjyqUk+r+bhpN3Rk6qwiNErbqd+rFBQdD66ySG4qwT3KK1yVOQs
+mdine09Hs8tHMGYLH1KhZparXe03oY740K3tTAhdENy1JOZ5Yb14zzwZIeCs6p1f
+8lXApqTw+AzoDW/T9elqmvBznWw45sDW8IbyYMCIlG8KdqvbTKgUg4NrxdkJDSb7
+lIwnnxCPfvKj1eh6P9aGXLcdg13EnQ==
+=3Fpb
 -----END PGP SIGNATURE-----
 
---aEA+GGg+Sr2BoOCx--
+--/sjKReUkqJ51+X9g--
