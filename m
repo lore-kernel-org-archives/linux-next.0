@@ -1,72 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797183561;
-	b=GKlgr0bdyd5+ygtPHmxUBj3puPrF3Wx7BVZI7yBVpE8nbOhztJY4BY9CG5AApG5RM/DN
-	 iQ/UwppttR3JKTVkXdTmygNQmWEfVjLjIKzUhQRvrpYa+fh9riA7lMzmzG5fDsfqXdUux
-	 bOjEqnVyD/3+zk1dyrGQ6pfOXhO6TDy2IkZBhtR99LfUNZYpAHI9GBhOsU/dTbIrBTXMb
-	 NY+NNxQi7+pUsQvnZObg9yI/HKdBSIRQzkFJSKEUe+pkP3ejhvw2VEwOg860kdyjabsYP
-	 pggKDyTGtA0yIy6n0qC16rPsT9VrZApGG7DVcgss4OLILSUCZb8M1MghWsYHRGUOynw==
+	t=1797187450;
+	b=bON2KGlcBW7DYf4yuEMo1EelAChedDcXm4l9Zx3eQUB+TI2aFrxaiKkneMVhedSpwVXr
+	 lnafgfaBcXQnpPKJQO0kgxdqMryRRmgVRYC4gaMPA6+jBb39MyNHyvT6Y6gDrzOY+P+VU
+	 I6JlsirsgWCXof8Hce0ZRQpC/8aF5h4VQgw/AuENxyfOWfmm03k25HC2TmC4RS3sCijvg
+	 M+yTmK01fqERo6bTwbHKK/74cwSewrmGqDyHnnMFycQ/ZmDQ6JIQfyWEjimSKeJnSkrko
+	 ClB/2DYNnEOilXKgbtpC0dYkNiE1UZOo6gji+DVHW4TPqXK4Yjx1YqG3yinjL52jCPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797187450;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Yho7YDFGIcsO4eMbB6nUHN/844PinyvA5WTyIjnNfDU=;
-	b=dAwFk3/PjOcOFlAohKu1Wr1MEZnQdVBe+yEGQeiZihjMHN14dVsrUosmyPx+E1ztXyZv
-	 g2d5KA5kcQZ5YZ8sRITZpjVGWlSSL+hrvOXN7Mj+nCTVcm1BAEiVaGgmB9b92gZjbsFuP
-	 ntLXQCLOteqVn5FS4CkB9wRPAtVGQ3/7h8YTvPnyLCzncBfdha09RRG/HZSwbobICcZ21
-	 DQDmdQgsmuDPzNsYkbh5vN49s5w1JJmm05xiyJZfpoMonwxnuXmX020c994CrIXbL1+kS
-	 dtoRczDTmYXAKIxUxXpHf7nEgp3S1S96fczhg6/wsaMuQruM7PiGEp2PfZ7EnnYiLzA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=NIVesMOF+JUhaMdN5JF4LIl3apFidh8Mzsn02bPnQ/o=;
+	b=w2b/yiVIu1N5m9+R5M2yKoErtG1iKSgx26nByOk9ICAYJSOO2hXGfzn159Gq/kFfJXaR
+	 i0AF3/jTIKbEh59T1uz/Bf5lijNZdmVWR9ySLkSVfnbOqd4jLb91pofi6VYi0od6uYwEw
+	 e8VtQthwPoYgfQAkY5LceFNn0rTOhjyeQwQAYhv3U4T3vGHVBKLZlVgRKqnO0cL/kjcTb
+	 jL4wZST9pSniAVn4g3t0ZirWYE4Sta82uRyR7NNGOE4WUuqD92NKTpcWfWLHObLz3eP5u
+	 wLN61Ig/ReyFppAwgcvGzHz9gDuY0v/QyL+QiKodlIgJ+yO9GWxcYq0RoW0knjp6ZhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgQt9hGv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ntcaXun2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F96606A31D;
-	Sun, 13 Dec 2026 17:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B9E606A31D;
+	Sun, 13 Dec 2026 18:44:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgQt9hGv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 195131F00936;
-	Sun, 13 Dec 2026 17:39:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ntcaXun2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00EE51F00936;
+	Sun, 13 Dec 2026 18:44:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183561;
-	bh=Yho7YDFGIcsO4eMbB6nUHN/844PinyvA5WTyIjnNfDU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QgQt9hGvuf1ogUiwsJGCRSq973knG53+v56lvKAfbQIZIdi9m7h4v0dJuqpk8pt9d
-	 HHFEWUjVvm1ZRazfOkZ7rKpcSeUEr24z+u8vZKxy4FeSbdQ1PbSF/r/12jM2XvCuGo
-	 3y5gdlSrz3t0OkSNUnvLOZRP1P7z14SkythUPM2nFhX1mrKToGluOI59QNKrK2/g6U
-	 0W18RE5hWuMOCwBgKJHPalCL1ZyIEaFwyOvsxVpdgPsEnGoy7JcjZtAakEXhQi0fyV
-	 9k7ml8NNzWRehaJelYmMv51NhtEMlGrZdUYJllHwPghlekNmADREOJgQ1gIQ/nPIzW
-	 JtIJDPYTcBPZg==
+	s=k20260515; t=1797187450;
+	bh=NIVesMOF+JUhaMdN5JF4LIl3apFidh8Mzsn02bPnQ/o=;
+	h=From:To:Cc:Subject:Date;
+	b=ntcaXun23nO98DoEgXL1yI27O5Hog7esmaW3IqAoKXI9ATNM7Jojc5uhZazprVW99
+	 0CEv78prGzGmR7JuCeIgBkp4fe/u5VrwAgJmIoivk4C5y5xYz8mapdlN6dJeJ2UkUt
+	 79DrrDRvQZE66j3+PCxi1TS6ojbo6qrawRYVJXOdjj5jMCL2Y0Frp9cGALL92A5hiT
+	 WoR3w/V2ewllhB+TFSyox5PCRdn958cq7qZdKiVfFIfv9uMZ1hijviQnoumDI582O4
+	 +tPGkc5+8aX9IiPB+zQ9XnD7Ek/x6+ufwnWQotJgqqgEAPrFrxjB0izcCpxx9RgmPn
+	 IE1eY+iGj7CLQ==
 From: Sasha Levin <sashal@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
+To: Mark Brown <broonie@kernel.org>
 Cc: Sasha Levin <sashal@kernel.org>,
-	Pablo Mazzini <pmazzini@gmail.com>,
-	Han Gao <gaohan@iscas.ac.cn>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Alastair D'Silva <alastair@d-silva.org>,
-	Norman Herms <dockseed@proton.me>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Mark Brown <broonie@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-sunxi@lists.linux.dev,
-	linux-next@vger.kernel.org
-Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
-Date: Sun, 13 Dec 2026 12:39:17 -0500
-Message-ID: <20261213173918.1574091-1-sashal@kernel.org>
+	Christian Brauner <brauner@kernel.org>,
+	Abhishek Bapat <abhishekbapat@google.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Hao Ge <hao.ge@linux.dev>,
+	linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-next@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH linux-next] alloc_tag: let procfs copy the argument of ALLOCINFO_IOC_TOGGLE_TRACE
+Date: Sun, 13 Dec 2026 13:44:07 -0500
+Message-ID: <20261213184407.1714862-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
-References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -76,47 +64,75 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 02:03:45PM +0100, Linus Walleij wrote:
-> This v5 version applied for fixes!
+Commit d7c2fa638f96 ("alloc_tag: let procfs copy the ioctl arguments
+of /proc/allocinfo") in the vfs tree moved the /proc/allocinfo ioctls
+to ->proc_ioctl_buf(): procfs looks the command up in
+allocinfo_ioctl_args, copies the argument in and passes the handler a
+kernel buffer.
 
-88af039582e5 ("Merge branch 'devel' into for-next") resolves the
-conflict between this and 42d8300b7057 ("pinctrl: sunxi: allow a
-per-controller IRQ register base") in sunxi_irq_base_reg() like this:
+"alloc_tag: introduce IOCTLs to toggle allocation tracepoints" in
+mm-unstable adds ALLOCINFO_IOC_TOGGLE_TRACE the old way. mm/alloc_tag.c
+merges without a conflict, but the new command is not in the table, so
+pde_ioctl_buf() returns -ENOTTY for it, and the handler would call
+copy_from_user() on the kernel buffer if it were reached:
 
-	return (pctl->desc->irq_reg_base ?: IRQ_REGS_OFFSET) +
-		IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
+  # Failed to toggle tracing
+  not ok 2 test_tracing_toggle_and_filter
 
-That adds IRQ_REGS_OFFSET twice, so on everything but the A733 layout
-the IRQ registers end up 0x200 too high. It should be:
+Add the command to the table and read the argument from the buffer.
 
-	return (pctl->desc->irq_reg_base ?: IRQ_REGS_OFFSET) +
-	       hw_bank * IRQ_MEM_SIZE;
+Fixes: cbb1481c37ce ("Merge branch 'fs-next' of linux-next")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+On next-20261211. mm/alloc_tag.c merges without a textual conflict, so
+nothing flags this, and linux-next has been this way since both sides
+went in. Whichever of the two trees is pulled second needs the same
+change in that merge.
 
-R_PIO on the H3, H5 and A64 has a 0x400 mapping at 0x1f02c00, so there
-the write that masks the IRQs in the probe lands on the next page.
-sun8i-h3-orangepi-pc in qemu with earlycon:
+tools/testing/selftests/alloc_tag on next-20261211 in qemu, before and
+after:
 
-  sun8i-h3-pinctrl 1c20800.pinctrl: initialized sunXi PIO driver
-  Unable to handle kernel paging request at virtual address f09ae010 when write
-  PC is at sunxi_pinctrl_init_with_flags+0xba8/0xbe4
+  not ok 2 test_tracing_toggle_and_filter
+  ok 2 test_tracing_toggle_and_filter
 
-With the second form it probes both controllers and gets as far as
-mounting root.
+ mm/alloc_tag.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-On real boards this is before the serial console is up. KernelCI has
-sun50i-a64-pine64-plus and sun50i-h5-libretech-all-h3-cc booting a tree
-that merges your for-next, and since Saturday both print nothing after
-"Starting kernel ...":
+diff --git a/mm/alloc_tag.c b/mm/alloc_tag.c
+index 329dc58f78c72..5067f246174ea 100644
+--- a/mm/alloc_tag.c
++++ b/mm/alloc_tag.c
+@@ -483,7 +483,7 @@ static void alloc_tag_trace_toggle(struct alloc_tag *tag, bool enable)
+  * ALLOCINFO_IOC_GET_AT. Tags already in the requested state are not an error.
+  * Requires CAP_SYS_ADMIN.
+  */
+-static int allocinfo_ioctl_toggle_trace(struct seq_file *m, void __user *arg)
++static int allocinfo_ioctl_toggle_trace(struct seq_file *m, void *arg)
+ {
+ 	struct allocinfo_toggle_traces params;
+ 	struct codetag_iterator iter;
+@@ -496,8 +496,7 @@ static int allocinfo_ioctl_toggle_trace(struct seq_file *m, void __user *arg)
+ 	if (!capable(CAP_SYS_ADMIN))
+ 		return -EPERM;
+ 
+-	if (copy_from_user(&params, arg, sizeof(params)))
+-		return -EFAULT;
++	memcpy(&params, arg, sizeof(params));
+ 
+ 	if (!allocinfo_filter_valid(&params.filter))
+ 		return -EINVAL;
+@@ -559,6 +558,7 @@ static const struct proc_ioctl_arg allocinfo_ioctl_args[] = {
+ 	PROC_IOCTL_IOC(ALLOCINFO_IOC_CONTENT_ID),
+ 	PROC_IOCTL_IOC(ALLOCINFO_IOC_GET_AT),
+ 	PROC_IOCTL_IOC(ALLOCINFO_IOC_GET_NEXT),
++	PROC_IOCTL_IOC(ALLOCINFO_IOC_TOGGLE_TRACE),
+ };
+ 
+ static const struct proc_ops allocinfo_proc_ops = {
 
-https://files.kernelci.org/baseline-arm64-broonie-6b1de39d1849c4b872093cf9/log.txt.gz
-https://files.kernelci.org/baseline-arm64-broonie-6b1de3a61849c4b872093d00/log.txt.gz
-
-next-20261211 still has the older for-next, so linux-next gets this on
-Monday.
-
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
 -- 
-Thanks,
-Sasha
+2.53.0
+
