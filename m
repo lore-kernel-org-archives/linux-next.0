@@ -1,57 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272462;
-	b=DXKNCBFQAoPRYjF5Wuz1X/a0FT5pSYuQD12ySGrbXWmAXMKY8b2TEM2M8VG19hJMwXHe
-	 oyE9E9zAG1OUbaJRC7mrfNSW1MnTSIqk6XnBem7ucomucg2LIh6oTPQVAY6VyCZ4bXfjJ
-	 tybOtZGOKzBPehIMJ4/fwGppRQX7WMnTBQhNhVz4N4sij0Pz5MKcJNHyX/Cn2YH7oAGDK
-	 aVZ05wdFsSc0Peg0w63TRTW7cFmcFB5Of3/qfA1ckpw31MX76KFq3auA38VY4UTF8B01o
-	 MycQKeAgvgDq202bANgxEaACp6AzFLETyvRjL0upcZ8mbwo/HpX67nU6N5P5xQ/Alkw==
+	t=1797273603;
+	b=Cc8wcVufHMpm9MHo4B8wFqrbIKPM8NJuVRJglVKC9XfeYuSEkR8oEt8lvZ6aNOTGiJL+
+	 Vi8S4CS+8ioJthKHyomw09h2MqAeFVUsngt8UlG4ex6Nv16WOmNtIi3oG3kbJAkNB2e4z
+	 XjP+ns88R29r4FHapgjbTQmQLJA0m0wEUGtvB3lmMC6ER2ezEJ3PFb/D8hoiAFKzIzFRW
+	 HQEB48nQqbicMTbR9pdVE/lwNc8lj96Sd2JrQQsZo/Zoh8a1rb4154KAW8D+kKyThSLlU
+	 NmKp79dHAr7MZlMOHgPbvVcPP7Qy/V4jxKXNIt/4u69jI5yIC63FguAczPNT1UkQgUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273603;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 X-Cookie;
-	bh=BBb30As+/eoV7B2dp9eIXC4ZEOJ9TEcoZWtDVLiB6FM=;
-	b=mUpWg2fXwDV7nUnhxHsey90WtS+/7HWI8/XPmjXibq3EguXBja+bsbQgtkyvZb+6jW1s
-	 84uXvfqVFyLaZm7gvNynR05V922mQBdTvCWVEAMirBNLZHc7+thamH5XZXYQ7NIHReW2a
-	 0rj7bPzjW/Sn0Ieua+Ln2pP2M8vnuAJN8sccyuSjTxdDehi+neY3JjcE7giwan4u91c1i
-	 bEMRyIrv4NiRshC8b+4oEcjIDHHy35vexYExRxzczEV1dkTBfF8/E94hoq8LEBSJ1UOWJ
-	 Ab2789b/fgegCL/yG2+dCNUDfhEeah6n5k6Et9MJRSNQuAbu4dQ+/YDDyHn/XYzgsNQ==
+	bh=A9Z322VKrYOIOovxG4LH74lbavlHLJwGRn6XLObLZEo=;
+	b=dEwb63UHeHa4VCLrIgShlEuB35kGLxY92XcaXtQnelm6WdRM5hOMD9mAMCCjlvPffH+H
+	 MSlNf+/4e8oJWRFUZ19j/CL77ukF4c2UDzVf5CTJvaKoD4PLNRysYYynQUGgc0QKjE7Ad
+	 0y4xaVCDTTq+xzHEnBnQFVHw6sl6CsicA7AKD2mHWGiua+h2ZkQL07W+U7rlKjLhBnRYT
+	 px/PR+fdi5WTWD9rG21gKv1f75beEHbwds2F8Tjx4gSdgjHSylpIzgxmPNEJ4eWfQiTiB
+	 zwbyoUO3gs5X13559rY4oAY2nnApcRS2IaTdT5+Vcp6k/hIxH/6v6Azn4n1PYm1eMDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qt8wZ5uU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GboFs7Rp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE0F1606A31D;
-	Mon, 14 Dec 2026 18:21:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DB8606A31F
+	for <linux-next@vger.kernel.org>; Mon, 14 Dec 2026 18:40:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qt8wZ5uU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46EE1F00936;
-	Mon, 14 Dec 2026 18:21:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GboFs7Rp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B223A1F00936;
+	Mon, 14 Dec 2026 18:39:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797272462;
-	bh=BBb30As+/eoV7B2dp9eIXC4ZEOJ9TEcoZWtDVLiB6FM=;
+	s=k20260515; t=1797273602;
+	bh=A9Z322VKrYOIOovxG4LH74lbavlHLJwGRn6XLObLZEo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Qt8wZ5uU4Z8scdyhi9EedYo8JI0qxUXsoO0BxyF85ksNHpz9HjgXYntDD+CF6Jmga
-	 cx+48auLtfNSl5B7etCI+q22H0mCwIden0WUkaKlJBnuMYfGLKk/ZmFRjydBPHbsN4
-	 haPmILCPhDdQPFpkVhygTB8ETP2JnGHE0qR5J8Xxqc4HTbLScy2dIFcmX5lsWkOIYP
-	 gCrePJfP/gAdobe4FqFbquXJS7CDfUDeNfhWbacGrLuFvNDWhtgbo3MKZxLrQ2juA/
-	 Qq5J3HKNnStc3ETGzEwg4zlRXBlNSLLQnXdPBH3TAh9dEUFadKl7syBsF05F5dl11C
-	 GN2foJXyQJVxg==
-Date: Mon, 14 Dec 2026 18:20:57 +0000
+	b=GboFs7RpYxTBpwxCE/18HbwaN6wT1ep/mgYgc9Pvszq2URY5QN9N5rAizCGRxvHR3
+	 ES78PiOISmjGWD12LYnSMu6DMpVSrX3Sc7ka1No+OkXEWwr4+CZl0BNvvoEl261jMf
+	 ENaBg+JQcKXd9RDoaOceTHHwnoGDNRcBtFteNCPESkrXJrKGca0yRt4x19dL46cpa1
+	 H/DW3684hOS55iMO3GSGhW5UDuoKv3/rZJ+3Ut6QUbl3ikBDoQ1y09E//rlieSiz6J
+	 85PUjtsDxyWLa+hxqjNTB2kuT2/LdVfe1ISVp48MBypKFKxiNUL1/M1Z/6Ismp/ofz
+	 JL4jeUtBjcXzg==
+Date: Mon, 14 Dec 2026 18:39:57 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Gao Xiang <xiang.gao@docker.com>, Gao Xiang <xiang@kernel.org>,
-	linux-erofs@lists.ozlabs.org, linux-kernel@vger.kernel.org,
-	linux-next@vger.kernel.org
-Subject: Re: linux-next: manual merge of the vfs-brauner tree with the erofs
- tree
-Message-ID: <a9dc978c-7a45-463e-91da-02ec42ad7b62@sirena.org.uk>
-References: <ax_xuQWM6Wetgrqw@sirena.org.uk>
- <20261214180127.1845910-1-sashal@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	dri-devel@lists.freedesktop.org, linux-next@vger.kernel.org
+Subject: Re: linux-next: switch to the unified DRM branch
+Message-ID: <5f24890e-6667-4e9b-b544-3ef2c9348f7d@sirena.org.uk>
+References: <DNGA1JWKRPCI.2X73OFTZLEEZR@kernel.org>
+ <00b92f8c-7540-417b-ae16-76cf29bffa40@sirena.org.uk>
+ <DNGK2A0YKKKN.FM3Z63UHOI24@kernel.org>
+ <DNI5287FQ23Q.QF99GAFBHUAH@kernel.org>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -62,48 +73,54 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Xh+ZKFZU3LVLA4lE"
+	protocol="application/pgp-signature"; boundary="fjRffiUmtcUBbY97"
 Content-Disposition: inline
-In-Reply-To: <20261214180127.1845910-1-sashal@kernel.org>
+In-Reply-To: <DNI5287FQ23Q.QF99GAFBHUAH@kernel.org>
 X-Cookie: You buttered your bread, now lie in it.
 
 
---Xh+ZKFZU3LVLA4lE
+--fjRffiUmtcUBbY97
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 01:01:27PM -0500, Sasha Levin wrote:
-> On Mon, Dec 14, 2026 at 01:41:20PM +0000, Mark Brown wrote:
-> > - 		} else if (!S_ISREG(file_inode(file)->i_mode)) {
-> > + 		} else if (file_check_backing(file, FMODE_READ, 0)) {
-> > + 			fput(file);
-> >   			return -EINVAL;
->=20
-> The fput() should not be there. 69c0ecb8d3d9 ("erofs: open extra devices =
-when
-> parsing mount options") dropped it from this branch: the file now stays i=
-n the
-> erofs_device_info and erofs_release_device_info() puts it. 8a424a87b31f
-> ("erofs: refuse files on pseudo filesystems as backing files") only chang=
-es the
-> condition there, the fput() is context in that patch.
+On Fri, Dec 11, 2026 at 08:09:13PM +0100, Danilo Krummrich wrote:
 
-Huh, I could've sworn I remember deleting that.
+> drm-tip/drm-for-linux-next-fixes [1] is now available, it combines the following
+> trees:
 
---Xh+ZKFZU3LVLA4lE
+I've added this, it'll be be there from tomorrow and the trees it
+contains removed.
+
+Thanks for adding your subsystem tree as a participant of linux-next.  As
+you may know, this is not a judgement of your code.  The purpose of
+linux-next is for integration testing and to lower the impact of
+conflicts between subsystems in the next merge window.
+
+You will need to ensure that the patches/commits in your tree/series have
+been:
+     * submitted under GPL v2 (or later) and include the Contributor's
+        Signed-off-by,
+     * posted to the relevant mailing list,
+     * reviewed by you (or another maintainer of your subsystem tree),
+     * successfully unit tested, and
+     * destined for the current or next Linux merge window.
+
+Basically, this should be just what you would send to Linus (or ask him
+to fetch).  It is allowed to be rebased if you deem it necessary.
+
+--fjRffiUmtcUBbY97
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgM4kACgkQJNaLcl1U
-h9AuVAf9HxiwDl1AjiYXFE0gYLIl+4h1UXPtSUcLcBHXFqPrdJhdjZPqyND7tpp8
-WJX4UMr0KmoIITMFv5sZBrxHEINP/vO+jZGuBW8pxil24Io1VgvcoPnNbLWfwBu1
-H8143I52gAsA8PiKFvA5RD/xKllpkS/UwzJgpzWR5+1Or4o1qLpvAo2n7cyzZ1Nm
-ZOOWCQ7dqXWH6Edq2h3l2MqCX555BidCTXJsqq3j+SYVgET4BnPttil17d4M6Sfk
-pbFAqypMMNmO6YiEBnzXtPnfriVI7VOBXY2Mn9TpfSqhWYPd73vjV5CuLOpY1XZx
-rWr1IeC8Ga2nsFvJ5SiRjtnY32N+ng==
-=dZ6Z
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgN/wACgkQJNaLcl1U
+h9DHtgf+JjgGn2GZzo/8XWLrTq1yGFmsmr3UySvsIGqltISKgJ1ods0MkZn3/f+J
+veDVBcPFgtQBYQwP5Xo6GQqK9Wi4RTqqGGpoAy5kv5ADWYuK1EheHCgP7tBBmQB0
+Im6Y8LU7i16b3esJ39XqIZupOj641WWLq9Q0qjm1f1aQj//CQ7FO9Ij8HsIXBp3v
+JZqkoFGyMLV25o29IX04eoLWXp+o3WCvh728xHQWAwxNs32WwpREqk00fH4WLMpg
+s/GeGEmaBeLcr5NzsDa6ugn2ZYfnsLB5NjwDlh3G02Oj3s03EdaevVGAjZtipjfX
+F+QeWNVkvGAclBA4vrHOhYYvwzWGAw==
+=k9LS
 -----END PGP SIGNATURE-----
 
---Xh+ZKFZU3LVLA4lE--
+--fjRffiUmtcUBbY97--
