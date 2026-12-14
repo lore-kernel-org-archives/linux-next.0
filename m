@@ -1,52 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.245.196.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276407;
-	b=hwr0TRwD7OmnK8MGbxaF0lrHnf/zBytBEHdpAEPe36XTv1WDhT2xmKWFIiAYvtgzO8Lg
-	 FSjg6ti7ur5gHGxiluIMnJuCBYAMBWbp175e/ukx6v7fGxvZWnSfhmbRgRdPaX18H2xmH
-	 wRkfSrfg01ZB1Sv3OZoEUKnGHW60pnSwGHyXtBgRlSNzvNsrlPEVO2/XixyM5IXEkRVHg
-	 biU0fYqOfPOxicDCan6fGzznikxrlis5+oFwimkTNYIJndwFbJQqU3aGFRJuzc53vZRTT
-	 nY061dsrjjHLMQkL1a1wXxhldKuq9atLN9cNe9v+1wW3M88dteE+xoxDxDBijBZJLmw==
+	t=1797278115;
+	b=sdjW6pjrsjsQE95LVlCmkgI+VvbPQbiAH7u7vfFkutIFR3kdSIsI0ZjQiKfA1I6/R23f
+	 bDOAntgYmKxVhj5UqfIVj0o474xNx5NBJodFHMlfGAjq1Znvb+JYvfHvAy6CkoWCz9u+8
+	 /vPN8aH2VCgkMu7kvd+mvw2DBEPWlY9IJuf+cj7vVlq6/P6SSgeFMrgffeNx+1yf34L8I
+	 KYmuW2FA/exb28/+DwXLPVm5eA55jsvj3POCwXV9LL35w2YdbSrxSez3sCEGhxysORipi
+	 J+jwsKCE10q3k4N6lKfbLNt6LF33LG50gsqR+UwezroK7hLS/g/uf10ysZKlZWX0X6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276407;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=A7eiYd6it9MJiENGJZ9XiDRs3SFWv9juoPa5iUzTAT8=;
-	b=jbxt53yqrn7HuhOw55V6lNFCGdqhgT6psEqn596N76EXpbTIj7fDR4DuMW300zXVOAG3
-	 6kVN2vz3sLBAkd23EffDK7bBKA0jIxK+8x4MqWbEJ5V60DSaVDVgID3KrhaZmCziOWYU7
-	 XSVug+4iqYmkNkDj/nbDI1D0aO7Gf0eD8bJwFEPjW8THYkaZuRq8ellE/Yu65M09nkot6
-	 qfEOvNQ1UZOVeYNWgXKz8RtQ9aFDu/XxCJ1dyBHkkSdCRACEUe/jwgVSUiLLEiQSBZ4kM
-	 G7TkyeFNIfB4dLFdqeaGGhpLojdPFvkuRHQ+OB8Dz06YD80j766gHIZ+CIM8bjZ9kvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278115;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RlJ1upYCzTxewFFz9UTBPqr+sy464oQHoFkSmQ6SzTQ=;
+	b=r9QPPkSeacLq8ELcV79DqdTBEjvf00KrbsbKc0TSNy/FaQEDhy0apHJ+mDpXkt8db+qt
+	 4k6OJYlUFrjepsdhzyWYXRJsvW7zbs95o1f7SjJicTTyYXMSkBs5BES/W6jjqxVxKjSGF
+	 ZGc67X9oSs6sVvIxN0mljbqJy7ijHOWgPNgxALWu1kMew9a1eHJYZNCXczzn20tVJdFBB
+	 ExUPNt61yQXtmrHmaj56gxYZLFURdVTLwUpD046KB64wTVjmkK21Nog4JEBh6scH0RxAL
+	 drxkaj24Mw+/awi04jjyKpOw9m1NUPN65nB3QenQ8sVr41pakningfnfFD1yQkipGhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LF43Bh2y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nod.at;
+	spf=fail smtp.mailfrom=nod.at;
+	dkim=pass header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b=Zvusitta;
+	dkim=pass header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=Kk5FgJC1;
+	arc=none smtp.remote-ip=188.245.196.96
+Received: from calculus.sigma-star.at (calculus.sigma-star.at [188.245.196.96])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49783606A31D;
-	Mon, 14 Dec 2026 19:26:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85251606A31D;
+	Mon, 14 Dec 2026 19:55:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85251606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nod.at
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nod.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LF43Bh2y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 534D91F01564;
-	Mon, 14 Dec 2026 19:26:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797276407;
-	bh=A7eiYd6it9MJiENGJZ9XiDRs3SFWv9juoPa5iUzTAT8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LF43Bh2yEzE/VwveHj2snicQnBNY09rpVshJm4WtrOpvIV2EekQkSv5CYjiRDRE6o
-	 c/G/SCSGry68bP3zq3SdI8f1+er7x6sViB9DFUxxATSbL9H6YsU2nL8S+Ss9OhsKhL
-	 Ogifu5T3AX8UNuRWx6lQkCj4M+xGVRpvMH+VdUsDlamMBxe5QR4FvFPxKw8/gsSSab
-	 YPXmF4+pbSCj+X/Y9Z2KlxSyZFwtW1csnFlf87gA6OD2i/G/xpDaDqyGwiQnz36Ewa
-	 k11KoAJEuh92Brvv5KPyMIDKfdswftE+OCYtLYObGy2q0zEg8eNXNq/Ijcz3Zmbyxy
-	 unWNK2KzZt5Tw==
-Date: Mon, 14 Dec 2026 19:26:43 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
-Subject: Re: Missing signoff in the watchdog-fixes tree
-Message-ID: <a402b8b8-c442-4db7-a199-deaedd1e350a@sirena.org.uk>
-References: <axvqj0RbSsk9Qh9o@sirena.org.uk>
+	dkim=pass header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b=Zvusitta;
+	dkim=pass (2048-bit key, unprotected) header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=Kk5FgJC1
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260901; d=nod.at; c=relaxed/relaxed; r=y;
+	h=Date:Message-ID:Subject:To:From; t=1797278099; bh=RlJ1upYCzTxewFFz9UTBPqr
+	+sy464oQHoFkSmQ6SzTQ=; b=Zvusittan4ipWFDK8AKndNIdVlQVnX7XuXAXYUPtkHxAIlrlkD
+	5ZXC1JMB3Te9h0p2NYAex/xkHjH4oyZ3J/Cw==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260901; d=nod.at; c=relaxed/relaxed; r=y;
+	h=Date:Message-ID:Subject:To:From; t=1797278099; bh=RlJ1upYCzTxewFFz9UTBPqr
+	+sy464oQHoFkSmQ6SzTQ=; b=Kk5FgJC1JJnlLKi5NXGGiXYjOS38yEJdUUe8jxXSRXju+qgPa6
+	vG/CQ7GAqHS3DVRUayiyhrEhVJAK2/5xbDhYrzfWDfU1wFLDoLaSDSdwySd44Wb5FSprBWG1isd
+	0Uw0HGZJ0Un0+eqGkZJBh9fGVCbNrOH3CcBxw3C/nyykihUqvcSkqefhIvURAOKHomDK3R6kNR9
+	ndXlB5xlMeD00SIij38LhnxCU13XGWxBopDUjI3ZRxXipLkds3CODRv5HfkEAMHKLjqGmod+Bi6
+	qdz826enUHhy63xU8Fb0QyQImnDy08oGzj64S0zluuPSY1z0JEZdrkVwtt3AQLJ52Lw==;
+From: "Richard Weinberger" <richard@nod.at>
+To: "Mark Brown" <broonie@kernel.org>, "Richard Weinberger"
+ <richard.weinberger@gmail.com>, <miquel.raynal@bootlin.com>
+Cc: <linux-kernel@vger.kernel.org>, <linux-next@vger.kernel.org>
+Subject: AW: Missing signoff in the mtd tree
+Message-ID: <mxnoz4nx.939ed6cc-e861-44bb-a29f-6e8246e1be7b@nod.at>
+In-Reply-To: <8d8ca78e-ed07-42d6-93fe-2f26e7aa1206@sirena.org.uk>
+References: <axqsAycJnfFxLHqS@sirena.org.uk>
+ <8d8ca78e-ed07-42d6-93fe-2f26e7aa1206@sirena.org.uk>
+Date: Mon, 14 Dec 2026 19:54:59 +0000
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -56,41 +65,28 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="AbX7UFn+4JPXnL4e"
-Content-Disposition: inline
-In-Reply-To: <axvqj0RbSsk9Qh9o@sirena.org.uk>
-X-Cookie: Keep away from fire or flame.
-
-
---AbX7UFn+4JPXnL4e
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 12:20:31PM +0000, Mark Brown wrote:
-> Commit
+Adding Miquel.
+
+Am Mon, Dec 14, 2026, 20:26 schrieb Mark Brown <broonie@kernel.org>:
+
+> On Thu, Dec 10, 2026 at 01:41:23PM +0000, Mark Brown wrote:
+> > Commits
+> >=20
+> >   d80191f4b4f68 ("mtd: docg3: report the maximum bitflip count across r=
+ead pages")
+> >   f972a5c9e6e4b ("mtd: docg3: return the requested spare bytes in the s=
+elected OOB mode")
+> >   017b11217b58e ("mtd: docg3: correct BCH errors in the buffer holding =
+the affected byte")
+> >   f04ea8352684b ("mtd: docg3: invalidate staged OOB on page write and b=
+lock erase")
+> >   2136066eb6c26 ("mtd: docg3: check whole-page OOB writes in the select=
+ed mode")
+> >=20
+> > are missing a Signed-off-by from their committers
 >=20
->   3ecc88fe847a0 ("watchdog: dw_wdt: Guard shared IRQ handler during syste=
-m suspend and resume")
+> These are still present today.
 >=20
-> is missing a Signed-off-by from its committer
-
-This is still present today.
-
---AbX7UFn+4JPXnL4e
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgQvMACgkQJNaLcl1U
-h9Cl4Qf9HjM9nE+bsfMFuQ2RbXREAzUcCG+xsuWa0Asue6c47WymP4OeUB82Z2S1
-gjuMNmsxOLtZy74ybpjO3HOlx2nA+wo3YQ1pWQVHETNijIKHU1274QLZy2SRZ1bj
-54VrzxuzOEYtTIeTuV5WZLsdu/hHMo4Zr+NwoEBLecj4xTI5h/L7PYGP7Kr+UPVU
-4PXwPb5s0AVjQTjXrLnDL2OawvF/qoKlYTlvvZ5ZpUVicfB/KwK6gufsPIxMWfvZ
-5ocRskBFyAxwc8yXMOMCDBQuruQtsvEcYxMyH6GykziZQHfmMu8vtIZSVwKhhUMD
-7MpdhIfWXzyVbcYRu/fnI0oe+jVuYA==
-=uFPn
------END PGP SIGNATURE-----
-
---AbX7UFn+4JPXnL4e--
