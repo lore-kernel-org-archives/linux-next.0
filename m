@@ -1,60 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264360;
-	b=SDFR315PDttgevTmLVOo4Zs9AKeZH7sZ166yOnbB0n6MscCh/xo9idPAw1lRSifY2f8Y
-	 y+ddsVg8frCHhgx0loB+/E5qXWCercoFmvPbuSAJPoQM+kO2M0PrCQFkUuZxoOBE8ulzS
-	 P29smJwIr+g8xSr34BEH1va/gv3wMnyQOZ2lVklGr5uOWLuHy1uw7RVAeZzyCMAli+vBY
-	 hJ6+FbHLojWgtaLyyaizsRzM4/JgAdQEq8Axc6lXtNdzKZR5vJFYKEmC4x506675/qbh+
-	 gkjWAnrYMPJzSU/kGtP55hUuZAvv8eABx57ADMg6KywFEZQLhExe8U5sSCKugOZ6ehA==
+	t=1797264947;
+	b=TPW8dKrp7IShbGRwcQB2iVjtwzvq8BJvTHlaj5cfmm0g8gsEURoOtB9zVe9nMINieNpF
+	 GgfrVg4bYNZolThEqLGJKBhdkmAgL+uxefz9WWF2FCUtAHIJNmXSItr/SjELggqWZsHVq
+	 tAcnbXSUOGEkASbN2Hr7QJn/PEnLM85EVPUYd6SNioNT5tidji1NMer3euMgKjzgLPwH1
+	 lMMEWbK31h7TM0JCivt9ga3ugoh+/hnbw2vXte8/ER7Cz4TVJ40maBsLyYsKo6jdnQdHy
+	 YyGTixs41ye7K7EpyrO1Y24dFTQSI4peGuvtLQpjbmmXRMQiWMucbb1YEdDaWK+qhpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264360;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wVFoRnDZYSDRJ85PLsRzhmplYAXyTpp4HWrUPfQL6v0=;
-	b=DK7v4LgFUSfI3u5IoUg9PxFwvRwX0//yNW4mMMpv/wSMYR21eKI5Q04D04VwlfvwFqHN
-	 ZdYbXQvqqN7fe6wX5pRnr+QZimjmo3IYVBLAAehp7vs8JE9Wl/l1uyNROHm4SoKFQPCLj
-	 MDJSEgJaZkgDJKLNHJNEuOGVxITGkmdZZQboEWkoJUhwWojSqjrLJ9rMGDBR3JnvbGHLf
-	 7+YeLrFKb2OB/nd6kxRNrqUueRTm8wFChhpo2ZUsUks5WoSEEQZRzEKV+PMoOAknxTFJj
-	 QkOqMHAnmKAKgED5qgEqxlqXMfnHg4EqeKnjCftuINx5R0AL/BOSqe9rQmV8+fPtC/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264947;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=SxvPM4AJdqz7Aos4Q8nU8lcfHaGZdHg2I8mgN2kELtY=;
+	b=qNHKeDWxH9GRlW41I10MzjBNaiQDeFB7HQvGIVHM85yU1/UhDDj932qH4k3aN66KcE1e
+	 kz31NHSSQtWk+XUel5FuaCLYjgo9qhDPTOy2BVmm35rPoFEkamXGWmXXrYUiMcNJs9ZJo
+	 SonWCCz5efMTxRT9yrvxsOMpg7jIvuuXj38tD02T8JuaauFgHJXkqB6rPzQpPHxVEVKUV
+	 EUvNH0Wkt9aqN6oYx6XTQOyDB9W2NpAcereUE66fLenQuqX1AEQoQOUgwY0m9r4PqLh+z
+	 aKrAW9e3b+a+5uOiEQTydIkJ2tnbBpT5nPehcIYH4aiA5cKdOv11B0gAy0qgx8TS8gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MATF+7TY;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wMCVNyzw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE24606A32C;
-	Mon, 14 Dec 2026 16:05:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE1E606A31D;
+	Mon, 14 Dec 2026 16:15:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MATF+7TY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 772471F01564;
-	Mon, 14 Dec 2026 16:05:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797264359;
-	bh=wVFoRnDZYSDRJ85PLsRzhmplYAXyTpp4HWrUPfQL6v0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MATF+7TYJEMxOeW2r4nhMw1A5ngRGj/JwHlAmBtAgYLAierI5oud7xhY8Qre91c8P
-	 ywF+rSc4ZDy0Dikuk8DgTzNy2BtIjXfipju2h0JTFb4NfTgErKq8qj4XiQlQbDjChi
-	 9Zq2FfgDLITzUj4WuHWRJbN2DrpDTgAFJvTKdi52Y+0/FeTiLtgC8SVg6aKAabOX/U
-	 xwGPfCAwt6Izgb9gpZqPwj58xIC6JBYxiY2PDPKrFiReVOUR/ph5Db9u7SsjBRcJLx
-	 1kvCp9EfXmIYWALU59/QGQqnEjf0lkykGz8vsnE1m8udYeeAfPxnAoh+DmSfTrJygm
-	 8rTDSzyMKM2Cg==
-Date: Mon, 14 Dec 2026 16:05:53 +0000
-From: Will Deacon <will@kernel.org>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wMCVNyzw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4AD1F00936;
+	Mon, 14 Dec 2026 16:15:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797264946;
+	bh=SxvPM4AJdqz7Aos4Q8nU8lcfHaGZdHg2I8mgN2kELtY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=wMCVNyzwN6VFMCJ4uqPAMe/IppjvN0RPjLkzqv7dAghNoKff+8jPffFBtQ2siJ0uF
+	 5b0fJMMAiWDEeVV/vyyC40F9q9iQAUpKMe6PwUsKojVlX6ixarHR6s0oRIls2E1xF0
+	 EaB44nQYC3xGzBrVQnVXIpnd64ePrdELuEyF9WKc=
+Date: Mon, 14 Dec 2026 08:15:46 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
 To: Mark Brown <broonie@kernel.org>
-Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>, bpf <bpf@vger.kernel.org>,
-	Networking <netdev@vger.kernel.org>,
-	Ada Couprie Diaz <ada.coupriediaz@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: Re: linux-next: manual merge of the bpf-next tree with the arm64 tree
-Message-ID: <ayAT4fGf1ZAq5Pxn@willie-the-truck>
-References: <ayAPBqgTKrRA8nLB@sirena.org.uk>
+Cc: Christian Brauner <brauner@kernel.org>, Linux Kernel Mailing List
+ <linux-kernel@vger.kernel.org>, Linux Next Mailing List
+ <linux-next@vger.kernel.org>
+Subject: Re: linux-next: manual merge of the fs-next tree with the
+ mm-nonmm-unstable tree
+Message-Id: <20261214081546.757b8eaf4373321878ff040d@linux-foundation.org>
+In-Reply-To: <ayAFhjev2ZqDYNZa@sirena.org.uk>
+References: <ayAFhjev2ZqDYNZa@sirena.org.uk>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -63,39 +57,90 @@ List-Subscribe: <mailto:linux-next+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayAPBqgTKrRA8nLB@sirena.org.uk>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 03:45:10PM +0000, Mark Brown wrote:
-> Hi all,
+On Mon, 14 Dec 2026 15:04:38 +0000 Mark Brown <broonie@kernel.org> wrote:
+
+> Today's linux-next merge of the fs-next tree got a conflict in:
 > 
-> Today's linux-next merge of the bpf-next tree got a conflict in:
-> 
->   arch/arm64/include/asm/insn.h
+>   fs/kernfs/mount.c
 > 
 > between commit:
 > 
->   91df52e0ba0a9 ("arm64: insn: clean-up memory barrier types")
-> 
-> from the arm64 tree and commit:
-> 
->   5e78ba604d50e ("arm64, insn: Drop the unused outer shareable barrier types")
-> 
-> from the bpf-next tree.  This kept Ada's version of _MB_OSH, there was a 
-> case statement referencing it and they're both cleanups so it seemed the
-> better side to err on.
-> 
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
+>   4ccef3e3af72c ("kernfs: clear SB_POSIXACL on new superblocks")
 
-Ideally, changes to the arm64 instruction encoder/decoder logic would
-go through the arm64 tree, then the bpf folks could just pull a shared
-branch from us. I don't think this was stuff was even reviewed. Oh well...
+ah, I was about to send that out.  It's minor, I'll park it until the
+next -rc cycle.
 
-Will
+> from the mm-nonmm-unstable tree and commit:
+> 
+>   903f8e2b98020 ("kernfs: use fc_init_pseudo()")
+> 
+> from the fs-next tree.
+
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: kernfs: clear SB_POSIXACL on new superblocks
+Date: Sat, 12 Dec 2026 22:40:00 -0800
+
+On a cgroup hierarchy mounted with MS_POSIXACL, "mkdir foo" with umask 022
+makes a world-writable (0777) cgroup instead of a 0755 one, so any local
+user can create cgroups beneath it.
+
+The VFS leaves the umask to filesystems which say they support POSIX ACLs.
+kernfs has none, but keeps SB_POSIXACL if mount(2) passes it.  Clear it.
+
+The flag also makes listxattr on cgroup v1, cgroup2 and sysfs list
+system.posix_acl_access and system.posix_acl_default, whose getxattr
+then returns ENODATA.  With it cleared they are not listed and getxattr
+returns EOPNOTSUPP, as on a mount without MS_POSIXACL.
+
+Nobody is known to mount cgroups with MS_POSIXACL, so this is mostly a
+correctness lets-reflect-reality fix.  A kernfs patch of mine has a
+(correct) assertion for this which goes splat in testing and I don't want
+to remove it!
+
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>
+---
+Testing (x86_64 KVM guest, umask 022, mkdir(path, 0777)):
+
+  mount("none", dir, "cgroup", flags, "none,name=t")
+                              without patch   with patch
+  flags = MS_POSIXACL             0777           0755
+  flags = 0                       0755           0755
+
+  mount("none", dir, "cgroup2", flags, NULL), new superblock
+                              without patch   with patch
+  flags = MS_POSIXACL             0777           0755
+  flags = 0                       0755           0755
+
+cgroup v1 and cgroup2 file modes, sysfs modes (mounted in a new network
+namespace with and without MS_POSIXACL), and setxattr of
+system.posix_acl_access (EOPNOTSUPP throughout) are the same with and
+without the patch.
+
+In the queue this also removes the trigger for the
+WARN_ON_ONCE(IS_POSIXACL(inode)) which
+kernfs-path-lookup-scalability-improvements.patch adds, so
+kernfs-path-lookup-scalability-improvements-fix.patch can be dropped.
+
+ fs/kernfs/mount.c |    2 ++
+ 1 file changed, 2 insertions(+)
+
+--- a/fs/kernfs/mount.c~kernfs-clear-sb_posixacl-on-new-superblocks
++++ a/fs/kernfs/mount.c
+@@ -300,6 +300,8 @@ static int kernfs_fill_super(struct supe
+ 	info->sb = sb;
+ 	/* Userspace would break if executables or devices appear on sysfs */
+ 	sb->s_iflags |= SB_I_NOEXEC | SB_I_NODEV;
++	/* No ACLs here, and with SB_POSIXACL the VFS skips the umask */
++	sb->s_flags &= ~SB_POSIXACL;
+ 	sb->s_blocksize = PAGE_SIZE;
+ 	sb->s_blocksize_bits = PAGE_SHIFT;
+ 	sb->s_magic = kfc->magic;
+_
+
