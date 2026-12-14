@@ -1,61 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.245.196.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278115;
-	b=sdjW6pjrsjsQE95LVlCmkgI+VvbPQbiAH7u7vfFkutIFR3kdSIsI0ZjQiKfA1I6/R23f
-	 bDOAntgYmKxVhj5UqfIVj0o474xNx5NBJodFHMlfGAjq1Znvb+JYvfHvAy6CkoWCz9u+8
-	 /vPN8aH2VCgkMu7kvd+mvw2DBEPWlY9IJuf+cj7vVlq6/P6SSgeFMrgffeNx+1yf34L8I
-	 KYmuW2FA/exb28/+DwXLPVm5eA55jsvj3POCwXV9LL35w2YdbSrxSez3sCEGhxysORipi
-	 J+jwsKCE10q3k4N6lKfbLNt6LF33LG50gsqR+UwezroK7hLS/g/uf10ysZKlZWX0X6Q==
+	t=1797278586;
+	b=CQo7x4HkbDCHr9zr5PrzWZ2jlkAattnUKABA6S1REwIjsmHxsrKEywNbi1enDvTgFn92
+	 niOaIapiXJuqXF2HRkVdMNEA2FMaynrTlPM1tXpsBG6rWAQQcLgWzMm277aRi0gGF3JUj
+	 WqkqStFFBviUR8fYQgjF6RVZ0ie6DCrt1H07WiN2XlnG7Zf6akvYZ8MfbbZ5W2SyQJxct
+	 2jLApQMw54J7/m6nrraPqDg1bdWK/tgOctheKnAWNuBZBL7I2QY1LwroQ9ldcRjei0nbG
+	 kFvHQ/97UgWzQLf7lk+GRQyYt3WpQITZLYE4lyydS4vEbbmzQm4cDxe2DF8qc8NSYfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278115;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RlJ1upYCzTxewFFz9UTBPqr+sy464oQHoFkSmQ6SzTQ=;
-	b=r9QPPkSeacLq8ELcV79DqdTBEjvf00KrbsbKc0TSNy/FaQEDhy0apHJ+mDpXkt8db+qt
-	 4k6OJYlUFrjepsdhzyWYXRJsvW7zbs95o1f7SjJicTTyYXMSkBs5BES/W6jjqxVxKjSGF
-	 ZGc67X9oSs6sVvIxN0mljbqJy7ijHOWgPNgxALWu1kMew9a1eHJYZNCXczzn20tVJdFBB
-	 ExUPNt61yQXtmrHmaj56gxYZLFURdVTLwUpD046KB64wTVjmkK21Nog4JEBh6scH0RxAL
-	 drxkaj24Mw+/awi04jjyKpOw9m1NUPN65nB3QenQ8sVr41pakningfnfFD1yQkipGhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278586;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:X-Cookie;
+	bh=CWIFaAtU7xu+97aQoQmwjwc/Ng+LX+Tu0E46K4k55+k=;
+	b=yNIqWh/Btu8dC67cujU74qcKQfE73F8Nu07GGSmn41ZtehtvGCuf8aPLS054fcu3YAc1
+	 tPz7wOwIZhuV+AC6oU0EI4Fm1S9uChOyeux3s85TI+y+sjARZk585kT7vL30iw6IuMknn
+	 qICfYvPcQT63nvVq3YYXAmM2ACMiDQow0oOpAZypq2TgyBQtmqjwGV8AoBo7hihoTcQp2
+	 Uwe9WJQA/YjKtM+iJNsRuEAXInMat2h2qx0wdX248ANLhu0SEPySFq2UmIIaFzplbhssx
+	 k0xlLxnXQq/aYCzrfL1Stti1E7XLbi615vJGFV1W1yZpsBkvLJAle2+dZE+e/pG8DSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nod.at;
-	spf=fail smtp.mailfrom=nod.at;
-	dkim=pass header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b=Zvusitta;
-	dkim=pass header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=Kk5FgJC1;
-	arc=none smtp.remote-ip=188.245.196.96
-Received: from calculus.sigma-star.at (calculus.sigma-star.at [188.245.196.96])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gI97V4m3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85251606A31D;
-	Mon, 14 Dec 2026 19:55:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85251606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nod.at
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nod.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0E5606A31F;
+	Mon, 14 Dec 2026 20:03:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b=Zvusitta;
-	dkim=pass (2048-bit key, unprotected) header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=Kk5FgJC1
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260901; d=nod.at; c=relaxed/relaxed; r=y;
-	h=Date:Message-ID:Subject:To:From; t=1797278099; bh=RlJ1upYCzTxewFFz9UTBPqr
-	+sy464oQHoFkSmQ6SzTQ=; b=Zvusittan4ipWFDK8AKndNIdVlQVnX7XuXAXYUPtkHxAIlrlkD
-	5ZXC1JMB3Te9h0p2NYAex/xkHjH4oyZ3J/Cw==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260901; d=nod.at; c=relaxed/relaxed; r=y;
-	h=Date:Message-ID:Subject:To:From; t=1797278099; bh=RlJ1upYCzTxewFFz9UTBPqr
-	+sy464oQHoFkSmQ6SzTQ=; b=Kk5FgJC1JJnlLKi5NXGGiXYjOS38yEJdUUe8jxXSRXju+qgPa6
-	vG/CQ7GAqHS3DVRUayiyhrEhVJAK2/5xbDhYrzfWDfU1wFLDoLaSDSdwySd44Wb5FSprBWG1isd
-	0Uw0HGZJ0Un0+eqGkZJBh9fGVCbNrOH3CcBxw3C/nyykihUqvcSkqefhIvURAOKHomDK3R6kNR9
-	ndXlB5xlMeD00SIij38LhnxCU13XGWxBopDUjI3ZRxXipLkds3CODRv5HfkEAMHKLjqGmod+Bi6
-	qdz826enUHhy63xU8Fb0QyQImnDy08oGzj64S0zluuPSY1z0JEZdrkVwtt3AQLJ52Lw==;
-From: "Richard Weinberger" <richard@nod.at>
-To: "Mark Brown" <broonie@kernel.org>, "Richard Weinberger"
- <richard.weinberger@gmail.com>, <miquel.raynal@bootlin.com>
-Cc: <linux-kernel@vger.kernel.org>, <linux-next@vger.kernel.org>
-Subject: AW: Missing signoff in the mtd tree
-Message-ID: <mxnoz4nx.939ed6cc-e861-44bb-a29f-6e8246e1be7b@nod.at>
-In-Reply-To: <8d8ca78e-ed07-42d6-93fe-2f26e7aa1206@sirena.org.uk>
-References: <axqsAycJnfFxLHqS@sirena.org.uk>
- <8d8ca78e-ed07-42d6-93fe-2f26e7aa1206@sirena.org.uk>
-Date: Mon, 14 Dec 2026 19:54:59 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gI97V4m3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B23B61F00936;
+	Mon, 14 Dec 2026 20:03:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797278585;
+	bh=CWIFaAtU7xu+97aQoQmwjwc/Ng+LX+Tu0E46K4k55+k=;
+	h=Date:From:To:Cc:Subject;
+	b=gI97V4m3fPqevD7/39yRUEM/u3l5bNhqRhZqjH0XhMzlMkcp2caCNpXKOlDv6DiYv
+	 uoFGe5U/Qsn6KH353yuPvL/v6W40kVfU3fKbQRKCbzKdlYZg+6yW0mc4NlTFEHaD3I
+	 jzkritWYvQ7RIeChU3bKEINXyT+R3kBevb39Q2vFtejtPQWwt5mCMbHbpJdqG7s3J+
+	 Z2j1VcQwi2xHgM5Ud3WGscrJdXnLSSN9dxSjyf0T4qL2YY16ZGds5dhAKS7xh/r5BU
+	 Qi92uCw6zMoB/chSXhlyv68FfSNGZhqQYOe4nMUJdZMJnZZkuZjcdM8o0fr+9MOo6Q
+	 Hj9vNi7rBugew==
+Date: Mon, 14 Dec 2026 20:03:02 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-next@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: -next status as at v7.4-rc7
+Message-ID: <b08779b9-89c1-4bcf-8a5c-1ab41a243cdf@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -65,28 +54,85 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="oe7h8UgUldTPmEpF"
+Content-Disposition: inline
+X-Cookie: You buttered your bread, now lie in it.
 
-Adding Miquel.
 
-Am Mon, Dec 14, 2026, 20:26 schrieb Mark Brown <broonie@kernel.org>:
+--oe7h8UgUldTPmEpF
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-> On Thu, Dec 10, 2026 at 01:41:23PM +0000, Mark Brown wrote:
-> > Commits
-> >=20
-> >   d80191f4b4f68 ("mtd: docg3: report the maximum bitflip count across r=
-ead pages")
-> >   f972a5c9e6e4b ("mtd: docg3: return the requested spare bytes in the s=
-elected OOB mode")
-> >   017b11217b58e ("mtd: docg3: correct BCH errors in the buffer holding =
-the affected byte")
-> >   f04ea8352684b ("mtd: docg3: invalidate staged OOB on page write and b=
-lock erase")
-> >   2136066eb6c26 ("mtd: docg3: check whole-page OOB writes in the select=
-ed mode")
-> >=20
-> > are missing a Signed-off-by from their committers
->=20
-> These are still present today.
->=20
+Hi Linus,
+
+This is definitely going to be a bigger release than last time unless
+you reject some big pull requests or something.  We did have one set of
+fun interactions between the PCI and various platform trees with an API
+update colliding with code motion and additions to create some semantic
+conflicts that only manifest in relatively obscure configurations, the
+maintainers are aware so hopefully that'll be flagged up or otherwise
+resolved when you see it.  Otherwise there's a lot going on but all
+fairly routine.
+
+I will probably do one of these next week but with vactations it might
+not be on Monday, we'll see.  -next is going to be spotty over the merge
+window - I'm going to be taking some time off, as are Breno and Thierry.
+
+No trees are held at old versions
+
+Trees with signoff problems:
+
+  f2fs			(missing author)
+  fbdev			(missing committer)
+  mediatek		(missing committer)
+  mtd			(missing committer)
+  watchdog-fixes	(missing committer)
+
+Non-merge commits relative to Linus' tree: 19188
+ 16869 files changed, 1132411 insertions(+), 415076 deletions(-)
+
+Top trees adding commits to -next:
+
+  2308	drm-tip
+  1821	net-next
+  880	mm
+  731	char-misc
+  712	sound-asoc
+  639	bpf-next
+  622	vfs-brauner
+  603	qcom
+  483	v4l-dvb
+  441	arm-soc
+
+Trees adding duplicate commits to -next:
+
+  203 amdgpu
+   68 clk
+   12 drm-intel
+   10 nvmem
+    5 btrfs
+    4 tty
+    4 landlock
+    4 drm-xe
+    3 dt-krzk
+
+Thanks,
+Mark
+
+--oe7h8UgUldTPmEpF
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgS3UACgkQJNaLcl1U
+h9CdnAf+MZ2ULvQHp9uEtEfZTG+0MXuYGWl3bratYc9iHA5U+JZw9NjRhUH3/BHt
+Apqrgtt2YnKnSG443Ap2od5Mcn/2HhzOk8lZ3ZLAYx8M2uR1UVweX6t4z/wbpUJc
+e0scetGCIwS3HF4R+6e9xCAspZ4ZWlWUYkhGgm3VA7nnt5gMG7iJn+Kmgcqtf99+
+l9/obVuAUp19+ukvMy/+SCGFsK8w9rL6eU1AC3o/mbGxFI8v8ahTPQe+q39F7wfq
+GEQ/7e11XmI24T0wCKFf0Xsq1hFy3CJsThZXrc9fCHUbXSXSThK1s5agG+a4OAlb
+XpIeSKVozyx7DiHd3SciRhHwXfwNTg==
+=rae/
+-----END PGP SIGNATURE-----
+
+--oe7h8UgUldTPmEpF--
