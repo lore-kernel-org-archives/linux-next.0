@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276288;
-	b=2kG8hnXp+jrC5JmpLejCO+l5hdWBM5NDi58mN6Ra28fsCrD16ZDVdm5ltQMr4HsDm5AL
-	 Dtc2o9fzwZpgwJuCb+HZSLH5M7K/EOC8ILsxLIv4hPI7M1UjATbVDywFo1Rs1nJku5TH7
-	 nA1yLJ4DyRcQjfa3SvURw6SxLpl5KLInKkclnOnvaiu62L0IAU1vm7PrkyjZdBBlnQ2Tz
-	 2Csen/7o+oxfv2NlAwfnM9mzLR5Y9HINqRQx3zzYbnZXIdsWeTX6XroMxfy4VwcbE+sfh
-	 qzjXgdjRKDbBVZwIYa7+PVBHIBXt2nETP3k6wnf8h6vJNORP4yY5x6A/wYSVNEyTy9A==
+	t=1797276357;
+	b=eRx/78iMLXb+tlt6EkcoAUqtWcxPkkUpO5uVKt+AllvqsmEoeQt0hvmGssp6zIfrWDOu
+	 tQPm0NdJTKnPPwskX6Z1ckq0Ogqyflw7Es5jr3moehbTl+1fuyjljUr9q3QVtltYcoCLy
+	 TREe/9a/huH0PVJ2MTdT2t0eHdgWM6dyfPDm884MavfnPp51ZR7dQ1r36Uc2alBUbcVuq
+	 7L3uXvfeCr0+lstcVkVx58BxiI6GqIrRDKfMKl3VyzWjbwe/OjNGJxRQ2w1SDw4nd2nmq
+	 dU+ME/E33CnZfgpt/srGYIcTlPLNJWinHuTZw9kFAr6EDYVNOjGgYWkut203ARKC0cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276288;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+xrLsP65gzsuUmcnv6zGlC/lRbG0bEQ4wfRQqs0E98c=;
-	b=2yGK4ZcFwhYQagdcTDH2q6M/Ck6OgwUWac8vLVb7QfHsEkqaBUXxZdAfZB7md5pIQasz
-	 7GlKuTS+tsOKFov0Gc3sW813VpIOLSlNDoccWkYYuhlmajatL1x7DhdYeLfmOvzos3FgB
-	 yLzLGGwBn4rRvXlC0GKWftRPa8dyyYNSh9uMZ+oSIEqivvc5c3DjJcTB6I4LH93ZuQzpT
-	 mTmEckEZvRbofvOUYIQX6+NkEKAyGWCN46jA4gxtR5vtDVKt6/yLi453rbX/sc35IBYEV
-	 1PBWyM4JGew/s5H5bImWxtZgLsvYvOOheUYGFixd/SBmH+fHEL8TzZI1u7wdnTtxk0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276357;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=x6pdaMGyc+ovH0c9SEFaZPxz1lbZKM1NZe8BcwnfG/Y=;
+	b=DqOUHw0JURrXXyY+bVpksXmIGOQVuJSSMAGfp6/qVSex/Ka13Sc2sLkIehrSpCGtsiJp
+	 ktKZTtoJqzzfLCy4oc+G6yAZmIIfSMFKHkCO6v0NH7A/mFIfjTIosaTsI271GXTnJRXYQ
+	 ljCG5tMjBwenY+ICxD7QSs4U9BjLpOb53uOJ2hwZUniyUeyVxPuGzGHlT47CST/2cx5nk
+	 cE66VqH5ofueg2ys8jp4mQB/SNgHo3l1MUKeDaxqfWmFqfQ1cR/M3FjCzvdseidC46llS
+	 Y0mzDuHMW1nDNwk0v0brSkjJv9x76cc52yazr0+eJ/3mO3MEH7dpyKCmwM+v5VJddBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0lJKj2N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9zTo+mN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68485606A31D;
-	Mon, 14 Dec 2026 19:24:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50CFE606A31D;
+	Mon, 14 Dec 2026 19:25:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0lJKj2N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B12DC1F00936;
-	Mon, 14 Dec 2026 19:24:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9zTo+mN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00FF11F00936;
+	Mon, 14 Dec 2026 19:25:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797276287;
-	bh=+xrLsP65gzsuUmcnv6zGlC/lRbG0bEQ4wfRQqs0E98c=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Y0lJKj2NLNuQ84srBwYs/tJdSgkAq8igaKZP393EGLhjvauiA2guRlcAdGt2G5rZx
-	 CopncfPzc45DOE2jaRfnxSQBCR7waPtS7upGx1qyWmn8R+YpfRNVRZQ9tw4j4w07o+
-	 LDbsfOQqnkzIgxswLsMrHwOQR6UlvF1XxxOi/hO0aznXaTIwRYqZpOFI1neZuUB9Wj
-	 VcfK0w8bPZalvhgOptRkez9dyOvSjK7EI/v5MWq+MkowIYlrsA5FzrB3j++l+EPds3
-	 metKn16f+R/pHGPWp1Kbq3vw9eqK6DhaC+YQNqQrXYvMfYx4BHdjI4hYRhnWEXnUuN
-	 7QuYVjbHBGu5A==
-Message-ID: <3c5b199c-38fa-4460-909c-8cf0b7b17435@kernel.org>
-Date: Mon, 14 Dec 2026 20:24:39 +0100
+	s=k20260515; t=1797276357;
+	bh=x6pdaMGyc+ovH0c9SEFaZPxz1lbZKM1NZe8BcwnfG/Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=g9zTo+mNqNCos1c/wXVqVbvh68Egp9gN1qvJPRNFsFKAeBh1BGbY7OuSf0fKHt0J5
+	 JIFNfNpnqWM4i9v3P3ncv+ZtM0fCCy4wEhHFu1b7kOz2FHz4modeM3+1mhhP4OBy5t
+	 Mg0EX7BVBf50YOviWQGC+5O7Ue0oykMflTq/pyJw/vbiBxvQpBuJmNol701hGX5Ikt
+	 9Sg9oHJeFAxkSYmPBUG087sRJ+S9r2HSdzJH/4C7PpdurqW8GQmUDfDAjwAMTPj5ll
+	 M4GmGeDI/pbN0kYGRJg61yTUsDZVl6PO3+2GkHgPhxezZ1zxkpffTPzCF3+6cyZbkZ
+	 r6NDgvNUCRdcw==
+Date: Mon, 14 Dec 2026 19:25:53 +0000
+From: Mark Brown <broonie@kernel.org>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@kernel.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, linux-kernel@vger.kernel.org,
+	linux-next@vger.kernel.org
+Subject: Re: Missing signoff in the mediatek tree
+Message-ID: <cf7b3009-34dc-479a-b959-d80488810746@sirena.org.uk>
+References: <avw2yoxCfKfHK9Hv@sirena.org.uk>
+ <a7337b3d-2621-4c68-b165-904f7b88e4dd@kernel.org>
+ <4388067b-a139-4893-b5b6-e4604404d66e@sirena.org.uk>
+ <5cb58689-7317-4e8b-8b0f-66f10ef4ce7a@sirena.org.uk>
+ <a8c2b438-e07b-43e4-a215-8ba55e887f4f@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -51,104 +61,103 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: linux-next: manual merge of the cgroup tree with the mm tree
-To: Andrew Morton <akpm@linux-foundation.org>, Mark Brown <broonie@kernel.org>
-Cc: Tejun Heo <tj@kernel.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
- Linux Next Mailing List <linux-next@vger.kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Vlastimil Babka <vbabka@kernel.org>,
- Wilson Felipe Pereira <wfelipe@google.com>
-References: <ayAoMsUpNdgoESEg@sirena.org.uk>
- <20261214095059.bcbdb7160cbcb23f7fb652f3@linux-foundation.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261214095059.bcbdb7160cbcb23f7fb652f3@linux-foundation.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="IndygPBdu8F1bs8j"
+Content-Disposition: inline
+In-Reply-To: <a8c2b438-e07b-43e4-a215-8ba55e887f4f@sirena.org.uk>
+X-Cookie: Keep away from fire or flame.
 
-On 12/14/26 18:50, Andrew Morton wrote:
-> On Mon, 14 Dec 2026 17:32:34 +0000 Mark Brown <broonie@kernel.org> wrote:
-> 
->> Today's linux-next merge of the cgroup tree got a conflict in:
->>
->>   tools/testing/selftests/cgroup/test_memcontrol.c
->>
->> between commits:
->>
->>   0e9c67f65e61a ("selftests: cgroup: fix unsigned comparison in the 50M charge checks")
->>   e7d46072537e9 ("selftests: cgroup: check the initial memory.current read in tcp_client()")
->>
->> from the mm tree and commit:
->>
->>   79922ba71c838 ("selftests/cgroup: convert cg_read_*long*() helpers to s64")
->>
->> from the cgroup tree.
-> 
-> oops, sorry.  I figured that test_memcontrol.c was a memcg thing but I
-> was wrong about that.
-> > David, I suggest dropping
-> 
-> 7e88edffe8d5 selftests: cgroup: don't report success when socket() fails in tcp_client()
-> e7d46072537e selftests: cgroup: check the initial memory.current read in tcp_client()
-> 3a928f4c5b05 selftests: cgroup: stop sending uninitialized stack memory in tcp_server()
-> 0e9c67f65e61 selftests: cgroup: fix unsigned comparison in the 50M charge checks
-> 
 
-Hm, that means dropping them from your PR that I already pulled earlier today. I
-can do that, as these are the topmost commits it would not affect other stable
-commit ids, but it would modify your PR, including the description ...
+--IndygPBdu8F1bs8j
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-I'd like to avoid that.
+On Mon, Dec 07, 2026 at 07:05:37PM +0000, Mark Brown wrote:
+> On Mon, Dec 07, 2026 at 06:49:42PM +0000, Mark Brown wrote:
+> > On Mon, Nov 23, 2026 at 06:21:18PM +0000, Mark Brown wrote:
+> > > On Tue, Nov 17, 2026 at 12:50:14PM +0100, AngeloGioacchino Del Regno =
+wrote:
+> > > > On 11/17/26 12:13, Mark Brown wrote:
+> > > > > Commits
+> > > > >=20
+> > > > >    af557feaed1f9 ("clk: mediatek: mt7981: fix "emmc_400m_sel" clo=
+ck mux sources")
+> > > > >    6fe7aa32b1063 ("clk: mediatek: pllfh: clear state data in mtk_=
+clk_cleanup_pllfhs")
+> > > > >    a3ef44f33667d ("clk: mediatek: Move fhctl_parse_dt call into m=
+tk_clk_register_pllfhs")
+> > > > >    2def5260f4be1 ("clk: mediatek: pllfh: Add ops for PLLs using s=
+et/clr regs")
+> > > > >    4587b6170ea5f ("clk: mediatek: pllfh: Add configurable clock o=
+ps to mtk_pllfh_data")
+> > > > >    7cbf375f78def ("clk: mediatek: pll: Add ops for PLLs using set=
+/clr regs")
+> > > > >    b7285135ac890 ("clk: mediatek: pll: Add PLL stabilization dela=
+y definition")
+> > > > >    efa27fb633420 ("clk: mediatek: pll: Factorise pll power on/off=
+ sequences")
+> > > > >    696eb5f8af066 ("clk: mediatek: pll: Add BAR reset register off=
+sets")
+> > > > >    e998b6e82a481 ("clk: mediatek: Harmonize mtk_pll_fenc related =
+symbol names")
+> > > > >    294637d60bc0d ("dt-bindings: clock: mediatek: Add MT8189 syste=
+m/base clocks and resets")
+> > > > >    dc3a6ae2eeab9 ("dt-bindings: clock: mediatek: regroup MT8195 d=
+t-bindings into MT8186")
+> > > > >    833dc5fe7832f ("dt-bindings: clock: mediatek: regroup MT8192 d=
+t-bindings into MT8186")
+> > > > >    09b156611b0a8 ("dt-bindings: clock: mediatek: regroup MT8188 d=
+t-bindings into MT8186")
+> > > > >    3b372542144aa ("dt-bindings: clock: mediatek: reorder MT8186 c=
+ompatibles")
+> > > > >    cb47a7976bb5e ("dt-bindings: clock: mediatek: Make '#clock-cel=
+ls' required for MT8195")
+> > > > >    1a2b86804febe ("dt-bindings: clock: mediatek: Make '#clock-cel=
+ls' required for MT8192")
+> > > > >    51928be3081a2 ("dt-bindings: clock: mediatek: Make '#clock-cel=
+ls' required for MT8186")
+> > > > >    24bf5189aadf3 ("clk: mediatek: Reserve missing MT8516 top cloc=
+k IDs")
+> > > > >    8779893558124 ("clk: mediatek: Reserve missing MT8196 MDP cloc=
+k IDs")
+> > > > >    afd8231b5a434 ("clk: mediatek: Reserve missing MT8173 topckgen=
+ IDs")
+> > > > >    3ccbdb37d10af ("clk: mediatek: Reserve missing MT8167 clock ID=
+")
+> > > > >    dbed26f4c4895 ("clk: mediatek: Fix MT6797 clock onecell IDs")
+> > > > >    8dcfe9e6b3cc7 ("clk: mediatek: Fix MT6779 clock onecell IDs")
+> > > > >    336f7db3af40c ("clk: mediatek: mt6795: fix the FHCTL DDS mask =
+width")
+> > > > >    351444cd006ef ("clk: mediatek: mt8173: fix the FHCTL DDS mask =
+width")
+> > > > >=20
+> > > > > are missing a Signed-off-by from their committers
+> > > >=20
+> > > > No idea how this happened, but it's fixed.
+> > >=20
+> > > Still seeing this today.
+> >=20
+> > And today.
+>=20
+> It also looks like there's a whole lot of commits in the mediatek tree
+> that are also in the clock tree with different hashes, eg:
 
-Given that this was exposed to -next just today through the cgoup tree, Tejun
-can you maybe defer that one to the next cycle?
+Still there.
 
--- 
-Cheers,
+--IndygPBdu8F1bs8j
+Content-Type: application/pgp-signature; name="signature.asc"
 
-David
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgQsAACgkQJNaLcl1U
+h9DZ1wf/Rd2tJXPMlOxuVtoB6lCcpcRcts+VKVFco3a4hWTHYUCdXVOP1OluUYk9
+k5S75vDYb3ayLWB4g5Yd0zCABcZpgiCEBg3e5JuYdiXev80Xpj+TIGX0eLNUKcc4
+cc7S04tTZbAX7VGaoPbHN5s4f/tXEltUUx3o6BkIL9U9q0EADV0HnEfxYFdBcHnD
+Tfuo6FCdBBKmmVUL7DXyT6Nv6b+KjMam/hVZrZv+v1S/8cs69a74uB6KmpOjrcgn
++cUSjMuMF9UWWkRvR4G3yqOQuhK90zCBczxv78b5H7TzAK7JS53TPtvp0+iFXV1M
+shr5qaRsaCXkWTI+mjoG6v8JSeiPLg==
+=hzq+
+-----END PGP SIGNATURE-----
+
+--IndygPBdu8F1bs8j--
