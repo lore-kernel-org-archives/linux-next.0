@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797334393;
-	b=A6gStU3AEpEXjayZsQ3G7o5uY+8OVM0OzqtPgNw3t4wAaYC667Lvbd4PlirY6owUGho0
-	 XztmrhtuT2bwtbNnwOe+x3i9JW06/7cRA4pJGrLAQ92vivdEmZiRFZfRg1PUzq/cW/DvS
-	 rgEUxwXD+tF74fYjYSobxFXijw/hyUMn2DPHEU9YxEnor9eEiLgz68ZtF5BxtUFWoro78
-	 Ea/CgC1Uxdye42q0Tgi0udRaZWkr8S9RvC6LyfZ4f4ntMGEWTGg+8Q/rYg3LuhIcT06Yr
-	 PYwaPjG+/pE77rVmwViEMY5O26RQJd9sCM0QEAuRFAzo1msxO+tOiarop+B16UXlZ6w==
+	t=1797334745;
+	b=EJl7/3ToAnSEaJjOKLetIzwUZ32uinUTOZvhavQPI3JtkaoTPE8WMjR91cXBQxokK00P
+	 7uAgLTmQZcjIPyH1VDGjmFiqzEms0V5rTZtxUblaeh32oPTqyFuBtPg2NPr7RpQjpOSAd
+	 ytyvqUZsQe0smRs1iwhOm49XCXaTIi0SCk0JTbKv3K3n4vrPpN6ZBxwVcxHTUJf0luxfM
+	 6oQbnRBA654texbNJ8fUy1vHahnxxHUwiO7nE7B7XzTc7snb+F73sgjERt/Vejb8BwQL/
+	 yr8gFi4yc96m/WPvOLq4zlwQCBts2qFBuE4JBGeMCLBJDaxdBovTBsyviW2TLGUphSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334745;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 X-Cookie;
-	bh=bcXcl/R34pMEHyEgtJswBskH8CxgKa/IC9BkBDDEzb0=;
-	b=VdWRFZhsdbITnZCnktm2omCQaekeJMcaQ3cFyDWHUKtqCYhAblHkI2xnre44yYaxzg0j
-	 8u78RDeVF8lerFXNgu6vVemWobUGRqnbmTyid/q1x1xVmwDJhn4J20UhlyCvHdSI4u0zb
-	 tjD7ys2Xwctxt26gFO4lgWXf5SRy1lchAgAQD1nKxKzuTnxcaf6/l/7QDBC7NK6YizxSE
-	 4v2YQcPrT2zSIuBkdubf9WXc2doWZ14DCdvSRFvkzF9xH8gxl5lg00W28eRHqSbn/XwqH
-	 Kp63s5AugE9NSr7sJioz98IQul1rUKWHDyPelpXbnkBB4oB/+CudrrVNVrK21Ge91cw==
+	bh=FN20d9h9n2mAPTVUIW8I3qzHadD51r2DXkL0IvQbpYg=;
+	b=qZI/wL6geabw+rdcOWGOf2pO/LcX5HZADinoVdKNJXC89lhtPTZmjkWEifxE2UJxdnq5
+	 Gauhnugy8540gSBbzTbFNKtvtx2X96hqXJnVWp9d+hshr8lcc1PV1Gb6WsbPE6Huhtcpx
+	 srwUys9noK5WI0KHxhUxeFLJEq/f1WBc7uzmSvc5GhuHlFeY9RrW+WVc8l6uNHllLvzMq
+	 ewPiekzem7K7c7xX2JOhr6igHQ5RE9TlPpFamGn9oWuXF3tH3H3nEFYJI+O2r1BsX81UU
+	 0dW3HzO1PjSLNBkPouvLYqKsJsNbf9X6Y4LPtrBmNaWFtiaOb9+tGncYGFiIDw6+VIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ug0/WiWg";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0c1HPlf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 945DD606A31D
-	for <linux-next@vger.kernel.org>; Tue, 15 Dec 2026 11:33:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE6D606A331;
+	Tue, 15 Dec 2026 11:39:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ug0/WiWg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E238A1F00936;
-	Tue, 15 Dec 2026 11:33:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0c1HPlf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04ABE1F01564;
+	Tue, 15 Dec 2026 11:39:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797334393;
-	bh=bcXcl/R34pMEHyEgtJswBskH8CxgKa/IC9BkBDDEzb0=;
+	s=k20260515; t=1797334744;
+	bh=FN20d9h9n2mAPTVUIW8I3qzHadD51r2DXkL0IvQbpYg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ug0/WiWg3KFyGFGwT7+yj1TexhHeFyJM0R3n/Z4TwNav5GPQIl6rHhHStW3nLNCSo
-	 HQr86KXXTyR73cc+kagZExervvnV1lx837zPtrnCQcYOkMkeyvGyyE2GHH4ONUdruw
-	 Gi+aM01yCYxffEF/8lCf2iyRSCCNedCtX4AmmBBMQYGKxCqBWuKfHKT+QKIp/uYo8o
-	 WlX4y0+DMR8DKO9UVFKAAyF7ragtkr4OmKcu+0eUa75ffUrkf5to6erIXbiclBX9Q0
-	 CcPA5QDjD/TpzDp4xIuMSKg5CiQTnSQE4+zRzaEhynmB156NDmf6Gi82Srb726dMPG
-	 DobfdrTa+6xpg==
-Date: Tue, 15 Dec 2026 11:33:09 +0000
+	b=L0c1HPlfhBkVCjnwlM1sV4wV/QPRSOq8Rf2bTgNJcn7cwNQvJPuREqMB+aKbRsasc
+	 H/OgJC8OL39oHUULvsKuOnLuN5dIJOqZkmmvIufQI6r1n4vaatLdC3U1dmnx3k/RrF
+	 hGPN3SMALTsXOVau6geBBpKSLMmgXWAqKRnex7tgXHaxXzHTUoWId0D0cN9Kpifhl+
+	 nUuHXU1S7fMkRXoC/8jH+ATqNwsQHduWrCQ3Kefq8Vl3TOdYhnj8cpdfei1/qIFCZ0
+	 aqFw++hwddLSBVWq1oZ77S2Qtkr4YHbLSi8JOyqlFuUdAA7FsrXpG80LYzMbEhtZCR
+	 XqKPnW/q/9rZg==
+Date: Tue, 15 Dec 2026 11:39:01 +0000
 From: Mark Brown <broonie@kernel.org>
-To: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>
-Cc: linux-next@vger.kernel.org, Richard Weinberger <richard@nod.at>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>
-Subject: Re: [PATCH] next-utils: Sync mtd contacts with MAINTAINERS file
-Message-ID: <80b35124-7767-415f-be1e-eb2dbbafb59c@sirena.org.uk>
-References: <20261214205702.4177138-1-rw@kernel.org>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+Subject: Re: Missing signoff in the watchdog-fixes tree
+Message-ID: <43c17c6b-7f14-43fd-baf7-71abfafa370f@sirena.org.uk>
+References: <axvqj0RbSsk9Qh9o@sirena.org.uk>
+ <a402b8b8-c442-4db7-a199-deaedd1e350a@sirena.org.uk>
+ <fc60c4b6-f6a1-455d-8357-606a44f82695@roeck-us.net>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -61,42 +59,47 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="E9Jz4zUjmFEy8mFA"
+	protocol="application/pgp-signature"; boundary="bWxORqLRP6CiZoLl"
 Content-Disposition: inline
-In-Reply-To: <20261214205702.4177138-1-rw@kernel.org>
+In-Reply-To: <fc60c4b6-f6a1-455d-8357-606a44f82695@roeck-us.net>
 X-Cookie: Slow day.  Practice crawling.
 
 
---E9Jz4zUjmFEy8mFA
+--bWxORqLRP6CiZoLl
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 09:57:02PM +0100, Richard Weinberger (sigma star gm=
-bh) wrote:
-> From: Richard Weinberger <richard@nod.at>
->=20
-> Cc: Pratyush Yadav <pratyush@kernel.org>
-> Cc: Michael Walle <mwalle@kernel.org>
-> Cc: Vignesh Raghavendra <vigneshr@ti.com>
-> Cc: Miquel Raynal <miquel.raynal@bootlin.com>
-> Signed-off-by: Richard Weinberger <richard@nod.at>
+On Mon, Dec 14, 2026 at 12:25:48PM -0800, Guenter Roeck wrote:
+> On 12/14/26 11:26, Mark Brown wrote:
+> > On Fri, Dec 11, 2026 at 12:20:31PM +0000, Mark Brown wrote:
+> > > Commit
 
-Applied, thanks.
+> > >    3ecc88fe847a0 ("watchdog: dw_wdt: Guard shared IRQ handler during system suspend and resume")
 
---E9Jz4zUjmFEy8mFA
+> > > is missing a Signed-off-by from its committer
+
+> > This is still present today.
+
+> Puzzled. The patch is upstream by now, as commit dbece9ccb781,
+> and it has both Lee's and my Signed-off-by:.
+
+When did you do the update, these reports are based on when I fetched
+the tree which is at the start of the day rather than the end of the day
+when I send things.
+
+--bWxORqLRP6CiZoLl
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshJXQACgkQJNaLcl1U
-h9DfWAf+Kxp6k771z5I+KxluBMzdibwSoY+e6kfrtVKFhlgNlc4EIzSbxThAMQ30
-wKtCFGCYofRybKi5KVvgXBc6OFv/CnxTYHQzpjcTptJrHYvhBuYW4tVkSqKxKAHB
-sLhk+tzIg86JXN8fu8LyicJ71XWVUwm5ckOIaZLAR1Kxq7THX1/SSgf/hCJmUdbO
-hd2S1jbI45YIIDmtfhOFL8+fBEZDd3TPOiVBhoYO9dHbP348uLckVtftFiNlTvOe
-5Xw1gfjNPpanIqrVrAbBQv1tWfEGumGT/K48nESBOXXXMhdzoRy0pzGaUE+Jfd1+
-7zPsyUTxVZLWdFiaFZtspOaY6wB7fQ==
-=nZx5
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshJtQACgkQJNaLcl1U
+h9Ci0Qf/aEknQAQHbksZr5aJ/fKqgRjXVHXCoVXEz5kqq4BUO/FvEIkgCFuepRqd
+r47Ur+rUi3vWDoJq1BHIjIZEumUtTrd0sl5eEe41w0Cs9Nkrw2CU6swijH67p5NN
+SrdQciW7F8XPzP1sO/SuTVu0orB+RbZN2mT6P78yOdQRX/1di90B9dD6VCtN/iHU
+x76C1YC1qWLXEQIokWiyhA79IKCqH68DWhJ/b4MmFdfLzehTPCowq/iAFK7Ccpkt
+jaD2yN9zbs6Q80Ve2XSYxQJpPMOSTY5esOv0HYIaIublUCKzT5HwjKW9YiXwVJgs
+J0N2dfTe+8xogONYFh5wSWyYXu+mkA==
+=/QHh
 -----END PGP SIGNATURE-----
 
---E9Jz4zUjmFEy8mFA--
+--bWxORqLRP6CiZoLl--
