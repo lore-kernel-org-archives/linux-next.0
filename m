@@ -1,51 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343421;
-	b=01CLR0GViqApYdtHww4JQC0IMPP+xeumbSeocT5M5qCkN1zWbyPQjS6tARo7Tqxm9SMd
-	 dme5iGfWNfmQkWGmvDvP2bUqhWIYL1qR5BfyX0dZ2VBFPcgiDj7vCqTKZouSoOof6/Jh1
-	 zxpWApKoxf2PWBVQDd0Y3RA7CBEpiY7qZabu4FaUIdaOCDZRujd10jf8FbRE3sUpBGGYJ
-	 rxniGAVNuta17LZQhK/02yI3s0BUaKXGUDKuV5qynBPNuuBOG6r630t9KCSqTPHdsWQvG
-	 iy+EiGMzPekD2j6tXWMQiy3/9OKaMTLVvgMvPD1YEIsoB8mAlbOPJkCEBGeVoYPRWNw==
+	t=1797343807;
+	b=hb1hi8QbcfH8ARxn8ZhMTXXB7N5yq2Gjll8PLzIGpfIjQI7eDCSe8e+oum2/XQCjoXk1
+	 gOByC/OZQibBztFtNmA3MnfuW3xA2L18ij5WVdA/HzP3VoBhHAncMFe9nuhfr6djoShqA
+	 RuZzgLbppzuApKGluDG7wu8UwsbW4OCg2ZGgKi1P9Dkspy04kMfbrcfvKnlo8pkph5gUT
+	 xdyxfrbg3zgM07rGPdzefR0amqvTd7vAfLwv4tv3XU/P8wpQOIP19pDGcAfm+nogYYnxV
+	 NKTcak4X0CMZjxTQeh3S1X5yMcOZRXTkk6h0Wd5v9bmBWAFfIYKpg4nm9fMdq0PMSyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343807;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=eHGvdrXc4h2wDRz/xOGlSrbAQVfe/tewuASTrKa4ljA=;
-	b=gv394tSLmmzWDbCtNUM+eONkD8mR/JmYEjpFNpZ/8G3J/hfcexI/c9X2v9hSZpexTmqu
-	 G54wvcVp4Las4IxR7cKnlL3qVUuA0I9bNyAtLa0Ky3T5TQajN/erJ91C1TphcpP3VDI94
-	 oRq910SQsDzpVHpxjvHR32iAiAOeIy77ZuKhWLddp9wEhiabTyEY2Y1oNJY2bPRanrUOG
-	 Egg2Qa3hbB00Avsh4ICWtyJcEW42JJ2t/ghgdA7Y9gGryb8wT1UWkamW0RYRJTQ2t5Az6
-	 0E6V160n0aaKtHjG4RSocyvywBfnkOCgQDibLBEql1iDmWdXiVT43lO9ZjJofWBILEg==
+	bh=NpyHhprYHa+iE6hsMZfRsV9THkTtyKTJ6an5NCkBAnc=;
+	b=XiZXYs+xrxu+BtfO1+zzGw7F/r7IMsts125E1vqUvMzVJTQWWefNuVSyQVcOzVJagp3q
+	 ZwVsUvS05U0ZZt+TQxHNh3UmAUOaef5FEbDPqsz+k5vqFuOX/+vBcigc+sceb+i4REL8h
+	 5cZY+bJ1Vb/INQm8YD/MjMP/Tp/UtO16gZGMpCeiqE5UfswRYBFwbhVuV0106+sB6avan
+	 pGzLRlSTaZVJ60cuYEy216EZs6ePa724Gav5RCMHg8XACwg6GBgzpRPAafNRraIJ/2tCi
+	 jSgb2UkMsG6nAOGjHYkbuD6x2DKNzbOCBi+cpxWI9e59mfOdu6Yu7URLcRwvsp4zizg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKjTEk3W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A4Z8d79w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8105606A31D;
-	Tue, 15 Dec 2026 14:03:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6A0606A31D;
+	Tue, 15 Dec 2026 14:10:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKjTEk3W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF6961F00936;
-	Tue, 15 Dec 2026 14:03:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A4Z8d79w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A98021F01564;
+	Tue, 15 Dec 2026 14:10:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343421;
-	bh=eHGvdrXc4h2wDRz/xOGlSrbAQVfe/tewuASTrKa4ljA=;
+	s=k20260515; t=1797343807;
+	bh=NpyHhprYHa+iE6hsMZfRsV9THkTtyKTJ6an5NCkBAnc=;
 	h=Date:From:To:Cc:Subject;
-	b=OKjTEk3WxQrTF4DzCbDt/gOpvmlt7+XT1doFAXGf7VgoULxMBb4QLP9VApTEaJn8W
-	 Vr88J/7qNHpejctuvIX2Egx/EKSleooQZGY0HaFpWpFvnLZ7iKy4K4vU9+l/71jYJv
-	 zHFnOe1p8bhxScJW1Uil6/2dFlysqFGUVihMGWvsySBuvgH93rLKMB8tjVnrlTo96L
-	 KCeAqK7cXLXUQBI4a83k+Myw1wjgl6D24WcdsBtJZF2JZigWZD5ZK/UhkGpk6RFAjf
-	 NATTzXYa2SKZgfwivM2M2TdRHuAK+BZVXNo4/AV+jOjR5Tc0SwAYNqhSwkiDakhRoB
-	 tu5MKh4vunveg==
-Date: Tue, 15 Dec 2026 14:03:38 +0000
+	b=A4Z8d79wtIJ4Opnrd+40KwTxNvZlIvQu1KE9sCtMbDIinMI0Q+9byB+xURd7qBqhV
+	 xA5aVDmfZ24kPSCAHH96MlKH5yWipzQQZXzYAfkoeKIA3onog6lmNIdlaon/jQPCjZ
+	 +1OJcKV9bQ4Ysbtj9KWxvuGB/1VOsioYBxKIzTiv3vDLkfGTjz4M0DuhuzqvQfI6OM
+	 IlhYEealUMsCRXXpUTdrKrfNm0aj6Ry0f3YYXYaYuKtPluQVgocOPxeQZKeMe1h1KB
+	 IcMZPg0QXp6Df5HYmwhkFMnCZoWK6+thNs2r8OpincqFF86qMf1dz5Du5oRPF6w+hI
+	 +Y9jicBN92Afw==
+Date: Tue, 15 Dec 2026 14:10:03 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Damien Le Moal <damien.lemoal@opensource.wdc.com>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: build failure after merge of the libata tree
-Message-ID: <ayFIuq8jpylSL4qg@sirena.org.uk>
+To: Greg KH <greg@kroah.com>
+Cc: Chen-Yu Tsai <wens@csie.org>, Chen-Yu Tsai <wens@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Long Zhao <longzhao@ambarella.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Subject: linux-next: manual merge of the tty tree with the sunxi tree
+Message-ID: <ayFKOx80R0vtY-Fi@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -56,42 +61,67 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Jma9LAF5vM5MLqI5"
+	protocol="application/pgp-signature"; boundary="rXj2Y2Q0yHE5+C9M"
 Content-Disposition: inline
 
 
---Jma9LAF5vM5MLqI5
+--rXj2Y2Q0yHE5+C9M
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-After merging the libata tree, today's linux-next build
-(arm multi_v7_defconfig) failed like this:
+Today's linux-next merge of the tty tree got a conflict in:
 
-/tmp/next/build/arch/arm/mach-spear/spear1310.c:14:10: fatal error: linux/pata_arasan_cf_data.h: No such file or directory
-   14 | #include <linux/pata_arasan_cf_data.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
 
-Caused by commit
+between commit:
 
-   783ea2eff5331 (ata: pata_arasan_cf: delete include/linux/pata_arasan_cf_data.h)
+  beb5c3add70d8 ("dt-bindings: serial: snps-dw-apb-uart: Add Allwinner A733=
+")
 
-I have used the tree from next-20261214 instead.
+=66rom the sunxi tree and commit:
 
---Jma9LAF5vM5MLqI5
+  4ad25aeb5b21e ("dt-bindings: serial: snps-dw-apb-uart: add ambarella,cv75=
+-uart")
+
+=66rom the tty tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+index 532392dd54cf1,f380cb0237a96..0000000000000
+--- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
++++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+@@@ -60,7 -59,7 +59,8 @@@ properties
+            - const: renesas,rzn1-uart
+        - items:
+            - enum:
+ +              - allwinner,sun60i-a733-uart
++               - ambarella,cv75-uart
+                - anlogic,dr1v90-uart
+                - brcm,bcm11351-dw-apb-uart
+                - brcm,bcm21664-dw-apb-uart
+
+--rXj2Y2Q0yHE5+C9M
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshSLkACgkQJNaLcl1U
-h9DXjAf/ZY6o7cs3bEyP9Ea/tcb2HzZxgvB6Kj8sKyq1utBddkdC8Sveeb7CrD2j
-EX6QgB1TexWP3A3RL9X0JX9nUfk4kr41NEC1iFan0BoLf+uYXalEnfp8CDdUVvhP
-/D98SbdX05SGRlQpBdBuA3YMzUE29AZZnJt0wKxtyFBUdvdfvcNRsaJ5UeC613OW
-NJA95EvzvakPbIMmJemhpAGlbS/F/mtL8EFPPG4dLgQy3Rm4AC3gbuqAbdOOJFR4
-tUwRZUh8GYZj1E6G2+40w3QYEz5yfe8y1ilbACCVLx2qaWvyWt8EU1grz4vgrjhh
-r4UCktFHMmWFWUMwQ+uvqVcKA+X3Rw==
-=8Avp
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshSjoACgkQJNaLcl1U
+h9BQ3gf/ZkT22YWtsLU2vmg4fw9ivMTiMtMUDqQXJCCUe59niWdxB7XTZUnb3oJ+
+lZHn0hd3i8EPOoKAabQtQxpotrp2WXOREpxaN/A9JZh0qU+ZDxbRvdO6+t0pHg3k
+rORjx3M2X9WVR5h/eSu6GFfOC3knRscL8a1dRzK8mqJSdwG5uj3Nmn0+Mz631UgB
+B7UUmDczUpwE+nWyoeAtIaYI3ZncIN7m338yo4jw6Hs/6CpgOStamvGmeSH8n7ia
+rwCXcdOWhG3uz6ggX25BdaHkng5KJfbKuc9qTu/GgPOXZ6KxGLWLMcp/DGdnrqki
+gzwCdy6WX+0JiPg1ZXDa7YMRezmuQw==
+=LiKc
 -----END PGP SIGNATURE-----
 
---Jma9LAF5vM5MLqI5--
+--rXj2Y2Q0yHE5+C9M--
