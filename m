@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343194;
-	b=YvgusG+yprmkCY4Ffzi2jlJBDTRGHTLvuo/X8nqWs0cpTR5g7f01bol/HyT984ETI8Du
-	 53eBYHh72sJZECWO5DvZXdqfzY+H6HLRsZuqZW4ZeKpYU5Jg1DgOm59TMZL/MZoFNSsIa
-	 CrgqK0lQTiiInkFW8NI+c5J+Kk1rlBw0tIUJtShNtSliRFsvsKsdAel9rwOtKowFjBMaZ
-	 w+HtpxPkyy25rvimajqXIdqAoyy2DWKEb287Eicd0rYITaRJoQJmJjtuAPxrmPhlGOw37
-	 sLw9Up1+SkMNWHHJ0MKAdq0eGScrvnVH63TL+0axgY/hH5DUNcg7OP7qhQuA9wkbP+g==
+	t=1797343405;
+	b=bM7yU2i2v6K2/OHc17Rl5UGHMIyBSwSvS1iVAz3U9N5YTEAA/XHcpuNyy8HMb8sH5v42
+	 1UJC5cVoMcVqREvpDUcKf0St1f4TuBiUhT76VjbQFPxCiaSs2Yq+KeakZEAjK44tpaoeG
+	 TcXixPBO0tlGXr0ijCJsKjSGay50Vc3A+7m230dokqrGwo+dDyoiNfn5IDeMkMpNbFCVF
+	 uldAs92zdhKPvF4wGSylt2p55KQDBPz1IQ4EZUP+N2oRcmvup7hAd+omyWWXe6I1cltKm
+	 LBbl1BAtpYl2QiBQsORDMnaOBQPIelPp0M9HwwMJ1lNy7hSvUB/+v4F2R42ygxhiH3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343405;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=d5OZLgRWaMfDebOoLDu8PAUyV1gl+a5cA+4cLk3Q3JA=;
-	b=rQs4z9nKLxoQXItqFIdNiCwstrqZwAGJie+br5X0ktDdlnStrIfS2W0k4xxphbPglAy9
-	 Hvd9CyPR8dY9N7TfIwsKaI8rCrXlD51Kmk38DwVsHL2F2sI3i1Tmn5cY4D5B5/jHvi+Cx
-	 uSiA1iN6xqSvgDfY0uchJAmgq7UOxJKcZRoZgoOb9Sjbuw7LmhtBxdciV6znCLbC+gduR
-	 REoALXAj0gCYnMeH+xGwSXAVsNXs+/4LYvtMl6lOgkqEJsWMBwv23i2DIl2y8S/uCGJD0
-	 gw0SVJzNLwjUJvEHprKJwIKEnxe7WdRZ+DdAsfH2Dr7qCuNr/FE0EOF201aumKNOr2Q==
+	bh=EgatiR0EumKVquYmJ2ZZVhKtTN9+Xv8s7voSEcTUQwU=;
+	b=De7QB+BP2gNbwMIvO3lZTNdVbNu7FQTHoj1sUHRW4/9O17g79R2fnGlGrFe74uP9FeJl
+	 k1jlOZdPAxE39TS7VKruwK4+CppiY7ZW05iNYicvniFjeBHqe2my7bW3sJT21IIvojF7e
+	 hr3e8OMuR9KXEajzoEPOiVOeqDT/0FQy43+U/4FT8rs4M9WAWCcJC88kHL5chpgJShADM
+	 OSIyPfOOD/G8ae0xvK/IJhGUtbUx3/J6IW/1tM3VEuxmFnaX9zWbZTBDIN5Rf3tecpSGj
+	 dMeDTm0GyGPl1zuzvoWDCXsApyK8Q+2qb/j71CxrgQfHTlmFtXweC2iPCiiAbBjIZxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFAtbEx0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BZqpTY/v";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A582606A336;
-	Tue, 15 Dec 2026 13:59:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E422606A31D;
+	Tue, 15 Dec 2026 14:03:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFAtbEx0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B2421F01565;
-	Tue, 15 Dec 2026 13:59:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZqpTY/v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA0CB1F00936;
+	Tue, 15 Dec 2026 14:03:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343194;
-	bh=d5OZLgRWaMfDebOoLDu8PAUyV1gl+a5cA+4cLk3Q3JA=;
+	s=k20260515; t=1797343404;
+	bh=EgatiR0EumKVquYmJ2ZZVhKtTN9+Xv8s7voSEcTUQwU=;
 	h=Date:From:To:Cc:Subject;
-	b=SFAtbEx00X61ds5Kyg14g/7a+JFIGd427jp2RfM8onLe5t9IuCV+GoZy/FiFdI25y
-	 WQISlgXcVA+nyFg0bDrHc+5GctUCgc8K5YOVmXxVWFGaMwiS6zDk3F4MhO/GeVG2Tm
-	 DYQGIDb8smzu/0kE9yFdudL7k8k83DKfffnICe1hn5wCaHP+C4JlXaJWl7A0ffLLwV
-	 ryXqh8qjRVY8GX+oV43ip3P5KjoG2muCpk106JhlaWsaKdGM3o1L3cmBguJsVZdKTk
-	 Gq/cGNZ2UrKzkAPqLdr848I+qWkTjdMa8StBsSgStHAPTdHxdzLpHeyRdxcWIojRG3
-	 Xnjs2+EHcYj+Q==
-Date: Tue, 15 Dec 2026 13:59:49 +0000
+	b=BZqpTY/vJzzbhuupJvjMj+A0Ul3j9aH2xNzNHgCw4RNAe6EmUfxULU7OGzSs5PxsC
+	 caghh4BW+SmgADAW/Cc4LrF2vFfuHoVHeP3ASvud02N8NI0QnySISIRtqrLVUtwiQC
+	 j6dOBUljy879tNJFlnhjH4D7ESGF5hyR63mua/10FdvyYLT6LMbMw+ZKQ+LCmUEFhF
+	 ZZ2rycp7u20RvDWypdJnojdkF//3YKtwnkFk32FDF8xptefKGpxMwHAbaAUBwRFizT
+	 Ge5WmTHJnmie50N24nglrwGgzYCPuj8VMgJ6o3ndh7HmpwWXwGlx0VEd0IpOoxmJGM
+	 rUdmQGE/Nt9sA==
+Date: Tue, 15 Dec 2026 14:03:20 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: ChiYuan Huang <cy_huang@richtek.com>,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
+To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Networking <netdev@vger.kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Sander Speetjens <sander.speetjens@gmail.com>,
-	Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Subject: linux-next: manual merge of the hwmon-staging tree with the broadcom
- tree
-Message-ID: <ayFH1dWQUTwU6bVo@sirena.org.uk>
+	Qingfang Deng <qingfang.deng@linux.dev>, soc@lists.linux.dev
+Subject: linux-next: manual merge of the net-next tree with the arm-soc tree
+Message-ID: <ayFIqFBEUi3CuW-j@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -62,31 +60,34 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Ploi785tdBGWk7gv"
+	protocol="application/pgp-signature"; boundary="zf3DZJ83UWOVoQ1k"
 Content-Disposition: inline
 
 
---Ploi785tdBGWk7gv
+--zf3DZJ83UWOVoQ1k
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the hwmon-staging tree got a conflict in:
+Today's linux-next merge of the net-next tree got conflicts in:
 
-  Documentation/hwmon/index.rst
+  arch/arm/configs/footbridge_defconfig
+  arch/arm/configs/h3600_defconfig
+  arch/arm/configs/spitz_defconfig
 
-between commit:
+between commits:
 
-  a2227d693bb80 ("hwmon: add Raspberry Pi PMIC driver")
+  71a0ba7b39ad4 ("ARM: remove legacy pxa board files")
+  e6f3817ff3caf ("ARM: remove footbridge")
+  aed54038a668c ("ARM: remove sa1100 platform")
 
-=66rom the broadcom tree and commits:
+=66rom the arm-soc tree and commit:
 
-  09fbe110e8581 ("hwmon: Add Razer PWM PC Fan Controller driver")
-  1ab624bcd687f ("hwmon: (pmbus/rtq2886b) Add driver for Richtek RTQ2886B")
+  8bfefbc8a6569 ("ppp: retire BSD-Compress")
 
-=66rom the hwmon-staging tree.
+=66rom the net-next tree.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -95,34 +96,21 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --cc Documentation/hwmon/index.rst
-index 6c8203bcb3996,99bd26660693c..0000000000000
---- a/Documentation/hwmon/index.rst
-+++ b/Documentation/hwmon/index.rst
-@@@ -241,7 -244,8 +245,9 @@@ Hardware Monitoring Kernel Driver
-     q54sj108a2
-     qnap-mcu-hwmon
-     raspberrypi-hwmon
- +   raspberrypi-pmic-hwmon
-+    razer_pwm_pc_fan_controller
-+    rtq2886b
-     sbrmi
-     sbtsi_temp
-     sch5627
+[Removed the files.]
 
---Ploi785tdBGWk7gv
+--zf3DZJ83UWOVoQ1k
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshR9UACgkQJNaLcl1U
-h9AOcQf9ESZKHGNxF+kv21S8aVNiFcxn8218v5vGC6hg4ky7QAEJ6oAS312q9ITi
-KCZBJ5rgqK1Sp5Y+dQoCOJlkaSNhOWq3kzsR+a34LyjgW8xz2fnKlY2B/CoMa0n/
-zGf41uuj1ta47Z/t/bjaUoKp3zB4ymIIhAfJCFa6GOeA9Op6WM+oO95p12v92ETU
-AlsRKrtlAO0t3//BCbUzdZMlww6JS7MS1ht7vlzpPZnDzr69hHFx2maoUE9QRkCI
-ceMCR56UmYu9u+nlG/XolDw6++EZiZ+mvPqajMQKVxiMfj8hUX4jKnhbouXcQZvr
-GAoas98i20QcTgIozGmZe+G8MeyB5w==
-=6/Mh
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshSKcACgkQJNaLcl1U
+h9D/Egf/aVfe92eGUoIXIuIpp+0nqMUH6HiAhED+XPfMUnWJrSjbPjWdg2AzIuxX
+3XVrRj5bDKKuT4RlWKIiWKaCevMAoOQuRILrCfwztq2Lgg31c/+iEzX3hGA1vEXF
+ry6gyngCgm8bRvoRcPm8id6HtlesM2zPFMlvYbVNFlYsmTu7A07DXnQ0tFLpG3Dc
+EXJHE6C6DkQLgQEEedCDPvepg0l1Mx4QtDm3YqiQamRusdAi80exC74MXL2ud3WA
+M8uATRhstahmeVajj1ncrcrDwbecCqN5DOo4vgbnpVc2Jo7zM1xjrHSO10dEBJPz
+cmntLFFWw0RnfoOj0aUyEm6WCwiG0A==
+=R/2n
 -----END PGP SIGNATURE-----
 
---Ploi785tdBGWk7gv--
+--zf3DZJ83UWOVoQ1k--
