@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432282;
-	b=Ri3PELVrIg0q2XPBdlbqR++2/g7HgGazn0xzEDkqwq/6Zy4f6dQhfYyc1jXOUn5ox74O
-	 LT6EXT5Q3VaFrQCZ7u2jF6Oe9zB6YpAb7A0aGpDoavLM8+4FYjAiSLt99+yF7/z8ZKqwx
-	 Le9g92nax9CcDC56cOr7Ae8oyiYfWGcQSxyaOxpPc3yN3m2j2UiA3jV67lQru23qXj9s2
-	 T420aqPXlNkFZm8VM80ySbvnn7NZ2XZAg4KVXuIgMbmnA5ngjQbfwjY6zTtw4iKVantek
-	 nGG8K8HfEj6s+1to3tKd3giGWwGHDyMEKzp/bduChCLbnGqWmProEIrQwaTEaUHkbbA==
+	t=1797432897;
+	b=IfRfWXfn9OYihDt8sfAdclzDlfxhkrhzmv/mc3V/sF1KgZUCPLW8MgwhDJWleSIXMpVN
+	 LKyAs4Iizdg/LIjg6RSiWUIm1paKLaUtYwtn6g0BgbZe0EupFjZUdlJr/j6IA6WcA0Yy2
+	 F0eCMmxoZNOv7R5qW9LzhZSWJphIXxvvdbh/3ItDhdmXl3HkHNwmInzKBYCa9CDLXtfCz
+	 5V1dn+fA23i469wFyWqVeO6a8Nb7SrLlDG6NWJBLUf9Iv8AAZ8iIoLcSgPT2/BUN5Vc7d
+	 azeVkbEVGDmv4LaZZKz8KtqYbCCz3RWhZ2CEnzgjd3Ive+dmpPyZQu1Me/OUdZK0UBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432897;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=8R/VmpGHUv9683Zd2R3oN0cZAzwzxBRcsh0yJzXaaYo=;
-	b=3Rb020xJQuq0fl1ZlcA27BUT/4CzvfNPTiiRq/23ulpB1RSJOST79flIwg5ZOTRPh15b
-	 Bhww941cJbX/UY4EpSTw8inRkK2ke1BSi37aaVuGDKsVhFppAY6FIK23oJWnE/fnN/3/+
-	 X7oGynIe3JJ6j5SiiPVEMH2yqauJ8ZVOTGSXUJLh0WeO+WDZu159ol9/NPJsszc/70RKG
-	 rDyF27wdACg2YZiUYGdNh0rbWYoSSh9gXoDsYmi28PyQzvdEZSHj7N5YrvaXuhrJ9dXk0
-	 qnnSS2JZk5xTukElBLqwC6hrwH0NCWg8gAZiBVLQnhFLMAd48eC0PUHhL90sRRv2OFA==
+	bh=wocDRyJcJYDbxuyJH8AFWBNRKTsxwSZvhrmwJc9Kw7k=;
+	b=vSbMrR/c2YfkXrYdp7v5B/SAVxE/LtpW5nhvpAw7BNKf1p7TkQXn9+oUf46CI1eYM3mw
+	 pWYfaHEYrwsR2KBFDglLzdFbXe3QqWUR4qwVLlawfUN5u5KRcWN49IQkAm6KriP0TVpQn
+	 crFL+sg3WkMDGfg/ToxGERs4b2ztjnwBjPpI5qol1KL8NYMH66FLmRR/JRANjIAOQhgkT
+	 DOOSo+F92PupwRVxUCObzYth/GVQgUasdEUnDlP9i3setd2iP67VGS6a1w8uMfIMcUD7n
+	 caXcCJDHzfZLKa3Kp04Ok1EpAskLtj+yJ26zJneJlJTOz0dUUtqcOasv25lFBQF+TOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZvvkOTSw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmumWE97;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC45B606A329;
-	Wed, 16 Dec 2026 14:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 586DF606A336;
+	Wed, 16 Dec 2026 14:54:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZvvkOTSw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711F11F01566;
-	Wed, 16 Dec 2026 14:44:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmumWE97
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CF6F1F00936;
+	Wed, 16 Dec 2026 14:54:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797432282;
-	bh=8R/VmpGHUv9683Zd2R3oN0cZAzwzxBRcsh0yJzXaaYo=;
+	s=k20260515; t=1797432896;
+	bh=wocDRyJcJYDbxuyJH8AFWBNRKTsxwSZvhrmwJc9Kw7k=;
 	h=Date:From:To:Cc:Subject;
-	b=ZvvkOTSwe4+w2Y+8HkkMMTnD0/IlftH46SjadyP+AgEylC5+mOe/UVGjiXs3JL4Jv
-	 zWByloGKw5Xgpqw0Osf6yfpxetPJn893xQ00OfVrEAjGJigMW3d5Vjj+W4x7vW1K/M
-	 eL+qY+cRkGgWrezLxTlraPGJNhHDeBzKhAuRBWIrZlp5vzgMk+8p8387+9oDx0EG2z
-	 5ZajW1lQDJYC+A+CAsW5zqcjM2LPJyg2RXgeZVaUkKY0TETBXf2tibFfhpX0nxXakE
-	 LgDAXmjq3h0qEVLEmcyRGdm6d6tjlSwZSholUDX86qpBGMYzoB4CTUvvgFOsAtpSoE
-	 tV7Kge5BCSVrA==
-Date: Wed, 16 Dec 2026 14:44:39 +0000
+	b=LmumWE97b6nmKm4WNcUEIxEjBIbvRrAVzIKKPB4y+SknnyPfLtFn+yNgVW9swWuoA
+	 FgS9F9UIPTVp8nN+Qr8SusBNDwMmIFoJgrBdAph4+boRjGyvIc3aqImhNPB52YaBuV
+	 roH3uCXT5UyYmb/YUp+6SZkBJqzUBtHpFy/IKx8RqoXGz0sUgrj7ubUlfWZZKOlDH/
+	 O69+nJgAOrwbdjWGNyMM+F1aRSHQWxgytzeA17hVr91RWPrmvWu6k1vLqubPMNWpih
+	 1H9Dd8abTPSJiUuyNZ11ByCXKqz/UuqYVWLyqX7i6sEH7V3j/ZnVzgnOhUYnr3aORa
+	 PkPuto3uytgeg==
+Date: Wed, 16 Dec 2026 14:54:53 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Linus Walleij <linusw@kernel.org>,
+To: Jon Mason <jdmason@kudzu.us>,
+	NTB Mailing List <linux-ntb@googlegroups.com>
+Cc: Frank Li <Frank.Li@nxp.com>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Mateus Seiboth <mateusseiboth@gmail.com>
-Subject: linux-next: manual merge of the pinctrl-intel tree with the pinctrl
- tree
-Message-ID: <ayKj188ngZf8rK0Q@sirena.org.uk>
+	Vinod Koul <vkoul@kernel.org>
+Subject: linux-next: manual merge of the ntb tree with the dmaengine tree
+Message-ID: <ayKmPbBY9DxfRRx1@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -59,32 +59,32 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="SO8kJkLkT3vckf1G"
+	protocol="application/pgp-signature"; boundary="hTknKgUM+YTEM8eL"
 Content-Disposition: inline
 
 
---SO8kJkLkT3vckf1G
+--hTknKgUM+YTEM8eL
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the pinctrl-intel tree got a conflict in:
+Today's linux-next merge of the ntb tree got a conflict in:
 
-  drivers/pinctrl/intel/pinctrl-intel.c
+  drivers/ntb/ntb_transport.c
 
 between commit:
 
-  7f53e2ec00b6f ("pinctrl: intel: Restore HOSTSW_OWN of IRQ-locked GPIO lin=
-es on resume")
+  33be173da1099 ("dmaengine: change dmaengine_get_unmap_data() first arg to=
+ dma_chan")
 
-=66rom the pinctrl tree and commit:
+=66rom the dmaengine tree and commit:
 
-  94849e2fd360d ("pinctrl: intel: Restore HOSTSW_OWN of IRQ-locked GPIO lin=
-es on resume")
+  451041fcfc4be ("ntb: use dmaengine_get_dma_device() instead of chan->devi=
+ce->dev")
 
-=66rom the pinctrl-intel tree.
+=66rom the ntb tree.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -93,105 +93,163 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --combined drivers/pinctrl/intel/pinctrl-intel.c
-index dcf61fd8a17a2,85d722ea95428..0000000000000
---- a/drivers/pinctrl/intel/pinctrl-intel.c
-+++ b/drivers/pinctrl/intel/pinctrl-intel.c
-@@@ -1433,7 -1433,7 +1433,7 @@@ static int intel_pinctrl_add_padgroups_
-  	unsigned int ngpps =3D community->ngpps;
-  	unsigned int padown_num =3D 0;
+diff --combined drivers/ntb/ntb_transport.c
+index e1cb55890d72b,b336dfc96c1f5..0000000000000
+--- a/drivers/ntb/ntb_transport.c
++++ b/drivers/ntb/ntb_transport.c
+@@@ -1519,6 -1519,7 +1519,7 @@@ static int ntb_async_rx_submit(struct n
+  	struct ntb_transport_qp *qp =3D entry->qp;
+  	struct dma_chan *chan =3D qp->rx_dma_chan;
+  	struct dma_device *device;
++ 	struct device *dma_dev;
+  	size_t pay_off, buff_off, len;
+  	struct dmaengine_unmap_data *unmap;
+  	dma_cookie_t cookie;
+@@@ -1526,39 -1527,39 +1527,39 @@@
  =20
- -	gpps =3D devm_kcalloc(pctrl->dev, ngpps, sizeof(*gpps), GFP_KERNEL);
- +	gpps =3D devm_kzalloc_objs(pctrl->dev, *gpps, ngpps);
-  	if (!gpps)
-  		return -ENOMEM;
+  	len =3D entry->len;
+  	device =3D chan->device;
++ 	dma_dev =3D dmaengine_get_dma_device(chan);
+  	pay_off =3D (size_t)offset & ~PAGE_MASK;
+  	buff_off =3D (size_t)buf & ~PAGE_MASK;
  =20
-@@@ -1477,7 -1477,7 +1477,7 @@@ static int intel_pinctrl_add_padgroups_
-  		return -EINVAL;
+  	if (!is_dma_copy_aligned(device, pay_off, buff_off, len))
+  		goto err;
  =20
-  	ngpps =3D DIV_ROUND_UP(npins, community->gpp_size);
- -	gpps =3D devm_kcalloc(pctrl->dev, ngpps, sizeof(*gpps), GFP_KERNEL);
- +	gpps =3D devm_kzalloc_objs(pctrl->dev, *gpps, ngpps);
-  	if (!gpps)
-  		return -ENOMEM;
+ -	unmap =3D dmaengine_get_unmap_data(dma_dev, 2, GFP_NOWAIT);
+ +	unmap =3D dmaengine_get_unmap_data(chan, 2, GFP_NOWAIT);
+  	if (!unmap)
+  		goto err;
  =20
-@@@ -1508,12 -1508,12 +1508,12 @@@ static int intel_pinctrl_pm_init(struc
-  	struct intel_community_context *communities;
-  	struct intel_pad_context *pads;
+  	unmap->len =3D len;
+- 	unmap->addr[0] =3D dma_map_phys(device->dev, virt_to_phys(offset),
++ 	unmap->addr[0] =3D dma_map_phys(dma_dev, virt_to_phys(offset),
+  				      len, DMA_TO_DEVICE, 0);
+- 	if (dma_mapping_error(device->dev, unmap->addr[0]))
++ 	if (dma_mapping_error(dma_dev, unmap->addr[0]))
+  		goto err_get_unmap;
  =20
- -	pads =3D devm_kcalloc(pctrl->dev, soc->npins, sizeof(*pads), GFP_KERNEL);
- +	pads =3D devm_kzalloc_objs(pctrl->dev, *pads, soc->npins);
-  	if (!pads)
-  		return -ENOMEM;
+  	unmap->to_cnt =3D 1;
  =20
- -	communities =3D devm_kcalloc(pctrl->dev, pctrl->ncommunities,
- -				   sizeof(*communities), GFP_KERNEL);
- +	communities =3D devm_kzalloc_objs(pctrl->dev, *communities,
- +					pctrl->ncommunities);
-  	if (!communities)
-  		return -ENOMEM;
+- 	unmap->addr[1] =3D dma_map_phys(device->dev, virt_to_phys(buf),
++ 	unmap->addr[1] =3D dma_map_phys(dma_dev, virt_to_phys(buf),
+  				      len, DMA_FROM_DEVICE, 0);
+- 	if (dma_mapping_error(device->dev, unmap->addr[1]))
++ 	if (dma_mapping_error(dma_dev, unmap->addr[1]))
+  		goto err_get_unmap;
  =20
-@@@ -1522,15 -1522,15 +1522,15 @@@
-  		struct intel_community *community =3D &pctrl->communities[i];
-  		u32 *intmask, *hostown;
+  	unmap->from_cnt =3D 1;
  =20
- -		intmask =3D devm_kcalloc(pctrl->dev, community->ngpps,
- -				       sizeof(*intmask), GFP_KERNEL);
- +		intmask =3D devm_kzalloc_objs(pctrl->dev, *intmask,
- +					    community->ngpps);
-  		if (!intmask)
-  			return -ENOMEM;
+- 	txd =3D device->device_prep_dma_memcpy(chan, unmap->addr[1],
+- 					     unmap->addr[0], len,
+- 					     DMA_PREP_INTERRUPT);
++ 	txd =3D dmaengine_prep_dma_memcpy(chan, unmap->addr[1],
++ 					unmap->addr[0], len,
++ 					DMA_PREP_INTERRUPT);
+  	if (!txd)
+  		goto err_get_unmap;
  =20
-  		communities[i].intmask =3D intmask;
+- 	txd->callback_result =3D ntb_rx_copy_callback;
+- 	txd->callback_param =3D entry;
++ 	dmaengine_desc_set_callback(txd, NULL, ntb_rx_copy_callback, entry);
+  	dma_set_unmap(txd, unmap);
  =20
- -		hostown =3D devm_kcalloc(pctrl->dev, community->ngpps,
- -				       sizeof(*hostown), GFP_KERNEL);
- +		hostown =3D devm_kzalloc_objs(pctrl->dev, *hostown,
- +					    community->ngpps);
-  		if (!hostown)
-  			return -ENOMEM;
+  	cookie =3D dmaengine_submit(txd);
+@@@ -1856,6 -1857,7 +1857,7 @@@ static int ntb_async_tx_submit(struct n
+  {
+  	struct dma_async_tx_descriptor *txd;
+  	struct dma_chan *chan =3D qp->tx_dma_chan;
++ 	struct device *dma_dev =3D dmaengine_get_dma_device(chan);
+  	struct dma_device *device;
+  	size_t len =3D entry->len;
+  	void *buf =3D entry->buf;
+@@@ -1872,25 -1874,24 +1874,24 @@@
+  	if (!is_dma_copy_aligned(device, buff_off, dest_off, len))
+  		goto err;
  =20
-@@@ -1574,7 -1574,7 +1574,7 @@@ int intel_pinctrl_probe(struct platform
-  	struct intel_pinctrl *pctrl;
-  	int ret, irq;
+ -	unmap =3D dmaengine_get_unmap_data(dma_dev, 1, GFP_NOWAIT);
+ +	unmap =3D dmaengine_get_unmap_data(chan, 1, GFP_NOWAIT);
+  	if (!unmap)
+  		goto err;
  =20
- -	pctrl =3D devm_kzalloc(dev, sizeof(*pctrl), GFP_KERNEL);
- +	pctrl =3D devm_kzalloc_obj(dev, *pctrl);
-  	if (!pctrl)
-  		return -ENOMEM;
+  	unmap->len =3D len;
+- 	unmap->addr[0] =3D dma_map_phys(device->dev, virt_to_phys(buf),
++ 	unmap->addr[0] =3D dma_map_phys(dma_dev, virt_to_phys(buf),
+  				      len, DMA_TO_DEVICE, 0);
+- 	if (dma_mapping_error(device->dev, unmap->addr[0]))
++ 	if (dma_mapping_error(dma_dev, unmap->addr[0]))
+  		goto err_get_unmap;
  =20
-@@@ -1879,7 -1879,6 +1879,6 @@@ static void intel_restore_hostown(struc
-  	struct device *dev =3D pctrl->dev;
-  	const char *dummy;
-  	u32 requested =3D 0;
-- 	unsigned int i;
+  	unmap->to_cnt =3D 1;
  =20
-  	if (padgrp->gpio_base =3D=3D INTEL_GPIO_BASE_NOMAP)
-  		return;
-@@@ -1888,7 -1887,7 +1887,7 @@@
-  		requested |=3D BIT(i);
+- 	txd =3D device->device_prep_dma_memcpy(chan, dest, unmap->addr[0], len,
+- 					     DMA_PREP_INTERRUPT);
++ 	txd =3D dmaengine_prep_dma_memcpy(chan, dest, unmap->addr[0], len,
++ 					DMA_PREP_INTERRUPT);
+  	if (!txd)
+  		goto err_get_unmap;
  =20
-  	/* Lines used as interrupts are not requested, but are saved and restore=
-d too */
-- 	for (i =3D 0; i < padgrp->size; i++) {
-+ 	for (unsigned int i =3D 0; i < padgrp->size; i++) {
-  		if (gpiochip_line_is_irq(&pctrl->chip, padgrp->gpio_base + i))
-  			requested |=3D BIT(i);
-  	}
+- 	txd->callback_result =3D ntb_tx_copy_callback;
+- 	txd->callback_param =3D entry;
++ 	dmaengine_desc_set_callback(txd, NULL, ntb_tx_copy_callback, entry);
+  	dma_set_unmap(txd, unmap);
+ =20
+  	cookie =3D dmaengine_submit(txd);
+@@@ -2026,6 -2027,7 +2027,7 @@@ ntb_transport_create_queue(void *data,=20
+  	struct ntb_transport_qp *qp;
+  	u64 qp_bit;
+  	unsigned int free_queue;
++ 	struct device *tx_dev;
+  	dma_cap_mask_t dma_mask;
+  	int node;
+  	int i;
+@@@ -2089,11 -2091,12 +2091,12 @@@
+ =20
+  	qp->tx_mw_dma_addr =3D 0;
+  	if (qp->tx_dma_chan) {
++ 		tx_dev =3D dmaengine_get_dma_device(qp->tx_dma_chan);
+  		qp->tx_mw_dma_addr =3D
+- 			dma_map_resource(qp->tx_dma_chan->device->dev,
++ 			dma_map_resource(tx_dev,
+  					 qp->tx_mw_phys, qp->tx_mw_size,
+  					 DMA_FROM_DEVICE, 0);
+- 		if (dma_mapping_error(qp->tx_dma_chan->device->dev,
++ 		if (dma_mapping_error(tx_dev,
+  				      qp->tx_mw_dma_addr)) {
+  			qp->tx_mw_dma_addr =3D 0;
+  			goto err1;
+@@@ -2142,7 -2145,7 +2145,7 @@@ err1
+  	while ((entry =3D ntb_list_rm(&qp->ntb_rx_q_lock, &qp->rx_free_q)))
+  		kfree(entry);
+  	if (qp->tx_mw_dma_addr)
+- 		dma_unmap_resource(qp->tx_dma_chan->device->dev,
++ 		dma_unmap_resource(tx_dev,
+  				   qp->tx_mw_dma_addr, qp->tx_mw_size,
+  				   DMA_FROM_DEVICE, 0);
+  	if (qp->tx_dma_chan)
+@@@ -2192,7 -2195,7 +2195,7 @@@ void ntb_transport_free_queue(struct nt
+  		dma_sync_wait(chan, qp->last_cookie);
+  		dmaengine_terminate_all(chan);
+ =20
+- 		dma_unmap_resource(chan->device->dev,
++ 		dma_unmap_resource(dmaengine_get_dma_device(chan),
+  				   qp->tx_mw_dma_addr, qp->tx_mw_size,
+  				   DMA_FROM_DEVICE, 0);
+ =20
 
---SO8kJkLkT3vckf1G
+--hTknKgUM+YTEM8eL
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsio9YACgkQJNaLcl1U
-h9AVHwf/bLUonLmXqIYixBaF3JuFADzDDET5VXyjmErCYSPpsvxTVLyFqifar4i5
-DcoaFiN3amMGTqbZcCn3643Viu/RHF6oiHmUVssUuZKcX/s22f1Y9cvU2XlGMAtc
-p+PKHoDUV2gPmnfAvmp0HkNCY270r3aoA5xtzM75Mn3lQy0uxk3WWbzTvRSFwOpt
-XHvZuc/74i4ukSCnQXZxxAToEHKKu8DcbWdJMy5+Cz4Eylfuu5P56wz0O+bUIfSZ
-C88gSu+Dfa1WvGbsG+HSzUf6O5X6RbpuLl7itEhc0AeDc0GCgXUtF77nLc13zaWb
-5dNsyO6KHZcyBRYk9rO9s+0ufVkNMA==
-=HJzD
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsipjwACgkQJNaLcl1U
+h9DrWAf+PK5or+6iV3dVvVjQuQuGpKji41l6Ol9Hz+Gj8HrCWDS1RqCr6gT4Qm/r
+Ic3gSuXvgnbDqTvvJyY3WNlUg//+LgHsdiucrGCgSrWkdFevP+Yhi3g3gKFgBhUM
+T8nf9tXMJvocqKfVcMd412aMkQmXfVtmau5o5VI8xBZRwTRjgcFY7+TSaWEkKaPl
+wYqIs4WWp5CG90xG+/hHMUu6xp/ph6y+ijamewZmedyLBSMXcAvXVhjw6Uj93f3m
+TO5WPOxxZVmP0tpswQ7OtShBxS5xKJecuh6C4UOXs/FvY3Y6+xmVPuDLulQdNLCe
+6YhVgkSfEzY9a3hzUby4YQESfu+vzQ==
+=IkJz
 -----END PGP SIGNATURE-----
 
---SO8kJkLkT3vckf1G--
+--hTknKgUM+YTEM8eL--
