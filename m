@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428982;
-	b=l7Cxna+Gl6jy/UhlK7vcAsbFBDBf4HTM1Tr6f7akIjGn2LSFUdv1alvQz2qr3IXRfxIr
-	 4AaGxwMmbEXMXGnLY/CCQCIYtnTqHlaslneartOzFXkGoyPmSSt76IPk6dGcFGB/LoCtw
-	 rDNFyJeF0h63jy1IcYUEkzqKhxabB5B9EnhM05bpljk7ml0tXAs5DTtJTc7rfoeiundaq
-	 mO6O7aSRD8oXnyEqI/8RtJ5dY6CBQLihl18zyjAnJmTH6rZVhVj+Wj5XZ7H2h201VX3QM
-	 YerwSiwfzO6OCyUgTs19eBh+SuV0V9YJqT41hz2ZicJ+M/e0ZCa46PxGXGD0yCJ5osA==
+	t=1797429238;
+	b=cp2zLhnSnaE0BV+QZOy4Qm+6og/2uVVvrgxF7te6i3jN8yShna6FQCzsLtEtCjo7HMjD
+	 uxjTjJXHisAbLGdXzj/Z9/ab0JmU9d9d579VLO+w7pM8NUgzpLs2wK3tSccmwJFh4EqC2
+	 jagqc3RSK4GDMOXC+wD8tRtpPXrMYEyLtLNyP53sDVzsx28xmihc0IpN41in+GEazMdN4
+	 a1Aa1MENJW28ur1B0lOAUlStDOy7tOr8d/Rm8EFwTAHTBfCQ7EQ3OsE8Rr5wb5LC4GY/f
+	 /sVm/Bg45ms3A/hwWwrLYgEyO7nmK91PHe24qT7giG2GoTMEgpI971w39jvgsYepRIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429238;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=clusNPhwuwR+jxzoTnzROi2kKZgjCQHQwepuvGuQA34=;
-	b=uVDbQCdNCxHoI2ZkTOxWHVCfEYp++ne3AMxM/Jlb6OyEJzem9On1NumPq3E8Trbt7eLb
-	 DyDih8VYbCunaGt6E2tcUqruyYTvEf7qOfF9TQrbvuMMBDb/bfydDRCFdNwdtC75hLbos
-	 JdVwrG3SKBkILCW777kDWi32Ids3dwD1bkE7rolJAU/Hlian0aSry/j877Ak/ckc7KDJc
-	 +BBIAc/7N2PS58fLMHPJgQKxVQw+V1wEiO+liBA0dO57SdC7/sVLxOQGm1h5KPt58p6Q/
-	 Egy6i4s3prSdT5txbRGYSMKzknnUTu1uvkRrNEnYUEz29LTEc6rHznFXGt3Mo/tU/Fw==
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=zvAH0sLB8fRediYzcMbJk6/EGIe6eb57bmbjftLw0Fs=;
+	b=OdOxUgtT7EDWoqOBghPyyv7Aer3YNvvzpZGQLGy5Pp07R42Qqd70ngCzQnDQtiySWGDm
+	 MZ9kzKtxy/aB7cjQrTUNk/YuhpRNUlheMq0+eWQA+2IzYtt8OlnC8elZtcsYkzPruEJBa
+	 hH/bhMGGdRP9Pt1FACWCaLGAqbm0zmRWSbhUsVy+ovplLZ5WoojEcDMow7o/arNr2mL6r
+	 lqP1sCueUkg2QU41gKIS1KC+7Qb3wphJTQ7k8c5yMEb7SyBYluMXmgvSptOX3+KefrOcS
+	 qVG9fXt1R3kjdSM9QebGZFY6F+UnqpfDN7HFDiWhEyD4Xd2TUCp1I0M/r/rMfR321VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIcjj9MN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbbvyrM4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ACAB606A324;
-	Wed, 16 Dec 2026 13:49:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A112606A33C;
+	Wed, 16 Dec 2026 13:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIcjj9MN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEE481F01568;
-	Wed, 16 Dec 2026 13:49:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbbvyrM4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C3E71F0157E;
+	Wed, 16 Dec 2026 13:53:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797428982;
-	bh=clusNPhwuwR+jxzoTnzROi2kKZgjCQHQwepuvGuQA34=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nIcjj9MNb+yalfhTgAPUpEygDtNe70CalWLm74zVEZbZ6TdMW/EMt0mODhu48uJ3J
-	 bnb9iP1fFU4V4d6QfZbtckfm/4Hs+wwKEEqAwHgBbPyPraYsxktI+rt5wBT5drcYjM
-	 dkRcxhPHRW4H/VALxHPDNCOispbc/nNZ3wDB8bHw9SeLGjDWfIMSlKopGl/FnpxVMJ
-	 Om89m7S70/63S4juScgGKGxWolyrxqSFMYfr0VCljYsXpxKiJW+dNynJ3S7ADkhhy5
-	 1wi2kKw8fdLwol7wSWlRFpGSnwFpztnB16kkbmQsB+zsCbd7iv5Ap1jSKJP9j4ztiW
-	 gpiIByGvEO6rg==
-Date: Wed, 16 Dec 2026 13:49:38 +0000
+	s=k20260515; t=1797429237;
+	bh=zvAH0sLB8fRediYzcMbJk6/EGIe6eb57bmbjftLw0Fs=;
+	h=Date:From:To:Cc:Subject;
+	b=lbbvyrM4J06NgGUoXF5TmYqk2ZngXE998GZGqIyRb3SkVSzw2932LOZ2g9Tq5tXY8
+	 KvKt4i0SPwkII1v1y+HKpx+FE0t20lrNwTXJUlabzmxEKvGXwLrru8cR0aVJemHn62
+	 Az7rWvq45ljyLm8GbzHsQ8POpISJYEeYyQtP8eXnsjPgP5GDOJHWRZYQHNiBsGoXC9
+	 CsOTKkILlQVKtn2OldWfReotD5fzUMu4XHWyEqrUghICld8+Fjt4pyIh8O5x98ZH8I
+	 QUUPojBG5CprH6lrx4Tpjr00sQT0rESDwBqKLPEjVHN0TDsmzdsrkj47PM3w9WPTWn
+	 O9neSRCMdBeZg==
+Date: Wed, 16 Dec 2026 13:53:54 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Richard Weinberger <richard@nod.at>,
-	Richard Weinberger <richard.weinberger@gmail.com>,
-	linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
-Subject: Re: AW: Missing signoff in the mtd tree
-Message-ID: <e4c1765a-835b-4790-aa97-20ddaec0b625@sirena.org.uk>
-References: <axqsAycJnfFxLHqS@sirena.org.uk>
- <8d8ca78e-ed07-42d6-93fe-2f26e7aa1206@sirena.org.uk>
- <mxnoz4nx.939ed6cc-e861-44bb-a29f-6e8246e1be7b@nod.at>
- <871p7hcp8p.fsf@bootlin.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Kees Cook <kees@kernel.org>, Kees Cook <kees+treewide@kernel.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Peter LaDow <pladow@gmail.com>
+Subject: linux-next: manual merge of the leds-lj tree with the origin tree
+Message-ID: <ayKX8ldRHxUC6uCL@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -62,40 +58,114 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ryGilzmKgUIbzU7S"
+	protocol="application/pgp-signature"; boundary="1Yf+BJJ6+ThfpFxh"
 Content-Disposition: inline
-In-Reply-To: <871p7hcp8p.fsf@bootlin.com>
-X-Cookie: Auction:
 
 
---ryGilzmKgUIbzU7S
+--1Yf+BJJ6+ThfpFxh
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 02:46:30PM +0100, Miquel Raynal wrote:
-> On 14/12/2026 at 19:54:59 GMT, "Richard Weinberger" <richard@nod.at> wrote:
+Hi all,
 
-> > Adding Miquel.
+Today's linux-next merge of the leds-lj tree got a conflict in:
 
-> I didn't know about those 'next-utils', thanks Richard for updating them.
+  drivers/leds/rgb/leds-lp5860-spi.c
 
-That's all very new, historically this just all lived on Stephen's
-machine - there's not a direct mapping between trees and MAINTAINERS
-entries so -next has maintained a separate list since forever.
+between commit:
 
---ryGilzmKgUIbzU7S
+  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
+oc_obj() family")
+
+=66rom the origin tree and commit:
+
+  2c8f1b0db01f8 ("leds: rgb: lp5860: Consolidate common probe setup in lp58=
+60_device_init()")
+
+=66rom the leds-lj tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --combined drivers/leds/rgb/leds-lp5860-spi.c
+index f035f876e4d33,1d9657da79584..0000000000000
+--- a/drivers/leds/rgb/leds-lp5860-spi.c
++++ b/drivers/leds/rgb/leds-lp5860-spi.c
+@@@ -7,9 -7,7 +7,7 @@@
+ =20
+  #include <linux/init.h>
+  #include <linux/module.h>
+- #include <linux/mutex.h>
+  #include <linux/of.h>
+- #include <linux/platform_device.h>
+  #include <linux/regmap.h>
+  #include <linux/spi/spi.h>
+ =20
+@@@ -36,39 -34,14 +34,14 @@@ static const struct regmap_config lp586
+  static int lp5860_probe(struct spi_device *spi)
+  {
+  	struct device *dev =3D &spi->dev;
+- 	struct lp5860 *lp5860;
+- 	unsigned int multi_leds;
+- 	int ret;
++ 	struct regmap *regmap;
+ =20
+- 	multi_leds =3D device_get_child_node_count(dev);
+- 	if (!multi_leds) {
+- 		dev_err(dev, "LEDs are not defined in Device Tree!");
+- 		return -ENODEV;
+- 	}
++ 	regmap =3D devm_regmap_init_spi(spi, &lp5860_regmap_config);
++ 	if (IS_ERR(regmap))
++ 		return dev_err_probe(dev, PTR_ERR(regmap),
++ 				     "Failed to initialize regmap.\n");
+ =20
+- 	if (multi_leds > LP5860_MAX_LED) {
+- 		dev_err(dev, "Too many LEDs specified.\n");
+- 		return -EINVAL;
+- 	}
+-=20
+- 	lp5860 =3D devm_kzalloc_flex(dev, *lp5860, leds, multi_leds);
+- 	if (!lp5860)
+- 		return -ENOMEM;
+-=20
+- 	lp5860->regmap =3D devm_regmap_init_spi(spi, &lp5860_regmap_config);
+- 	if (IS_ERR(lp5860->regmap))
+- 		return dev_err_probe(&spi->dev, PTR_ERR(lp5860->regmap),
+- 				     "Failed to initialise Regmap.\n");
+-=20
+- 	lp5860->dev =3D dev;
+-=20
+- 	ret =3D devm_mutex_init(dev, &lp5860->lock);
+- 	if (ret)
+- 		return ret;
+-=20
+- 	spi_set_drvdata(spi, lp5860);
+-=20
+- 	return lp5860_device_init(dev);
++ 	return lp5860_device_init(dev, regmap);
+  }
+ =20
+  static void lp5860_remove(struct spi_device *spi)
+
+--1Yf+BJJ6+ThfpFxh
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsilvEACgkQJNaLcl1U
-h9AsHwf+KOSEjdGER4swV4SKS8piB5bGsJFGq0+l81y3BN8vED5jeI4FLSBKCBJi
-yyQSRQ76L46l/PA8c8+d7Gkr7cbvvYxKo3L3cCO2BQUoYEIHwMU+crAr/yTpshgv
-1uUQYo5Xud31Ajopbr0255X/gZOGAYns91GxsS8NYWcE407iqwlHcgXTyfXO/0zL
-b3gOPrQ8P6PKmdN0N789xwTfkWMB32iZ6XIblSmY6QywumUND+BOTZEsjnhmW1mH
-Q57Pv2YFYT6eSH73CbQIrjbMDeCSrcfMhHv7DgTnE+cOTCLnpGbuVFJ7+V375sxi
-SyLeIr0DxkGsx78xwPIV0vYzAXxU8Q==
-=Y5ee
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsil/EACgkQJNaLcl1U
+h9BLFgf/Y3ld6s9lce3PNKOOvvnaov9XFBSBaL3CUanf4bP/hL9HFUuoCd6F8D0M
+nJwpLAcVDzdtVsC/qLE7sp6w9XH5Iok6byHe44jND+eBtEb+kxns1t8ebuD+DqY1
+2mbi3pWsoWVHsGj6sCzd8IjN2YFmJB/iJniceoYGMgVMsBgifnJxakJt4W5mO3ih
+3LJd2lJvn3xxeSOjnSUXWRxu5+rA3bcCMX/tTV2iGIeCbBXaTWA8RQRHVFmfLJHr
+u+rZcc01J1q+iE/gDlR5TVG2KM/ko1co1YATu5G+VP712wXhs8vLtPj7kXsA1Jxw
+1fDK9PTaiHmAZe24eBIdPG3ae1mR6g==
+=+JdZ
 -----END PGP SIGNATURE-----
 
---ryGilzmKgUIbzU7S--
+--1Yf+BJJ6+ThfpFxh--
