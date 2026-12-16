@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428759;
-	b=DAUYL690lW/BWZX4X7DjQVXbfk0HLOWmepzXG8tVZ/0wL/prCMmH7ifxLUOr10CuSMGj
-	 5gnhq447zZRd0/ANfgqd0nR/iQXTXFINThzJTdNKEQABfG7WuB7i+7pD8MyBCUDXo7TkG
-	 LNwJpTHL17QFhVqV6WkEyOIVO+PC2xf7OdF0QJW7uOqJoQBWYFK3qUIjphHlCsJE9capP
-	 28R24ioplhWmXZML09JrcMUNkzXuE7sNkKS2A5ikcTFoC7TGshstI04cPhHY6bsT8U8P2
-	 0WxPKQExbFF6JrRFnAMt/aMdFZbuVDchdwoawIHrBmpVBXpf+vA6udZ+pUjbKTVZWmA==
+	t=1797428775;
+	b=gFDqAKOhd6wmP/6bKV3/Z+ClgU7sgBbErGqkdKdIrUoqtaMJZyc2tCJ8UstbFTsAC0Nm
+	 8y24lCjhrnJaT/fn8PD5HoeJx/cUKqVfBt5g8penp153ECRyZ9NqP+qnKG+g4S9cY/3E7
+	 IeSOZwiy1t+ql1w2rHpaTMATDDuf7LXn2zhz10DhbPy6u+pJPc6oNsEAflxlPR3uysxPa
+	 oB3Y3gqNUXeN9oft8IBmOecdEwc9u54knwNAb2MhmSo/ag0R1uDaqwOd9+e9MhEufCiU7
+	 ioInI0HJ17w/Z+LF2qOjGAXCrXzM/M+2O15DGZ1plL4MIco3v6+Klr0khWuIeD7lNLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428775;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=bTjvHu2SiwcM8UhGm2UsJ5Pf/TQW2F+KaW2A+wgAOdM=;
-	b=wzlvOXJJW0WXgMYEJy1Wj9soq0RHUGOHLtBZsDfVp+tXVoV4FdbNtvA2G82RnRxrprPC
-	 rGlHIkwTzzX6WmvgCujHhIdJfRBLv4h6xSJRM2berl8tgkKKM8IGCAjvtWTD8vOtMKsDK
-	 UALdb4ts19e28LlnPZuTPwOvHLe9q3eGYgJm2QWiCSG1mgZlztqmCcUofn/rWTTD9xFnp
-	 hWmU42vT994KjorEtetLz4N9U65mgo/YpKT9/R79wXEQG8XE+m3AN6Cx+M8qnxn6p4KTj
-	 iSHXNdsCz6sLefunbwu24PEDtf/XS/cNHy/EtuzaGAUMRJZppi8r2isq4U2NRL9B23Q==
+	bh=60vSLArdretPenhLTkGsqzU6dpEpgKh/9H1bOq7W1Ic=;
+	b=WoeK7sKSZTxUhdi0Y9KUM75ChViEhKtRk4/metymOG/pJlyYR4dPTtPEpOiGZQoYLDxK
+	 0Z49kotl1iSu3WEsgbU9RfdsgDQkgPfmEWKgvV10yikXWl+N9T2f+cY/SxHXJ5CsBv/OX
+	 d53qyMq7nA3xsqhwCGhOeF2/ihquE+0LDnZtq3U6nhhdRA0atkOFuIaIQNPonM3Flc84o
+	 SpTtBxCuYUFDIm+abjionVy6FOwrKdOimr9DqBQM2wSgFqrT+uX6gjoHm8mj4x00kVtX3
+	 9Zz6w5vNPzyRWpDxqj2gcY5bqeCAi7EkyPl8zo52dzs7LMz1Pb84V+9ojWWKKMaktzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RALHfvJb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQXd6JMQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A4D606A31D;
-	Wed, 16 Dec 2026 13:45:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A30606A32D;
+	Wed, 16 Dec 2026 13:46:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RALHfvJb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0413B1F01569;
-	Wed, 16 Dec 2026 13:45:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQXd6JMQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB7B71F00936;
+	Wed, 16 Dec 2026 13:46:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797428758;
-	bh=bTjvHu2SiwcM8UhGm2UsJ5Pf/TQW2F+KaW2A+wgAOdM=;
+	s=k20260515; t=1797428774;
+	bh=60vSLArdretPenhLTkGsqzU6dpEpgKh/9H1bOq7W1Ic=;
 	h=Date:From:To:Cc:Subject;
-	b=RALHfvJbgtnrS5nD0HvgKSXcfd76LxWD+m2WHstarJGhZeCbug82qeXmAdmKujN5W
-	 RWK+6crufscMW5sPgkiXYhYVWu37ut09XWFzruZVhtURDGk/3gih5+J1ih/LoI4BCc
-	 aHcA9T7y65RbrZkEMgOd1BYlPqL8Bqos3BPEiYp2lp2x5vIoAOOE3mql0Mnt+acfQm
-	 4xGNgnCKBJo836T1IcSZ6g8ke/kdK0Jd0PbVIJnM8cgOxCu8JQRge8DYJW7/ILJlw6
-	 1rhVy0EStQ15ePK/V/phq3ZnBdPMuk3Do8ZYF1sGSupRxrpytMfJ7SrmmmO90oZgvd
-	 mVqrjGn/EbZ2Q==
-Date: Wed, 16 Dec 2026 13:45:54 +0000
+	b=GQXd6JMQAiBleSnaENOPaabEP+qi0swG49bjM5Agt5OBKtPBSRmGQ/dNc7TvFU9fi
+	 q+WV04aAPvHt0Bf+wl8JK0qVjySO7sS0gL1zZp0ObnHJiEEYRDRTh62/ZmT6WrYtK3
+	 N69KyoreRHQRkZaSxasN77fIYHY8DUm1Ln1LNtXYd2ubnXi6h9EiPIuVKaSEu0SZyi
+	 WfefZ3lnh/+lOhF8EeckrcjXSVgB9SfheE7kPk+LRgAG76dWdY6V0akBAr//jL4WDu
+	 Y5/CouGkQGGc4OlBu7SPS+x+Ig+ru+p+rUYudUgtO627vCy8q4NtADUpzGDPy++WBK
+	 g4UEyyx03O3vg==
+Date: Wed, 16 Dec 2026 13:46:10 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Rob Herring <robh@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Hugo Villeneuve <hugo@hugovil.com>,
+To: Mike Rapoport <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Pasha Tatashin <tatashin@kernel.org>,
 	Vlastimil Babka <vbabka@kernel.org>
-Subject: linux-next: manual merge of the devicetree tree with the mm tree
-Message-ID: <ayKWEqbkfnSlIyLx@sirena.org.uk>
+Subject: linux-next: manual merge of the liveupdate tree with the mm tree
+Message-ID: <ayKWIoSwHzjlJlrn@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -61,32 +63,30 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Nkc/FlLKajXxD/LA"
+	protocol="application/pgp-signature"; boundary="3jdiNXHqv1GJMP5A"
 Content-Disposition: inline
 
 
---Nkc/FlLKajXxD/LA
+--3jdiNXHqv1GJMP5A
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the devicetree tree got a conflict in:
+Today's linux-next merge of the liveupdate tree got a conflict in:
 
-  .mailmap
+  MAINTAINERS
 
 between commit:
 
-  a1a23fafd3f83 ("mailmap: map old mail addresses of active MM contributors=
-")
+  af35ee2075c18 ("MAINTAINERS: remove inactive KHO reviewer")
 
 =66rom the mm tree and commit:
 
-  a184e7930279b ("MAINTAINERS, mailmap: update Hugo Villeneuve's email addr=
-ess")
+  a7177cc5af244 ("MAINTAINERS: update mailing list for live update")
 
-=66rom the devicetree tree.
+=66rom the liveupdate tree.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -95,44 +95,52 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --cc .mailmap
-index 71e6e05cd62b2,2c56f64b34e29..0000000000000
---- a/.mailmap
-+++ b/.mailmap
-@@@ -440,18 -383,8 +440,19 @@@ Henrik Rydberg <rydberg@bitmath.org
-  Herbert Xu <herbert@gondor.apana.org.au>
-  Huacai Chen <chenhuacai@kernel.org> <chenhc@lemote.com>
-  Huacai Chen <chenhuacai@kernel.org> <chenhuacai@loongson.cn>
- +Hugh Dickins <hughd@google.com> <hugh.dickins@tiscali.co.uk>
- +Hugh Dickins <hughd@google.com> <hugh@veritas.com>
-+ Hugo Villeneuve <hugo@hugovil.com> <hvilleneuve@dimonoff.com>
- +Hui Zhu <zhuhui@kylinos.cn> <teawater@gmail.com>
- +Hui Zhu <zhuhui@kylinos.cn> <zhuhui@xiaomi.com>
- +Hui Zhu <zhuhui@kylinos.cn> <hui.zhu@windriver.com>
- +Hui Zhu <zhuhui@kylinos.cn> <teawaterz@linux.alibaba.com>
- +Hui Zhu <zhuhui@kylinos.cn> <teawater@antgroup.com>
-  Ian Ray <ian.ray@gehealthcare.com> <ian.ray@ge.com>
- +Icenowy Zheng <uwu@icenowy.me> <zhengxingda@iscas.ac.cn>
- +Icenowy Zheng <uwu@icenowy.me> <icenowy@aosc.io>
- +Icenowy Zheng <uwu@icenowy.me> <icenowy@aosc.xyz>
- +Icenowy Zheng <uwu@icenowy.me> <icenowy@sipeed.com>
-  Ignat Korchagin <ignat@linux.win> <ignat@cloudflare.com>
-  Igor Korotin <igor.korotin@linux.dev> <igor.korotin.linux@gmail.com>
-  Ike Panhc <ikepanhc@gmail.com> <ike.pan@canonical.com>
+diff --cc MAINTAINERS
+index 637b99be9848d,bbd8d7748bd75..0000000000000
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@@ -14608,10 -14430,8 +14608,11 @@@ M:	Pasha Tatashin <tatashin@kernel.org
+  M:	Pratyush Yadav <pratyush@kernel.org>
+  L:	kexec@lists.infradead.org
+  S:	Maintained
++ C:	irc://irc.oftc.net/liveupdate
+  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
+ +F:	Documentation/ABI/obsolete/sysfs-kernel-kexec-kdump
+ +F:	Documentation/ABI/testing/sysfs-kernel-kexec-kdump
+ +F:	Documentation/ABI/testing/sysfs-kernel-vmcoreinfo
+  F:	Documentation/admin-guide/kdump/
+  F:	fs/proc/vmcore.c
+  F:	include/linux/crash_core.h
+@@@ -14971,11 -14792,13 +14977,12 @@@ F:	tools/testing/selftests/kexec
+ =20
+  KEXEC HANDOVER (KHO)
+  M:	Mike Rapoport <rppt@kernel.org>
+- M:	Pasha Tatashin <pasha.tatashin@soleen.com>
++ M:	Pasha Tatashin <tatashin@kernel.org>
+  M:	Pratyush Yadav <pratyush@kernel.org>
+- L:	kexec@lists.infradead.org
+ -R:	Alexander Graf <graf@amazon.com>
++ L:	liveupdate@lists.linux.dev
+  L:	linux-mm@kvack.org
+  S:	Maintained
++ C:	irc://irc.oftc.net/liveupdate
+  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
+  F:	Documentation/admin-guide/mm/kho.rst
+  F:	Documentation/core-api/kho/*
 
---Nkc/FlLKajXxD/LA
+--3jdiNXHqv1GJMP5A
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsilhEACgkQJNaLcl1U
-h9Cn+wf/feUXCUwasAKzoza15RLfzT9xE2QV1hdWxeMMgv546G9gqpDjlvNl3r4B
-BFRHgpycE7n6IK3ymtECYYpJP1lLsvtXogq4C/S1Bp0ddiTAtdM7/BL3d8ex10QO
-H+D3DOyGvZk5gnuGuGa1E9w14CDocCb29KwUwTm50A4E4Mpef+YJXPYNxDm2zkMD
-3xPf1cJXedazbQ4poZ641a6hFSUkFV3Mnnm3QpgsgGK5vUUldEI75oZtfFXrzJHG
-0x5aVwstAViaDPOLXxfVoPodWrkLtslmlxABr93SZfeyGCZ/0XMwT02x3V/XALyH
-ht/9f65+dYoIkhjvOGeiMWQCgqnshQ==
-=2NsD
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsiliEACgkQJNaLcl1U
+h9CDYggAgCZaUF+eplUiKh7/G1tRnsdOeBrBak/al9aWr4qSWQR7yB+W8e9UB2tG
+v7kigf7colmyHjCVbjPU42+QazoGJIY2lJEe9j3sdK8+MhXzleMHh/eSn2qIrxJk
+nklN9t6amsTwvZsv+jHpCMpr0fzYH7YIjwZyXFR43JlIqvKNRKbfmiv6OviO0D8O
+o0X4/s7Bm5HuCbASSggT7aQ7hQmvMAP9E4QaGWVNI34F/zKYiDE0VRUJqY//QgOY
++jWLO6p6g4I2LiG7IZLlqGP+/USO3EKkiMfzY1XAZMVTKM8jmpISBypc85nJzUQi
+LNtF/W9w1KyMY+XIg7rO7JC0+l/MKw==
+=CSw/
 -----END PGP SIGNATURE-----
 
---Nkc/FlLKajXxD/LA--
+--3jdiNXHqv1GJMP5A--
