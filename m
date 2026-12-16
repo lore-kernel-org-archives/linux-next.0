@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443048;
-	b=S7HY/8ZshPkVQKrmC1YrRapOeJEoo1t0fMGyoADlo3qAGAR3Xxq3G5HdvR5Br9zfquha
-	 0VlOmburqn3pF7Kd65pnNMPbiDWslbX+i3/AbIrmmmJo/Ii9NmfbgToPRQr84JlcBHAeP
-	 8DXSYg14rFgythtT2R6AHUs6nGyt8XXU4lZWodroMZJxGJ/cup+XJ4h1yuEXGxR2Tb8a7
-	 vUHYjam2XJZVAlMv6NdZtqqTD0ZiezM/pN7/OthK3UtT1CjxRDKUyl9BsTqkYJKsoMyC8
-	 q4xEvOr4EfN02sJouYUTTJ/8CZoLCe7liFjlvDaQOaS1z7LSfUcmkxL8U8NkVFFBcXg==
+	t=1797449211;
+	b=DRjs+T/xDHAY/q98RIVgauA3ImimdOAb8bcl/wXhtmxu5mga4WHz/zuvE4CsvUqRUQJu
+	 rnGQNYsSwUSuiA+ZZt2OEeMpgWf4hJRwSWP6hh/N4MLR6nnQdp7qFc2NS0dO6811MhAPr
+	 ZbfOdZxl2xizGI+HYvP19r1WHXIV2p8u1kTZKVakmjZ4VJBauWYHkgaRj25LexoaTFkTK
+	 Qzk9gMzHq3m2WW4eCJsrWJ/swQjlOM4iolrQhI2hSfnJJz1CfGsu66lKPnHSvMbJdYhRb
+	 bLRZIvjIPiNS43ZOoyD6DTNKXIxaFFCYMW7KiLjkZp3PJ+how3wycT0OJKzCSAdTHnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443048;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=vp7MvhHM6GprmES4R4AmTOeqSxHO7nJ2i1/rALPXGdk=;
-	b=f0WtUPatli/4RaCndNwVTg2io79vFF/F9XzHSJsddEIU62EpHoViup6li/CFDXq1Epe9
-	 UYvKndgHlIhAzCiO+3rUcx1m3/yyMGWnV395kX0H9OmO51AG3/gZNVd/56vZuXPsIXBG/
-	 x849CzSo0yEzWq1wyH/2bY/HttTnI7LyaFnxAB+Jrx7+XSaWBKPGeKNEs4kqRKx3NlcyD
-	 Uc4KYvYriUJgB1rCBeloqMP3Y/tRgjYkAwUHwBdmFDCYpHxPVhuUdFqeDXRLlcPK8qv6o
-	 U1jwSszAuXsvB58D9w4aB9qcLqTOml9XJ00NZ0QSLBqcxR3SSYYDmqCr1T9meacv8FQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449211;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=1A0qFKUH65GvBP9xVPxNkwZ14fEFcB7a+iTkGcKk9iU=;
+	b=tigBId54+fJ9vsbIvyBEsCTpdgIMR2zqoDk/dD54DIGF13/5dDGhVPG8rN1eVstBZl+x
+	 LUj2+ugixK5nf0nmeWjuopWaBDlsxKdvxdDFin1ZxRVRlSHL7GAgFpOEke3un9vhimVcn
+	 OHUgTgOH1d2gEZcjYu8XhvEGaecqMimzUUNSI8yys7Utv6wlc3zJdtfVDo8tGSgqHon7a
+	 Ttzayv1UwA4+buMbCCf8cpn+DfY3jrVU4bh1pRu2g4AzZP7AV1DV2FPQbU0/ePO/3op4Y
+	 52lJCs1cMQdyVI8kkLcNp59CplopIYCBbN0ViCik8wKTH4eO/t/bmuTb6hRrE8zP31Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=BYKCdBti;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zs6SZuay;
+	arc=none smtp.remote-ip=103.168.172.137
+Received: from flow-a2-smtp.messagingengine.com (flow-a2-smtp.messagingengine.com [103.168.172.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3E04606A326
-	for <linux-next@vger.kernel.org>; Wed, 16 Dec 2026 17:44:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3E04606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9588A606A320;
+	Wed, 16 Dec 2026 19:26:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9588A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=BYKCdBti
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1806715f8f.1
-        for <linux-next@vger.kernel.org>; Wed, 16 Dec 2026 09:44:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797443045; x=1798047845; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vp7MvhHM6GprmES4R4AmTOeqSxHO7nJ2i1/rALPXGdk=;
-        b=BYKCdBtiW+nE1JeLkyw05fecGrDAvNwTSRk7NSC7hHD1aYNqI9bDMDQqh1t+jzXXSA
-         ZYt25qjQifH/hnIvVPsBtNNchdakpAeXjquWJrHTmMn/Xk78GDbNChkE1Vj1YaQLOM1s
-         zoXAFLPLprXnSlzxE3uJ4QlgARlkMNxuFnl4H/LsYbgsNj+lTuKFaVjfTPHx27xZWopd
-         eqKEobpNl58CJq41k6Y85A+mwDmhZdhbCLFZGt572rJIvnpnwjA2HwKFlfvK1FGsM+GM
-         z/ze13kOAbFSn7UQld8dcYrf+vBRq297m3nk+tXkqPHfZXJYWUKLALvqIZHHneOR4WjQ
-         uf4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797443045; x=1798047845;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vp7MvhHM6GprmES4R4AmTOeqSxHO7nJ2i1/rALPXGdk=;
-        b=vpMO7ii2GZx32DBgLYSwRTg3BiKpCzsh+tmgcKUP459rvD9dKGKXX9guiAla4zlvFM
-         n+PGOQwHPvJ7YG61zpRbb4n4XyRf4ccpUDeINKjyi7lxBKf0iN5A5bEMxdV6JQlXGapF
-         Ub/55aen9QW6ww8Zbxa5fsnlAIdN6qUnbbqoL2i6aqXucLn3qXv/HlTIWBVdnMP9KwBc
-         g3/TXk6NZt6O8d2NIGapDPPRKrjr5hIFq66u2zgxKjgyz8sDYyJ+I3Gek7V2lx3B8WVk
-         kkPkqlMXSqzaeUXTijY0FGjJSA9Zcl2hfN0pjwk5QwtdRlh1fMiVoafMRTyJ+lB4/nVI
-         Yvnw==
-X-Gm-Message-State: AB4q+uHW002CCXmZpTwwn0RvhAwpRHFFTEikAtUBqiodoltAxHDGoowO
-	JOPA+Nxec1iOl1spq+lgJlc6iE1C4Q+wrwo/zXh5hRyy0JlG+6vuOQdsfwNbYef/mJM=
-X-Gm-Gg: AZFdTZfD47TDI07xH/EdLY2loiCeFY7x03C9TKjnrirEzfp80tinuy5L+ecwt/MKy+m
-	O0KN849YBUvbvxu9dZxWBfWVALmoFQqjFDfhxSK6Nh6pRCIPaz5Tt3XThqjrQszVgs4NfWDqDTc
-	6uDZSD6j6bmXVDR+6vKZFuwT8UXa8bBTRuCTuHGV4WChHsGdi89BJZlxx4Vu2q1/qNDEKhMWsBJ
-	/ulqK+2p3MZdRdr6nsFIGGWZu9lnfm0a7Glnqp/z9G52wME/N81SY1gfgExRs+HJIUtYtukVdi/
-	cIvIX0TAcSza39hAU5JCQ2tey4Pt+6llwZ4Y2Wu54OjDRsIdgqr+/1ZksddHhozAzQID+48zrx0
-	p4ZHRj8AFswRXyi+xqkKLCyp+f9L7kWMVPTcDRbYMZJKrQcmIhy8VUiS2tn2OHGcaXw0KySZOln
-	IjIECGwcWTDWAmKH9amCQ1qCqE1NLxU00k4JDgdPLKgSh851bMG8NSmbu3MvqonQrZdyJz5Hx58
-	AtGc8F9E1s7M558ipyHgf1Du6cXzXrEN4uDPrYL4SOVl8TrwuoENddh68gTv1rRfJOa2LXQZUKx
-	mWh1MM6GVEDajVk6aVYOcJQ4NudDS/aWpbhwHJRkHGJlspMMi4UOJxMJ0c+srVBJNQvDxeM3Onm
-	JkC9KTYzC8lz3ZMz2VM3doi5PpnfA/+i2heWQTyG4sw2B7DAq55TBzNrQ/A==
-X-Received: by 2002:a05:6000:40db:b0:48e:6812:5ef1 with SMTP id ffacd0b85a97d-4ea5c2316b5mr7124728f8f.25.1797443045291;
-        Wed, 16 Dec 2026 09:44:05 -0800 (PST)
-Received: from localhost (p200300f65f125a08b6cce7510b401125.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:b6cc:e751:b40:1125])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e5fsm7820348f8f.38.2026.12.16.09.44.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:44:04 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:44:02 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Mark Brown <broonie@kernel.org>, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, Daniel Palmer <daniel@0x0f.com>, Thomas Huth <thuth@redhat.com>, 
-	Arnd Bergmann <arnd@arndb.de>
-Cc: Linux Next Mailing List <linux-next@vger.kernel.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, regressions@lists.linux.dev
-Subject: [REGRESSION] Re: linux-next: Tree for Dec 16
-Message-ID: <ayLK_VgvwdSZITco@monoceros>
-References: <ayK0NugVhE9_u9Vt@sirena.org.uk>
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zs6SZuay
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id BACB5138016A;
+	Wed, 16 Dec 2026 14:26:43 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 14:26:44 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797449203; x=
+	1797452803; bh=1A0qFKUH65GvBP9xVPxNkwZ14fEFcB7a+iTkGcKk9iU=; b=z
+	s6SZuayDHBpk89KnTYZ3Ukp/qQXc6XJadJQn8Cu80jZtQKWQqRpWXPol3MLuxAUj
+	l1GFP7lxWYD/CT176pYPOuPMkaLGTrIqFmrPp4hhgV53/SZH1MHefa4p4CLxZP8R
+	ZdByHvIZB/MEykwnc3f4gA1qvGnIRisZpebgeEDtGhn7jeOBifd09zqSUL2qQmEc
+	VXxPYmygfLmVN1PIpUAG0T/qI3XtrtVzz1DrHqImv2TXR6x6XoYlQWOC2v6cu1yH
+	bOx9keF/agzSbEl2aJN0HAwEIM/7CKt1aSCCmU6Rq1UDpVyO1CpzzoTPBECgY3+J
+	JubjbDwZM6PEJVcrYAeYg==
+X-ME-Sender: <xms:7-Uia01IB_iUgeWHrthYUcjjQec5LLA6BdAVFh14FsiouqwFTu6Y_w>
+    <xme:7-Uia57KmW4X1FmK2LboOXYQ6afqr98g-evklg9yEaIHcDiCAUfd8bqLy747E4x9S
+    aWsJ03QnmBjdzFhI9jK-KYSWbqVA6xQloODvBlcwFvew_SO25nxmPzD>
+X-ME-Proxy-Cause: dmFkZTE6+IqSeg37YPIVD3x10izR7A8xz3ihFVw6zKnywZIfcN5aNIWU5hTSKpMs7LIozB
+    1TVomk/aFNDN8pHnCTAQMSzTsyaKn1zhc+sFxj+TMbrk0yecWryXZtBM0S2WeBGcsVYkmG
+    X8RVVDGr5mted1biP0we9xCCGLAbG6/EHRlEB6BW+k4c8QcJkSTBkN/7Ip44kAooRiZAXz
+    p0GZgDhCUe3yA7jVgVT/NTfiG27XbnfFa4z3mnMVtThdOq8uA8chcVIbTn4cqu+eSy6ypM
+    TzB4R6VwCC+TopOnvwcnsiDSVkEeomCJnCGbMN8T3gGfg6ql/2/1pjID65eiFR1JB5eiCD
+    4sryE5iBz66Eu470u4MrPmfbtAhrpv99rLYfdfDb1C5P0ezxw63Nk8dR5niBmSpR6pL+jE
+    RvbHMcmU5JrOyNnNrCD22QJ72NLHEEP/Sp6lvmVXgnvmOtSd4REmIIWaTxQmDB0K8eYjig
+    4qWPbXbxDWOlqHM1C6DV/hG3WPQOSyFMk8BG0lQURrIqmjv/xGOiDaPOk2g9ClzM4/qs5U
+    pulYyRt5vDxxzw/dCwbdAt/9aDijBz5/o0xDrPCXS92PoeuyGpmOjmEvjgHQFjPMrn4e19
+    /83sRy/c18hny91650Ex99uF5Yr6hhI8PS2UZZzHA3kKaM/PfGrwUXbcRmPg
+X-ME-Proxy: <xmx:8eUia1ntnfKmoYoYf-FiW7MdvUz4ttNYPKrBMyeyaS6Px0Zre0o63w>
+    <xmx:8eUiazblO186DsPztbVUYj2C34m04YLqZT8zZvxzm9YclLWFZADXTg>
+    <xmx:8eUia_TwVAWWSZo9k8M74qgH73QKIJZzEY93wp3GV6-nssEIj72d4A>
+    <xmx:8eUia1uFIlzUd5pLekRoiEGXWOspc3eSK6zcasl4KCUt907Vx_jKGw>
+    <xmx:8uUia_mQ_7WyilHk5zOzGzSRW_HEehYDr3QRmGM7-R0rMFYWZvA1CfQO>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 01188F8009C; Wed, 16 Dec 2026 14:26:39 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -98,64 +83,65 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="2u3jelijv4uq5x2k"
-Content-Disposition: inline
-In-Reply-To: <ayK0NugVhE9_u9Vt@sirena.org.uk>
+Date: Wed, 16 Dec 2026 20:26:20 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: "Linux Next Mailing List" <linux-next@vger.kernel.org>,
+ "Linux Kernel Mailing List" <linux-kernel@vger.kernel.org>,
+ regressions@lists.linux.dev, "Arnd Bergmann" <arnd@arndb.de>,
+ "Thomas Huth" <thuth@redhat.com>, "Daniel Palmer" <daniel@0x0f.com>,
+ "Mark Brown" <broonie@kernel.org>
+Message-Id: <0449b3f3-0195-4189-9a2e-06edd5c3457a@app.fastmail.com>
+In-Reply-To: <ayLK_VgvwdSZITco@monoceros>
+References: <ayK0NugVhE9_u9Vt@sirena.org.uk> <ayLK_VgvwdSZITco@monoceros>
+Subject: Re: [REGRESSION] Re: linux-next: Tree for Dec 16
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+Hi Uwe,
 
---2u3jelijv4uq5x2k
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: [REGRESSION] Re: linux-next: Tree for Dec 16
-MIME-Version: 1.0
+On Wed, Dec 16, 2026, at 18:44, Uwe Kleine-K=C3=B6nig wrote:
+> next-20261216 fails to build ARCH=3Dm68k allmodconfig. The culprit is
+>
+> fafe6f4bfbb5 ("m68k: Add helpers to read and write the 68060's PCR")
+>
+> (from
+> ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/geert/linux-m68=
+k.git=20
+> for-next
+> )
+>
+> conflicting with
+>
+> 625b37748a14 ("treewide: Stop defining __ASSEMBLY__ for assembler file=
+s")
+>
+> (from
+> https://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic master
+> ). The first introduces a new section protected by `__ASSEMBLY__` and =
+the
+> second (together with it's parent) is changing `__ASSEMBLY__` to
+> `__ASSEMBLER__`.
 
-Hello,
+Thanks for your report!
 
-next-20261216 fails to build ARCH=m68k allmodconfig. The culprit is
+> This can be fixed by using `__ASSEMBLER__` in the m68k tree without
+> further coordination (as this is provided by the toolchain and doesn't
+> rely on changes from Arnd's tree).
 
-fafe6f4bfbb5 ("m68k: Add helpers to read and write the 68060's PCR")
+I believe I have already fixed that yesterday?
+=20
+Gr{oetje,eeting}s,
 
-(from
-ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/geert/linux-m68k.git for-next
-)
+                                                Geert
 
-conflicting with
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m=
+68k.org
 
-625b37748a14 ("treewide: Stop defining __ASSEMBLY__ for assembler files")
-
-(from
-https://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic master
-). The first introduces a new section protected by `__ASSEMBLY__` and the
-second (together with it's parent) is changing `__ASSEMBLY__` to
-`__ASSEMBLER__`.
-
-This can be fixed by using `__ASSEMBLER__` in the m68k tree without
-further coordination (as this is provided by the toolchain and doesn't
-rely on changes from Arnd's tree).
-
-#regzbot introduced: fafe6f4bfbb5
-(Marking the m68k commit although the first actually broken commit is
-e44feefdf971b8ee26e22fa2820e36c2b579e80d. That however is a merge commit
-in next and thus not very suiteable to be tracked in the regression
-tracker.)
-
-Best regards
-Uwe
-
---2u3jelijv4uq5x2k
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsizd4ACgkQj4D7WH0S
-/k7+0wf+Pp5THMspscmxIpwZHzU+m+fhpwAvYUFzlcqJB2af9/NSZCMFdt522mlJ
-jXSIkHeRmPKT7TZ0q3QnuJWgvBdpHcH5rzEGivRSRnJ8XhtlvXY+B7HQesFQx0rt
-+T3D5jjMlKNx+8PJ/r/3KyhQunOoLV0QU7SZx+P24j9ALCtSwwuN1J9Yao+8P/NJ
-AJWx37drGLE1rEiypsxMVcfGFJRY5b9sekVP07uYlYXPMhF292IOwPUKjhaGUbZa
-Wg3bCdKJ2mhi4eh/07yt5RG/2rOipphW2v+DlRNGd/xriE8VWAr+LHoB2B7UXR49
-6W1JfrleKeV9lIv6AdftJZmm1uw1Lw==
-=NWsi
------END PGP SIGNATURE-----
-
---2u3jelijv4uq5x2k--
+In personal conversations with technical people, I call myself a hacker.=
+ But
+when I'm talking to journalists I just say "programmer" or something lik=
+e that.
+                                                            -- Linus Tor=
+valds
