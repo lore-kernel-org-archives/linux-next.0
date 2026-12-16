@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428749;
-	b=xWRn1YmLWzgisgN7RfaZ8rxOKc6ttcg2rCBPFQ6Dm9TehhvuVB/lpiFfwCwAS5c7o5lz
-	 qNOtFbT5cSSZcs3kCLVYfkwyxV8yCGkLWC3Y1ACIPr2x00Rcx3fReCtVi6yFYhfKzQCYm
-	 fhO6pJIvEVFlZR1+7NtjjLpU4Wd6P+YQbRBFlbOvy/6U0nCfX5eOYih5CGI8jW9LGmYG5
-	 pVou8P6bJGWBAJxs+Oiq5Bst91f5W/+O928Wu/oJxIiplsMl5Rce1yISNjlNFPaa8ZOqa
-	 vQf3EKur1wJboWqrQZ7RZb76baXU3U+Te9v8JmHRLbb+74uiPthUV4HrTpvjrhc+yww==
+	t=1797428759;
+	b=DAUYL690lW/BWZX4X7DjQVXbfk0HLOWmepzXG8tVZ/0wL/prCMmH7ifxLUOr10CuSMGj
+	 5gnhq447zZRd0/ANfgqd0nR/iQXTXFINThzJTdNKEQABfG7WuB7i+7pD8MyBCUDXo7TkG
+	 LNwJpTHL17QFhVqV6WkEyOIVO+PC2xf7OdF0QJW7uOqJoQBWYFK3qUIjphHlCsJE9capP
+	 28R24ioplhWmXZML09JrcMUNkzXuE7sNkKS2A5ikcTFoC7TGshstI04cPhHY6bsT8U8P2
+	 0WxPKQExbFF6JrRFnAMt/aMdFZbuVDchdwoawIHrBmpVBXpf+vA6udZ+pUjbKTVZWmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428759;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=GynV83es2k0u7Ftj3tlzxY/hXWMMaCO7WmCLrtiRcgs=;
-	b=vav8hSo3D5eLVDf5hJ5e/LEB+omApEvrufR5dv58Hsa+2DnGFlsWq+dj9TY1u/icX26A
-	 gkK6tagLbzCXXoUOqrztKANHn9/z9ma23cxcsbYdzATRjtW9mMtu4r+ppbT7+pqpXI3q9
-	 n/II6bcCj6g7EaUQ98UyHkl7sIMpDLdYqodk8unvBxax+jtP11+llwh1CtQfeBTQm/yd0
-	 cC0ThvLr068wzWeqZYi2gODW/13Zyb1Kt7aVlozvTUFm+pdKlYdPrHrUz0URG0zIdCAfH
-	 45m/ACdoyn0N0I7MhTnzWLJ+oXn7KcfvFeKNGNJ7Et0v0KnuIqZ/Qch/tOixB+tx+Qw==
+	bh=bTjvHu2SiwcM8UhGm2UsJ5Pf/TQW2F+KaW2A+wgAOdM=;
+	b=wzlvOXJJW0WXgMYEJy1Wj9soq0RHUGOHLtBZsDfVp+tXVoV4FdbNtvA2G82RnRxrprPC
+	 rGlHIkwTzzX6WmvgCujHhIdJfRBLv4h6xSJRM2berl8tgkKKM8IGCAjvtWTD8vOtMKsDK
+	 UALdb4ts19e28LlnPZuTPwOvHLe9q3eGYgJm2QWiCSG1mgZlztqmCcUofn/rWTTD9xFnp
+	 hWmU42vT994KjorEtetLz4N9U65mgo/YpKT9/R79wXEQG8XE+m3AN6Cx+M8qnxn6p4KTj
+	 iSHXNdsCz6sLefunbwu24PEDtf/XS/cNHy/EtuzaGAUMRJZppi8r2isq4U2NRL9B23Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IlGMS1sO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RALHfvJb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79BC606A322;
-	Wed, 16 Dec 2026 13:45:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A4D606A31D;
+	Wed, 16 Dec 2026 13:45:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IlGMS1sO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAE461F00936;
-	Wed, 16 Dec 2026 13:45:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RALHfvJb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0413B1F01569;
+	Wed, 16 Dec 2026 13:45:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797428748;
-	bh=GynV83es2k0u7Ftj3tlzxY/hXWMMaCO7WmCLrtiRcgs=;
+	s=k20260515; t=1797428758;
+	bh=bTjvHu2SiwcM8UhGm2UsJ5Pf/TQW2F+KaW2A+wgAOdM=;
 	h=Date:From:To:Cc:Subject;
-	b=IlGMS1sOyLWZqHeUUxZ5jcKWW+gpPQuRVLb/0ewVEhA4cccbvXe8o5q4QGMARpo/d
-	 /l7J3GMCmfSKTXyzeJE4DCpoBTGqjYWJSd6NS7+uW5V+gY8JpfGQSH2/WI1qcHDSQA
-	 iYJdB5t3gvSkDvXQLSqh349yt5184clRD5ahS2uqE/jMWyuZzQseEjUhz0Rus03uKJ
-	 3grG9+hH5GUe9fJgcTiWW4PanTm6NlMiI92TNFRok+N51eR/DWXZex9Y/pn0/ZAzGA
-	 V//wTEnYKdLCldpynHyPdP1q+/3V5Em9Hs8Y64CSIEigb9G0juJUSAFr6bdQUc0TXb
-	 KVWE1HgMdZJzQ==
-Date: Wed, 16 Dec 2026 13:45:44 +0000
+	b=RALHfvJbgtnrS5nD0HvgKSXcfd76LxWD+m2WHstarJGhZeCbug82qeXmAdmKujN5W
+	 RWK+6crufscMW5sPgkiXYhYVWu37ut09XWFzruZVhtURDGk/3gih5+J1ih/LoI4BCc
+	 aHcA9T7y65RbrZkEMgOd1BYlPqL8Bqos3BPEiYp2lp2x5vIoAOOE3mql0Mnt+acfQm
+	 4xGNgnCKBJo836T1IcSZ6g8ke/kdK0Jd0PbVIJnM8cgOxCu8JQRge8DYJW7/ILJlw6
+	 1rhVy0EStQ15ePK/V/phq3ZnBdPMuk3Do8ZYF1sGSupRxrpytMfJ7SrmmmO90oZgvd
+	 mVqrjGn/EbZ2Q==
+Date: Wed, 16 Dec 2026 13:45:54 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Christian Borntraeger <borntraeger@de.ibm.com>,
-	Janosch Frank <frankja@linux.ibm.com>
-Cc: Andreas Grapentin <gra@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Claudio Imbrenda <imbrenda@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
+To: Rob Herring <robh@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Hugo Villeneuve <hugo@hugovil.com>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>
-Subject: linux-next: manual merge of the kvms390 tree with the s390-fixes tree
-Message-ID: <ayKWCDE6dG1czhtG@sirena.org.uk>
+	Mike Rapoport <rppt@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>
+Subject: linux-next: manual merge of the devicetree tree with the mm tree
+Message-ID: <ayKWEqbkfnSlIyLx@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -63,30 +61,32 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="K+Lo7zzXXnHYv4Gv"
+	protocol="application/pgp-signature"; boundary="Nkc/FlLKajXxD/LA"
 Content-Disposition: inline
 
 
---K+Lo7zzXXnHYv4Gv
+--Nkc/FlLKajXxD/LA
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the kvms390 tree got a conflict in:
+Today's linux-next merge of the devicetree tree got a conflict in:
 
-  arch/s390/include/asm/kvm_host_s390.h
+  .mailmap
 
 between commit:
 
-  98fdfb5130f70 ("KVM: s390: Fix noinstr for sie64a()")
+  a1a23fafd3f83 ("mailmap: map old mail addresses of active MM contributors=
+")
 
-=66rom the s390-fixes tree and commit:
+=66rom the mm tree and commit:
 
-  36671d962bc71 ("s390/sae: Add sae_entry and sae_exit symbols")
+  a184e7930279b ("MAINTAINERS, mailmap: update Hugo Villeneuve's email addr=
+ess")
 
-=66rom the kvms390 tree.
+=66rom the devicetree tree.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -95,45 +95,44 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --combined arch/s390/include/asm/kvm_host_s390.h
-index c439bea102b12,6fc38813bac56..0000000000000
---- a/arch/s390/include/asm/kvm_host_s390.h
-+++ b/arch/s390/include/asm/kvm_host_s390.h
-@@@ -696,12 -696,15 +696,15 @@@ void kvm_arch_crypto_set_masks(struct k
-  int __sie64a(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *sie_b=
-lock, u64 *rsa,
-  	     unsigned long gasce);
- =20
-- extern char sie_exit;
-+ static inline int sie64a(struct kvm_s390_sie_block *sie_block, u64 *rsa, =
-unsigned long gasce)
-+ {
-+ 	return __sie64a(virt_to_phys(sie_block), sie_block, rsa, gasce);
-+ }
- =20
-  bool kvm_s390_pv_is_protected(struct kvm *kvm);
-  bool kvm_s390_pv_cpu_is_protected(struct kvm_vcpu *vcpu);
- =20
- -extern int kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
- +extern int kvm_s390_enter_exit_sie(phys_addr_t sie_block_phys, struct kvm=
-_s390_sie_block *scb,
-  				   u64 *gprs, unsigned long gasce);
- =20
-  extern int kvm_s390_gisc_register(struct kvm *kvm, u32 gisc);
+diff --cc .mailmap
+index 71e6e05cd62b2,2c56f64b34e29..0000000000000
+--- a/.mailmap
++++ b/.mailmap
+@@@ -440,18 -383,8 +440,19 @@@ Henrik Rydberg <rydberg@bitmath.org
+  Herbert Xu <herbert@gondor.apana.org.au>
+  Huacai Chen <chenhuacai@kernel.org> <chenhc@lemote.com>
+  Huacai Chen <chenhuacai@kernel.org> <chenhuacai@loongson.cn>
+ +Hugh Dickins <hughd@google.com> <hugh.dickins@tiscali.co.uk>
+ +Hugh Dickins <hughd@google.com> <hugh@veritas.com>
++ Hugo Villeneuve <hugo@hugovil.com> <hvilleneuve@dimonoff.com>
+ +Hui Zhu <zhuhui@kylinos.cn> <teawater@gmail.com>
+ +Hui Zhu <zhuhui@kylinos.cn> <zhuhui@xiaomi.com>
+ +Hui Zhu <zhuhui@kylinos.cn> <hui.zhu@windriver.com>
+ +Hui Zhu <zhuhui@kylinos.cn> <teawaterz@linux.alibaba.com>
+ +Hui Zhu <zhuhui@kylinos.cn> <teawater@antgroup.com>
+  Ian Ray <ian.ray@gehealthcare.com> <ian.ray@ge.com>
+ +Icenowy Zheng <uwu@icenowy.me> <zhengxingda@iscas.ac.cn>
+ +Icenowy Zheng <uwu@icenowy.me> <icenowy@aosc.io>
+ +Icenowy Zheng <uwu@icenowy.me> <icenowy@aosc.xyz>
+ +Icenowy Zheng <uwu@icenowy.me> <icenowy@sipeed.com>
+  Ignat Korchagin <ignat@linux.win> <ignat@cloudflare.com>
+  Igor Korotin <igor.korotin@linux.dev> <igor.korotin.linux@gmail.com>
+  Ike Panhc <ikepanhc@gmail.com> <ike.pan@canonical.com>
 
---K+Lo7zzXXnHYv4Gv
+--Nkc/FlLKajXxD/LA
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsilgcACgkQJNaLcl1U
-h9Bw5Af/ZTlVycvTXpfWRuMfw8w98A2mC32YeWrkkHejqLc3Hp17PnOm/9jXJLpm
-yQ8eIiIEBF3LJCjlBUs0DCV+4EHTnSWeSlx/kTd0Gpbx/2DnENDEg+Wv9Xb6ID3Z
-ACdabYC9M7EfZ5wl99AFoLM0b7jt2jGk80znA4YZHxAui53N6iWkhZRkzXfSUKnu
-lvJKtZY3HnbjWkPzWUYz0Ksk9MlPku09PmtjBHHNWOUpsWBABgLDG1FHJmKObzUc
-LBbZWMj54nQw0x0JGK6X8xHt7APx59MbfmdDmiy1AXUHTRh47uVF7UqxRstHiAZU
-L5ff4jFGnJgHPZDZFNKrj2EKyFhstg==
-=b+wM
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsilhEACgkQJNaLcl1U
+h9Cn+wf/feUXCUwasAKzoza15RLfzT9xE2QV1hdWxeMMgv546G9gqpDjlvNl3r4B
+BFRHgpycE7n6IK3ymtECYYpJP1lLsvtXogq4C/S1Bp0ddiTAtdM7/BL3d8ex10QO
+H+D3DOyGvZk5gnuGuGa1E9w14CDocCb29KwUwTm50A4E4Mpef+YJXPYNxDm2zkMD
+3xPf1cJXedazbQ4poZ641a6hFSUkFV3Mnnm3QpgsgGK5vUUldEI75oZtfFXrzJHG
+0x5aVwstAViaDPOLXxfVoPodWrkLtslmlxABr93SZfeyGCZ/0XMwT02x3V/XALyH
+ht/9f65+dYoIkhjvOGeiMWQCgqnshQ==
+=2NsD
 -----END PGP SIGNATURE-----
 
---K+Lo7zzXXnHYv4Gv--
+--Nkc/FlLKajXxD/LA--
