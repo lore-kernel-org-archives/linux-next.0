@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355873;
-	b=QEFYGU9MHDRCEJ1cZT1NzreMZSSm2G7bWRLwmj9ExP6pHnS83YbaOOEsXxseotnoLo2A
-	 9Z78YaBJknCHy4o68v7hBNE4Px4dIh298tBanpoVabaJcKFvaIFFYADUx02jibOb7jjya
-	 CTdsExQd61Np+daKHg4Ni7BWL4War7WJ8Wn78SOSqntlHHCDEs8tOIYqgVbwH+GshJXhT
-	 xzUC2rqBFpwcE/hSXPhnvo84ls5YoLPsgngenC1Qzxt+5i4cexWyN9ih3BZIomSYJhQd9
-	 +718QqTZZGo128iJPtICD+X55f27V/ZTXWEnMB/ykmV16NFYW43QRVFpOHYHUusotQQ==
+	t=1797387150;
+	b=dXh4nuVg6btY6/KSoHDlherx+1iEMFZTQ4cfsi+npY1kuSCCf40qeTxAKjoBohc+Adq8
+	 Js1s/8i+GU7fyVBzmdBhkGXdBRAVfQm4g4Aqxh7xNc22I6u67BdmnednicgdgxkjUSezi
+	 tHFhmFrdwbC0fmSTQiP36jvA3cUElp2ohS4fuX3h0t26LQMDZvktBZzw1MVnv51OGlORO
+	 /6cgh7Tu+gPng1cHlT9XFx1Emm6Z9W8WsA1sfSJYUC/Edt1qNwIcxtnuyftOTBzOUqrFL
+	 P686Xz5bMhvOScI5U9USgFDTB7EhkcNna1Egpsvpl3af+zx4QruAZbC7rvNA+Si2RZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355873;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NJJLO7+C3mHzb0maD00WxOQinbHljiXUOPd1siVqFLQ=;
-	b=fpKjsWtvdLCrL7U2Ta6n1IhEzK/8l9pLQOcKaRKAgyRQgG8tJOwvCUYcKlyEDF7eINvS
-	 x14gQzfpz1JIUZLBY8KE2Zl9TaclQvZ/i/poOhhtizUrTVgjqv0yPoloXjA1FR1qsyTH8
-	 iduFKlnbe8UsZq8JwFjBSEF4ctLEuADxL8j9J9MSDwPxgq0pqMZAJksHtYXKnthKB0fFa
-	 3MtiEdjPsmKiibXK0d7bXMCO8yPdk/bEMEZq+q/8D/MvYmaNR8WQ5W5xQX0pdUybPIyQ5
-	 FnctGvAZV8ZQaTEYf4zw4g6opBahvk9FxBzpOdXVQHBu+JeIhczVeLHk9/lKrT7ScOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797387150;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sN02feDha1rIc1nrbeQWXQgcboat4BnNmzbC4oohTec=;
+	b=iohD2KiAnzbIAGmyk0SAiZH4ui4xDd3U5ZcTCuXsj2WQOeVIPVgKn7VQnq8EyjazQHry
+	 2pH40khbF1vIQ4rFjX4/wTr+8CxxVTX+BAKXYLiBUFYhkTVFfyOFwaFqWAmpxTRsKuQAC
+	 M6uHr390ApC0bkqhoCyPxhng+IFQhwqIrwUL0SB6YhifWsvWHOvs4+G9fUEiGVVtboX/I
+	 A9SdaA/YRS2ykPhMmziOR7lh2wolLTbUywTZjOtzU2Z+NBZr5pqdyTngPu+lEWrrxb1OS
+	 9cByKuMtez+9UJAZw6nUD6sN7KCFBTSLw1hMQfYOLCacPmSNvA/B3BTHULn/7zPFmvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JB+cNqon;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwdiBSSO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8270606A31D;
-	Tue, 15 Dec 2026 17:31:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3313606A322;
+	Wed, 16 Dec 2026 02:12:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JB+cNqon
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 412D81F00936;
-	Tue, 15 Dec 2026 17:31:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwdiBSSO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75A801F01562;
+	Wed, 16 Dec 2026 02:12:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797355873;
-	bh=NJJLO7+C3mHzb0maD00WxOQinbHljiXUOPd1siVqFLQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JB+cNqonoKMLO9tdU4xaSOJfya5Dmb1Ay051z3sE4thJ+QjEzT+yhiuVh4wt3O/SS
-	 T8DUJNRVubgG9BDYTmKEh7E0uQuUC2ynM8Th/VWXRhs2NzqPgAtiTIP3rbGW2AJr0v
-	 bo2/I51EJD+CMym5C/69Ffxo+Vr57E+NorkRkCmjVFQ0d1N8OuOrML9MYbOeyGZjXF
-	 CzafjMvdML74VncrOaowVpBD9IkBfVNDtV/oBKYE9QMFMMJjEfVfRZUkvQzI40HJWY
-	 9QLILxCk0PF84cXalmOimu8FAUeRnxCcdhj1fNyorNkusa8P+JErXUwzL1hFBeUNcD
-	 ObRHvJei+yywg==
-Date: Tue, 15 Dec 2026 07:31:12 -1000
-Message-ID: <895a8445ea8494bc2d4e6b18d5382d8e@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Mark Brown <broonie@kernel.org>, Hongfu Li <lihongfu@kylinos.cn>, Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Linux Next Mailing List <linux-next@vger.kernel.org>, Mike Rapoport <rppt@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Wilson Felipe Pereira <wfelipe@google.com>
-Subject: Re: linux-next: manual merge of the cgroup tree with the mm tree
-In-Reply-To: <3c5b199c-38fa-4460-909c-8cf0b7b17435@kernel.org>
-References: <ayAoMsUpNdgoESEg@sirena.org.uk> <20261214095059.bcbdb7160cbcb23f7fb652f3@linux-foundation.org> <3c5b199c-38fa-4460-909c-8cf0b7b17435@kernel.org>
+	s=k20260515; t=1797387149;
+	bh=sN02feDha1rIc1nrbeQWXQgcboat4BnNmzbC4oohTec=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CwdiBSSOVpIWdnA8y7J6/vrWWS+y500tr2sUe9lkMll/F6jTmBoIf3VfaLrme2wRz
+	 khW+Da8OwWW3CxqKmtVf4eVky8bsE4C8Jw8Ou5FXjGhFT3Wu4NqDHdW9ptemVQ/HHL
+	 Fk5kw8SzRp5GBySlg0lqTs6VdBJ5ltcHrdw8I9Ctf9xU8VE4hKJmCxLgnvwMtby+G4
+	 Z/Jdsck8uMiGSM1IrTwdiXsdH0/4F6raBe23cffXFyfyju4CBk73/Cyb4EjgExFDpd
+	 rzoL5aAl5V3F7Ldi42VzomBRELN0Gzj1Zkb4GULynostMfQua2aF4qk2k/TWemRzTQ
+	 aPGSLkqI4he3A==
+Date: Tue, 15 Dec 2026 18:12:28 -0800
+From: Wei Liu <wei.liu@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: Wei Liu <wei.liu@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-next@vger.kernel.org
+Subject: Re: Missing signoff in the hyperv tree
+Message-ID: <20261216021228.GB3451266@liuwe-devbox-debian-v2.local>
+References: <ayFHv7KcN39ZABFh@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -58,18 +57,25 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+In-Reply-To: <ayFHv7KcN39ZABFh@sirena.org.uk>
 
-Hello, David.
+Mark
 
-On Mon, Dec 14, 2026 at 08:24:39PM +0100, David Hildenbrand (Arm) wrote:
-> Given that this was exposed to -next just today through the cgoup tree, Tejun
-> can you maybe defer that one to the next cycle?
+On Tue, Dec 15, 2026 at 01:59:27PM +0000, Mark Brown wrote:
+> Commits
+> 
+>   9dbfb5af168c9 ("mshv: add ioctl to get hypervisor system properties")
+>   9b73dc713f149 ("mshv_vtl: Add a per-CPU transition statistics ioctl")
+>   48c9f826809f6 ("mshv: Change parameter passing to hv_call_create_partition()")
+> 
+> are missing a Signed-off-by from their committers
 
-Merge conflicts are fine. Let's just resolve it during the merge window.
-I'll note the conflict and how to resolve it in the cgroup pull request.
+Thanks for the heads-up. Hamza was helping out with collecting patches
+on the mailing list.
 
-Thanks.
+We have added the missing SoB.
 
---
-tejun
+Thanks,
+Wei
+
