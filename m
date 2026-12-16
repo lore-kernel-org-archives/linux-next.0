@@ -1,50 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436474;
-	b=2xbzZGlbJ704H6JajoUdunhFXMkMJCSAK/gjB9ZCoGfEfkdz619xlcmHm8cE+v9V4MmI
-	 Nc11GidAnYguIY+Ui8OmuwGbgIt1j+9BFA8RPY6NYK77CO1dsPzPgLuJ1CJEB0BCpHezT
-	 f85WTKLeFQIrpy7HLFs+PRSPHKnyUulY7mFiRZJ3yJJxTdn3Sb5Cth1A7DTXMJUSXTfV9
-	 ALxxxKzvW+fF/w9r56hblXIf6D0fp1stNAkf5A4CvAXEmHMjmHiSBk+KMmeqNHh3ZWU5+
-	 8IgCFe55kGoRZlDlSKmvDQDePLLMInS5RryjkhrWmO+d520bGl0OIOqOVxA8LA6LicA==
+	t=1797438125;
+	b=KpEH1IA/YNueQwP0rao4uXs7VYU+10k3VDbUClsS7Qn1QkEfKZlzqqFPqKGaXcNOXjiN
+	 0ZBP0DzgQVD89VAup0jAgEgLxh8xs3IvUfXquI+poC0KNjqr5mBpwrqQWMIx8HzW9RDXM
+	 sc0cfvmUvIU5Prl8jCxtWZqwo/55uuy5RjJRvwhNItoTwD94yNlYCagI1mqSrnMg7skN6
+	 0msibYgqfixj1mjFe2whx5f61x/vUZxV4IkllD1G99VmBcoua31d73ukUCATgz2Xd62TV
+	 bZIuhxDeQeULfgkJOuepK4cYDgptFK+bu4GbeONjqnJfefGgsgS7pBDtZinVNE0Bnbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436474;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=GOxrfg9xkNLft2LcW9BMi7AAYWAHYshK8xg8ibwR6KQ=;
-	b=Md2IJSV4QqiF8hB6mtGonjQeFH7k1+yYxYans+5ezAFPN8X9CN9pJ5KUyQRmNCIYr+nL
-	 K8RpkmPNws9Ayar6SChwSssNZlLa5jKVnjkP1a34H5d30KR7XVevwGZKGJ/wFql8+HKyp
-	 5kmweR8dSJR3TrsyE287CwFQAVZByBYmaBDgmH1ig7c8ReNbo1kPDBUfnEcbh6jNG/HCH
-	 w+8+FVmyrBk4vqIelbcKxJksgkZn60dFg0Wh6YGfazB+VcOsDPcAth8vHERC+7Tm3TqOB
-	 S+dSB/czvU5h/7pP77D/DziOkwj33dvVCNWzL/Gk2Ru7N1KDhwmNqSSUCySY1Rd46tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438125;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=R2yzLcEbL/1qtMxD3hQeRLfxGGZik4Md6+NDvAX3590=;
+	b=LS6hGYiHRhm9BYzDMkxnZgWcZYKybggVk3K5NBWqP06rKHM9CmVIycjkbEXMvu3Yikqk
+	 LFqOhAoxhmrZKhLuDa7UCbsmC1fggYw1HG0x487lxjOhGyU3+0+iCYlogu1zQDj5lPxtO
+	 Resypes4k3tIpyZqdMbmvE8cYVJJEqzFGqL4aMBNUnMAsy6/ZyMzvn6hjIye13rnb09GG
+	 LZnQKBp1J9YUK6p9Qxvw5zjorRHbncPFdnpPNtK6JYWGTJQqU6xD36EwI/QDhpfBEAn/c
+	 7xIqQuMU+6KTH8F6x9eG+eGReq3DveWOvphwb0YMS6Ff8xY34MF8Bod0hoThXQgKMOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Kh23Lw/a";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gDl7rXE2;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E08D5606A33B;
-	Wed, 16 Dec 2026 15:54:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C983B606A320;
+	Wed, 16 Dec 2026 16:22:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C983B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kh23Lw/a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25A1F1F01565;
-	Wed, 16 Dec 2026 15:54:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436473;
-	bh=GOxrfg9xkNLft2LcW9BMi7AAYWAHYshK8xg8ibwR6KQ=;
-	h=Date:From:To:Cc:Subject;
-	b=Kh23Lw/afr+NKfy/sovJyvLgcl0r9fgVOiYGTjxXmsfI99n3vQGL/PtusiLKLtUOI
-	 BkVDH2ZqciEJ7xKlf9L56zdK7+axf6/6/vee2btEmsRiUTd8jdxINohO9tDeg2yPdc
-	 SIIaqbAO2LHbbvHUdGnjCm/lYf/gKDg7ibn2ztCKqIrf4yfKKtTIv4ATLlpEp71BAc
-	 7NRfdfBQx08ZadjfMAJwcNI2cSrnPU/rA7groocjaAeilFyhBR3l6X8qeb5jWwlA1X
-	 aE2m9YP7qHTgzW+0YtBVnGnhVDJrFCH4QCThcarMd1M78UiG5A6CGm7Lj/WZqqI3sv
-	 ld3p41JU3X0DQ==
-Date: Wed, 16 Dec 2026 15:54:30 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Linux Next Mailing List <linux-next@vger.kernel.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
-Subject: linux-next: Tree for Dec 16
-Message-ID: <ayK0NugVhE9_u9Vt@sirena.org.uk>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gDl7rXE2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797438125; x=1828974125;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=R2yzLcEbL/1qtMxD3hQeRLfxGGZik4Md6+NDvAX3590=;
+  b=gDl7rXE2G/OLhbkjdKATVjNzNyYJ/V+XSa2wcX3TQb93G5sVnSNZDJwy
+   M1dnlKlV4wrdMCVbCQMASeq0dgdkNo6L0MHqdV8jwoUUyDMaIvwZFhg8x
+   EIxX1ZkQtYuELtHr3o4GQuycc8EQjxyLOD7T0TpHG7y69kfierlEOmSI6
+   C7PlJAXe+dr4Z4w1Z3/JskJTYImhF9A/Cr4rQGOgaRsA0cF/R4Sq/BZld
+   KoRVS4AOkjoILLpArGUQtzM7GifYbWfGF5Aqip8vHMHPxYrTSLOFRcrRQ
+   guPI3bhVtZ5h382tL6KLKjEfG9x6adV6qOfKwUpJ6yjCncLNAl0jjhw0Z
+   w==;
+X-CSE-ConnectionGUID: iAt9G/OEQxCbbmVxDQ2XTQ==
+X-CSE-MsgGUID: jsTrau1PQy2qmnIot1M7fQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6439264"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6439264"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:22:05 -0800
+X-CSE-ConnectionGUID: GW3VLGIBR+KFu+0UboPk5g==
+X-CSE-MsgGUID: 9xuew43tSOmQ4l64UPAepA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17903244"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:22:03 -0800
+Date: Wed, 16 Dec 2026 18:22:00 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Mateus Seiboth <mateusseiboth@gmail.com>
+Subject: Re: linux-next: manual merge of the pinctrl-intel tree with the
+ pinctrl tree
+Message-ID: <ayK6qBsn0RlVLfO2@ashevche-desk.local>
+References: <ayKj188ngZf8rK0Q@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -54,94 +81,62 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="y8lA4qqnWL1LYKth"
-Content-Disposition: inline
-
-
---y8lA4qqnWL1LYKth
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <ayKj188ngZf8rK0Q@sirena.org.uk>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi all,
+On Wed, Dec 16, 2026 at 02:44:39PM +0000, Mark Brown wrote:
+> Hi all,
+> 
+> Today's linux-next merge of the pinctrl-intel tree got a conflict in:
+> 
+>   drivers/pinctrl/intel/pinctrl-intel.c
+> 
+> between commit:
+> 
+>   7f53e2ec00b6f ("pinctrl: intel: Restore HOSTSW_OWN of IRQ-locked GPIO lines on resume")
+> 
+> from the pinctrl tree and commit:
+> 
+>   94849e2fd360d ("pinctrl: intel: Restore HOSTSW_OWN of IRQ-locked GPIO lines on resume")
+> 
+> from the pinctrl-intel tree.
+> 
+> I fixed it up (see below) and can carry the fix as necessary. This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
 
-I will be on holiday for the last two weeks of the year, I might do some
--next runs if I'm near a suitable computer (I expect things to be quiet)
-but there will doubtless be some missing ones.
+The below is wrong. I updated the tag, but forgot to update the branch.
+Now my branch is updated.
 
-Changes since 20261215:
+> @@@ -1879,7 -1879,6 +1879,6 @@@ static void intel_restore_hostown(struc
+>   	struct device *dev = pctrl->dev;
+>   	const char *dummy;
+>   	u32 requested = 0;
+> - 	unsigned int i;
+>   
+>   	if (padgrp->gpio_base == INTEL_GPIO_BASE_NOMAP)
+>   		return;
+> @@@ -1888,7 -1887,7 +1887,7 @@@
+>   		requested |= BIT(i);
+>   
+>   	/* Lines used as interrupts are not requested, but are saved and restored too */
+> - 	for (i = 0; i < padgrp->size; i++) {
+> + 	for (unsigned int i = 0; i < padgrp->size; i++) {
+>   		if (gpiochip_line_is_irq(&pctrl->chip, padgrp->gpio_base + i))
+>   			requested |= BIT(i);
+>   	}
 
-The net-next tree acquired a conflict with the mm tree.
+The rest is what Linus W. probably may address, I think he should have done it
+already as he pulled my tag.
 
-The net-next tree acquired a conflict with the net tree.
-
-The sound tree acquired a conflict with the pm tree.
-
-The block tree acquired a conflict with the mm tree.
-
-The libata tree lost it's build failure.
-
-The devicetree tree acquired a conflict with the mm tree.
-
-The liveupdate tree acquired a conflict with the mm tree.
-
-The kvms390 tree acquired a conflict with the s390-fixes tree.
-
-The leds-lj tree acquired a conflict with the origin tree.
-
-The vhost tree acquired a conflict with the origin tree.
-
-The pinctrl-intel tree acquired a conflict with the pinctrl tree.
-
-The ntb tree acquired a conflict with the dmaengine tree.
-
-Non-merge commits (relative to Linus' tree): 20351
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
-----------------------------------------------------------------------------
-
-I have created today's linux-next tree at
-https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-(patches at https://www.kernel.org/pub/linux/kernel/next/ ).  If you
-are tracking the linux-next tree using git, you should not use "git pull"
-to do so as that will try to merge the new linux-next release with the
-old one.  You should use "git fetch" and checkout or reset to the new
-master.
-
-You can see which trees have been included by looking in the Next/Trees
-file in the source.  There is also the merge.log file in the Next
-directory.  Between each merge, the tree was built with a defconfig
-for arm64, an allmodconfig for x86_64, a multi_v7_defconfig for arm,
-an arm64 build of various kselftests, a KUnit build and run on arm64,
-and a native build of tools/perf.  After the final fixups (if any), I do
-an x86_64 modules_install followed by builds for x86_64 allnoconfig,
-arm64 allyesconfig, powerpc allnoconfig (32 and 64 bit),
-ppc44x_defconfig and pseries_le_defconfig and i386, s390, sparc and
-sparc64 defconfig and htmldocs.
-
-Below is a summary of the state of the merge.
-
-I am currently merging 435 trees (counting Linus' and 132 trees of bug
-fix patches pending for the current release).
-
-Stats about the size of the tree over time can be seen at
-http://neuling.org/linux-next-size.html .
-
-Thanks to Paul Gortmaker for triage and bug fixes.
-
---y8lA4qqnWL1LYKth
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsitDUACgkQJNaLcl1U
-h9BsYQf/YcjTJB8Elt6sWgKySuQ8XxhIbpuiSSvjuvSa8OOjxiYTbrvXle1xo7P9
-rbmjAevN1kPWdG3pjJVpSR8WGUlfWqhl7yldwgj14RtFKmpXDD4CEBenzt9XlhsR
-I1XjndBPL5zuIrHaFMD7+O6h3aou/W+DC7F0gQ95wDcfl4ivdT0wquwI2GfZhGgM
-/7fXI7mjWkn2HFnlz/B7vt+/dcpQaBeAWbIncjgTLaJIZS7eqWcHM020M2PodI5I
-5zuSJSV2FiwUzzMm9OpEbsprzM9f1iBmQ2xX8z1fmUn+CgmUZV6T6U0BNLUDJb8W
-ZqE/01GmCjxNCf4G8COcFlSvaVaMLA==
-=PHdz
------END PGP SIGNATURE-----
-
---y8lA4qqnWL1LYKth--
