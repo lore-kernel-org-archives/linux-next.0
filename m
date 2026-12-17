@@ -1,56 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523846;
-	b=jwHjroLZO0+4qjrJI+13a6nm90W+27r+ajiqCKAbA6VVthLnAHx8cOcCiN4Dts9MJuhl
-	 3HJgUiUlKtGLV8OzA49jh/EphJaljOJo18wHn82ujFsBF553LihQ4RU78vGczDVOjTUct
-	 JMqr4X2rtA4oxbUQSt9o4PskaXFKs0sCcvOQ1Y+PK9Xulz0R4Wjt1cFagF2O/H4GkLP03
-	 f0zpmzdgesQs+9X+Q+GHU7Vl8wWydDPH1ZgncVH/Ik0C4wYQFl1bjfbi7yRtyqTrkdDSn
-	 rIinCa5Ks7F02xPThfvGT086iX+QrRFdSQgaBY0qmG0fUfqXrRw5TmCbCCcnr4qs7iA==
+	t=1797524624;
+	b=ncX0D6lgkJGGSiTk7CX2h5CpYwpf/xMqI85iVbLTpXgEZ7meFyE16XIq6vi3Ww7F/hNY
+	 yLEzUAZhsF5IZAsZScvrNRG+OeIlTGHhZYveXoK/RkuNZNt3prPwwb0+CyiAsdRg32Txw
+	 6IipFQUWzAwH0v8JLrQXawQe54vYj06AeRKw+4gWtc7/GSsCPSKad1wwe2MDPtHW9o4QK
+	 Lqk9iEQbQvGaydCAz1/0vwlqOi03oa3e7FWN8EFExs8MljhbAUZw2Hic/eq6PiFnEogAL
+	 wV8quRI5/I03xrvriiPhkyHiz79jLkNm71WD1ik/35VayVzLBu4enUIsJLyjPOrOpxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524624;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=atttRnn8Lp6RYaZYoXaQtnqklO1YtFD1Qa4r6rK2dvQ=;
-	b=WFkIHqJ8wQUIRkteF4+LLWMYdZwAAfKDNof2woC8shnRZaeFLw/+Vaf5FcUxmB6WHSjx
-	 +NklKG7H6GWI3nhSR9pKF/OA1KuMLvsNIwqyKxrcFscYmkVdRVcGTVrjOZPfL1ewgfWcT
-	 +oEPuNCdkH+Dyt2khp6bHijNI5BDialjNmgjYB046jGXdtROqM2UTwBa8Js1NuLFSu0j1
-	 ayvXJ+wFwklB3KYRmwS32WhWsVp49nQRXn9FB+fNniLmIvhxIoLWybFEtr3pOpfjZBIdS
-	 qMTMw+Uf1WYQ1aNuEsCABht6W/aAktL6FijlxgZ3IBV09c1vXu51aRZfk/JAGP5rXBQ==
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=puqSg6bbAadN39vHP91k0yA42cPnqFVG4r8EdnY2yAQ=;
+	b=1GLtbzeUPFCIH2PISPGBGyy488RTTfysiFiGz2XBWwS/xJey4zib/adfH53dhp3LnA6Q
+	 BJE5WTIGs/0bJvx3iabt/qpPEASnhRB5RSxYuLU901TRallafjh7WOnoCKHnvarpFFF0Y
+	 H6JGMOGR2SsgVIvH2No0VEjcCaGLieiH6dXzd1Fs969m3Umnmq3Fj07iVR4nQFZjbqDlB
+	 Ofek4qrcgWyh560jgy1ZbapL5GY/LuTXTR1Uxixyx6gTSqQs66J5SHj818tqRSkRfbugv
+	 nBr3W1f9Bb0ORJFLazRmx2qwRPZZA/ajyR5kwLBVwZ9346Fl0lgAjMUJe4yNa/fhNUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmEunoUV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdOKBNkt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE7B606A32F;
-	Thu, 17 Dec 2026 16:10:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B19606A332;
+	Thu, 17 Dec 2026 16:23:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmEunoUV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42B421F031E0;
-	Thu, 17 Dec 2026 16:05:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdOKBNkt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A92D1F000DE;
+	Thu, 17 Dec 2026 16:23:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797523511;
-	bh=atttRnn8Lp6RYaZYoXaQtnqklO1YtFD1Qa4r6rK2dvQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DmEunoUVyYt2NgJeufAYGuV40cujwDUwPRlqWPadGl7lUK91VGUSegwjvOKAWyDON
-	 dM/ThMk2RTL6lgatehjMHhdm4P6NsIqur0TefFUkS+fE0VQo1WxAOmToeV47GihLTx
-	 +ffcYXJp6LWtILsXmBl96thvDQMPD5t3xbGnCyVdqBAM70Ye4CMuUlx5qUfu/HMyIM
-	 RiKykbapiZCJhOeNkz16r9oDTtTLhrRduKczI8Z90udB+YNn2KRtnKI3sqph5Ed+RN
-	 Yf8899j2CR+OzR5ZA3Z34l/aWv9Bv4gRRhpAnG4kfr+IDA6b+YQDZeyO1wWAMbcL3W
-	 QYeeT6D8hZazA==
-Date: Thu, 17 Dec 2026 16:05:07 +0000
+	s=k20260515; t=1797524623;
+	bh=puqSg6bbAadN39vHP91k0yA42cPnqFVG4r8EdnY2yAQ=;
+	h=Date:From:To:Cc:Subject;
+	b=FdOKBNktIdlvxB0+tA8nL/ahfABntTMqPuqekEyJ3cwustXmflJloQmP7da3bE/St
+	 jCLIamLlK8LyEcDWPD/TfiiDeGzOgRalB4G4lxpRYY5BnH6MOvUBaUDajWvMCRMoX+
+	 4PipcNnTwXXeqc3NOqrbAhJUWgHILTsYAFD9yeZGk5pjkeD1FAwhk7JFdzXSSnj+hY
+	 FZx940271C8FLVNuTrASrvuJCxZ+16+Pe+qTJomX5c3Iq05xZ+dIsCjnBm18Pjt9Sk
+	 GT+299hxD8K1ekT/SdhNimwtbuCrXD5cgcKyxVBLIvpHsBAhPh9uqxWatZeKQ/FT3d
+	 d7KEgrL17qSTQ==
+Date: Thu, 17 Dec 2026 16:23:40 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org,
-	Yu Kuai <yukuai@kernel.org>
-Subject: Re: Missing signoff in the block tree
-Message-ID: <cdbe54cd-c892-4a30-bd55-d5739953dd46@sirena.org.uk>
-References: <ayPvap44K7SVmgDO@sirena.org.uk>
- <0c19f319-d299-4fdc-af24-3ae40a4ef9c9@kernel.dk>
- <ae85c1e6-aca2-404a-8254-515aae883294@sirena.org.uk>
- <3ae72851-1df9-406a-86e2-4edb35ef5645@kernel.dk>
+To: Linux Next Mailing List <linux-next@vger.kernel.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
+Subject: linux-next: Tree for Dec 17
+Message-ID: <ayQMjGIEeOVZulZ8@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -61,68 +55,82 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="UOGdfcV6n+qYYTnI"
+	protocol="application/pgp-signature"; boundary="lEN5EaNgX2ouh9xD"
 Content-Disposition: inline
-In-Reply-To: <3ae72851-1df9-406a-86e2-4edb35ef5645@kernel.dk>
-X-Cookie: You are magnetic in your bearing.
 
 
---UOGdfcV6n+qYYTnI
+--lEN5EaNgX2ouh9xD
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-On Thu, Dec 17, 2026 at 08:49:38AM -0700, Jens Axboe wrote:
-> On 12/17/26 8:45 AM, Mark Brown wrote:
+Hi all,
 
-> > The expectation is that anyone who can commit to a tree should be in the
-> > -next contacts list for the tree, that's who gets these mails - if
-> > there's people missing for block let me know and I can update it (or
-> > send a patch for:
+I will be on holiday for the last two weeks of the year, I might do some
+-next runs if I'm near a suitable computer (I expect things to be quiet)
+but there will doubtless be some missing ones.
 
-> >    https://git.kernel.org/pub/scm/utils/next-utils/etc.git main
+Note that github downtime meant most if not all github trees were not
+updated today.
 
-> > in control).
+Changes since 20261216:
 
-> That seems odd - so if I add all the sub-trees that get pulled, they'd
-> all get notified, whether or not it's relevant to them at all? Seems
-> like a much better idea would be to:
+The alpha-magnus tree acquired a conflict with the perf tree.
 
-Well, hopefully the subtrees are in -next themselves and already knew
-about the problematic commits before they send a pull request.  I'm not
-saying I won't try to figure out adding committers, just that that's the
-theory behind the current stuff and I'll need to find the time to poke
-at the relevant scripts.  The contact list gets used for all sorts of
-notifications for issues relating to a tree, not just this, so it's good
-to ensure that if we're missing people that gets sorted.
+The arm-soc tree acquired a conflict with Linus' tree.
 
-> 1) CC whoever pulled that tree (that'd be me, you did)
-> 2) CC whoever committed that patch and messed it up. That'd be Yu.
+The nand tree acquired a conflict with the mtd tree.
 
-> Then people don't get unrelated noise, of which there's PLENTY of these
-> days in general... Your scheme either sends extra emails to people that
-> need not care about them, they will just delete them or be puzzled why
-> they received it in the first place. Or it creates extra work for
-> maintainers, which also seems like a terrible idea.
+The crypto tree acquired a conflict with the origin tree.
 
-We want to copy everyone who owns the tree because they should all be
-able to deal with any issues in the tree, plus it's a lot more robust to
-do that than trying to mine the history of the branch to work out who
-did an individual update to the tree or if they did something like push
-an update then go on holiday or whatever.
+The crypto tree acquired a conflict with the arm-soc tree.
 
---UOGdfcV6n+qYYTnI
+Non-merge commits (relative to Linus' tree): 20989
+
+
+----------------------------------------------------------------------------
+
+I have created today's linux-next tree at
+https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+(patches at https://www.kernel.org/pub/linux/kernel/next/ ).  If you
+are tracking the linux-next tree using git, you should not use "git pull"
+to do so as that will try to merge the new linux-next release with the
+old one.  You should use "git fetch" and checkout or reset to the new
+master.
+
+You can see which trees have been included by looking in the Next/Trees
+file in the source.  There is also the merge.log file in the Next
+directory.  Between each merge, the tree was built with a defconfig
+for arm64, an allmodconfig for x86_64, a multi_v7_defconfig for arm,
+an arm64 build of various kselftests, a KUnit build and run on arm64,
+and a native build of tools/perf.  After the final fixups (if any), I do
+an x86_64 modules_install followed by builds for x86_64 allnoconfig,
+arm64 allyesconfig, powerpc allnoconfig (32 and 64 bit),
+ppc44x_defconfig and pseries_le_defconfig and i386, s390, sparc and
+sparc64 defconfig and htmldocs.
+
+Below is a summary of the state of the merge.
+
+I am currently merging 435 trees (counting Linus' and 132 trees of bug
+fix patches pending for the current release).
+
+Stats about the size of the tree over time can be seen at
+http://neuling.org/linux-next-size.html .
+
+Thanks to Paul Gortmaker for triage and bug fixes.
+
+--lEN5EaNgX2ouh9xD
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmskCDMACgkQJNaLcl1U
-h9A2RAf/U6U/5MfRDJLnMV+quY/KCUq8wDRxG+EtX+45aIiYe7lR92/rlDoFHA2C
-c2oeCLKUN6I1/iKj9ESx2IO6TeBhbs5zFILK6qNN0hHXnZCAX9Rym9WqgwGX2Jbz
-wqUOmyBUAqLWHeyawqKWA5Lni+CkIUT0qiOoCh8zT0jD0/8cC1fTxAgQpbrRtfBy
-y9PXhk/L2xusplfoxOSyl93/oHrl7hddUSi2FpunCjI277x25hWZ1qjcT4DzEDZ8
-D0h9fxCbuupOlRpsiG1hB89B9hQ+6KtVdbpJbd0b7chj0Xjqfk7gJeTxVCMmRIuB
-wLqpWcPg9HFQSVGu57VJmGlLXPRgZw==
-=aYhx
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmskDIsACgkQJNaLcl1U
+h9BdJQf/YRMzihNtpAllU2VzhDZzhn5an2M0mb3fPp9n/nmBaDIL18cg+J2eXahF
+rA8DOosMghVkzh3AjPfGWy980g8jLUcI1EcqyYyFOB5fpO32Kwek7ImW8lvrcmRN
+YwFbeVemZSojkYi3M7MkgcRTFtlUBqHq0ITLONfoLQ54H4t41fMcZ1qBKzTfX/sn
+jJ9/dIGiddQvZEDDona81W5zQyulOhfJ/Rr5ezqzPzU4wTEc68VSmg7lQh+YHobp
++WpHIrrdkOLJCM6WQJ3wEcuw3pcwWKLRYtjz71pAXPajJnVEd3H/89JTSosrErJS
+oJSBcTpbUuM6o46/ya+hpHylSgr3/A==
+=KnAQ
 -----END PGP SIGNATURE-----
 
---UOGdfcV6n+qYYTnI--
+--lEN5EaNgX2ouh9xD--
