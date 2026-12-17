@@ -1,101 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797527307;
-	b=xLy5SLAjcQJIco796yCIIZ4s8UcN8C0CYlrhMylQQrdR6Q0Dmu8XwqoOFYedE15stSWg
-	 VsUQgVmfn6dabqhRENCwLWWv7mrx/INyS0GteNUJsSJZZh10slGGSNjgkwf86EmoRdV7Q
-	 yEpyEzdBixfnNetJwrtP6j9gFfVLCs1zFvqA4dXxnoEaDbjTS32VE7ruJOOQSn0arLdLw
-	 cxChFDcanesLpKnDGdzxxuPUHfevjTi0J+v8m/GG7IutRacUl9g2+54h1JXzFR+hAKY+n
-	 LqZ0b0WLFyk+BSWHNEB/T4+kvWWXaQCx0CFJFoOqhAkakjzS6hm3YMbLQmrSRm1EOJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527307;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797530348;
+	b=Cxlph5ITUKWhb7/JFYajh/mTCNeDlJm7cppiMcgmNcUIR8ERAki7x4PaKMVAlyfJ8h96
+	 w+PE6YLpweECefWD/9msl+Fjl3C0Nla8mb94F8DVrK3yO/pzgRinyPCU0OceqvVUBQN+1
+	 YmXwsK7lhx13RA7G0HaNabSL0cmFNYIFUoQ5yUPP/jOow123oysXXaLbyh2e7+wBSo74d
+	 7Ly3jsJzk/np1xj1ha5Cplcuw0CxRuuJENCHXq02eSu10c5OgYT7QfJQtNZC3S3AxH/Q/
+	 QOxlDK2oqtCYXBz2Hegq0K3HPhEiy3XJqSNbidg9XkOplmyXjfwODEr1hkRiXVYeXcA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530348;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mNZPxu0qDU8SFHvFc53vhKQYaPciVR4oHQ415/O330c=;
-	b=ztRMQBROCzbZPpqDtnKz5ldKgNLlQ6LxZ6u3atmbUeSJIL+u+m6ZmU7ch1MWAveVDRIY
-	 Xpk2L2bBzmtsklzD3umuMx7SI6ChIBgurJmSea4y+unZ5Yik2pBAgYbEr8zuFWZewjPKb
-	 V6z6qKs8v5UCUOyyd4B5x4I+iRDeUD7s0BlrpNP+gjcJXEg2nZGJMw7DhAQ1rVynSQABM
-	 Z/fOaQKIOeJLE4Dx6sHRFam7F4uWay5e/1jn133UslB5gKJqjwtJv9fUZm9pEp4o35edB
-	 MnYAoN/wTaNtZDIizdCA0HGJG2mgNrM1HPkYLMJAJuvb5uq6/K3Rr6VP4wPyo7Qe/fg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vFYVykeQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:Reply-To:Date:Message-ID;
+	bh=/kUYVj4iA8hC1DwugKBo7lEn6pF5K+5vNNDze2/CKoE=;
+	b=yn90Vn2164hJdrZ3ULlrfSC6S9SqORLxp82RAsIDUnH6aSDk07OhKcsdMnV7ORC8qlXP
+	 GPaG5cMqFii81b76N/OcLzWBgxJ7CdUthc0Y+8Du7CRwgVxJTKvLxNXbu2qPK6kFNE/7M
+	 snYJYehuk/5gVEPmxi360szEy0GNl9r29o3L3Z0WpbQlTrdc343xoGVVkLUs0ngut979B
+	 ZbqPwvS7NUxK1x8oieuJsJq45ryGXmH5qoqix+0XFSYnqh+3wOyV15HTYUtkcgI0tHv6d
+	 641v7sRueCpdzcwXnqLKkWVilAM55gdO1aq4ZskfCE1OaK5skpq8nA/D2slU/PggsHw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernelci.org;
+	spf=pass smtp.mailfrom=kernelci.org;
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=HhTgvBO+;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28CC7606A323
-	for <linux-next@vger.kernel.org>; Thu, 17 Dec 2026 17:08:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28CC7606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50773606A31D
+	for <linux-next@vger.kernel.org>; Thu, 17 Dec 2026 17:59:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50773606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vFYVykeQ
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c566b9e2899so191886466b.0
-        for <linux-next@vger.kernel.org>; Thu, 17 Dec 2026 09:08:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797527305; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VkyjSMBPaM9I9+JWA8gW6ZTO/XV2jKmPUDI19Eh23j1zS8v1XkEIG89AUJYAQmanWA
-         5PelronuoVQ6t60fTrR3CIS/wW54Z235ahcGSt+4ZGRUCP1OwTknfRNxVAupyGhl4H3R
-         PDdGvEE+d/IzUujGtz7W5LMBopHWXuRxvNTzEQCkSteV1tBch8TrawvXFB6nYbXxi8Lg
-         L4AESJQDEDyNr0noq6/FQpSv47vqht/uuBdI7qT1t5hmOLRVn9TCPqQOmHrVh76G8KwN
-         i30asxUVArWRRbxdkYmSDpQc93QneM9PJZlLZW4N59k2ZrFG8UrHZq1PqpbEn8GPkILT
-         AzgQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=mNZPxu0qDU8SFHvFc53vhKQYaPciVR4oHQ415/O330c=;
-        fh=jhgtASoG1Pt4AsYgDRi0Yw5czmqWuM125P1S/Wtc8hY=;
-        b=WvXccmGEu2pc69zXt70Cp4weyOFeDmddgnp1fFQGXjIIof9KE38E6VT1ogc8H5xzAm
-         opvtxsRIK/7sFT1k7BzknHrRMKB1bsuTUZFDMydgFJoMGDZDzotDZLoo4YyXQLZOCvni
-         Zp2JeawBq961iDknm9BtRmBqd7SS+zilLBUPVmlNny3eI/IePce5tUCy8NgJQ32SCdMc
-         EgQ5LGYnByy0bqLTkU+3ZWpdhFcAanV+IjcAvVCVDtBiVMkoQHhBALB787Jfdrne5twR
-         GbC8TH37RHRVsJkx9nhyWv645R0xSxPa9T4U1hvoU12n3920n3KK8p8yKQPfZyDMnisO
-         FHcA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=HhTgvBO+
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so1232807eec.1
+        for <linux-next@vger.kernel.org>; Thu, 17 Dec 2026 09:59:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527305; x=1798132105; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mNZPxu0qDU8SFHvFc53vhKQYaPciVR4oHQ415/O330c=;
-        b=vFYVykeQZVJW/HsylGqTxRPT8NUAQbX8IaVpO2TNZnYyqhIVddEYls3J6/FTbxydp7
-         sMiNp58tmxpPOeeAuFHzlHXvK6kllQarkVWTQTQXsOQs0rDyXs8s1qhKCrh7xPLUyPzI
-         yQnDNSSZGEbaTHEAo3ZwLkNo+YYKmi3n4u2+f01R4lSeDiHjqfQXVBdvnFiI0hx7cTom
-         DByt9i5VwjL7iEaVR7UCCNDuIpGN3BDMVChs8IyCshl0dSHSezgpgdnJQwmrYtnWSveV
-         dld7BqYBIpk0TCeFIPY4Jx8Wy5YAg4uX3PXBDTDghT4ZlC4ezT2LEyPE+zhsMXTEJ/qz
-         6VpQ==
+        d=kernelci.org; s=google; t=1797530346; x=1798135146; darn=vger.kernel.org;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/kUYVj4iA8hC1DwugKBo7lEn6pF5K+5vNNDze2/CKoE=;
+        b=HhTgvBO+HjSvTgSpa6kyfdduSH0EykPoADsN5mhKj8XmGUadl/PjFxcMr2pptuuRl2
+         gMm745UcOwJCaRRlkb7rvEsSFC/QIPKb1GoCBs6XpjFDNty4PKbC1fquOg2NAApiYmcB
+         NIOzlmf7WWLhy7wKUKZ+apNBTdtX8ogUqu7wpju4YfJlxbKHrRxxX0MK99oJdWf1bxp+
+         e8RJmAu0UjFHurrHQiUi4O17QH8xxZAWV3Vhu1+pvAKF4Y03KJgy3OM34lGhDNb3V/Oo
+         V0ejImXyEMH3qXN55FZy8/yNsVpndKR2L9lf7cGouiOn9RMnAvzPCCX6wYkXy7eYtmWP
+         6jEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527305; x=1798132105;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797530346; x=1798135146;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mNZPxu0qDU8SFHvFc53vhKQYaPciVR4oHQ415/O330c=;
-        b=CCm3HwR9PME/J26/Vz55ecv9Hp3hYKT+kS++akJ00LySpT+UlpnXy50YdwKV8OOinp
-         l/lHEqGxYJKrcKLG88XVQQOwJBvgUtLO+eI+LnN1j2+pHA1nXLyA/UmiEWrqAfGwDIAL
-         2xxkbI1aEMv6q7ZES+W3BoE2mARo1sZGgqxTdz9clI+O+ECZl/NQ18xeMfL8bOggHnyu
-         pKISKPdj//TQEjjuS2fTR/O7ya/AiFpY5V9BdAf9cu5TN8Y7LBdoCa6S3idzSrAkvcjo
-         Wj8UF4DN9XR3xi7Diy3ian5+lOIm9jtSshO1HOwKtA8xLpX2wh9YfW7EKGw4O8tdfNGZ
-         fhzg==
-X-Forwarded-Encrypted: i=1; AL+hErGY15Iuo/rjIfZ2z/MvFl6Skqu7pEnsTk+ngr6UCeTPrIGxB8BkBMtwmBJmy4T9tngpdk2plZwfmT73@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9buWaHXKKIJ4E4Q3VPVKSTXz4J0rSEq78G/krxmIdvVjBDh1i
-	01ZmwsgQz/bRKuUHkg0e5Xl+LWd0JmGYZlEh4An3CyfGQ9KRDTZWSHAqSYPxk3VRkPFlHh0gkkI
-	fxHqeDNw7w94MGiayeimGVqaJBkvoTVw=
-X-Gm-Gg: AZFdTZecPV9dJ82sCqB8WQpBrDvkrpNIaOauhLSAwJ8u0HT7YsQQGUXyPsdl442BLGt
-	O0m7JEMfkDo1COgCaRc+tCDxXaBiK9LM1UNz1JmCbrtnAhtYmBI03ipfG+T+Rd1mQe/9gT9NQ7g
-	YXJasf3bin3xHSON0lP8L21nncebRYQMvqG3zJOweC8bvaj9gz4wucFTgHzqQWa9qhEG0ARmf7t
-	N48dn/vt6oaw0Ik4/s0WlmirzRQScCMIeY2aTZUKPcOsj49AOCOnBUdjXQByDr6kSZoPGBqy+lC
-	8Rppt/Tmn0FPDB6TowoqA7AGDl3H/i6ApYUGPjg9ZNEVDnmm3bM1FrEpwQdsRTJLazemKEnQl+3
-	KHOzmCm6NrMhmTVvXy7tK6WusI7ggg/ktMs9Iss2Th0XmlTmG95O8r/vfdxjyXsrcXpLZ6JQIk9
-	Be55x5rbmVf4buNTif9sLVAGlB9b+FTSFM1OHFXVuE+lerfVV4/xwO65oRnIwNaeZL
-X-Received: by 2002:a17:907:94c1:b0:c55:88f8:755 with SMTP id
- a640c23a62f3a-c56a3764df1mr191632866b.42.1797527305237; Thu, 17 Dec 2026
- 09:08:25 -0800 (PST)
+        bh=/kUYVj4iA8hC1DwugKBo7lEn6pF5K+5vNNDze2/CKoE=;
+        b=C+qpmrK03m0cHSnlBnYvmhLxKPYtFjIkZrGzVD8qxRA31o8ukusjx7N1m75lunxNur
+         Yi/L3oVPKJWYykfJr1Zb/p/bSOdLRMVPzjijW5XBWhK1abYNgG72xy1JthR4MKV8Llgg
+         L7R7thXlUm6tDFwTx9uG9qizAwBGDeunfmp3Y82nVodbrHlYnPkXmjOk/ZIqmqubCYzB
+         3vLppOz7MTHCOzEML/VKkjMSAxJDIqZEyPTYlpWnX2Q2kl04/dDcCIVBiUSBTJ0Z/yYG
+         Uv9xOOjZeIahxXRhehvV9AXu+/jT4/ADFfvB72S5yqm2EnvrKF/UZADvRFNw9cZdqK4G
+         4rTw==
+X-Forwarded-Encrypted: i=1; AL+hErFx/2kbkkjMIxCJpM81Qkad6XBPb+SEfe40JcjJ933j6+ZxYYuQJ8ID4WyMxCNo12Myg0wS75ZJNCAz@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjaSrWELShgSciXCyasoX4tZ2wWh4RQCJ3cICaoCJqKyDLPh8r
+	KF5y1211A+WTpkhvlad3QJJVsFoF53FMfXTNRgHqYdTOh9EGo4n6QVhfQUfxyvc05FbK5VKszFb
+	4ceoDExo=
+X-Gm-Gg: AZFdTZf+D1h2ykTmgNfv0Tsxzy0VyPr0H2Xf0EOCPfr5w7j27eIVQ9xEkNPBRVZ/dki
+	uPYIEw+qjSQEI2rCEAArotlHOCNnnPJXJQ4guyhU+30cauLA0ZiKvpoQB/IfWjEU7VyiU2d1dwy
+	7pdqCbFXCnRFl2Hk49g56u2hPJ/uj8v+CA+NTZd1SS0QBXnrpQtSbPOYPhL9C7M3q1O96miHSNJ
+	irna/+d0M1SwhzgwQtgP9kkk0+NCWtCR/WzHggynPGizYzEkLVMNqepPEctGk0GBatWIAM7qEOe
+	LpY4Rq27g2ZaJSswwLd4I1UAL0kPds861cp93wAMU6ViIF21bJ+r07E9U/jJMT8QOOTqZ/FZHaH
+	G6RRC+EWiosG07T0NHoHszVHIEpM4eJCmMtdklrPIpefNQKdCmhxOz0x6yxefQbC4O4XJkoy00a
+	HXPrCTmLe2BqE4UMCnsenKrNWpVeULh47B3D7BZ8j7UfODmg9guqp467/L6RfKVgPBDWVW/LN2q
+	W/ATklJlhKpNxEHU3zoAHDGYXjuR2qLyUEm7Gs7rmTILp5S1OIlSzLbv565+tUIX3SBBzmfUgIT
+	PeOevEbf/zch6Ldfs3DhR2t/or8NL5AwQGx2sMwVuG8=
+X-Received: by 2002:a05:7300:1887:b0:387:58bf:9f57 with SMTP id 5a478bee46e88-38a725d1848mr3100407eec.17.1797530346239;
+        Thu, 17 Dec 2026 09:59:06 -0800 (PST)
+Received: from 9d4d863af3b0 ([20.38.40.137])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5fd0a24fsm11490618eec.16.2026.12.17.09.59.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:59:05 -0800 (PST)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -105,64 +90,86 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <ayPvdAOy6NUdTAgv@sirena.org.uk>
-In-Reply-To: <ayPvdAOy6NUdTAgv@sirena.org.uk>
-From: Magnus Lindholm <linmag7@gmail.com>
-Date: Thu, 17 Dec 2026 18:08:13 +0100
-X-Gm-Features: Aa3M54qD5qyfUX2PEdTZhex90NLq2jn8xAgtUQOYOFA5wsPMMZmJLHyObWZ4pHA
-Message-ID: <CA+=Fv5QPSpbJjJ1zVrj_3XOHZ52Zc8wMgP_tCPF_gaXV8bhvbw@mail.gmail.com>
-Subject: Re: linux-next: manual merge of the alpha-magnus tree with the perf tree
-To: Mark Brown <broonie@kernel.org>
-Cc: Arnaldo Carvalho de Melo <arnaldo.melo@gmail.com>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
-	Linux Next Mailing List <linux-next@vger.kernel.org>, Matt Turner <mattst88@gmail.com>, 
-	Namhyung Kim <namhyung@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Subject: 
+ =?utf-8?b?W1JFR1JFU1NJT05dIG5leHQvbWFzdGVyOiAoYnVpbGQp4oCYc3RydWN0IGJwZl9w?=
+ =?utf-8?b?cm9nX2F1eOKAmSBoYXMgbm8gbWVtYmVyIG5hbWVkIOKAmGV4Y2VwdGlvbl9ib3Vu?=
+ =?utf-8?b?ZGFyeeKAmSBpbiBhLi4u?=
+From: KernelCI bot <bot@kernelci.org>
+To: kernelci-results@groups.io
+Cc: regressions@lists.linux.dev, linux-next@vger.kernel.org
+Reply-To: kernelci@lists.linux.dev
+Date: Thu, 17 Dec 2026 17:59:05 -0000
+Message-ID: <179753034377.372741.3311689763717706038@kernelci.org>
 
-Hi Mark,
+Cc from: regression/next.yaml
 
-On Thu, Dec 17, 2026 at 3:19=E2=80=AFPM Mark Brown <broonie@kernel.org> wro=
-te:
->
-> Hi all,
->
-> Today's linux-next merge of the alpha-magnus tree got a conflict in:
->
->   tools/perf/check-headers.sh
->
-> between commit:
->
->   916894832f20b ("perf regs: Add alpha support")
->
-> from the perf tree and commit:
->
->   d2e9d78b903df ("perf alpha: Decode ProfileMe raw samples")
->
-> from the alpha-magnus tree.
->
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
->
-> diff --cc tools/perf/check-headers.sh
-> index 5e4db2a693769,de66bb1487549..0000000000000
-> --- a/tools/perf/check-headers.sh
-> +++ b/tools/perf/check-headers.sh
-> @@@ -37,7 -36,7 +37,8 @@@ declare -a FILES=3D
->     "arch/x86/include/asm/msr-index.h"
->     "arch/x86/lib/x86-opcode-map.txt"
->     "arch/x86/tools/gen-insn-attr-x86.awk"
-> +   "arch/alpha/include/uapi/asm/perf_event.h"
->  +  "arch/alpha/include/uapi/asm/perf_regs.h"
->     "arch/arm/include/uapi/asm/perf_regs.h"
->     "arch/arm64/include/uapi/asm/perf_regs.h"
->     "arch/loongarch/include/uapi/asm/perf_regs.h"
+New build issue found on next/master:
 
-Thanks for resolving this. Keeping both headers is correct.
+---
+‘struct bpf_prog_aux’ has no member named ‘exception_boundary’ in arch/loongarch/net/bpf_jit.o (arch/loongarch/net/bpf_jit.c) [logspec:kbuild,kbuild.compiler.error]
+---
 
-Regards,
-Magnus
+Log excerpt:
+=====================================================
+/tmp/kci/linux/arch/loongarch/net/bpf_jit.c:153:49: error: ‘struct bpf_prog_aux’ has no member named ‘exception_boundary’
+  153 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+      |                                                 ^~
+/tmp/kci/linux/arch/loongarch/net/bpf_jit.c:153:82: error: ‘struct bpf_prog_aux’ has no member named ‘exception_cb’
+  153 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+      |                                                                                  ^~
+/tmp/kci/linux/arch/loongarch/net/bpf_jit.c: In function ‘build_prologue’:
+/tmp/kci/linux/arch/loongarch/net/bpf_jit.c:170:49: error: ‘struct bpf_prog_aux’ has no member named ‘exception_boundary’
+  170 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+      |                                                 ^~
+/tmp/kci/linux/arch/loongarch/net/bpf_jit.c:170:82: error: ‘struct bpf_prog_aux’ has no member named ‘exception_cb’
+  170 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+      |                                                                                  ^~
+/tmp/kci/linux/arch/loongarch/net/bpf_jit.c:193:22: error: ‘struct bpf_prog_aux’ has no member named ‘exception_cb’
+  193 |         if (prog->aux->exception_cb) {
+      |                      ^~
+/tmp/kci/linux/arch/loongarch/net/bpf_jit.c: In function ‘__build_epilogue’:
+/tmp/kci/linux/arch/loongarch/net/bpf_jit.c:292:49: error: ‘struct bpf_prog_aux’ has no member named ‘exception_boundary’
+  292 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+      |                                                 ^~
+/tmp/kci/linux/arch/loongarch/net/bpf_jit.c:292:82: error: ‘struct bpf_prog_aux’ has no member named ‘exception_cb’
+  292 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+      |                                                                                  ^~
+/tmp/kci/linux/arch/loongarch/net/bpf_jit.c: At top level:
+/tmp/kci/linux/arch/loongarch/net/bpf_jit.c:2821:6: warning: no previous prototype for ‘bpf_jit_supports_exceptions’ [-Wmissing-prototypes]
+ 2821 | bool bpf_jit_supports_exceptions(void)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+=====================================================
+
+When fixing this issue, please attribute this report according to the
+patch submission rules:
+
+Reported-by: kernelci.org bot <bot@kernelci.org>
+Link: https://lore.kernel.org/all/179753034377.372741.3311689763717706038@kernelci.org/
+
+For complete logs and details about the environment used, see the issue
+on the KernelCI dashboard:
+
+- dashboard: https://d.kernelci.org/i/maestro:bff77b646ce9c24fd3d57ac390d07432718c926e
+- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+- commit HEAD:  4ec6bc80cce1534fe02ad10f031a47952b7affa7
+- tags: next-20261217
+
+# Builds where the incident occurred:
+
+## defconfig on (loongarch):
+- compiler: gcc-14
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b241607503285801335535d
+
+#regzbot introduced: 7689e5ba871e9f586cf016f475187f3a31f645bd..4ec6bc80cce1534fe02ad10f031a47952b7affa7
+#regzbot link: https://d.kernelci.org/i/maestro:bff77b646ce9c24fd3d57ac390d07432718c926e
+
+#kernelci issue maestro:bff77b646ce9c24fd3d57ac390d07432718c926e
+
+--
+This is an experimental report format. Please send feedback in!
+Talk to us at kernelci@lists.linux.dev
+
+Made with love by the KernelCI team - https://kernelci.org
