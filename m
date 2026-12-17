@@ -1,84 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797474614;
-	b=3cF+d655tTSFQz7vupJEZoJLvC82HdYzXXyfKmTheDLOmhawvp2aT2jIZ2oTAoRabAH1
-	 sQkESaP1/ugpw2S8Zfk/bERZNi8aK9lASNvvIUjv9ArDvgxqHaDRtR8XX5sWeprltEfVp
-	 KuTk4+o+cFvyoEMLNm9gAsuDzznSjTix5y8SxEOObuu+L1+XFoFXibH4gTf1RO0QV5CE9
-	 3EJgO90Jek+c4JzVNbaxZfda+aHCuqOZxCf213s9SEoZnvHyNVMLYEHpmYTlHDwgksKns
-	 ZiyNUuYeVFw9FjWwH1Q3g1t+A0swwHEntRQtoXzIoYpdcAiCmkvtDY0+x9/wY6CwLXA==
+	t=1797494880;
+	b=pmPp9/I2clqfuLCwDwVkR8666RX871l5Xv84GR3vtDuX5iDnmWFU3jBSZ2MlFY+Mq9TQ
+	 1AeKP9LaSeX23WpOBjsbkoNPvE+9UKT4aDIWzAj9hTEKl/iIdmDOd+dQC/wml2VIJ/n8H
+	 YOirXpEaG1ILXP+I7LJSZpud6aYTLiE7ZZpbk5+adXICyWqxPfO4ZXL1vyy4f1g5nqf8d
+	 yLxhXIep89Um/ZkX+bHM1S/ERoiGH2y1ippoNSxH5uWv+2/qFqmPFs8pqZe4KZFx4GHYt
+	 ImNWH9eyQ91g17CMYQeQmMN5N6KQ8OUoSuLvVgh7amt+BcMZ/YpyOkC+ChtmV9XRudw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797474614;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
-	 Date:Message-ID;
-	bh=l3HawafeVZ9rgHCadr68gm3f6PXjaYOmLccXOxh7uxg=;
-	b=c7w6GZADJR110r+sAUs+NAVLNIu7b1Ill3EovC6/AQi2e/8ofGTaYLE2BgNkk4OlKDkv
-	 VFyCdgh7o7297ezrcldDu3LiOvL9yjgW0Ek9WQq3koEAc9MLLeP7pHDCidhCHZMCh6USv
-	 byYbql1cftZy3xot/zJAzxzyhyA6uKMSTKjwC7XVWZzJ7iUt8BB6uqftzJYb/UoVV0ALr
-	 m6dQZtRUWQmfZEO3k2sZrOLlAjoiqx6AfkH0rzwgHPI4i7JkoPWRSF9YWr/wzg5kh+OlL
-	 ePp/iYHX/b8joOH+P4cZlTd+mOVG8sbqDW4DVlcKVPz/4wDesTXMIIfz5iLOpQXhm2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494880;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=jbDMv5q51skAITLA/svoNHkC0vFIK7FbevWAC388pKk=;
+	b=HsNNBm3C2VxWSXwdM6eYb0McGozj2y+qKvSxRUBFG4wW3MeiMurueLJlrRXV+2E0lphK
+	 kH1szIZq3ceBr25Ps4JHjFfxMX+aVsOhlXGMUh1HrwjaUM5MPHzJp662JiHZPaLM+nQPZ
+	 FfE0+FpAfwYmKMPxpWbNldNK0wWXonGHR5BqVX5RKAwhbftyjLIO/idIEI+5oBcwH/X2V
+	 9SNREQLna1UNLnytXtPxOMEBEc4j6PU4a3MGeHyuw6AYQI/2DW0G/39PlD/PI36W+kVCA
+	 2NJ7TkHygs8ReQJlcKo7fQUxhi/ecHwR/nvmyb/PCuy60ndMZmPkY7JXoUtnvy5YuaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelci.org;
-	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=ae0mp8bO;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Q5NFrrVH;
+	arc=none smtp.remote-ip=202.12.124.139
+Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D72EA606A324
-	for <linux-next@vger.kernel.org>; Thu, 17 Dec 2026 02:30:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D72EA606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F47606A32D;
+	Thu, 17 Dec 2026 08:07:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94F47606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=ae0mp8bO
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38431138772so244176eec.1
-        for <linux-next@vger.kernel.org>; Wed, 16 Dec 2026 18:30:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1797474613; x=1798079413; darn=vger.kernel.org;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=l3HawafeVZ9rgHCadr68gm3f6PXjaYOmLccXOxh7uxg=;
-        b=ae0mp8bO0PFZh2HXZzZFYwcWKLRKRqj2aH8Hzy44vbU9y2ehVGPmX+cSz7mD8oN+YZ
-         AT09GznSd2+BfNvqW7mHjF9qjUr2ybCTSjrw85uFhKy5YLgCAuFw/PAbcWArMhhleKS4
-         kNBTeQlaiNngp6wXma/8J7xEuDnrnvbhORDR67X5eBml1avJGBrOZEC80TdDc1vgHXNr
-         BHnj2DoLj6J6DegCZXl1sauLB09mzEGQl+QLybDkEGb5D1+pajh0HKGe61kETmDHVHxj
-         MZ5EJblINN3/ffJaUsz9Ije6iqrdevt6cktpkqY8Ej1lGO1Xx6QrYFhbhHrEfjBEbAWI
-         PjKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797474613; x=1798079413;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=l3HawafeVZ9rgHCadr68gm3f6PXjaYOmLccXOxh7uxg=;
-        b=nyH2D94XHTKFzEdBnKSYVCJH+tMduSbXl12zKEfrKjj8kK2hTEV4mxRJkseU0nx75o
-         P9wkSgDvtzFtpTzQknxDJzqPlZ7ydj8+G2vpmDiO6rM/lsxt2ovxzNtsm6ZtrYRY5Zq/
-         MRqlGs2deUnRn7ZDzRctoUCZ0Wc6vhzc8aShzP2u9KloZxhTB/raPr397I5N61SD6hEi
-         8pK+k8WxsGqjB5LRNGGeN6SMaEy9iiOSazqn+sd+83vvXuK91Q7cIFipWtcmsIRWZFxO
-         gB5US1nh7XVOdjqYcjZBJpfKwPX0fgcDlmh0wdjud8Y28Fa7oZ8DnFq6hfdlVyd5pgsj
-         A/zw==
-X-Gm-Message-State: AB4q+uH7Z1O0UfNOQ334eypdW37MTmvBK9tLssiu8x5/luRDHehZPttG
-	VcrOG4B7OfY18YTpoKsHNDm3FD9yvNJ/iHIVJkveILpXErLSfFFlrJHiVLTkktqk+R4=
-X-Gm-Gg: AZFdTZeGM19QK+NQpymLLLhXXrP5/bkiOBqpDz6EennXQZyHSED08iLn2ftHWBEs4b9
-	M+CqpbP7QTSYnCBr+xISQG3nfyqTYj2Q7+cYYbobULuIZl1fP4ComVt2r5iNQe7BCeg+mARum1n
-	vyzfejxfOpH0S9sEThvB0OXZwdjYWvGavRrfZrWekqnlqRxewxEmkyx53EwbcrUKJsYllJy9EAA
-	XozcTsBKu1whqpYIhkqmccW40+LfHBeatM9tS1bzrcBVEBUhyIbkPyJ9+jLfboK4icVVyDH9D9/
-	yKHRPjVxmP+LCoGzTUYtEEH0npZgvDkgSyNbf183nC7E8/M5KDmh1W5a43BSLbVROzoERTl3m1M
-	iz3NmPjziKgzZacbIkMSOnSCjt4Lwrm0wl9HKWNUeb1k6AJfjRIkBhO/7OGMfsVMxAL+iYv7b8F
-	qoHQzuAb2EG6sVErD2glAFzljZPsuub7TGAZTonF/fHXKKwbCmEKJK9hm6ALeE8Q3JbOrvXtAEF
-	IEOty3SsAwEsaxiuW5nl4ENnnaWjr0YIUmpiOJJigH8VPi7w4Jtq5Hxw+Lj2kyynvcR1txLB9Jd
-	P6HfMVFhghByvEz9ADTlC+KqIiR/egT13Lo2I/qIZhQ=
-X-Received: by 2002:a05:7301:9f0a:b0:36c:a154:db1d with SMTP id 5a478bee46e88-38a722151cdmr361890eec.4.1797474612687;
-        Wed, 16 Dec 2026 18:30:12 -0800 (PST)
-Received: from 9d4d863af3b0 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9ee9sm16151324eec.7.2026.12.16.18.30.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 18:30:12 -0800 (PST)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Q5NFrrVH
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id 8D2591300175;
+	Thu, 17 Dec 2026 03:07:57 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Thu, 17 Dec 2026 03:07:58 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797494876; x=
+	1797498476; bh=jbDMv5q51skAITLA/svoNHkC0vFIK7FbevWAC388pKk=; b=Q
+	5NFrrVHDJk3Bp7UexMOCqICrGkVD9jEKihDMTXxL7si6V87t2dPBNUzTptR7RWbx
+	1HJ1S6pArJHLhgWMMCAXz586r/rh98GhmTfbTHtAK8uH4WkoDb1yo+W+BZNpXdfB
+	FOxtGRmqaTiCPLjiWu3d2MrcXkZwC29cFBdpvR1Usi0om5duS1wEhEZ6dZlMBdPP
+	YyXlzyW+7EQUrGcNnsTE7lIBPXjdNfEtcxap3FdcILxghcTwxzwtsq14q9W5EghB
+	oODIzBYgViwfFprWmb/i74y6KrTPVrgvJRIHMmCcokZQGkDhAw9nmAwxhkt4YB3l
+	sg8akjjYCAnyXCYoEzOGw==
+X-ME-Sender: <xms:WJgja8Rium6a242ZfqOdKN8ItzOWL_PQovMJAwUQQC0W5Terp4lLHQ>
+    <xme:WJgja0n5VnpWhVrs_6q0Uq58C8dH4ivRsXvsIAO8d_a_VeApRFnm_KAHNeMF350eP
+    GOY-XrHibLdfpuOwhjdZbigcPgcE4rgPsIVyqnp6GbgzELq2g5BTuX6-Q>
+X-ME-Proxy-Cause: dmFkZTEtHoN89rC4Qx1iwy5B6CxawYPmzhBP7iQJaylyk5y6q8t2sK4DifJg0im3fni17P
+    1UZms8cUrgM3HevaYYaCKbJiF0OESjaLuLUlHL+nF/7u0dvgNOMeKKnE6DCtx/JAzdIxrt
+    ArNYlmniFzgZwLV1o8ceLuHENftm8rEuGwQdWEz7+AIFxWutiNbmt2Da7leM1kB7EBglx7
+    HGioqQM3VK2Ab5c0ArPJ6TYA0/72In4/gG8Ce1EG5Bw5FrdvHiNSpCSpRwlaP45Abd8CTh
+    Hg2q4nqHXSRdJHmeyNM6bAZXj8VJrf8OyBqbMKYZtn94O1DSCSoi1Q09fNyp+RdqPtfhM9
+    Zl0qCu19jBsys/BPGi9rU6URlxgsrQyLViAX9XGjDWxWj46Jh3XDA6DOwT0m3RO9jkpxmW
+    09BcWCjGr79MgmYjipu2NHDArjRMDvcNBRFt7gtk6KauoK2NH5veiXhgFcJL0UjFcN6jaj
+    6yAyZtjuAWLxQPwRNMmAm7fDeF6THloHSG9+daraSWYB9eaQ2tVi5Xx6yWP+4vVOFAlV9O
+    Oi+NWhie/vMD6iWSTdFT15LptTlQqsOQq+neiuX/d45api1J4aGxZj+lfC7srA2FRm650b
+    KaMVPC8HabS9MVsy6wJUmcF3QNM+L5gPF7EMzAy1tlHyP5x4Vo3J/vjYsHXA
+X-ME-Proxy: <xmx:Wpgja_BaDFZdSms0xaajtvAe8aZpiYraPQAXt_6T9D1IZXdmdU0MfQ>
+    <xmx:Wpgja4E46uQyBPPAj48OP9VZA8_Lq6Frd1FhOSeAVXD6KoS1YRnvwA>
+    <xmx:Wpgja-PJh2Kcp8B9EnmmoAMFL1Hlc54k2X6RR3CEQnwkQ-Pxi1dHsQ>
+    <xmx:Wpgjax6dA_iDggObmUwm1kzYOfqOIFozZ-gFr0WU1bV16QW_E8j6Hg>
+    <xmx:XJgja_DQ48Bo7tIlUHyI4Y-LwR11LSNaIMqwKFlgKZtre-8sGnv3RGH5>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 3C1D7F8009C; Thu, 17 Dec 2026 03:07:52 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -88,78 +83,76 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: [STATUS] next/master - 7689e5ba871e9f586cf016f475187f3a31f645bd
-From: KernelCI bot <bot@kernelci.org>
-To: kernelci-results@groups.io
-Cc: linux-next@vger.kernel.org
-Reply-To: kernelci@lists.linux.dev
-Date: Thu, 17 Dec 2026 02:30:11 -0000
-Message-ID: <179747461146.338512.17703972033218578134@9d4d863af3b0>
+X-ThreadId: AQsw_FCSXJDV
+Date: Thu, 17 Dec 2026 09:07:31 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: "Linux Next Mailing List" <linux-next@vger.kernel.org>,
+ "Linux Kernel Mailing List" <linux-kernel@vger.kernel.org>,
+ regressions@lists.linux.dev, "Arnd Bergmann" <arnd@arndb.de>,
+ "Thomas Huth" <thuth@redhat.com>, "Daniel Palmer" <daniel@0x0f.com>,
+ "Mark Brown" <broonie@kernel.org>
+Message-Id: <0209c9a1-30f9-4aa9-8527-748b5dfab110@app.fastmail.com>
+In-Reply-To: <0449b3f3-0195-4189-9a2e-06edd5c3457a@app.fastmail.com>
+References: <ayK0NugVhE9_u9Vt@sirena.org.uk> <ayLK_VgvwdSZITco@monoceros>
+ <0449b3f3-0195-4189-9a2e-06edd5c3457a@app.fastmail.com>
+Subject: Re: [REGRESSION] Re: linux-next: Tree for Dec 16
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+Hi Uwe,
 
+On Wed, Dec 16, 2026, at 20:26, Geert Uytterhoeven wrote:
+> On Wed, Dec 16, 2026, at 18:44, Uwe Kleine-K=C3=B6nig wrote:
+>> next-20261216 fails to build ARCH=3Dm68k allmodconfig. The culprit is
+   ^^^^^^^^^^^^^
+>>
+>> fafe6f4bfbb5 ("m68k: Add helpers to read and write the 68060's PCR")
+>>
+>> (from
+>> ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/geert/linux-m6=
+8k.git=20
+>> for-next
+>> )
+>>
+>> conflicting with
+>>
+>> 625b37748a14 ("treewide: Stop defining __ASSEMBLY__ for assembler fil=
+es")
+>>
+>> (from
+>> https://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic mast=
+er
+>> ). The first introduces a new section protected by `__ASSEMBLY__` and=
+ the
+>> second (together with it's parent) is changing `__ASSEMBLY__` to
+>> `__ASSEMBLER__`.
+>
+> Thanks for your report!
+>
+>> This can be fixed by using `__ASSEMBLER__` in the m68k tree without
+>> further coordination (as this is provided by the toolchain and doesn't
+>> rely on changes from Arnd's tree).
+>
+> I believe I have already fixed that yesterday?
 
-Hello,
+I double checked: commit fafe6f4bfbb5 is not present in next-20261216,
+but in earlier releases (up to next-20261215)>
+In next-20261216, it was replaced by commit 7a858fda92cad89a, which
+does use __ASSEMBLER__.
+M68k/allmodconfig builds fine for me in next-20261216.
 
-Status summary for next/master
+Gr{oetje,eeting}s,
 
-Dashboard:
-https://d.kernelci.org/c/next/master/7689e5ba871e9f586cf016f475187f3a31f645bd/
-
-giturl: https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-branch: master
-commit hash: 7689e5ba871e9f586cf016f475187f3a31f645bd
-origin: maestro
-test start time: 2026-12-16 16:51:06.146000+00:00
-
-Builds:	   68 ✅    1 ❌    0 ⚠️
-Boots: 	  105 ✅   16 ❌    0 ⚠️
-Tests: 	24239 ✅ 1032 ❌ 1151 ⚠️
-
-### POSSIBLE REGRESSIONS
-
-  No possible regressions observed.
-
-
-### FIXED REGRESSIONS
-
-  No fixed regressions observed.
-
-
-### UNSTABLE TESTS
-    
-Hardware: acer-cbv514-1h-34uz-brya
-  > Config: defconfig+preempt_rt+x86-board
-    - Architecture/compiler: x86_64/gcc-14
-      - rt-tests.rt-migrate-test
-      last run: https://d.kernelci.org/test/maestro:6b23434c1849c4b8723b5083
-      history:  > ✅  > ✅  > ❌  > ✅  > ✅  
-            
-Hardware: sc7180-trogdor-kingoftown
-  > Config: defconfig+lab-setup+arm64-chromebook+CONFIG_MODULE_COMPRESS=n+CONFIG_MODULE_COMPRESS_NONE=y
-    - Architecture/compiler: arm64/gcc-14
-      - fluster.debian.v4l2.gstreamer_vp8.VP8-TEST-VECTORS-GStreamer-VP8-V4L2.vp80-01-intra-1416
-      last run: https://d.kernelci.org/test/maestro:6b231b941849c4b8723a2ec8
-      history:  > ❌  > ❌  > ❌  > ✅  > ❌  
-            
-      - fluster.debian.v4l2.gstreamer_vp8.VP8-TEST-VECTORS-GStreamer-VP8-V4L2.vp80-03-segmentation-04
-      last run: https://d.kernelci.org/test/maestro:6b231b941849c4b8723a2eed
-      history:  > ❌  > ✅  > ❌  > ❌  > ✅  
-            
-Hardware: qemu-arm64
-  > Config: defconfig+netdev+nfs-root-boot+ltp+crypto+ima
-    - Architecture/compiler: arm64/gcc-15
-      - ltp
-      last run: https://d.kernelci.org/test/maestro:6b231b381849c4b8723a2a82
-      history:  > ✅  > ✅  > ❌  > ✅  > ❌  
-            
-
-
-Sent every day if there were changes in the past 24 hours.
-Legend: ✅ PASS   ❌ FAIL  ⚠️ INCONCLUSIVE
+                                                Geert
 
 --
-This is an experimental report format. Please send feedback in!
-Talk to us at kernelci@lists.linux.dev
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m=
+68k.org
 
-Made with love by the KernelCI team - https://kernelci.org
+In personal conversations with technical people, I call myself a hacker.=
+ But
+when I'm talking to journalists I just say "programmer" or something lik=
+e that.
+                                                            -- Linus Tor=
+valds
