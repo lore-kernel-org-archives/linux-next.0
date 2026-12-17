@@ -1,69 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505587;
-	b=quJgNEGV8AvHWCsSY9kmrRY70Z3lkKO9rMREusdafMPpyVks9NNKnr84PxlKNVJov6tG
-	 sXaiD4AjkaaXUcU8bxucmkQXNH2hKkepGLq4NVNKRI2kOyAy1gyaTKnd05eGvDB4sgH0e
-	 mmsUmrA0wV0qsdOGmjT6XPONza5PiYsjkflIWn1xUHJGUeKmyhfLs/hC2Mw4wbml7uXXB
-	 LdrUgvGAeBLXFi0RrAYsT40rWkZMS46kLE8aT5D3kNrf9uWUIjqQtqKWo2lyQFXTxJH/D
-	 rHsvQNjUIGnlEuu7t44qeGFbz/O/PpupN3EVt5IeE3pE3idLMzMEhxtpNZ2qFNjRJ9Q==
+	t=1797505746;
+	b=P6t75M7UGeAjuGek0WMrJHb3Zs+U+3Oyyq3w5H0U0hJhn46l+iQQxqiXaveZJG5faMQ/
+	 gks+apI/QUlcyNqowcjWhL1Z2I7DdLTtda43T1XG17V1M9S6VWMRnMporIu6eJyzZlh5Y
+	 8s9YyaJ6tJuQVdAPxsR6oQp+LJLwl/5D3zpFbu3JDLe8o90cYghMfnPxYOb8uJainFXop
+	 v5hkMg65XbdfzMQOw69/70Bd7rRx9gMDDdd4lqn7wJkkjXo/zQ9wR1c9G+9241twj+TWl
+	 0BRtulrSjzzZ34jHIMh/7GfJ+H/oUDCEfWMHvyuUfy6P9Xpbrb8UoEgefCM1C7sjRpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505587;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=BmzT86qUVKySvyOa/0RDwS9rnx2+Da7wPiQ4lsc7pTs=;
-	b=P2PnkOg5ZW64K0rhVD8YVjhkeUpcUhaBvtsz8I8LD4uO0ETgVCuebz9fPdpfXyEShXeV
-	 lQ81t4yyMbgVwUPLRb4Sx4giaUlfx+nt/xQG7+jPVLfKaVpcgTVKwqr8PbZsc3TDei8qr
-	 WxnA2Ao5n5K93S9llArLcx+PNg/QuywJQrls7YlO21Zl/EbNvr+OvPzoCy2qIWT5i7tJx
-	 OsohXo2htsSmrF+2azx94T4Zgbq5OwUC39I81X3GxWqQUOZVIpyekCuQapmUrqjpPM3J8
-	 BSuxRraQfIhU2zoUT/UnHEXEyQ8MlpHEnrSfscoZ9oFuwsKlFj9SDq+XGsNQboO1luA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505746;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=wPzX0PsGsrf+QHgPbCjQpNh9Q6fsk812j23wcXY30AM=;
+	b=r39lHJ0L/x6Uv7Mhw/LS4R//NcuyyZIASY/95X6D5V4GWMsf2UnK6BozBG8Mk7oFB62H
+	 r31mtHtqCIUQmpYg/wdfhswnhp3fn75+AH7ac/GLxeuw7sM90T1YUsIYARN1vGOaie5rk
+	 ckfuOztBzqI6U5xo5cIQ1m0dWbPngOXuQLT2SrueD2i//U09/6jT7J8Vlg4NobOqpCzMg
+	 zCb2VIGOTnMHRHwzTx2tiDBELloWInBiaeQl/k/Vg6NDF4dDOaVpkEMNoTdxRNbQY1udc
+	 /DG7UHCW28EWS3Sa0+fkomBFBY66idsw/HfTmqmnNTcw5LtPx7RKJJ9umDFgqJowgXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sdmDjKqT;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=LOw1JxC3;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3C8606A31D
-	for <linux-next@vger.kernel.org>; Thu, 17 Dec 2026 11:06:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD3C8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D7A5606A31D
+	for <linux-next@vger.kernel.org>; Thu, 17 Dec 2026 11:09:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D7A5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sdmDjKqT
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 767D91A1AF4
-	for <linux-next@vger.kernel.org>; Thu, 17 Dec 2026 11:06:24 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 20FDA604ED;
-	Thu, 17 Dec 2026 11:06:24 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 15F04103C1D48;
-	Thu, 17 Dec 2026 12:06:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797505583; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=BmzT86qUVKySvyOa/0RDwS9rnx2+Da7wPiQ4lsc7pTs=;
-	b=sdmDjKqTSi4C4k9SjznmILbo59biwzljkPVMJMxUFJznw7UjwDNyYBlPtDf3j07QL1nzbO
-	UCDDB8ri1MuuvSv1+LuYxf9yGLR8lYUgdPPj6k1/07l41BXEv3ixfiPysCKwAfenudbmGE
-	Rd27SfZioofXeszk1RivvFQfUaTfp3++EuQUH9n8rv4kf24uwOGgYX1+lLA40BgBHYMbNf
-	Wi3PNUzi6slwF65DR7Lg69oTnEsZyobpXmfZfGqO3oZRgtEr6ojx/bwbsFfHGN+808v00R
-	uu6tPFLqnk4sVPQpQbkudrVVKHLH34KEqJUzFOTMpWhnR8DPlRy7VApNp1aHPg==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: "Richard Weinberger" <richard@nod.at>
-Cc: "Mark Brown" <broonie@kernel.org>,  "Richard Weinberger"
- <richard.weinberger@gmail.com>,  <linux-kernel@vger.kernel.org>,
-  <linux-next@vger.kernel.org>
-Subject: Re: AW: Missing signoff in the mtd tree
-In-Reply-To: <871p7hcp8p.fsf@bootlin.com> (Miquel Raynal's message of "Wed, 16
-	Dec 2026 14:46:30 +0100")
-References: <axqsAycJnfFxLHqS@sirena.org.uk>
-	<8d8ca78e-ed07-42d6-93fe-2f26e7aa1206@sirena.org.uk>
-	<mxnoz4nx.939ed6cc-e861-44bb-a29f-6e8246e1be7b@nod.at>
-	<871p7hcp8p.fsf@bootlin.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 12:06:21 +0100
-Message-ID: <87ecbgf9oy.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=LOw1JxC3
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd999df950so4941645e9.3
+        for <linux-next@vger.kernel.org>; Thu, 17 Dec 2026 03:09:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797505745; x=1798110545; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wPzX0PsGsrf+QHgPbCjQpNh9Q6fsk812j23wcXY30AM=;
+        b=LOw1JxC3RlR4GCqoOT3ZYd2clzhL5HcpSJx+ecb/Yvh3iGPaCVx+8/lJPM11dHzPy6
+         L2PKDsjglbpGo5ph4SCIz4unTav0TR+h3Iguupc7GRM0G2n7EXoQjHZ6b/MclKdcnDjQ
+         wJo17X5Cui8Fx4wSLq0xO5pKKYu6yqiqt95MXG7g/Qu90V4acNCzO2M8mb2YV3Ggakpc
+         aQoRt7jnIQNk+bMjNN4uB5gcMOUnC+/JZxb+mCLIQn/LcuqnjoEiTOnrHznFhD1AMSgj
+         OrnTvK0BSyk3z9xXFZ24ma/vKUBuxHA/lHy/YLduzLMY8GfFFQYvVpneLzkHsGAav1Bw
+         DOOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797505745; x=1798110545;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wPzX0PsGsrf+QHgPbCjQpNh9Q6fsk812j23wcXY30AM=;
+        b=qrrKOnW1tL52Dg5/DfBk2YD8g5MmFoOUMeHvOWOiHUc5M78f/Z0EG+YjQLq+HFDq17
+         9zpUu/pRPVg0Yv58ByPRYsqmy3lr+7McleN00hKpcnUNE3zIx6lar63XF6BFYlK5pt60
+         Pedl1+FlOby3PrFDzn63Bu+XupigUzj4Qr7eNCCd8pafy84YyMDtOkFKporQDrXpXDZS
+         UDkd74XoLzbvKhoyrDhL2wpoLtAvrxQ5YipkqqAQkwsfDYgSJ7+d4Tl+uygtOobQP5DO
+         CtzTWHg3Etuk+snJ0J6pDW0oVvOujaX1/jmZ9Ja4gJTYecW+p6RvJ8DaeHrW0GC8eoXD
+         u6fA==
+X-Gm-Message-State: AB4q+uHzxmLFKji83mdM+j7Z8iMmbIqrbayLFXGZPSrxipWPe03iR9rL
+	cNdmpJe3OjpmEHpEknRP7+q5TBmEZESo6K0Ej5XgA6i78GymLAIEjJszD2jC7FNuTRE=
+X-Gm-Gg: AZFdTZd9dKbYWz8uYb0QvX6nMALNt5tUdrb29zBrxKSJDvE1Hhwx1rppoamtBRMp0Bf
+	43LH3tfvVTJIdHOTRK62oHX3nsz9RBDWDWzOp3iBLxfRIM4yA/HQeC63YsE7ayi5uNDeF1Werz9
+	rIpHTTqoDhs/cAa6E8BAQRDaNqOJSaIT4aLe15CUw7zcYTx1XIYDfa4GpAbCI+RNXTVAWFcSD5z
+	pRIGF6RtbUGpb9L4T1Nz++i0pFiKi5grB8iUxkzwte//3gL4h4eo+XVxrCVjZwuELCBvgpq8Osz
+	At/ych1QK4t1IR/kM+BZIDxm2MEgnw8x36QsoGv37kM5vngjdf6d6waiPrOGd8205Nkb6HvNbqF
+	xsL1zlKNcM4WEbTWSoPDdTmMtcyZOqBSjpzQ6Uu4HH17LoD6qSr/MILIvt49jsf39ip9Sb6CsMi
+	7IPOLCJTOFn64DzIZ+E8EMVDRvpmrzHbvJhPTA0iu7diAtOKCcU3xOdhxc2puLOPAYHCvhMMaAY
+	Y3woC1FJ0FXM7TJfg0GlA7yByHnmB+CvrmEqvk/anIV0o0RiaXoeppbTNWyhra/wjqDUSzCdvTO
+	8XQGm+bD0OnbquriBj9ORzyF40KTQePhf3VZ15ISBoxUlNttYMlKx9vAj08+PuVF2v4RlAHu2Vd
+	tGIbp5Sp7LmAUJPYuna7CKIUTstorhOD9+ZSaPQ==
+X-Received: by 2002:a05:600c:37c9:b0:4bc:3a74:5cda with SMTP id 5b1f17b1804b1-4bd9e0b0e15mr24309985e9.10.1797505744854;
+        Thu, 17 Dec 2026 03:09:04 -0800 (PST)
+Received: from localhost (p200300f65f125a08b4975bf55e8fe523.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:b497:5bf5:5e8f:e523])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e75a6sm11389026f8f.52.2026.12.17.03.09.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 03:09:04 -0800 (PST)
+Date: Thu, 17 Dec 2026 12:09:01 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: Linux Next Mailing List <linux-next@vger.kernel.org>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, regressions@lists.linux.dev, Arnd Bergmann <arnd@arndb.de>, 
+	Thomas Huth <thuth@redhat.com>, Daniel Palmer <daniel@0x0f.com>, Mark Brown <broonie@kernel.org>
+Subject: Re: [REGRESSION] Re: linux-next: Tree for Dec 16
+Message-ID: <ayPCgkfneyw3mUrc@monoceros>
+References: <ayK0NugVhE9_u9Vt@sirena.org.uk>
+ <ayLK_VgvwdSZITco@monoceros>
+ <0449b3f3-0195-4189-9a2e-06edd5c3457a@app.fastmail.com>
+ <0209c9a1-30f9-4aa9-8527-748b5dfab110@app.fastmail.com>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -73,35 +100,80 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="z5apuoxurzboqx3w"
+Content-Disposition: inline
+In-Reply-To: <0209c9a1-30f9-4aa9-8527-748b5dfab110@app.fastmail.com>
 
-On 16/12/2026 at 14:46:30 +01, Miquel Raynal <miquel.raynal@bootlin.com> wrote:
 
-> Hello,
->
-> On 14/12/2026 at 19:54:59 GMT, "Richard Weinberger" <richard@nod.at> wrote:
->
->> Adding Miquel.
->
-> I didn't know about those 'next-utils', thanks Richard for updating them.
->
->> Am Mon, Dec 14, 2026, 20:26 schrieb Mark Brown <broonie@kernel.org>:
->>
->>> On Thu, Dec 10, 2026 at 01:41:23PM +0000, Mark Brown wrote:
->>> > Commits
->>> > 
->>> >   d80191f4b4f68 ("mtd: docg3: report the maximum bitflip count across read pages")
->>> >   f972a5c9e6e4b ("mtd: docg3: return the requested spare bytes in the selected OOB mode")
->>> >   017b11217b58e ("mtd: docg3: correct BCH errors in the buffer holding the affected byte")
->>> >   f04ea8352684b ("mtd: docg3: invalidate staged OOB on page write and block erase")
->>> >   2136066eb6c26 ("mtd: docg3: check whole-page OOB writes in the selected mode")
->>> > 
->>> > are missing a Signed-off-by from their committers
->>> 
->>> These are still present today.
->
-> I missed those while reviewing, I will take care of it.
+--z5apuoxurzboqx3w
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [REGRESSION] Re: linux-next: Tree for Dec 16
+MIME-Version: 1.0
 
-Actually it's because applying them required manual handling and somehow
-my "add my SoB" hook has been skipped. Fixing it now.
+Hello Geert,
+
+On Thu, Dec 17, 2026 at 09:07:31AM +0100, Geert Uytterhoeven wrote:
+> On Wed, Dec 16, 2026, at 20:26, Geert Uytterhoeven wrote:
+> > On Wed, Dec 16, 2026, at 18:44, Uwe Kleine-K=F6nig wrote:
+> >> next-20261216 fails to build ARCH=3Dm68k allmodconfig. The culprit is
+>    ^^^^^^^^^^^^^
+> >>
+> >> fafe6f4bfbb5 ("m68k: Add helpers to read and write the 68060's PCR")
+> >>
+> >> (from
+> >> ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/geert/linux-m68=
+k.git=20
+> >> for-next
+> >> )
+> >>
+> >> conflicting with
+> >>
+> >> 625b37748a14 ("treewide: Stop defining __ASSEMBLY__ for assembler file=
+s")
+> >>
+> >> (from
+> >> https://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic master
+> >> ). The first introduces a new section protected by `__ASSEMBLY__` and =
+the
+> >> second (together with it's parent) is changing `__ASSEMBLY__` to
+> >> `__ASSEMBLER__`.
+> >
+> > Thanks for your report!
+> >
+> >> This can be fixed by using `__ASSEMBLER__` in the m68k tree without
+> >> further coordination (as this is provided by the toolchain and doesn't
+> >> rely on changes from Arnd's tree).
+> >
+> > I believe I have already fixed that yesterday?
+>=20
+> I double checked: commit fafe6f4bfbb5 is not present in next-20261216,
+> but in earlier releases (up to next-20261215)>
+> In next-20261216, it was replaced by commit 7a858fda92cad89a, which
+> does use __ASSEMBLER__.
+> M68k/allmodconfig builds fine for me in next-20261216.
+
+Indeed, I was on next-20261215 and in good faith believed to be on
+=2E..16.
+
+Sorry for the noise
+Uwe
+
+--z5apuoxurzboqx3w
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsjwsoACgkQj4D7WH0S
+/k4X/wf/eLcOs0Wx0yHM+VKgJXD2V8EmpH5Tc8eEQJdd9xSasiykoPz3B7ujLKFl
+83PaMhzklv+RGeskFWoQa1IbRIo0FCox9Rs3kX8hpADnnBQYaI8Pq7lKThijVzez
+gum/uK+e2VhBR4aXgWKAvHDDt409/BbO8I7k+njvSYuYpDq2GeSuOSp2r5wlLYJK
+bnMXYmTE6zyZUs9QhOV6NfNAwF0qBU027/LsuXP0Cmt5/4tMCZYkC4AU0Ze47Hr3
+fFLjK61I6VQENNRmmgqQqRnpnPeIOV20F29lThmq4+2khZfkGgIP1O9uPZW+FkcX
+9bcWleDu0+m8dr/l32oosibYPBvxNw==
+=tSRD
+-----END PGP SIGNATURE-----
+
+--z5apuoxurzboqx3w--
