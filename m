@@ -1,70 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599914;
-	b=IxBVMQcp+1hVNdnducxoeDUV56hTgjY6UolZy/3Z76IZLBWVN8ON4cVdzF1XpChHSLYd
-	 YcVghpMZMcRQz3s5uW9SW1cCwqkrvBUoAhRyqgr9puMH9HDoUM0+ewhVg4N7XLJoD39mp
-	 EB50OAz2eWVIl8Ix6DWdHIKXH/1mT1Q7K/vn2hfpdPjIPA4UL+VE78aK+Y1BCiIg+ZK2C
-	 4oCgtjL0SU/9aUPz8X/mIoKe0FyzLJ9wbiEG21tlEtRWNDmCCdnvK+N47+NwVjW6ael6s
-	 73Gjq26idmRw8PrbmLySy46F1DUP2Hb4pytSQu2pZZcgAnw5vsz1nQU/NSJRzmA/YFw==
+	t=1797603511;
+	b=eCIHJ86zSMOrSOb7v+YOoCwIzUXg8pPLaJ6WqFDnGlU32bdgOzpxt+RZ0EbRt3WfEMhF
+	 9g40gPVHlIDrEIWQacuv/Zdsc3Z4uHTaHN25/OevTjyuCqfwDuWrcx44i8aI1x1bJStMY
+	 p9OxxWRsnFt7n2DUiRD6mNyveYsBNfNnBSf863prSV/69YX/ayHSStJGvZaPR2gBlMhVi
+	 4ONr1HzqLjqFTd+dzV6bIkuH3OJJ1wwykFiLV0tbDWwMmUqz23bCj+Rek2DcpPSBbRiiB
+	 3DnST61nE3aG+LC0N3PgRNBuXqyVXrOgZQnn/x8MGhsV8OXbpDkcBDvAXdG13jcKeMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603511;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=kVJ00vY18glny8j7PmTjfo0v90fLoOLr00cDaG68vTY=;
-	b=ujw9QAikf293ALPJhg1sCgMb6DedDiZUS6sqdl4g/VQLFDBJe5dgKU9vRG66BcWAZ5nz
-	 aVf5XMM/swjsCDJrNW+ficWD4CXE5zc86YZ10bR24A5NFM53aQDxTmbKU8pizHftvTRjj
-	 V9X+IUTFyyrWildnVO5DOUNNccNpgRhgNj9yaajGevt+EEi0aGu9TUtndT5KyFp1a2Gz9
-	 FrlQS0fi/5BaUXrIGwEeTKkIKYkUzqQiDCHK40JQPB3yknVmyocDjgiRcr1IIIrU8H3zY
-	 ytdhtPJHmsVwB2ZiMnRXpSB6RZ19evnZ1NJNAmCQ1I4VMsWpEvFiuOJOlqLKIGCZcmg==
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=H1s9vOd2fyf8qVTLuK0W7F3ibM/eLMz19Fj26At2YCc=;
+	b=KQkcuyiU8hRqgBd/ZObrw48cfNQ1P1TUfQ8/IEZ0g7W6FAcCZ2Bps0fXt5dG2QmLPuKw
+	 RlfcU0aMGxGh89biiWNSx4vlSxMXBrEuIvjrKzBNZuHuX1NVjPGLkilLNtk2MUxaHZLIY
+	 +yunmV09pYVWUryDsIkTLRrlkRNHUoFYTPRbcy/fqev+8JmSeDuGbod0U3sM0x4g1F4fE
+	 iYsp8L9eiWCrdSGtDYIewoDw//S3NXj1ALr1jI2h2gwCTntU210xD454OpibE5kdiE2LP
+	 qwZjogNRrBO14iRnY2MEkLziHYNcjBIa1oTY8OSwPLOAfqGR7Bz0n35Ler+SOpKnfkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ebn1wMD/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IK8dCY9a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A7E606A680
-	for <linux-next@vger.kernel.org>; Fri, 18 Dec 2026 13:18:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784B3606A32D;
+	Fri, 18 Dec 2026 14:18:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ebn1wMD/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D5D71F000DB;
-	Fri, 18 Dec 2026 13:18:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IK8dCY9a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3094D1F000DB;
+	Fri, 18 Dec 2026 14:18:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599914;
-	bh=kVJ00vY18glny8j7PmTjfo0v90fLoOLr00cDaG68vTY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ebn1wMD/JjBTDaXm87L4BPn0f5GmSp647U7hkzDT2NtVallJm5IHFNzpHFCkJLesq
-	 I/KCBhtRP8PrKqqQVf4kzdNtme4gMzgui8T39FxNbH56jEr4IKPTnLOwdtLTYzR6AQ
-	 CufzYDSg7O0q4ek2Hkx2ynYtNmc0NYFjvuCTtcS1/x7o2LSPZPJGZJ60NX+y81vtfF
-	 kWOTTDmkT9pXv8/SYduvJTlvyOrujOVmltEbdZ5q9iixAxykrlUCwXppCSPhsC7EEe
-	 RMbU89dqV9sjFkJVk+Px0J9z3QO1XUByJLD1WQAIQsRPKO93yBvUhudGbw+vWsEF+p
-	 xo6R+Gm8llQfw==
-Date: Fri, 18 Dec 2026 13:18:28 +0000
+	s=k20260515; t=1797603511;
+	bh=H1s9vOd2fyf8qVTLuK0W7F3ibM/eLMz19Fj26At2YCc=;
+	h=Date:From:To:Cc:Subject;
+	b=IK8dCY9ak7OuKh6uvjnoILH1GlfX8UcKS4K73jOI98s0pNOYHOf13oEB5Mo4ZWsSS
+	 lUJK7Xkkfs/ObK/Dzsj+kFqG0KrDELadZJraIrMwwN/iW4kQwAtN5TS6Q3MOrgOVFN
+	 RCKxMbS5QlYhfRuLknIUomeVaIRadDnj1IyUL8jNGpVxNEEeNdHfD9ul1pfULaWeJl
+	 bGl3RiUkaZ8NbH+TjXbarPXZ9/5fQN3QyTU/0ny1AyuXDdgjFfTez8VW+P7ln2SWjW
+	 cSOEc88DKtiZkC1RNrCDZS3K7zyU3OapH9c716ispIaIN+MlqTC54II+bwOrCReomL
+	 5KEWHTjgoYUNg==
+Date: Fri, 18 Dec 2026 14:18:26 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Jani Nikula <jani.nikula@linux.intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	dri-devel@lists.freedesktop.org, linux-next@vger.kernel.org
-Subject: Re: linux-next: switch to the unified DRM branch
-Message-ID: <9eb17873-ecec-4bec-92ad-b8f3c06658a0@sirena.org.uk>
-References: <DNGA1JWKRPCI.2X73OFTZLEEZR@kernel.org>
- <00b92f8c-7540-417b-ae16-76cf29bffa40@sirena.org.uk>
- <DNGK2A0YKKKN.FM3Z63UHOI24@kernel.org>
- <DNI5287FQ23Q.QF99GAFBHUAH@kernel.org>
- <5f24890e-6667-4e9b-b544-3ef2c9348f7d@sirena.org.uk>
- <DNNE7BQSB1YS.3AG99MZP6B3W3@kernel.org>
+To: David Hildenbrand <david@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Nikolai Dokutovich <ndokutovich@gmail.com>
+Subject: linux-next: manual merge of the mm tree with the origin tree
+Message-ID: <ayVAsvKx1A8ImNbb@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -75,36 +61,86 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="BdKDne3B1s73WT2+"
+	protocol="application/pgp-signature"; boundary="05Vu/rUDg0fdLXSR"
 Content-Disposition: inline
-In-Reply-To: <DNNE7BQSB1YS.3AG99MZP6B3W3@kernel.org>
-X-Cookie: Alaska:
 
 
---BdKDne3B1s73WT2+
+--05Vu/rUDg0fdLXSR
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 12:22:22AM +0100, Danilo Krummrich wrote:
+Hi all,
 
-> Thanks, you can also remove drm-misc/for-linux-next, it is now covered by
-> drm-tip/drm-for-linux-next.
+Today's linux-next merge of the mm tree got a conflict in:
 
-Dropped from today, thanks.
+  kernel/events/uprobes.c
 
---BdKDne3B1s73WT2+
+between commit:
+
+  0fbc0605e0fd1 ("uprobes: Fix 32-bit aliasing in valid_ref_ctr_vma()")
+
+=66rom the origin tree and commit:
+
+  09a948ef4dd84 ("uprobes: convert VMA flag tests to use vma_flags_t")
+
+=66rom the mm tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc kernel/events/uprobes.c
+index 650058d0f744b,9c4f90d1d4938..0000000000000
+--- a/kernel/events/uprobes.c
++++ b/kernel/events/uprobes.c
+@@@ -281,21 -283,14 +283,21 @@@ static void delayed_uprobe_remove(struc
+  static bool valid_ref_ctr_vma(struct uprobe *uprobe,
+  			      struct vm_area_struct *vma)
+  {
+ -	unsigned long vaddr =3D offset_to_vaddr(vma, uprobe->ref_ctr_offset);
+ +	u64 ref_pgoff, pgoff;
+ =20
+ -	return uprobe->ref_ctr_offset &&
+ -		vma->vm_file &&
+ -		file_inode(vma->vm_file) =3D=3D uprobe->inode &&
+ -		vma_test(vma, VMA_WRITE_BIT) && !vma_test(vma, VMA_SHARED_BIT) &&
+ -		vma->vm_start <=3D vaddr &&
+ -		vma->vm_end > vaddr;
+ +	if (uprobe->ref_ctr_offset <=3D 0 || !vma->vm_file ||
+ +	    file_inode(vma->vm_file) !=3D uprobe->inode ||
+- 	    (vma->vm_flags & (VM_WRITE | VM_SHARED)) !=3D VM_WRITE)
+++	    !vma_test(vma, VMA_WRITE_BIT) || vma_test(vma, VMA_SHARED_BIT))
+ +		return false;
+ +
+ +	/*
+ +	 * Compare page offsets instead of shifting vm_pgoff into a loff_t:
+ +	 * on 64-bit vm_pgoff can be large enough to overflow the shift.
+ +	 */
+ +	ref_pgoff =3D (u64)uprobe->ref_ctr_offset >> PAGE_SHIFT;
+ +	pgoff =3D vma_start_pgoff(vma);
+ +	return ref_pgoff >=3D pgoff &&
+ +	       ref_pgoff - pgoff < vma_pages(vma);
+  }
+ =20
+  static struct vm_area_struct *
+
+--05Vu/rUDg0fdLXSR
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmslMqMACgkQJNaLcl1U
-h9A5LQf7Bbl3WOOmv6zH9g9PUvbUQhl4+NchzATSwhRPbS8xTdAyCpF/+slQnlhv
-ccnJX5YLhnjMsTbEWt1DM59K3WgvkC/LmXzDehhxl8MzYnOeTLdyPCz2Y5iHx4mf
-g+TlaDeaKgMtaqh1Nygw2+ZCfhFRsmzYLyUvtrp8mReEPyB48YegFsk8s359kZZv
-7j9cu43QHVrumsZLqGPGdWXF8p0kURuYZvFLs8iXPZTMc4E3i88emBcvCt8uVbUp
-k5Vs/unrez0f2ePtl9wkVDCFRoFP7QzEn5pUvAIM7GBVuUCVWDF1I2I54q7tpfnd
-Nw5OTx5CEIVNXJTjN1RXhoKb+eUHFA==
-=FKc2
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmslQLEACgkQJNaLcl1U
+h9CF6gf/dl1VeUaFU3/lJ6QP1jRaxXKQqxQtVlpKtFrS7wABoIjMP+9fa2HzFqvc
+uUyTXtexcTXbUPWNAqi79CyCp4ZRQ2mcc7HltJLaD9nU1CioQLjv5I29RPlkS7rm
++8ivhwK46OxmHBtzHOMlTTlRsbuyeFC6gnFnrqinDD8whKyQjSQHZjoPIG+5jCbN
++YkpiVoc5OG2E24MPIn3OGIc0yY/2CqprX/zsR/ia+qjKjjABp5XxLmS9H79mTRc
+5cP8LPmbjXj0ZzOOqGuRPnMyU8jTPgd5bE4Zt+t7+tCNdsUSDLfeRJ9S+7mWIN79
+TzUbQ7yhkpGXdTUb0OLu9agLHj6pjg==
+=+Emf
 -----END PGP SIGNATURE-----
 
---BdKDne3B1s73WT2+--
+--05Vu/rUDg0fdLXSR--
