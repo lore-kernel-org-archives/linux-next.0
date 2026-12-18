@@ -1,58 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797571360;
-	b=Ckw5pET579iXdf4ChAkNTc4JBUJv9EiFxDsKKDNK8rVtod+BADA4jj25dZSBKWObIci2
-	 FV2lvr8AOvWMqHVAhmCrKlXr8ErG752ZAr3pyqCeTBhjBnXRBtf/EwzJ2Mfvezozlnzgq
-	 C6ga6DO/FMCi2WbSq0Db17j6DB7wxKHbJm/++BTT1RKlitYQH0LRf7yr06neyTUV0TAJ6
-	 bI1nv+VkyYEkkXhBA2/zireBychlu3NSXmCzUl8fxlWZqsh8M9Wyoxrr/FPN8lYqfNpbD
-	 s/NusM79fdGkJx0vUtxKO3vPUxCW05ldgiEJPYMfqwAk5DfaWIGCiN1KcmwyQf0Ut7w==
+	t=1797599914;
+	b=IxBVMQcp+1hVNdnducxoeDUV56hTgjY6UolZy/3Z76IZLBWVN8ON4cVdzF1XpChHSLYd
+	 YcVghpMZMcRQz3s5uW9SW1cCwqkrvBUoAhRyqgr9puMH9HDoUM0+ewhVg4N7XLJoD39mp
+	 EB50OAz2eWVIl8Ix6DWdHIKXH/1mT1Q7K/vn2hfpdPjIPA4UL+VE78aK+Y1BCiIg+ZK2C
+	 4oCgtjL0SU/9aUPz8X/mIoKe0FyzLJ9wbiEG21tlEtRWNDmCCdnvK+N47+NwVjW6ael6s
+	 73Gjq26idmRw8PrbmLySy46F1DUP2Hb4pytSQu2pZZcgAnw5vsz1nQU/NSJRzmA/YFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797571360;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599914;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ED514Mb1S4U1dfT35jOVugtvvlVia/daGUP/BK3D3g8=;
-	b=eNG7eGkE7X+1BZu1DaI3sgT87xpverg2Flb30h4ApNL278MUKE5nL8iBCIoSYAuO1fKi
-	 ss5iMgoSfMQfe/lM9wDxsgRXxBe8o/VvwPkCnVLPuD9aY7hJJ8Ly9PKAiKLfkfZFFvq5P
-	 GbOW/JFT7yEzEiOr34nLHnDSOvOboGQ4jO7fq0Q/hl6cgQWZryZkgXme4d7J7iACmElk+
-	 tSign8Yv+7NZprEYb2tgPRXzg421zMfrQu8muPryh9SJ+OxuHU+Y7yXhT5XtgmIgDE/wy
-	 1FElBzs3dUI8o1GkVXrgemprveE1bv6TiGV0ebnDVC277O1bmbg8q4fSb67ky4tY0/w==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=kVJ00vY18glny8j7PmTjfo0v90fLoOLr00cDaG68vTY=;
+	b=ujw9QAikf293ALPJhg1sCgMb6DedDiZUS6sqdl4g/VQLFDBJe5dgKU9vRG66BcWAZ5nz
+	 aVf5XMM/swjsCDJrNW+ficWD4CXE5zc86YZ10bR24A5NFM53aQDxTmbKU8pizHftvTRjj
+	 V9X+IUTFyyrWildnVO5DOUNNccNpgRhgNj9yaajGevt+EEi0aGu9TUtndT5KyFp1a2Gz9
+	 FrlQS0fi/5BaUXrIGwEeTKkIKYkUzqQiDCHK40JQPB3yknVmyocDjgiRcr1IIIrU8H3zY
+	 ytdhtPJHmsVwB2ZiMnRXpSB6RZ19evnZ1NJNAmCQ1I4VMsWpEvFiuOJOlqLKIGCZcmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LEkUu10a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ebn1wMD/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7186C606A31D;
-	Fri, 18 Dec 2026 05:22:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A7E606A680
+	for <linux-next@vger.kernel.org>; Fri, 18 Dec 2026 13:18:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LEkUu10a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD0591F000D9;
-	Fri, 18 Dec 2026 05:22:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ebn1wMD/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D5D71F000DB;
+	Fri, 18 Dec 2026 13:18:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797571360;
-	bh=ED514Mb1S4U1dfT35jOVugtvvlVia/daGUP/BK3D3g8=;
+	s=k20260515; t=1797599914;
+	bh=kVJ00vY18glny8j7PmTjfo0v90fLoOLr00cDaG68vTY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LEkUu10a8shjhpdh03uL4DUrYT/5oylwFCoOqpNyjZq99BYadNXp+iNrKDUNwg5Ny
-	 QxwZhBu7N2P7SQgYpNvZnOro2aQo3z3Hmn8rng/KZBjsmqAvVlD5nKQCr+ySp0mhMB
-	 zGBFX5Utg5haEUpeqWm/jpNckpwLt3VRFTMV5m43AQesbEGqptqWpAZQRIEINwxtZ0
-	 Fai0wl03cyFNMiepdtJUFhzGm7R9570lTaEOJYW6cyhuboTGeqT/SJWRyYpA30YkHY
-	 joUQGwR9OMTs9h46zaSFEmJImnmh5o8X/IOiggkVM4Ps9dkEUr1ojzqyi38hYaIYPF
-	 zYYyGaltT/3rA==
-Date: Thu, 17 Dec 2026 21:22:36 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Magnus Lindholm <linmag7@gmail.com>
-Cc: Mark Brown <broonie@kernel.org>,
-	Arnaldo Carvalho de Melo <arnaldo.melo@gmail.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Matt Turner <mattst88@gmail.com>
-Subject: Re: linux-next: manual merge of the alpha-magnus tree with the perf
- tree
-Message-ID: <ayTDHLoEC3JLZ6ZH@google.com>
-References: <ayPvdAOy6NUdTAgv@sirena.org.uk>
- <CA+=Fv5QPSpbJjJ1zVrj_3XOHZ52Zc8wMgP_tCPF_gaXV8bhvbw@mail.gmail.com>
+	b=Ebn1wMD/JjBTDaXm87L4BPn0f5GmSp647U7hkzDT2NtVallJm5IHFNzpHFCkJLesq
+	 I/KCBhtRP8PrKqqQVf4kzdNtme4gMzgui8T39FxNbH56jEr4IKPTnLOwdtLTYzR6AQ
+	 CufzYDSg7O0q4ek2Hkx2ynYtNmc0NYFjvuCTtcS1/x7o2LSPZPJGZJ60NX+y81vtfF
+	 kWOTTDmkT9pXv8/SYduvJTlvyOrujOVmltEbdZ5q9iixAxykrlUCwXppCSPhsC7EEe
+	 RMbU89dqV9sjFkJVk+Px0J9z3QO1XUByJLD1WQAIQsRPKO93yBvUhudGbw+vWsEF+p
+	 xo6R+Gm8llQfw==
+Date: Fri, 18 Dec 2026 13:18:28 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	dri-devel@lists.freedesktop.org, linux-next@vger.kernel.org
+Subject: Re: linux-next: switch to the unified DRM branch
+Message-ID: <9eb17873-ecec-4bec-92ad-b8f3c06658a0@sirena.org.uk>
+References: <DNGA1JWKRPCI.2X73OFTZLEEZR@kernel.org>
+ <00b92f8c-7540-417b-ae16-76cf29bffa40@sirena.org.uk>
+ <DNGK2A0YKKKN.FM3Z63UHOI24@kernel.org>
+ <DNI5287FQ23Q.QF99GAFBHUAH@kernel.org>
+ <5f24890e-6667-4e9b-b544-3ef2c9348f7d@sirena.org.uk>
+ <DNNE7BQSB1YS.3AG99MZP6B3W3@kernel.org>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -62,55 +74,37 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="BdKDne3B1s73WT2+"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CA+=Fv5QPSpbJjJ1zVrj_3XOHZ52Zc8wMgP_tCPF_gaXV8bhvbw@mail.gmail.com>
+In-Reply-To: <DNNE7BQSB1YS.3AG99MZP6B3W3@kernel.org>
+X-Cookie: Alaska:
 
-On Thu, Dec 17, 2026 at 06:08:13PM +0100, Magnus Lindholm wrote:
-> Hi Mark,
-> 
-> On Thu, Dec 17, 2026 at 3:19 PM Mark Brown <broonie@kernel.org> wrote:
-> >
-> > Hi all,
-> >
-> > Today's linux-next merge of the alpha-magnus tree got a conflict in:
-> >
-> >   tools/perf/check-headers.sh
-> >
-> > between commit:
-> >
-> >   916894832f20b ("perf regs: Add alpha support")
-> >
-> > from the perf tree and commit:
-> >
-> >   d2e9d78b903df ("perf alpha: Decode ProfileMe raw samples")
-> >
-> > from the alpha-magnus tree.
-> >
-> > I fixed it up (see below) and can carry the fix as necessary. This
-> > is now fixed as far as linux-next is concerned, but any non trivial
-> > conflicts should be mentioned to your upstream maintainer when your tree
-> > is submitted for merging.  You may also want to consider cooperating
-> > with the maintainer of the conflicting tree to minimise any particularly
-> > complex conflicts.
-> >
-> > diff --cc tools/perf/check-headers.sh
-> > index 5e4db2a693769,de66bb1487549..0000000000000
-> > --- a/tools/perf/check-headers.sh
-> > +++ b/tools/perf/check-headers.sh
-> > @@@ -37,7 -36,7 +37,8 @@@ declare -a FILES=
-> >     "arch/x86/include/asm/msr-index.h"
-> >     "arch/x86/lib/x86-opcode-map.txt"
-> >     "arch/x86/tools/gen-insn-attr-x86.awk"
-> > +   "arch/alpha/include/uapi/asm/perf_event.h"
-> >  +  "arch/alpha/include/uapi/asm/perf_regs.h"
-> >     "arch/arm/include/uapi/asm/perf_regs.h"
-> >     "arch/arm64/include/uapi/asm/perf_regs.h"
-> >     "arch/loongarch/include/uapi/asm/perf_regs.h"
-> 
-> Thanks for resolving this. Keeping both headers is correct.
 
-Looks good to me, thanks!
-Namhyung
+--BdKDne3B1s73WT2+
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
+On Fri, Dec 18, 2026 at 12:22:22AM +0100, Danilo Krummrich wrote:
+
+> Thanks, you can also remove drm-misc/for-linux-next, it is now covered by
+> drm-tip/drm-for-linux-next.
+
+Dropped from today, thanks.
+
+--BdKDne3B1s73WT2+
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmslMqMACgkQJNaLcl1U
+h9A5LQf7Bbl3WOOmv6zH9g9PUvbUQhl4+NchzATSwhRPbS8xTdAyCpF/+slQnlhv
+ccnJX5YLhnjMsTbEWt1DM59K3WgvkC/LmXzDehhxl8MzYnOeTLdyPCz2Y5iHx4mf
+g+TlaDeaKgMtaqh1Nygw2+ZCfhFRsmzYLyUvtrp8mReEPyB48YegFsk8s359kZZv
+7j9cu43QHVrumsZLqGPGdWXF8p0kURuYZvFLs8iXPZTMc4E3i88emBcvCt8uVbUp
+k5Vs/unrez0f2ePtl9wkVDCFRoFP7QzEn5pUvAIM7GBVuUCVWDF1I2I54q7tpfnd
+Nw5OTx5CEIVNXJTjN1RXhoKb+eUHFA==
+=FKc2
+-----END PGP SIGNATURE-----
+
+--BdKDne3B1s73WT2+--
