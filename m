@@ -1,58 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797777816;
-	b=LDqWnbl0kIHXoR8OztgFfxgpmYLlCIfLXd66ixgCdAz9zqeZqRTB876BU7+FtcYGjNsy
-	 zLgexcAsWy+VgCbW6CVrECR7aB915XQ1bX7UrXR1Q2IZTOrJgrXOmD99yI98XxJP+46Wr
-	 I0NcN4/z0bWadSMUYihaq1XwfR7GuWmr5zXChF/ItzE0bzxqdPGIBLewLX93DVNyaOJgJ
-	 ZO95fx3MVog1Hrjj+DTw6I5bETnqVaUIa8XUMp6y/HLpS8c2stFMg0GfgvBgmWIZ4cY9H
-	 xBPQCAvft4owCVHQu87mECYzWns5PIQTv9T806r2MZtzYf94vffEY7Ezh+sN64Vxh+A==
+	t=1797785038;
+	b=TYDfWsfCAB1R+leYYykjL3HgOWK8PMXDrpnJ0hlxon8f8KKRPXJQy2pG1JoAYAQfaU5Q
+	 F7cOAXyBwq3+ej9NzJlRndh7SF8EdOdcxI9T+nSNICGkfwfeh5Yex2G1z45f4F37dwzfA
+	 NYDSkfPC/Kx9wQ8CJ+o3lU6uYReMSqGv83kOLqdE7ihVslRMWeLElk8bUQUiGogtKCmpF
+	 ZHvWboAjjCc3Rd+hqdfgnfbb/ZhYxe5YmFL2uA/mzYZvLHbrto6MHZwKcxxmoltKjV8y4
+	 il5wXboQ0BeGoJibu4QoGV23OhFePTJVQEoOjQzlb3RbwKEmoKwc6hadVg1y6uYSt5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797777816;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=T3HAlXundyDTPy/ngWtaHW3mAJ/pzSzumNzaYFD1vEE=;
-	b=FSniePRWm59NJGXx7hgGyhWm3dexuC8CK1GNrNIRX+fmVULlBl/icZlZaWsarqblv+f6
-	 1/QIVhmPMbadvkZF6I3oENPbM8F+Wcqwp9RtPzKHE77FJYrf5Qf3ZplqCB9WguItDwqBa
-	 3vLDbfG7q3LswswOnpjXtb+XQsY0tJcVwnQyxjbTxUm5OrG8aIZ13NlrJBp653TOkY3Y0
-	 UHMo7R1lnXtbPLi05rFCQKbYifmw2qA9TEu1uerx6tyBi2+p62wdTge1X9XvWdS5e3Sjp
-	 gFiKO8JtcaAHt4agAOO2nI/4twqXoOZxjXtWnGH+ajb/9YMmOwHLYCt+kinhBfCez4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785038;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=+FZE+XqxEl1ZgGwJKsJb/6Wy47aAsVJY7hbElSx35GA=;
+	b=RvSTQu5Ymw8Xg1sxi+R9TUeJeUIo+4WxkZzanghI30+x4bOLqgiloBYJKAlJtmBucJ6W
+	 pBa7vVGw8QEG25ubt7Gvazz+uR3ygW5QZhkVMqXu6IJSr1CUiVgCl+d7o8gZUD7SdOUz9
+	 rqIYgoKUGlbe8zbmjfDPpZlUelM6uXo8SDgPNCyRvC/bQ69iQ5q+z+dDEKCtlDHIkAQLx
+	 lawFg7t65gBfj5Y4i1gYKUp9la5UW+7Kjj3/NUDy4mwHB5AHgZFNK5axPPjKDGyTNmtw1
+	 YVAMD1zPo5bM9V1yx5OYUoLBP0pIFIvfsyRVTX7K8Ru/isYlXQPgQN0tRAqAhyNcwLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fS8TCWQ1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuiEmVxC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53883606A31A;
-	Sun, 20 Dec 2026 14:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98917606A31A;
+	Sun, 20 Dec 2026 16:43:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fS8TCWQ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CC381F000D9;
-	Sun, 20 Dec 2026 14:43:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuiEmVxC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B1281F000D9;
+	Sun, 20 Dec 2026 16:43:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797777815;
-	bh=T3HAlXundyDTPy/ngWtaHW3mAJ/pzSzumNzaYFD1vEE=;
-	h=From:To:Cc:Subject:Date;
-	b=fS8TCWQ1/LRtBuYknqX3yyXBQQreUzDmy1MAnlEDjRKpnVPkwidyg7z5rairh7UlG
-	 bHhE5G7rWu0aWwSQc6APBOnUeYS0hHZQZ5a6t1W3xPQFzD9FArAQCGbooM/70C7lVn
-	 dI/2H9FwIFqCPXVICEz1a79Y7AokBzjvIK2ZOEhXMPHMStG94DXxDUfjUQER7OC/Jw
-	 lJX2YjITudMKPzNR4hmzoE+w3NPX4HmfnWBlAlHaz3vwlm8BTmf+QakW4o6bOjaS0Y
-	 4PCkDent1DAxQLWcd//w6jwxm0c1D8Ui+IPmTnjBAa8ifoUp6bWf2b+cZR1e1NjIVT
-	 GyMX4EcBg5h2w==
-From: Sasha Levin <sashal@kernel.org>
-To: Alexander Graf <graf@amazon.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	David Hildenbrand <david@kernel.org>,
-	Shivank Garg <shivankg@amd.com>,
-	Mark Brown <broonie@kernel.org>,
-	linux-next@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] nitro_enclaves: don't use PROCESS_PAGES_NON_PREEMPT_BATCH
-Date: Sun, 20 Dec 2026 09:43:33 -0500
-Message-ID: <20261220144333.2625612-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1797785038;
+	bh=+FZE+XqxEl1ZgGwJKsJb/6Wy47aAsVJY7hbElSx35GA=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=VuiEmVxCb5gWEsdoaC2O3/6cM9LPC6p7rV+O/GC6+Bu3/++OQFaDpYUP/tswbaBZf
+	 bAvRGjmHlLryv8Y1ppz8lrNQtBZy62h96tJ8r8UMNF/G99/hsJG/GeINvE3AUBjj0Q
+	 qHXnqAtW3vHAbG5Iz/2XN6vEkD1b6LcOJJ+wrJffMj9wnE+Kf0BcR8RmTiCMBLlHQ+
+	 wpU782eKZU8DUTMuXRG6+i0j2c2nHhJ9jA6m0hAOw9CYGRx+z1PCwcqyJViz5TKAds
+	 jNP8WOJWDW0Fat3GgGPR+pd+iQxOE3w6L+1yhi0r0fKGoNVw13CFrrTsgsAiEEWtDj
+	 3uz3RVe7FQtZg==
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -61,62 +48,130 @@ List-Subscribe: <mailto:linux-next+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 20 Dec 2026 17:43:55 +0100
+Message-Id: <DNPPLVQ5T61Y.15HGFYJZT0NGA@kernel.org>
+Subject: Re: linux-next: manual merge of the tty tree with the driver-core
+ tree
+Cc: "Greg KH" <greg@kroah.com>, "Greg Kroah-Hartman"
+ <gregkh@linuxfoundation.org>, "Linux Kernel Mailing List"
+ <linux-kernel@vger.kernel.org>, "Linux Next Mailing List"
+ <linux-next@vger.kernel.org>, "Markus Probst" <markus.probst@posteo.de>,
+ "Rafael J. Wysocki" <rafael@kernel.org>
+To: "Mark Brown" <broonie@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <axwLU9vcC7BlIzTi@sirena.org.uk>
+In-Reply-To: <axwLU9vcC7BlIzTi@sirena.org.uk>
 
-ne_zero_span_pages() caps the zeroing span at
-PROCESS_PAGES_NON_PREEMPT_BATCH when the preemption model is not
-preemptible. Commit ba9ec212f583 ("mm/memory: drop
-PROCESS_PAGES_NON_PREEMPT_BATCH") in the mm tree removes that constant,
-so the driver no longer builds once the two trees are merged:
+On Fri Dec 11, 2026 at 3:40 PM CET, Mark Brown wrote:
+> Hi all,
+>
+> Today's linux-next merge of the tty tree got a conflict in:
+>
+>   rust/kernel/serdev.rs
+>
+> between commit:
+>
+>   f8b96c650fa2e ("rust: serdev: remove the unbind() callback")
+>
+> from the driver-core tree and commit:
+>
+>   055cd1f3e1b7d ("rust: serdev: Simplify callbacks")
+>
+> from the tty tree.
+>
+> I fixed it up (see below) and can carry the fix as necessary. This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
 
-  drivers/virt/nitro_enclaves/ne_misc_dev.c:4500:22: error: 'PROCESS_PAGES_NON_PREEMPT_BATCH' undeclared (first use in this function)
+This resolution seems incorrect, please see below.
 
-Clear a single page per span in that case, as the mm commit does in
-clear_contig_highpages(). Since commit 7dadeaa6e851 ("sched: Further
-restrict the preemption modes"), x86 and arm64, the only architectures
-this driver builds on, only offer preemptible models, so this changes
-nothing in practice.
+[...]
 
-Fixes: 2dba97359cd7 ("nitro_enclaves: Add NE_ALLOC_MEMORY ioctl")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-Build tested on char-misc-next, with and without ba9ec212f583 on top
-(x86_64 with gcc, arm64 with clang). I have no Nitro hardware to run it
-on. ba9ec212f583 is in David's 7.5 MM pull to Linus, so the merge
-window build breaks the same way if char-misc goes in without this.
+> diff --combined rust/kernel/serdev.rs
+> index fd998b68b74f3,0cd10dedd171a..0000000000000
+> --- a/rust/kernel/serdev.rs
+> +++ b/rust/kernel/serdev.rs
+> @@@ -81,6 -76,7 +76,6 @@@ unsafe impl<T: Driver> driver::Registra
+>           unsafe {
+>               (*sdrv.get()).driver.name =3D name.as_char_ptr();
+>               (*sdrv.get()).probe =3D Some(Self::probe_callback);
+>  -            (*sdrv.get()).remove =3D Some(Self::remove_callback);
+>               (*sdrv.get()).driver.of_match_table =3D of_table;
+>               (*sdrv.get()).driver.acpi_match_table =3D acpi_table;
+>           }
 
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+[...]
 
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index e131502560683..f19bd46ceaffe 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -4483,9 +4483,8 @@ static int ne_zero_span(void *arg, struct page *page, u64 off, u64 len)
- 
- /*
-  * How much of a run one span of the zeroing walk covers. clear_user_highpages()
-- * does not reschedule, so under a cooperatively scheduled model a caller has to
-- * keep a batch within PROCESS_PAGES_NON_PREEMPT_BATCH, which is a single page on
-- * every architecture that does not supply its own clear_pages(). Under
-+ * does not reschedule, so under a cooperatively scheduled model clear a single
-+ * page per span and let the walk reschedule between spans. Under
-  * PREEMPT_DYNAMIC the model comes from the command line, so this asks at run
-  * time rather than testing a config symbol. Either way NE_ZERO_SPAN_PAGES stays
-  * the upper bound, so a fatal signal is still noticed within a few megabytes of
-@@ -4496,8 +4495,7 @@ static unsigned long ne_zero_span_pages(void)
- 	if (preempt_model_preemptible())
- 		return NE_ZERO_SPAN_PAGES;
- 
--	return min_t(unsigned long, NE_ZERO_SPAN_PAGES,
--		     PROCESS_PAGES_NON_PREEMPT_BATCH);
-+	return 1;
- }
- 
- /**
+>  -    extern "C" fn remove_callback(sdev: *mut bindings::serdev_device) {
+>  -        // SAFETY: The serial device bus only ever calls the remove cal=
+lback with a valid pointer
+>  -        // to a `struct serdev_device`.
+>  -        //
+>  -        // INVARIANT: `sdev` is valid for the duration of `remove_callb=
+ack()`.
+>  -        let sdev =3D unsafe { &*sdev.cast::<Device<device::CoreInternal=
+<'_>>>() };
+>  -
+>  -        // SAFETY: `remove_callback` is only ever called after a succes=
+sful call to
+>  -        // `probe_callback`, hence it's guaranteed that `Device::set_dr=
+vdata()` has been called
+>  -        // and stored a `Pin<KBox<PrivateData<'_, T>>>`.
+>  -        let private_data =3D unsafe { sdev.as_ref().drvdata_borrow::<Pr=
+ivateData<'_, T>>() };
+>  -
+>  -        T::unbind(sdev, private_data.driver_data());
+>  -
+>  -        // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer =
+to `serdev_device`.
+>  -        unsafe { bindings::serdev_device_pause_rx(sdev.as_raw()) };
+>  -    }
 
-base-commit: 56eb0eec6fcfae309096f144903b85a7923352bd
--- 
-2.53.0
+I think the correct resolution is to retain Self::remove_callback, so the
+resolution I came up with is:
 
+diff --cc rust/kernel/serdev.rs
+index fd998b68b74f,0cd10dedd171..c60a2e9d4738
+--- a/rust/kernel/serdev.rs
++++ b/rust/kernel/serdev.rs
+@@@ -209,6 -172,24 +172,11 @@@ impl<T: Driver> Adapter<T>
+          })
+      }
+
++     extern "C" fn remove_callback(sdev: *mut bindings::serdev_device) {
+ -        // SAFETY: The serial device bus only ever calls the remove callb=
+ack with a valid pointer
+ -        // to a `struct serdev_device`.
+ -        //
+ -        // INVARIANT: `sdev` is valid for the duration of `remove_callbac=
+k()`.
+ -        let sdev =3D unsafe { &*sdev.cast::<Device<device::CoreInternal<'=
+_>>>() };
+ -
+ -        // SAFETY: `remove_callback` is only ever called after a successf=
+ul call to
+ -        // `probe_callback`, hence it's guaranteed that `Device::set_drvd=
+ata()` has been called
+ -        // and stored a `Pin<KBox<PrivateData<'_, T>>>`.
+ -        let private_data =3D unsafe { sdev.as_ref().drvdata_borrow::<Priv=
+ateData<'_, T>>() };
+ -
+ -        T::unbind(sdev, private_data.driver_data());
+ -
+ -        // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to=
+ `serdev_device`.
+ -        unsafe { bindings::serdev_device_pause_rx(sdev.as_raw()) };
+++        // SAFETY: `sdev` is guaranteed to be a valid pointer to `serdev_=
+device`.
+++        unsafe { bindings::serdev_device_pause_rx(sdev) };
++     }
++
+      extern "C" fn receive_buf_callback(
+          sdev: *mut bindings::serdev_device,
+          buf: *const u8,
