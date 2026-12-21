@@ -1,85 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883146;
-	b=E+kvmH3v/KbGgEUCaiMqsL48DnGl/aUiqHaO/rJb46f5yI/Vx86D/qLMwtSyg9i8W6lb
-	 Vm7qMdoLKRmLefncGMUmwHJACgLzTjaEdYcB1VLit8DIeu+zyQQJCGqPOCOuqcJQdN4Bc
-	 OHa0wstSEf8bacPDhPE2GpR+ba/4p5guM76o4hlOU6CQImWZn0kEFw0pqMNNzNtWGCLby
-	 5zshpjQC8uVhYD130eL2oReaJacttxZ3yMWQP2KcgtEpZ1Juj4eEcKPwfHzZ5dM652aq2
-	 vV0fM4Jlw9/5OsPcE2Adx+/NGPOhiuXO3dj2frhwP4iYwSuPo8XjzexyTy6ShMsQWgw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883146;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:Reply-To:Date:Message-ID;
-	bh=EPhMF78tubUbq0m8UfZsGORVW4+m+YGnRC1AGe5rK0Y=;
-	b=tIc3w5U2Ca27cv1fWuWDQ+nOE+RhaeJSE/cx9TcPcEJIrE231YrfjSG+KQGi9337f4u3
-	 P5WAyR51fBBP/97Lw/jO0nq9zjTarIjgbQB6fDCGH74FVspt/0dvUQmg2TtWAKwxMKcqi
-	 ns6BEQLe2QcX4BTzdJyQ+Saj77swL4kgcExaqcw1H7v+qk3/jrAXZFCj97eI61sk4al8G
-	 F84pvEK//2eKsw2TYvKz4BBLZG1UypBtYZtHXTj52Zt/AIdVZ9ho4U/hq4a58D5KjACZw
-	 8lx4GKasxtJFROENAk4mKF0uHFx8F58QAp39GYFJa34s7cnJ/viCjAxXEkG9mQgs6RQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelci.org;
-	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=cV2xSLa0;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797885258;
+	b=ZqqxgIq+AMXvzxZVzesWO8C79oTNPO6MUC8XgWk/X98I8wJ2Y0E6crjzQNgOjU61HxX6
+	 kJlUtt0qQA1GfFlF7G9Ce0dS2bmdoenEdm+Vzarsk3DkD6A9QfeSmDy/NkUSF3Q2QRayn
+	 NCknYmipILKLwQeZFkGSheurHSzp+Nge0iuKVVYbnT91QnWEnYyQSQ1FaHgPLsA4PfsYU
+	 upoSbO9vnPChM8aSQ3gJHY2pn6nvveuHn1+zviNZbMCSWSrD4oE9/6gITz7tCjbZ0HAAl
+	 nFNtdl1+NCEWy1Uqt46+Yg0D3TsjOSfvbmefWHsQBQLkKMJkpLQwxPP+qC5U6XZXAxg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797885258;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=146cXmHiZaDW/vUcCsoHwLz5neBkgiBAyPyvMjJ8kwM=;
+	b=TCU2slK2W//0eHv8Rs6T/P4SD8fJ0wRShVysG6ISLVaT5rzZpGdKtDh17JbNSfimwT8A
+	 1dEcngnV3J1IoBuXWyAq7i/xp2R7BuWMk83C9OG5R/thXlRxOftvexvJpOFh037TeZJmk
+	 zxmM2tMXlcuHMA2NswhQxJXKbm+7+/+Zlg0z9j8aDDTmMsBMhyB7OcKNT0SIUB5JgqeYe
+	 xZ0NWHkJ30OL88xxyTWrkaDiotuphPbGkLQjRKMAwk1s01xiL+RmywdN1sShkQ4cD8SqJ
+	 ++mWXdxnN0g0hFENJP+Y+IB2pJNz7PBNW2jSBPoGsGnk5kQqiQ1rx7Qx8srgvllJKCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AqOzVxOx;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cFHbL6uH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6E4606A31A
-	for <linux-next@vger.kernel.org>; Mon, 21 Dec 2026 19:59:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE6E4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6598606A330
+	for <linux-next@vger.kernel.org>; Mon, 21 Dec 2026 20:34:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6598606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=cV2xSLa0
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38a456f1491so241081eec.1
-        for <linux-next@vger.kernel.org>; Mon, 21 Dec 2026 11:59:05 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AqOzVxOx;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cFHbL6uH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797885257;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=146cXmHiZaDW/vUcCsoHwLz5neBkgiBAyPyvMjJ8kwM=;
+	b=AqOzVxOxkBWHk92kLt7f3y5jkWkvCptgqrpAvpcVG9jnHyB4Udnr9Hv6U6VHJkry7HSFAH
+	SXFiIUcSjADJ7Xj5LfIc8MIEt3FzPj/0yFEqhrcfn63h8GMkAP3SuzT7Ed7oU8aggEQtl6
+	5MmYOXJCOA87RDoqvZU8rg2ddXjUa44=
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com
+ [74.125.82.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-493-5MrBhtrUNHeYEcSfkUVqeQ-1; Mon, 21 Dec 2026 20:34:14 +0000
+X-MC-Unique: 5MrBhtrUNHeYEcSfkUVqeQ-1
+X-Mimecast-MFC-AGG-ID: 5MrBhtrUNHeYEcSfkUVqeQ_1797885254
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b620482f57so53704c88.1
+        for <linux-next@vger.kernel.org>; Mon, 21 Dec 2026 12:34:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797885254; cv=none;
+        d=google.com; s=arc-20260327;
+        b=knmKDje1QSnW1vK4dZoanZNR66TzvSPZ59JHrAPW0JfnUK1JfOxxOjUveJCAaluSoF
+         RnYCuCFF08B71Lasog5gmX5gtQB6VKg5xGpXnIglUg0qNsPs5EOh+AOuY2Yj5FGVbNk2
+         WruXzSTp1W/P0LL40TFC9HfWSdpJsiIXySlaJTgnz7XDPwd7ELdx0ZGSWgGLy2Xy4p1g
+         sU1T0MDgKiMdsBrD1C3MCkmR3hzbFYvpiHgDM5I0CUfcsGRvnTZKrWQ5gPR+xZ77rfQ8
+         nVj9S8AUcZZDSup6b8PLJn4Le0DL835nk5IltN68nhJEKBT58aX5FsvskShixQIEaWfn
+         wuRA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=146cXmHiZaDW/vUcCsoHwLz5neBkgiBAyPyvMjJ8kwM=;
+        fh=iVLFWiPtOHDyJHP4eTkaiKsn4TWOOHZKyLC1j0Ea7zg=;
+        b=hXZjNUYKhek1n+CR47i/dYfQg6+tFeHuFYDo7sA8AfXjTeV5yY9EMWgabnaWXvZq0+
+         rJkbdlNeGZOVQDtbBvvAnod38DM3LxwFOsWtFco1bGWhstuI187gkQ0VWbGe08ovSUTT
+         UjyftHsrBwK9lVJBshOyZNn46V0p9hytkSesuPyz5irTpNSBSJmw8cR1JDv4J9mO3ZJ0
+         Y5wXP2AQplFR/k9pHYO46GxyYgFSFSpXSTlKbjRgQ1sCeukk7kpcYOEkS2J6JD5s7EQN
+         bQdRDTuSM2XaFqhB+hd5/T8PPnP0dS8D9WjjrO/vaKCgE434QJ+LYh4ZBYxHOjirdf0c
+         GZ3g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1797883145; x=1798487945; darn=vger.kernel.org;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EPhMF78tubUbq0m8UfZsGORVW4+m+YGnRC1AGe5rK0Y=;
-        b=cV2xSLa0fp9FpGKyouizA0gZNxag4QVBIvDGnX1YALWjU87/e25OYzJ0JlJ0unnP41
-         +076ToYf3mW/QmziZH9r0f4wiNVtTbI9eoNuxE0GwEIE4YdupKVnw8REZd3/O5PXtQJm
-         q5MYOv0+/6ahXkG/dexoSVmAviTcY/Be8OPza9OFb5ZJi/AqwXZwGxfx3Um0BwR/IVNo
-         9t8CS+ApQ5Ihrwo3HNYj0+pn1ZgoptisQ0ylvDvx0hXJkI1WVkh++6zjXqLnd6g9oBFb
-         oDvFrHOd+cOVcLyZyUvG4YbGDALBYFT6AsWy9F060lYI+EOS11ivYRKNB6cmtXfbIGCJ
-         kSOg==
+        d=redhat.com; s=google; t=1797885254; x=1798490054; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=146cXmHiZaDW/vUcCsoHwLz5neBkgiBAyPyvMjJ8kwM=;
+        b=cFHbL6uHzi/rNjq6vPUSCbMSVMQFxWLJ0SAZOTDrJTDe/Va2il1hgLqaawCXtRoBdB
+         gjEHX5IKlZFKqBxTKwa6Z2bfpfZWfAFROFNQHFlwQ/VHCMn+S/wxVwaPwiUrTZq4sKhl
+         yF5LiDMCSyAAg22hTE8dF96SiWtqCDGIc2nqMPKSs9/3b9v8cKbeJsAZVq7pRvpJwSXV
+         2NkYz8JOo03PDoAY9JqlleZTn5yGmTETf3q1bnvBC9LVKeummbTdEkdo6HtSb4v6fpFz
+         ExtFEPASbgX2V4AQHc5Mir5vsgSN82vr6V6pvSBd9sZ0KNPTIwzHe05Di5ugidFBf3ao
+         20JQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797883145; x=1798487945;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1797885254; x=1798490054;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EPhMF78tubUbq0m8UfZsGORVW4+m+YGnRC1AGe5rK0Y=;
-        b=k3Kjf+7XtHAdNj7Q0wBvcuWHDO9qXFiJi/PQo8dxuHPrcPm3JvBCs1NXBpLJGIYYGC
-         n4jWK6RcNOCpDig9K/WZhXFHGRPbTbb4KxYY10Z8y39MwXq5KJg1Ix0pYuve7Pxs0EME
-         Y4Qr7N5fN8icRrGzzAV9kY8SC+JF6zf5bFg14Y96N9VDzrx/8HDn/EjtZymbCne0K1uE
-         8E37BlUmnYveZ1o6ilXU8/NhcL4dJM4yln+WJ4mcghsOvwMAt61/2qM5k1yW2rR6jwd6
-         lUc/ysSevDFVglGjVXWEoBfQvFD5bR1ixlY3S4Ow7p3OyRYiH2n6Cr4oBAI3OM3uAcui
-         sM/Q==
-X-Forwarded-Encrypted: i=1; AL+hErH6jyGdkVHjoPrhu/hQrczRJr2di/ZjILrTuUtVVTcxTBoP9JlbFXtlotEQBJYysBfpbqOJtTo2zfJQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJIpC05kyuvjXJETycMAxjDTRzaYKoekQt3RQjvHn+n0QQ7h8H
-	9N2XIIg5dZ7NJLxahSp0z7RW0TYvUESfjN2c7AKQGcS38Nw+E+8aLOiDnFPvi7y3Gns=
-X-Gm-Gg: AZFdTZeF8xIpXTmFpaf1OuZvrERyu4XV58BORbqchFcBQjM7nv0N/ZkneBK3JQzzss0
-	bCMCtGyIf6nxaJ0ph6id39dEisv3LHhLPce8yH9J0TaMDuu+Qrx+9EHMjlWZWGeVkK7w7VTDr+j
-	4ntcN1SCENecv3kvbypC6oG7pyiXE0slrOlMMAU+07ypjoiZZ6SNQry7Kzp/cQuwZ+N3PjSxS8R
-	RKJn18cxpf3EMve1fFECescOX/PpfKCkOWp3HeZOh9hkpChEST54KcL6Llz4NxzRrBIQs5krHWw
-	Lc3FzBj3iALzQkOYI2km4JE7PEPXFIY2SHrLCA0t7avKKUj1fxmsq2QwMrTKbiQqEYZN2R4HGJ0
-	7HfDqezhwYXaxvbjkL5QU7d9XZVBGWLLr+K6HK/mBZfLw9eiLecgDyizzFtGAO4yAbe+vC94hDx
-	1DHSAU1Q1oPb2tNw6wdg2RiaQh+zQiOddvoYvngQfJIf3k2NKSsyYh/BOMTXo0UKQrJScL11Bxw
-	IdUb109LltfCQUDSk4uWe12BUNYaLn8daI8azrUPDEOiRshL1OT3NFlcZfR4ziQ+RBFYWMfK272
-	ns4Gn3kCinX72qKX/hs+Qaab0fI7M6qDlhOLtnqT/Lk=
-X-Received: by 2002:a05:7301:2f8a:b0:38a:91d3:1ccd with SMTP id 5a478bee46e88-38a9a019824mr12775509eec.5.1797883144811;
-        Mon, 21 Dec 2026 11:59:04 -0800 (PST)
-Received: from d6824bba8b18 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3c46ccsm26478042eec.28.2026.12.21.11.59.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:59:04 -0800 (PST)
-Content-Type: text/plain; charset="utf-8"
+        bh=146cXmHiZaDW/vUcCsoHwLz5neBkgiBAyPyvMjJ8kwM=;
+        b=te/Kl+RpxMJz0TIC5qFljWqmv0Pgxy5+p0h1J+wh0IfMxL2zlVvvO+M+vSR5z0ov2x
+         uj2qo2KKmclr23U4kNA9EOYLrUm4Foqbggb+6XAsuhGrLwweBhHAkZx+9CwX4XaAYEeJ
+         5MIG1VP8B5b8nuPbGY7dkx5sKkvFxT0TEzU7H0FqT9ZUwJ/t2wM9GSfItPRU78qALIhw
+         WcjRurJiC2npJpxevWEe5rUF0twEjs2nCf3vumCjyjijmnwBHYrRfKuiIZu/E2j8NE5D
+         Nrqmsj/Ag3R3TRVo20IShKSyHlVKmioKDp0zDl5AKBVdXgq/GDJzMU9hyA2Cs6nNYzop
+         7zqg==
+X-Forwarded-Encrypted: i=1; AL+hErHzP/GNztJyltXFUuONTpWoip/u30qa0JUeSyIe1a/cppJKdeLZBvGzx+cjAFbGa/8DejgzatZkmoUH@vger.kernel.org
+X-Gm-Message-State: AB4q+uGlPShefJrnAF6NcKzFmmLHBI12BisalPIB9Hc5SDXUp7xq0QI/
+	Co5mMskwlpuwYF7mVjeintgYGNCuqD2dzshh0wTNpWKTN7HlmBcNV7Yu6a4Ho/mz31iemqtvptf
+	luRIB4o7bH2mIw6FHlbZrhV0ug4IL0oG5eLexYq3ytBLhW1LyrTeSDiEigHPagFIVT5Qotf6WeW
+	djKMn3MoPcXHOMOBgM+jdySudBtwRu2A42u8+o2w==
+X-Gm-Gg: AZFdTZfmwkhdEm/5OgDldbhLgI/u25QOe2TI0jRZBylMkQpgaHuxlwdqbAIT7xrzDiO
+	V0tA72uCEXEm4SEjNBknCSi3tjU2vFCHzm6OLrp6Ra4L72DExou5VBgyx7W42hBTpsPMOOiR5Pr
+	x3pdHpd9VWVe/iVaL09FLuMbnYQvHWSrmKlxL10iZDXGny1W4kD0x72lEvnRh0hZgJPjS510ZMz
+	Xwk6+bBNQMRGNk6qj8KWfRfPss=
+X-Received: by 2002:a05:7022:299:10b0:1b5:8f84:57c1 with SMTP id a92af1059eb24-1c1506ba29fmr7794193c88.21.1797885253558;
+        Mon, 21 Dec 2026 12:34:13 -0800 (PST)
+X-Received: by 2002:a05:7022:299:10b0:1b5:8f84:57c1 with SMTP id
+ a92af1059eb24-1c1506ba29fmr7794166c88.21.1797885253036; Mon, 21 Dec 2026
+ 12:34:13 -0800 (PST)
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -89,73 +125,61 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: [REGRESSION] next/master: (build)mutex 'data->mac_access_lock' is not
- held on
- every path through her...
-From: KernelCI bot <bot@kernelci.org>
-To: kernelci-results@groups.io
-Cc: regressions@lists.linux.dev, linux-next@vger.kernel.org
-Reply-To: kernelci@lists.linux.dev
-Date: Mon, 21 Dec 2026 19:59:04 -0000
-Message-ID: <179788314369.2005.2010655934655676738@kernelci.org>
+References: <ayk9fVtuh6G5pFE-@sirena.org.uk>
+In-Reply-To: <ayk9fVtuh6G5pFE-@sirena.org.uk>
+From: David Airlie <airlied@redhat.com>
+Date: Tue, 22 Dec 2026 06:34:00 +1000
+X-Gm-Features: Aa3M54prFSw20gjstvTku4oDJK9QuHuZJCoE4BjndP1BEOouov5ohMGEHjDgotc
+Message-ID: <CAMwc25qZ+kBxVbpJFaHzDX6fFXPXo8BCast5OkBitHAa08s-EQ@mail.gmail.com>
+Subject: Re: linux-next: build failure after merge of the drm-tip tree
+To: Mark Brown <broonie@kernel.org>
+Cc: Matthew Auld <matthew.auld@intel.com>, 
+	Logatharshan Thothiralingam <Logatharshan.Thothiralingam@amd.com>, 
+	Alex Deucher <alexander.deucher@amd.com>, Danilo Krummrich <dakr@kernel.org>, 
+	DRI <dri-devel@lists.freedesktop.org>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Cc from: regression/next.yaml
+On Tue, Dec 22, 2026 at 12:54=E2=80=AFAM Mark Brown <broonie@kernel.org> wr=
+ote:
+>
+> Hi all,
+>
+> After merging the drm-tip tree, today's linux-next build (x86_64
+> allmodconfig) failed like this:
 
-New build issue found on next/master:
+I don't think this problem is in drm-tip, but we get a silent merge
+conflict when merging into Linus tree which has to be solved on his
+end.
 
----
-mutex 'data->mac_access_lock' is not held on every path through here [-Werror,-Wthread-safety-analysis] in drivers/bluetooth/btintel_pcie.o (drivers/bluetooth/btintel_pcie.c) [logspec:kbuild,kbuild.compiler.error]
----
+Dave.
 
-Log excerpt:
-=====================================================
-/tmp/kci/linux/drivers/bluetooth/btintel_pcie.c:1202:12: error: mutex 'data->mac_access_lock' is not held on every path through here [-Werror,-Wthread-safety-analysis]
- 1202 |                 for (i = 0; i < config_set->num_pairs; i++) {
-      |                          ^
-/tmp/kci/linux/drivers/bluetooth/btintel_pcie.c:1187:4: note: mutex acquired here
- 1187 |                         mutex_lock(&data->mac_access_lock);
-      |                         ^
-/tmp/kci/linux/include/linux/mutex.h:193:26: note: expanded from macro 'mutex_lock'
-  193 | #define mutex_lock(lock) mutex_lock_nested(lock, 0)
-      |                          ^
-/tmp/kci/linux/drivers/bluetooth/btintel_pcie.c:1260:4: error: releasing mutex 'data->mac_access_lock' that was not held [-Werror,-Wthread-safety-analysis]
- 1260 |                         mutex_unlock(&data->mac_access_lock);
-      |                         ^
-2 errors generated.
-
-=====================================================
-
-When fixing this issue, please attribute this report according to the
-patch submission rules:
-
-Reported-by: kernelci.org bot <bot@kernelci.org>
-Link: https://lore.kernel.org/all/179788314369.2005.2010655934655676738@kernelci.org/
-
-For complete logs and details about the environment used, see the issue
-on the KernelCI dashboard:
-
-- dashboard: https://d.kernelci.org/i/maestro:81b1c37a210f0eec7aa34c3dce32b74bbb913e6f
-- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-- commit HEAD:  742bc5bf1c12d4ca86de3d45fc3347781332dd54
-- tags: next-20261221
-
-# Builds where the incident occurred:
-
-## defconfig+allmodconfig on (arm64):
-- compiler: clang-23
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b295fe5c296ef0aaa8b4e56
-
-## defconfig+allmodconfig+CONFIG_FRAME_WARN=2048 on (arm):
-- compiler: clang-23
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b295fe1c296ef0aaa8b4e40
-
-#kernelci issue maestro:81b1c37a210f0eec7aa34c3dce32b74bbb913e6f
-
---
-This is an experimental report format. Please send feedback in!
-Talk to us at kernelci@lists.linux.dev
-
-Made with love by the KernelCI team - https://kernelci.org
+>
+> /tmp/next/build/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:4664:13: error=
+: redefinition of 'amdgpu_vm_flush_entities'
+>  4664 | static void amdgpu_vm_flush_entities(struct amdgpu_device *adev)
+>       |             ^
+> /tmp/next/build/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:4637:13: note:=
+ previous definition is here
+>  4637 | static void amdgpu_vm_flush_entities(struct amdgpu_device *adev)
+>       |             ^
+>
+> Caused by commit
+>
+>    573316d8720c7 (Merge remote-tracking branch 'drm/drm-next' into drm-ti=
+p)
+>
+> duplicating code from
+>
+>    1d54c8ddb6669 (drm/amdgpu: wait for queued user submissions at suspend=
+)
+>
+> which is itself a cherry pick of
+>
+>    cf687ae9c658a (drm/amdgpu: wait for queued user submissions at suspend=
+)
+>
+> both of which appear in history.  I have used the tree from
+> next-20261218 instead.
