@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862969;
-	b=3R10sA1ZfnJD6J8Mrd0Ismq3A+JNaYDaLxN+/Kpebh14EW0DLiY4bEpxQ2HkOau/+pFj
-	 cMb60n8oNKmmAQP3eMbRHiu0PWCkJzBqtWI96rh/6xfsg1q8Sh6wFBTmfbcspU7hNzEuZ
-	 BjEN4vWbFUvW478I85u0Z8ps51jJTSx1xsNj0EqxGcdvLdqotE3qPhOLLeBvWk3tHqxvZ
-	 E80KDeKTKPc+nGTpU65sosO7T4BRcp+lNWDIAe7dibDC/ZTwGklKfITkczxNxVmme9Jf8
-	 ahPdVOWxSwL/NSCt6+vqAB7P0haa0YSNOdJeccKfkzGIGu/VxM8pmemx5+2E61HGWBw==
+	t=1797864834;
+	b=WWVvLOXldKjExwl5CiLP6Dn4Ds5qnLmbNEQlv/523QK3ams8L0Iv/QZowmVHX84D2HS5
+	 cWapeOAD0vQCxBoQFTLbd+DpwLzLhW8BTfgY9DeL1jkiOE1PDnxpKrY9+s9CLBvWuqpr+
+	 WjnC3vURbRk+fktJ2zH17e8OOdDqnPNXMS9FetetEiaBW9CeOIRKRn34CPtTz2cLg8Lx0
+	 PeyeA/ovhSQpkErbwAbVDXrG25qaidvPqJll/3HL0qoUmykKweHnBIvHS5NeIczzxwGRK
+	 1R7In3wRxS4wy7vpYXZV8gaPBOKSVOZjMXzbfaDOY0uOqb9JYHlxVOMx04DqmO0yiFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864834;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=cDz+guvw2Z58jynRPRzvhkpe0YuH9oaOLpOzK3AzzAQ=;
-	b=zT3RjkKsTyHnsDrCpT7hCh9YkWrvyaoKw6qAlt4HYEc69XaP31BLCrL+zcA/vn7AqNmB
-	 TQj8DxnuhZ1BA0lZVYHAjzUgRuBVYZa41KpDoJ99XQKLrUrg4gnwLor4PcfJrFgDJgDJS
-	 ssGVqffMvwcm5OdvtkEI8vaFoW2W9lgQ3QLu8o4HNO0qFcXiXfgijyLTQ4mjpPpPcn0o8
-	 kZXTuBCZPH+MMFHrDvNR7laCxTZGtxkmBiF3jdFqiWaY9W7Z/2f98I+EsAqG3xP6k3sJr
-	 JMwKgCRHJTrbkvPWQGsWN/y19EgWhrw07vMzm2p0OSD6jxJ0ZWwkqNPQlohx4dRIALw==
+	bh=WZ3CW5Q7uA/9QDjmbRI0wfAL0qdHa3nVdaQz7IJx+DA=;
+	b=uWgoDjodBPFh5sr3qv0S4eqASsUcumXhKtJxcrQx7SFw/8d6D2bAOzFN6rI6nHirCXG3
+	 bYRUt15fL9XHxHM2Y9BX7BKXTLnioazFmGiOF4c42xpHGlBz39WHsKdDAe51EPGzALVAQ
+	 sH+Wu3fRw6Sa+DSWlUCsrSUZpIyj5UyBco5z2XF7tPO9MlwKSmtu7PO1YIfF7u/k5TgiD
+	 bi4PiizOETvt77jEnX+Rx1XzM4pEiVz6BrMvh2jf8rxrz0eYepwNnWCNIlzZb9Vgn6xbE
+	 S8UujsDllDL0sNhlo3I/IDF08oLFh2CN3uZV05+YW3Xb635rME1i8sUzvI0BPnSWSVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NsM/y/dZ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfhHj48+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B6E606A31A;
-	Mon, 21 Dec 2026 14:22:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F7D8606A31A;
+	Mon, 21 Dec 2026 14:53:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsM/y/dZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 864311F000D9;
-	Mon, 21 Dec 2026 14:22:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfhHj48+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 577BC1F000DA;
+	Mon, 21 Dec 2026 14:53:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797862968;
-	bh=cDz+guvw2Z58jynRPRzvhkpe0YuH9oaOLpOzK3AzzAQ=;
+	s=k20260515; t=1797864833;
+	bh=WZ3CW5Q7uA/9QDjmbRI0wfAL0qdHa3nVdaQz7IJx+DA=;
 	h=Date:From:To:Cc:Subject;
-	b=NsM/y/dZA9ay8fJHvxoqhpi1VIZzhBLaXfTAdPSrdiUWoF4Ss95E6MGhmk1tBAFlF
-	 NRr03CzP5m6ZKuxQ4ey0K9RF6IPdoeZSGhk2+XfO7Zu8k8mgd3Jll68QX6fpI0vwPA
-	 g87DAhhLJZEp1HX/dZHY8m1kEOfNngVrYlNn1tmpvmg+KRYnfkhX2FVTpAGeIr6vga
-	 +SB+np/TR1euglpnVJpk1fNTGZZf6RuFQRcYIAp/x+TPgwQZalFqn+F5KX8OrL2PeD
-	 mfLQoZwzNvx0m4Pe0y/NFoXs036oxaQSBx1KzA6Totr8TEorBu2V+IUNoJfr80aVfd
-	 GT9JbZonHjNug==
-Date: Mon, 21 Dec 2026 14:22:43 +0000
+	b=VfhHj48+rsZoxeuADMiClVaaT3n/akFPcWTEZWx8VvzqDMi3r1FQ1iI/a7NH/OYqs
+	 MxnQtMRsGcZk0G5qFjO5e/CxqeTzU+mPEvHSx9jnMg97EmgCU9iCZsvo8ENaa2tz1y
+	 wvTwb5uwwdW5v0UYKmoIBAD4ayM9g9xzlM7H4YWleAQSiv9X1oImmzCXYxnbt0ZPrf
+	 QD7NMzgJkU1VtrpFTagCF49NZGpGkNzgpk9JLT4la/PODhxwEsy9WK61ZzaYJfiCgl
+	 dfwU1ZymL/r7Rs4siuBO5bOgTZ3piY+VzEKR2B+a/B5gYY859k91DxsmwnAZKxpROM
+	 EcOiEJDncBn4w==
+Date: Mon, 21 Dec 2026 14:53:49 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>, bpf <bpf@vger.kernel.org>,
-	Networking <netdev@vger.kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Samuel Wu <wusamuel@google.com>
-Subject: linux-next: manual merge of the bpf-next tree with the origin tree
-Message-ID: <ayk2M37Gf6Z4Bo1O@sirena.org.uk>
+To: Matthew Auld <matthew.auld@intel.com>,
+	Logatharshan Thothiralingam <Logatharshan.Thothiralingam@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dave Airlie <airlied@redhat.com>,
+	DRI <dri-devel@lists.freedesktop.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: build failure after merge of the drm-tip tree
+Message-ID: <ayk9fVtuh6G5pFE-@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -64,70 +61,54 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="gX+blBuc72f5BuJk"
+	protocol="application/pgp-signature"; boundary="dNh0yPcNrILTxlyx"
 Content-Disposition: inline
 
 
---gX+blBuc72f5BuJk
+--dNh0yPcNrILTxlyx
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the bpf-next tree got a conflict in:
+After merging the drm-tip tree, today's linux-next build (x86_64
+allmodconfig) failed like this:
 
-  include/linux/filter.h
+/tmp/next/build/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:4664:13: error: redefinition of 'amdgpu_vm_flush_entities'
+ 4664 | static void amdgpu_vm_flush_entities(struct amdgpu_device *adev)
+      |             ^
+/tmp/next/build/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:4637:13: note: previous definition is here
+ 4637 | static void amdgpu_vm_flush_entities(struct amdgpu_device *adev)
+      |             ^
 
-between commit:
+Caused by commit
 
-  be3b1d4466a6a ("bpf: Add bpf_kallsyms_query_name()")
+   573316d8720c7 (Merge remote-tracking branch 'drm/drm-next' into drm-tip)
 
-=66rom the origin tree and commit:
+duplicating code from
 
-  eb7f20bd44b71 ("bpf: Speed up kallsyms dumps")
+   1d54c8ddb6669 (drm/amdgpu: wait for queued user submissions at suspend)
 
-=66rom the bpf-next tree.
+which is itself a cherry pick of
 
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
+   cf687ae9c658a (drm/amdgpu: wait for queued user submissions at suspend)
 
-diff --cc include/linux/filter.h
-index 24368a036e180,f98b21e904d92..0000000000000
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@@ -1581,11 -1841,8 +1842,11 @@@ static inline bool bpf_jit_kallsyms_ena
-  int bpf_address_lookup(unsigned long addr, unsigned long *size,
-  		       unsigned long *off, char *sym);
-  bool is_bpf_text_address(unsigned long addr);
-- int bpf_get_kallsym(unsigned int symnum, unsigned long *value, char *type,
-- 		    char *sym);
-+ int bpf_get_kallsym(struct bpf_kallsym_cursor *cursor, loff_t pos,
-+ 		    bool first, unsigned long *value, char *type, char *sym);
- +int bpf_kallsyms_query_name(unsigned int *symnum,
- +			    const struct kallsyms_name_query *q,
- +			    unsigned long *value, char *sym);
-  struct bpf_prog *bpf_prog_ksym_find(unsigned long addr);
- =20
-  void bpf_prog_kallsyms_add(struct bpf_prog *fp);
+both of which appear in history.  I have used the tree from
+next-20261218 instead.
 
---gX+blBuc72f5BuJk
+--dNh0yPcNrILTxlyx
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmspNjMACgkQJNaLcl1U
-h9Bq3Qf8DQnk7JtFBhGo4WW5A4lT7kdkig5HLrIX+1gYw0Xs5qXp/j1WVW0ddP9G
-xAlpdA7nP4BcQWJ257w3azuqkTfXfrhwsjkIbpyC1PW1HgMpKyZBZcdRE4e2h167
-rgpPiOomI9rn3GfHFRAI0BVHeTm++RWejRvQ5EP8yTj/4JF9/JDYUAP3jIjiw6Ng
-dENne0YSGPjTDzi/pkYMtTwQJwS34auTGGVj9DoOvpAgzIRNgoWF/uK57GPtEFaZ
-5p3hBYNlrdnFtF/xemsDdrpmzeqNKcnlbHk1y2D2NUZZLiBb/pNaKBniES5wKDfz
-pbDqIGyZna3mp7zkxencuOlPRolLeg==
-=7Kya
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmspPXwACgkQJNaLcl1U
+h9AT2wf+OJ05/38izEUwTtrvwejaIM8XokUqg6wb+6/AYjoudFhMDhK986Bc4pmT
+D0SZBqEpHlRx/j7Px0MfjBoV+JCOvNwlTaIaaCvPon2EcFwOKB/zsOo+BZ+u/G0i
+t6hB6w3ddmQXdMEUF1rT49bdGxdmQFWVgYIZsCIviCVbHxO6NFgn1B0XilkAH3F/
+jsJ2ibPCGnnEtIqVxmn4zOP0dJzn52ZRRtsNq6NRvq4NcEOFIbWj40N+ZA6OrzpE
+lXVuQgWwDH517h/8XWuJt5ceSVyCgSlJGaKYPe1HZqJbEunXFuhp224ifyCOBbMH
+DOhT1J5UAo+cIdP1NDzLw35uTu78bA==
+=rdec
 -----END PGP SIGNATURE-----
 
---gX+blBuc72f5BuJk--
+--dNh0yPcNrILTxlyx--
