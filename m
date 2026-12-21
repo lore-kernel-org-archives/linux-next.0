@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857198;
-	b=XBppKpIwrqDXpfoOlN3XXz+71lhfX6/IsH9pg8xpSR1kApX1T+CRHyp+hD1wr+l57QTC
-	 T+qYJapw7Wh013mtjVi51xQ5jSnFltbwWi6GMBrWRL0AeYHCYciZFg5+Jgm2pevAvbCtI
-	 IVNj8Yy1jvGtNInW19UGR7CQ8SpWL0LZwVbXBDgdOzHrYH+mgFvIh+w/rSR5yUlMPO6n3
-	 B/n1+WYXoJ68Zya6eGRvl/4TGjjB9G0PSDImIMpFewuPy5v8ruStXB6ySDzrKR9JWinbJ
-	 sBAh6O7ncDsTJPVo/pi8xKdJBRzq/oMrJAi3RZ7+ii8Jel7b5tkz9gy4kivQOaXaB6w==
+	t=1797858033;
+	b=gW8IsNhWI5QZn4I3S9TKR1MFTuVBUAUuWal8P1q56of5QKq5pkkX76klwi4SM2xUPMic
+	 bw3KqLD7dWpGIB9W26Te5r75dHdMgrtjXIKeoPTu1OxQVzLBWGDNV8TKHnYZdpXV8PvmQ
+	 jv7qy/YQKSrRflQ66RQMM5IUbUZap/U72zoNBrZjF/iTx8l7QontsNT4MtTbCykgpFl8g
+	 hvglPGByq7Ds+1op5XHaP1dicvqe2BByWQllUGhMZOetq0GHlLIjS6jcChopgyp1SNkgh
+	 piaEe7vM5fvxp3RBGUeJ4i0v5uSkFEqSjI0HiDhBuku2i5OO3i3OtSSPyStmjoYJRiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858033;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=DzvW7ytZwUOZ8gk2bc7W+8MuObYqEpHOepRI78bVlIs=;
-	b=dI7iTBSTLJg6bdBTBwORZLXp6Cr+5CL7aDWPb6VhvenMezRVmZ3qYRsR8tBTgTaWr7Xs
-	 KeafKBgY2LETsI6OfgTQjNG2w8Y9p2P/hDrMuhumL8dWgRCvhWWvBi1sOZfI3JC6govEj
-	 JLmkO5Ijk4xkiXn6jzem1YUh5jlSFFs0ssK+yPRZwZ0C8/OQgzGaK/A/8FpmJZ+ja0bz3
-	 BA7R/IrTzX8SsFFeL73qqLstLovYipbGDSZUC77PH4t/AWtzcHjHyudGXoAzyGn/DpHtm
-	 5C5NTC5W28lqnDrrH3XPzk9Ty5scH9BuJas/h8o0g+b/mKJZdaxKxHdUauOIdi/hKCw==
+	bh=ovFSPAuQjzHi8MyzQOSARe+ZpYlQ/ejBuyIL8cMLdP0=;
+	b=X2Jh2DBHXuW7lqtBbZDTOqabG0g2s60E34ODZF9PwI4QptRrmn5MxCWYcisdOXDihbXv
+	 foIRRB9jyDvdFzMbumTGpGeZ8MTah2cS7yonaFZgbFbnRtiqK3B4b4Kad40BrXGLN+Lww
+	 LU3ngT0d+hCAoTuJ/75LTBBSdeIzI0BQS3zvgfr0p3qOUsf1rzlpwGAxZQF6IMa9KOYMO
+	 q+6C8cBLHWSt+mSnkKLqIc0AU9op0d31op/5+dkcXMxw9wa7AwIOO4uua86lJdtKKc4aa
+	 /+qFIt+pXRCW71r8uFEgR8Hke14N5qjbP2JWgyUEU1tuqLlgKhiND5xipQqf4vRskWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fXHY/9CG";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buaU9u+E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B454E606A31A;
-	Mon, 21 Dec 2026 12:46:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 898B3606A685;
+	Mon, 21 Dec 2026 13:00:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXHY/9CG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37E051F000D9;
-	Mon, 21 Dec 2026 12:46:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buaU9u+E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8A2B1F000D9;
+	Mon, 21 Dec 2026 13:00:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797857198;
-	bh=DzvW7ytZwUOZ8gk2bc7W+8MuObYqEpHOepRI78bVlIs=;
+	s=k20260515; t=1797858033;
+	bh=ovFSPAuQjzHi8MyzQOSARe+ZpYlQ/ejBuyIL8cMLdP0=;
 	h=Date:From:To:Cc:Subject;
-	b=fXHY/9CG3ctdqOJhTQfgJVWuVOAktgtOsasKx5NqbdH37H8pM0suN2WZlS1pev8Lo
-	 GgKL31Oh9GQeSiFvghOwKEkLLvcb4qvjMVxjSEla/cB9ZloitZQD91A9McFnn/W7sp
-	 KSg5PtQ42Ye6B4EJJLgcj8HpEnh4lZOo3FN7rsABksGBHnlTegRC4OEBILbMtXO9pV
-	 4KfJm40bfBOSVH5aHe9YrAmUSTLNws3FqX3Z+H6BiMQqGZvRBtBkN1xzRktWS+p2p4
-	 hfJlmbLQ7Fqmbi1u2Tz6r5/ibHzNG2/ePVki9nh8vkTRuwKKvlkZV7v1cYuAqyyHwm
-	 VtdrXtHabq2cg==
-Date: Mon, 21 Dec 2026 12:46:34 +0000
+	b=buaU9u+EkeZWEc3jxp1NntQJlERSA/GzAVtPC/RZqcdiyfOcizih/SAfzCisYWhhJ
+	 C/PuK9ej2buQE6k8iTqxYzeaMCYpAYRJuL/ZoR0219MzgW2y6aNZpvY5GV02DNM0Aj
+	 h+OKSddLhe8oLW4tWlddVmM6ykpgj2MnzUcbPma50qnMwlfkfd3oRAxcRkMh8rl/+W
+	 GAQkZw7ZUryKZuYPh7+h+Kf9KLCHGuIzezcDCL4khQO6uToO6/oQ1qN6bdGC7lM3Mk
+	 aLdu79XiMoCtR56bfkPle+ue/MHvrZ8gHmDotmEbYG6R05gs3lzHNYZNG6pE4LkdiM
+	 86lOW3MmCh62w==
+Date: Mon, 21 Dec 2026 13:00:29 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Miklos Szeredi <miklos@szeredi.hu>
-Cc: Christian Brauner <brauner@kernel.org>, Jimmy Zuber <jamz@amazon.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Miklos Szeredi <mszeredi@redhat.com>
-Subject: linux-next: manual merge of the fuse tree with the origin tree
-Message-ID: <aykfqpJCJICu-Tig@sirena.org.uk>
+To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>,
+	CIFS <linux-cifs@vger.kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Peter Graham <petegeeg@gmail.com>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: build failure after merge of the cifs tree
+Message-ID: <ayki7cjQvg3OJMSm@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -58,88 +59,126 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="fjcXEtq804SfKyZT"
+	protocol="application/pgp-signature"; boundary="BsBZHYAD4IKn2cWg"
 Content-Disposition: inline
 
 
---fjcXEtq804SfKyZT
+--BsBZHYAD4IKn2cWg
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the fuse tree got a conflict in:
+After merging the cifs tree, today's linux-next build (x86_64
+allmodconfig) failed like this:
 
-  tools/testing/selftests/filesystems/fuse/Makefile
+/tmp/next/build/fs/smb/client/file.c:3891:31: error: too few arguments to f=
+unction call, expected 8, have 7
+ 3889 |                 if (cifs_find_lock_conflict(cfile, *ppos, len,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~
+ 3890 |                                             server->vals->shared_lo=
+ck_type,
+ 3891 |                                             0, NULL, CIFS_READ_OP))
+      |                                                                  ^
+/tmp/next/build/fs/smb/client/file.c:2278:1: note: 'cifs_find_lock_conflict=
+' declared here
+ 2278 | cifs_find_lock_conflict(struct cifsFileInfo *cfile, __u64 offset, _=
+_u64 length,
+      | ^                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=
+~~~~~~~~~~~~
+ 2279 |                         __u8 type, __u16 flags, fl_owner_t owner,
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2280 |                         struct cifsLockInfo **conf_lock, int rw_che=
+ck)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=
+~~
 
-between commits:
+Caused by commit
 
-  09c204a5345a7 ("selftests/filesystems: test walks racing d_invalidate()")
-  a0c7ec6d5a6c1 ("selftests/filesystems: test binds of a revived removed di=
-rectory")
-  22a0e8e86c288 ("selftests/filesystems: test walks racing the unlink of co=
-vered names")
+   9c1a2a2baef5a (smb: client: check read caching and mandatory locks in st=
+rict splice_read)
 
-=66rom the origin tree and commits:
+interacting with commit
 
-  ab098912d03a2 ("selftests/fuse: add test for FUSE_OPEN_ATOMIC")
-  0625ec0978601 ("selftests/fuse: test short FUSE_WRITE replies on the writ=
-eback path")
+   d7980e3448cd0 (smb: client: compare lock owners in byte-range lock confl=
+ict checks)
 
-=66rom the fuse tree.
+=66rom Linus' tree.  I have fixed this up as below and can carry as
+needed.
 
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
+=46rom e26066ab5f295654fb9c16d381949dc87018d49f Mon Sep 17 00:00:00 2001
+=46rom: Mark Brown <broonie@kernel.org>
+Date: Mon, 21 Dec 2026 12:58:58 +0000
+Subject: [PATCH] cifs: Fix semantic conflict with Linus' tree
 
-diff --cc tools/testing/selftests/filesystems/fuse/Makefile
-index d5865f1ca1a45,66690a32e24c1..0000000000000
---- a/tools/testing/selftests/filesystems/fuse/Makefile
-+++ b/tools/testing/selftests/filesystems/fuse/Makefile
-@@@ -4,9 -4,8 +4,11 @@@ CFLAGS +=3D -Wall -O2 -g $(KHDR_INCLUDES
- =20
-  TEST_GEN_PROGS :=3D fusectl_test test_syncfs
-  TEST_GEN_PROGS +=3D write_extend_eof_test
- +TEST_GEN_PROGS +=3D unlink_reval_test
- +TEST_GEN_PROGS +=3D revive_removed_dir_test
- +TEST_GEN_PROGS +=3D invalidate_reval_test
-+ TEST_GEN_PROGS +=3D atomic_open_test
-+ TEST_GEN_PROGS +=3D writeback_short_write_test
-  TEST_GEN_PROGS +=3D fuse_acl_cache_test
-  TEST_GEN_PROGS +=3D fuse_symlink_cache_test
-  TEST_GEN_PROGS +=3D fuse_readdir_cache_test
-@@@ -14,11 -13,10 +16,13 @@@ TEST_GEN_PROGS +=3D fuse_readdir_long_nam
-  TEST_GEN_FILES :=3D fuse_mnt
- =20
-  include ../../lib.mk
-+ $(OUTPUT)/atomic_open_test: LDLIBS +=3D -lpthread
- =20
-  $(OUTPUT)/write_extend_eof_test: LDLIBS +=3D -lpthread
- +$(OUTPUT)/unlink_reval_test: LDLIBS +=3D -lpthread
- +$(OUTPUT)/revive_removed_dir_test: LDLIBS +=3D -lpthread
- +$(OUTPUT)/invalidate_reval_test: LDLIBS +=3D -lpthread
-+ $(OUTPUT)/writeback_short_write_test: LDLIBS +=3D -lpthread
- =20
-  VAR_CFLAGS :=3D $(shell pkg-config fuse3 --cflags 2>/dev/null)
-  ifeq ($(VAR_CFLAGS),)
+/tmp/next/build/fs/smb/client/file.c:3891:31: error: too few arguments to f=
+unction call, expected 8, have 7
+ 3889 |                 if (cifs_find_lock_conflict(cfile, *ppos, len,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~
+ 3890 |                                             server->vals->shared_lo=
+ck_type,
+ 3891 |                                             0, NULL, CIFS_READ_OP))
+      |                                                                  ^
+/tmp/next/build/fs/smb/client/file.c:2278:1: note: 'cifs_find_lock_conflict=
+' declared here
+ 2278 | cifs_find_lock_conflict(struct cifsFileInfo *cfile, __u64 offset, _=
+_u64 length,
+      | ^                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=
+~~~~~~~~~~~~
+ 2279 |                         __u8 type, __u16 flags, fl_owner_t owner,
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2280 |                         struct cifsLockInfo **conf_lock, int rw_che=
+ck)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=
+~~
 
---fjcXEtq804SfKyZT
+Caused by commit
+
+   9c1a2a2baef5a (smb: client: check read caching and mandatory locks in st=
+rict splice_read)
+
+interacting with commit
+
+   d7980e3448cd0 (smb: client: compare lock owners in byte-range lock confl=
+ict checks)
+
+Signed-off-by: Mark Brown <broonie@kernel.org>
+---
+ fs/smb/client/file.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 5ee49da9b1dfd..1518323515449 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -3888,7 +3888,7 @@ ssize_t cifs_strict_splice_read(struct file *in, loff=
+_t *ppos,
+ 		}
+ 		if (cifs_find_lock_conflict(cfile, *ppos, len,
+ 					    server->vals->shared_lock_type,
+-					    0, NULL, CIFS_READ_OP))
++					    0, NULL, NULL, CIFS_READ_OP))
+ 			rc =3D -EACCES;
+ 		else
+ 			rc =3D filemap_splice_read(in, ppos, pipe, len, flags);
+--=20
+2.47.3
+
+
+--BsBZHYAD4IKn2cWg
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmspH6kACgkQJNaLcl1U
-h9BYHQf/UJ9PEu5rsUDKAvRweNC8rVHh/y4OnDHQ+7sGfsQYgZYmlzGNu2v+Mukw
-s6lCLrcBZ++bcSzi8FI2AvYBPseKuFxRUHlGhTuI5YaeHviJnl+IEenXwD5AJtgr
-sDDIR6p5Ygk4XiUZojZQL/nGoBvCgow+vzZlk0eYBwm9LIvPnURpn0hZHWgkY/GW
-yd1nowgtUJ3qn85DT4Hh7uQN7JzkCo9nYT+RKZNBMHL73IC1+OfPpQdVxZGHBeA5
-ylms3evyjpgL/Hj1liT6F2F3YRiSoGuJ8XU/WhcvQ0U8XcDIb+rekytWlhcA0cDu
-aScEdkIv9RC4LXm+94oKmGyn9OfMmA==
-=Hdnc
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmspIuwACgkQJNaLcl1U
+h9BhEQf+KTqtrq9meQsX+E5QjfdE/Nz96jW7qNb8ur3ZKvUTt87+V6B4RcxUkUbb
+2eYxroRqIjyJOtYBEApj72WKFDWqCIQ5PmWLRgn923VnOFKGWzh1Psss5s/QjH+E
+7g4nGnWm4QsLuRof0FshR9klzN/yJ2HHQiTIkxBgpw/MYUNFlx7785ReCOZ5djqC
+CsvKIDbhVRzzSyqa6X7qnDOI8tVlbwWetR5gZcKcHTIm9kiLdkmUncXkSTW7Q1ns
+nd8gM7zvlM+gWE4DToD/cZklv3LySOIhQpAxYtTrj3yGX7sPIiERO+aGIUgm0UJ7
+IREs5LmBh+VgmbtZ6xGfPZgBsF/JPA==
+=N3II
 -----END PGP SIGNATURE-----
 
---fjcXEtq804SfKyZT--
+--BsBZHYAD4IKn2cWg--
