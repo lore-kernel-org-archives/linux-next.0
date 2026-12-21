@@ -1,53 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797878399;
-	b=2noFn19rpa7FtcDNm4aBgbya4vxftZXTVDiX2OHqsul7gBJheJehiria6yfjy6VLv7Pr
-	 qvlE4T7uRQYBVNf2dlVOw3JSuLyXRkuqcweyajSZoc0FeLXnP02t454mGg9yXLh5lB1/D
-	 8MgEDfaLZrhljm43b1E1/fPOYy4z84aiXudPXa3wkrWWIkY3Vx9rvKJDs7QrE7uyMIN2E
-	 G6beN8tBCj2FKidxG0klQNVUKH4VtFCmLYD9P5nMbAOxNJFLgHxN37+nxdpJfPkUN4Wja
-	 cEPOZjwREk6OTx6OyP4t1oIW1gw0Cr/HTTW92/JMIbTdxyQxAAduaNl9iLSrSMddTGg==
+	t=1797881375;
+	b=g7SO9GXpCxfns/SJs2PLl5nM79sF6F0L+xG+f9o4NVtQI+YoM/3v8xN2AYWcFSFYam5N
+	 wzQ+FuRkb11bNLPafq62WD2Rnk9WQ+jgSdOHB3/FzQ8DQ7W36Sc9fpNCjMsOwdJgOEN1q
+	 U6FYzGY+w89flMSPSBje6GVn6UsdoEzU9KbuL6Q9aibiBOnZ8tyrtA3nhLDN2A7biL2Ic
+	 MzgjXquV+LuQehwhOPE5DoZzXUPYK15bw6YfTkZ3ipOmOVQdEA874h4C0Pb7XqXh4QdPZ
+	 Pvd/OZpLtR0yh4jvAmV2aPSuIeKHqA3/lADv2mXBw8A4w6ZzNSMAqDxjRGVg238GwvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797878399;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=pGOFXg8LjLr8guphS/fgNzaAIMtA8uWcpz07Olvf/BE=;
-	b=IgyHP5kox1gyRuQ7uVNHA7WPP/o9SenHrgPcH1AaLiqX1I7o6bJTB5zUbBqeQQFI7j9x
-	 4bf+kuo41zAfEZtNLKB1NTI3HO+Y4VBd03ClP9WFF3FYAG5GKu7zvwz+09z9yoWLe9OWx
-	 hdCan74I6M+NrJauLEZ7xxB62bf+WGzJ7TZg76v9qPEto4bJRjxXa93le5RuRLQ/y46OG
-	 WeapnRXtaOu3ul2rnbaDz7oEr/rGnt4jJk+r1F4shb1pmKGnG70nOApBF0AfgfPkl92bt
-	 mpekWO+9KQHjGTOBf+lzqT3ilQdlaWH5wESMIT3IHoz3W8TUtieKzBX7/q04eAuxEsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797881375;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WO1rtJ2j9qvB2WyjCWurJigZhn9kE5N9GvWLksfzMX4=;
+	b=tTX/zo7fkwKe87odG8y7/QEtCpXszr+GUi/nWxNoQggSyjaPrHbSltYm29MbsBefLS4C
+	 hg3SyoEL4qGwXqGwEgYTsTJc9Fu46EcOs/P2qQNHLpkMi71/U4DncBHnz+z4Ec79ciw/w
+	 UuUWpO+eAms4YBuSTuKLyXjJvM4G53+8ZjhXDYsUyzf27L8Qzk1rlAU+L963vjew5Iivy
+	 hm+KfMVQvGOSiYnSk1tfH0x9H3SKBopslEMKibrXom04vnQX57XnRa15qFwVBB3JvjfGF
+	 JqtG8DW/yXKiY/ieGPwHYlSDJHw7zEOoOSawVLZcIXrRunEQBVG1UHk/l1ahWpMsM2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d70NxVD+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=OD9uyFL7;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEEEC6085E15
-	for <linux-next@vger.kernel.org>; Mon, 21 Dec 2026 18:39:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCE6C606A330
+	for <linux-next@vger.kernel.org>; Mon, 21 Dec 2026 19:29:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCE6C606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d70NxVD+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B8411F00AF5;
-	Mon, 21 Dec 2026 18:39:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797878399;
-	bh=pGOFXg8LjLr8guphS/fgNzaAIMtA8uWcpz07Olvf/BE=;
-	h=From:To:Cc:Subject:Date;
-	b=d70NxVD+NZFsHGA9g4iKYmO5VvpTqYrJAN0C4m7MH1kEiLwPr3zYvw2s+Md+ioJNX
-	 7H3iKmGUTG9Q8QSzapNZMqq/RnxeGi/zMBYyKBDgyHONkQPhHSDQF0Jy61Rz0+/HVb
-	 BN85S9lN+i3ISxZK53csrxaB1C/8QJxnvJNjg6A6YkAD2pNrLz7MYbVxmpGgZHSExM
-	 eD7wqARHQFALwZxJc8JqTxmfBMz7OsbL/TH1ex6jBN/mk8Ty0iV03mtelg8VhOFsvY
-	 P0QkGXPa+/yJ95Y9DW2UorVLwaJ2iYwQAhIpliDhCNTuePqAv1A85MmfqDddcmHxOT
-	 5YiutM+AunCzg==
-From: Mark Brown <broonie@kernel.org>
-To: Breno Leitao <leitao@debian.org>,
-	Thierry Reding <thierry.reding@gmail.com>
-Cc: linux-next@vger.kernel.org,
-	Mark Brown <broonie@kernel.org>
-Subject: [PATCH] next-status: Report the tree stats for pending-fixes too
-Date: Mon, 21 Dec 2026 18:39:54 +0000
-Message-ID: <20261221183955.827201-1-broonie@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=OD9uyFL7
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38ab327ff1bso43729eec.0
+        for <linux-next@vger.kernel.org>; Mon, 21 Dec 2026 11:29:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797881373; x=1798486173; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WO1rtJ2j9qvB2WyjCWurJigZhn9kE5N9GvWLksfzMX4=;
+        b=OD9uyFL7uXqE/Bebsb1iT6GPW6td0zT3C6ieH/9BIb6Bl9VC1twnFxQvgCm6fQy4WM
+         EKha9+FN+yCNBxUFVmIrK1uEa94AticjQTqx+J7+C4ZSQ7+tkQclXHseGd1C21pAq66U
+         +1sL1PVuBE6KFdtCa2rnDqeG9r9oGsSM0uKHGjpaySTiKmkUhtvgSloW57yuBLqV1sT4
+         6beZyeJ4AMhd18oZ4QzrS6xLIK9hFIFT0EzGPLaWkqpJeIQKcTbuQX6zZlln+VfoFKai
+         Z/buvP/YFUrkub0+w/I8GEKHa6c9aBX4B+471xxk3s6ybNs+JYYbTQBVNZNG+GdDXvNR
+         dGHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797881373; x=1798486173;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WO1rtJ2j9qvB2WyjCWurJigZhn9kE5N9GvWLksfzMX4=;
+        b=1Iv5gq1iB8Jygl1p1g7i5QARJZMjQRpzU3l8AwA19dnGOS5gKfgmEpTvv+U0O2ltrJ
+         h7aPpEpYjh772XTx64dSa+F/oZZzdMM9OyXhmtntnIhDMVrsLpFk2senfxsQH4uzA8Du
+         2PKmNE9sgqV0pcenC0nWd3rkiERLBF5RHoqlx7JLzlNboMLm0mRJttqsDr93cvQopfWk
+         ZpBniqpAS1o3UptpmlzL7QZB3yY2T47UEdBOIZqTxA7zKtJiZY76BkGN0bQZPDns49NF
+         AS2XdynmUfGOdZZ38iioaGyzUzML2hBkas2pjYC5q8rfd9jXHGHdnQYKwDlr0oIHUrpY
+         xZPg==
+X-Forwarded-Encrypted: i=1; AL+hErFbhlLgYg4ZWWU5cFr4wsWwQu0tWnnJzcFhGZETL8zsTELCc0VGl78KhC6Duim88V0uDicoLuI1usBw@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsT/28yjzelfsUi/SrVM0RXYzkNE5pGBO27hwDuHju/72zZGU4
+	akyT6M+saG/lEHzyk9r/YnPA80WSpZebDlkJd3C6/1rYamMOOCkto69+s3x1Rv3kd4A=
+X-Gm-Gg: AZFdTZcPuUlaJnN21QqPxTZB6qRA9+c/O4B+w/9T3IaAPOj40zWUX78UQ6Erk50bNzf
+	g9UcZ/ymga0ZlruIGu0TLj32EZpMn0O6UthVrBGhSdbi9iJFm+W7beN6rvvv+ED47kE4KGfQnqN
+	naituupYzIw2FMOO1fxK+vrPr+7BW27BkiIYSAw3wqUCv4Af4yLj1hOobTaLwk4iez0/CcO5Yzp
+	ckpmYdjqXjiU7m/tOC934KWynX0I2IgARciU9UkKcQBU0JjfU24g093f53AOIVr6+hdndgRzSHb
+	/Rgo1cmNeHqKaE2fKL7P5wFrscTv47j1QUt6Om4vnlpGC7aGDiBCydGqKnamHRCDm8Q0gzcclFv
+	HkEjbAbWlNvoulpWzDWv1VXvte3JMEVH2j5TmdW+syHzaiFbw4fOkp6wvjlmMIwS6dAJ7uiL8QF
+	YDWPxRaLQN68btHEVnYTOStY4PUI5QYDsutPMOeGhv0mna1zhlbcxIWO4thnU//NojBbtLljDru
+	9gTtyBewGDDUts7zjvANa9OCf4FrlEoKw1jgbG5GWQ4hRRCIjWDDFR+EeUO+n0OeYQ/K07VxHmS
+	2HgdeUA3oGmC1GoVHSvGAD5uPjoMhqqeVHiGqRyXNHAgRi7BwIoZIIqoZTrBbkand5PD5ZLqj86
+	0T3LGM4IZ2SDCs4cv5f4WnXXle3tu4Zhl6axRMBOMCoiT98mJ7V8af516PFPGoiSsWir3f64Ji8
+	iQO0NDBLf95VVfGIE=
+X-Received: by 2002:a05:7301:712:b0:38a:b8a7:832 with SMTP id 5a478bee46e88-38ad4a4957cmr884657eec.3.1797881373242;
+        Mon, 21 Dec 2026 11:29:33 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366864sm26343723eec.21.2026.12.21.11.29.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 11:29:32 -0800 (PST)
+Message-ID: <12a57439-6ba1-441b-99ed-4724b43f56dd@kernel.dk>
+Date: Mon, 21 Dec 2026 12:29:32 -0700
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -57,31 +94,30 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: Missing signoff in the block tree
+To: Mark Brown <broonie@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+References: <ayPvap44K7SVmgDO@sirena.org.uk>
+ <459f02ef-cecb-461e-9ef8-1fd0cbb1cbda@sirena.org.uk>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <459f02ef-cecb-461e-9ef8-1fd0cbb1cbda@sirena.org.uk>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Might be interesting (it made me notice all the crypto stuff is pushed
-as fixes, I'll need to chase up on that).
+On 12/21/26 10:57 AM, Mark Brown wrote:
+> On Thu, Dec 17, 2026 at 02:19:22PM +0000, Mark Brown wrote:
+>> Commit
+>>
+>>   a8a5057be6f46 ("md/raid5: grow stripe hash table with the size of stripe cache")
+>>
+>> is missing a Signed-off-by from its committer
+> 
+> This is still present today.
 
-Signed-off-by: Mark Brown <broonie@kernel.org>
----
- next-status | 4 ++++
- 1 file changed, 4 insertions(+)
+Yes, I did not rebase for this, wasn't planning on doing that.
 
-diff --git a/next-status b/next-status
-index 7403faf..700c215 100755
---- a/next-status
-+++ b/next-status
-@@ -69,6 +69,10 @@ echo "Non-merge commits relative to Linus' tree: $(git rev-list --no-merges --co
- echo "$(git diff --shortstat -M -C origin/master..${REPORT}^)" >> ${MSG}
- echo >> ${MSG}
- 
-+echo "Non-merge fix commits relative to Linus' tree: $(git rev-list --no-merges --count origin/master..pending-fixes)" >> ${MSG}
-+echo "$(git diff --shortstat -M -C origin/master..pending-fixes)" >> ${MSG}
-+echo >> ${MSG}
-+
- count_tree_commits()
- {
- 	SHA1s=${1}
 -- 
-2.47.3
+Jens Axboe
 
