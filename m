@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867576;
-	b=WWVVYxI37Fnm+wqsfe7mMRMggt1kgCjuvKLMla16iwoEnZQfD4ts7mpvau7/XqApIGAZ
-	 7KuBGCRz7aI6XsAWIqMpk8FXFGUsqqQMXXNhd5mwnPUt9JX5K9Jz8eDGQ7D1fK93S0wl8
-	 7Jy3FDFUm1gmX5zeebS6pSlH/Ear7bXabPm6YweOFXHzrTJNlxBBE6z74lUXDLdbVXWp/
-	 qYZ+WLh8Rpdo02IdlfCdh0g9xekeqLeXyzOUiOkCryOz6t/iV/dSvIO6DbvGpbQKrzUXp
-	 t4lS0hq53IwXs17aocbqyfRkpADf+6JxctwlkPPNGTTH99Sc+iWbQoSXA2GH0IyL6vw==
+	t=1797869877;
+	b=NJxAWaEW02xwHhvqwQVO2ix3loGeBZc+r0NyDQn6r2qeidZvnxbfcZSX4Lu8YsCWavx1
+	 DSnniY5VtEMSA4AGr92PvP/V5btxvTeWpeq6n8SD93h6eBYrHxxaeRbI709DzQaGlwfEU
+	 2bjlVz4D63YyI/Rs/ZdKHaAJ9N9JJNSJsJdjYObPDqQI61k8UqzIyv47QJbIZ1ACw0j2z
+	 JLqYc7Grrh5/VLcbnI0r7tQ8zvqHzkn2XLrDNndsGXnvvsiGVfTwuTkwoz2di84tHo+cZ
+	 2x87+yQ91unoDfNr6lKQQqmh4bGEAAfo4f0GlfLgd/f7hcU7tswqYw+8T7f7NgXpVhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867576;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869877;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=UWldoZ8IREPZ1uUEvechNo2HtZ7emaSdJggniOhzJkI=;
-	b=hwQVudEU6yAfe4USzuIz/yIU2uCpo320vTBXzXKjHl2jN8Jk0EyfKPIWa48TN9/ug0my
-	 /ItMLrjpZlwJLcMw46ILy5IYUii4xwNRbKcITqZT8kjX9Wvp982skk9rC5PciMbWpJ4mX
-	 MvywUZOuRxRHJtkfeBNw7aoPLM+Uj2ICpCiSluzP9/LIbq38yPcKfwyEhr+6GNZmGE1WE
-	 7d/PdRoDMR+v38jioaqCttUvYlpKneuMEVc4mOYT6Z93AzX/nK3seWvM3O/TFwwoCntNz
-	 /RKxxjNr1yqHpuwh04h4YvemG9U34B4PcvkEup3vGmTYYbKOBSPUphFK2d1rfpqOLOA==
+	bh=g9BccaTaDTNBWOsv/WUPCzmFjXNM1/xHjI53/3xOwS4=;
+	b=sR5jDBoofmEjkhA0O2idsDq/KdytoiFaJh4vZJlL5cVfbtlIMi93i4JaPNM9/TrZdrHl
+	 dYAsVliVOcMxXXFPljft38/4z1TnOAN56eGsuriC1A0zmGloAO9faDbv0psKIYWk6EH8t
+	 PPkM4iT0RD1DRJvvJJlLdmVG5eDL9IAyw703w056alP6D1O6KwDbFetlOKP+iHUlIuayT
+	 Qf1LiiUt26joHzbBdHSXX7hRXbfEmWKve42TT7K+FOf1Xe0pswlCFf6V7TZ3RtZRv2OZQ
+	 GGt+0NNIvxdsIV7BBn48dBYoXqGb21blJtbcDJE/4LKuqRbRniLcAmWwSnVIN2WxTOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf8HluIf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9pw0GdA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73487606A333;
-	Mon, 21 Dec 2026 15:39:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA66606A31A;
+	Mon, 21 Dec 2026 16:17:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf8HluIf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D59791F000DA;
-	Mon, 21 Dec 2026 15:39:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9pw0GdA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 480AE1F000D9;
+	Mon, 21 Dec 2026 16:17:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797867576;
-	bh=UWldoZ8IREPZ1uUEvechNo2HtZ7emaSdJggniOhzJkI=;
+	s=k20260515; t=1797869876;
+	bh=g9BccaTaDTNBWOsv/WUPCzmFjXNM1/xHjI53/3xOwS4=;
 	h=Date:From:To:Cc:Subject;
-	b=jf8HluIf4wLNJJHDKC1qSEEMr/gQzIkfVRCfJj1Suy6oIHVnxizlkWDi+i9X42mzO
-	 CRQuAPpoxfGThP/RwlqvtQPrsTfM9HEYCIpGZm8kkZmWOC0zgq/RgwDsQkWdWthNoQ
-	 Vv7+UHVmGALWV1MQWCoHw0ZiLZ8AJwKxr6okN6y78KA5D5LT+H0ivKvWkNjJh2aDI8
-	 15KRdlek+LPFbA9hn3z6HJIVvd/G/voPgLyJhrRnstgZpV/hxJSnxRxiyL/8ypw/8j
-	 j0uNSSO0Fq5BgrWiMplpl6dEwaEdaqHG7YlhtKcEOypd3G0pB5/jVq6PdQGkHkaZ6M
-	 ene5SO7Ixagqg==
-Date: Mon, 21 Dec 2026 15:39:31 +0000
+	b=k9pw0GdAyjTZhpcS9C9yRIQWpku1LDlLgfguNdQjPa6dYVrPKsFiOx3inQfM5/nKI
+	 EqRtX2w5xuagH3VRh3VKmKSgcGNqdZiVa4pC23qjtqDLLdsvUaXD7osLMnBEptqhPv
+	 wze9QEcQ/B/PbzedYa3HIIdj5blzmfxeb1Is+4z3uQmnspZJ1roCoDZ5SjxMu58Y+M
+	 cN21ewd3tqx/DTMaGDwrPjqBNuEontjaDBhdqJin86ARvRYY37rxuldgCaB2kVsF2R
+	 YPTw6qpJB4XSfbhmVnSAgizbfLx9j+jFhBAnOw5w9R7Ws2TurxpxUfPDC9598YLtmo
+	 92ZEaCxXu7Vdg==
+Date: Mon, 21 Dec 2026 16:17:51 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Greg KH <greg@kroah.com>
-Cc: Arnd Bergmann <arnd@arndb.de>, Chen-Yu Tsai <wens@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	James Hilliard <james.hilliard1@gmail.com>,
+To: Alexander Graf <graf@amazon.com>, Shivank Garg <shivankg@amd.com>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>,
+	Ankur Arora <ankur.a.arora@oracle.com>, Greg KH <greg@kroah.com>,
+	Arnd Bergmann <arnd@arndb.de>
+Cc: Mike Rapoport <rppt@kernel.org>, Vlastimil Babka <vbabka@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Long Zhao <longzhao@ambarella.com>, soc@lists.linux.dev,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Subject: linux-next: manual merge of the tty tree with the arm-soc tree
-Message-ID: <aylIMzplztMBRAQx@sirena.org.uk>
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: build failure after merge of the char-misc tree
+Message-ID: <aylRLzGVXHE_k7th@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -61,75 +62,88 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="MPilBcLbjrb22ajf"
+	protocol="application/pgp-signature"; boundary="c8A3cuW44xugeNHP"
 Content-Disposition: inline
 
 
---MPilBcLbjrb22ajf
+--c8A3cuW44xugeNHP
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the tty tree got a conflict in:
+After merging the char-misc tree, today's linux-next build (x86_64
+allmodconfig) failed like this:
 
-  Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+/tmp/next/build/drivers/virt/nitro_enclaves/ne_misc_dev.c:4500:8: error: us=
+e of undeclared identifier 'PROCESS_PAGES_NON_PREEMPT_BATCH'
+ 4500 |                      PROCESS_PAGES_NON_PREEMPT_BATCH);
+      |                      ^
 
-between commit:
+Caused by commit
 
-  beb5c3add70d8 ("dt-bindings: serial: snps-dw-apb-uart: Add Allwinner A733=
-")
+  2dba97359cd78 (nitro_enclaves: Add NE_ALLOC_MEMORY ioctl)
 
-=66rom the arm-soc tree and commits:
+interacting with commit
 
-  1a0defaa83220 ("dt-bindings: serial: snps-dw-apb-uart: add Allwinner D1")
-  d72abb5ff6a51 ("dt-bindings: serial: snps-dw-apb-uart: add Allwinner A523=
-")
-  4d2d95432f1e2 ("dt-bindings: serial: snps-dw-apb-uart: add Allwinner H616=
-")
-  4ad25aeb5b21e ("dt-bindings: serial: snps-dw-apb-uart: add ambarella,cv75=
--uart")
+  ba9ec212f5839 (mm/memory: drop PROCESS_PAGES_NON_PREEMPT_BATCH)
 
-=66rom the tty tree.
+=66rom the mm tree.  I've fixed this up in a way that builds below but I'm
+not sure that's a good idea, and the comment above the function
+definitely needs a refresh - this needs some attention.
 
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
+=46rom bb761ca5f1745a6b71937bb6e75b1742050b9455 Mon Sep 17 00:00:00 2001
+=46rom: Mark Brown <broonie@kernel.org>
+Date: Mon, 21 Dec 2026 16:12:19 +0000
+Subject: [PATCH] nitro_enclaves: Fix up merge with mm
 
-diff --cc Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-index 532392dd54cf1,1e41fb8d359ef..0000000000000
---- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-+++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-@@@ -60,7 -59,10 +59,11 @@@ properties
-            - const: renesas,rzn1-uart
-        - items:
-            - enum:
-+               - allwinner,sun20i-d1-uart
-+               - allwinner,sun50i-h616-uart
-+               - allwinner,sun55i-a523-uart
- +              - allwinner,sun60i-a733-uart
-+               - ambarella,cv75-uart
-                - anlogic,dr1v90-uart
-                - brcm,bcm11351-dw-apb-uart
-                - brcm,bcm21664-dw-apb-uart
+/tmp/next/build/drivers/virt/nitro_enclaves/ne_misc_dev.c:4500:8: error: us=
+e of undeclared identifier 'PROCESS_PAGES_NON_PREEMPT_BATCH'
+ 4500 |                      PROCESS_PAGES_NON_PREEMPT_BATCH);
+      |                      ^
 
---MPilBcLbjrb22ajf
+Signed-off-by: Mark Brown <broonie@kernel.org>
+---
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro=
+_enclaves/ne_misc_dev.c
+index e131502560683..5c8921169347d 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+@@ -4493,11 +4493,7 @@ static int ne_zero_span(void *arg, struct page *page=
+, u64 off, u64 len)
+  */
+ static unsigned long ne_zero_span_pages(void)
+ {
+-	if (preempt_model_preemptible())
+-		return NE_ZERO_SPAN_PAGES;
+-
+-	return min_t(unsigned long, NE_ZERO_SPAN_PAGES,
+-		     PROCESS_PAGES_NON_PREEMPT_BATCH);
++	return IS_ENABLED(CONFIG_PREEMPTION) ? NE_ZERO_SPAN_PAGES : 1;
+ }
+=20
+ /**
+--=20
+2.47.3
+
+
+--c8A3cuW44xugeNHP
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmspSDIACgkQJNaLcl1U
-h9AF7Qf/U+WnRP3StoSb9AcHCNIa/+hAf4IyrF0d8C3eL/5xBjZWXEZ6QaYPamAr
-aqcvQ9l/1Y5xtFPEDsaud0MlpzBZfLOrThPVwe+pE8mcJ75dAtv0ka+w6PU3fLl2
-ffx6LJdLM/ppxJOcHXlKrk/7crKf3W47LTZYDVY+0iqfTRQAGVC78fYBDT/Ig2I4
-s7TB6q6h3VQ0v4CBnCk4mUVqkSVOpwXjWjHU0NP8+kUAh7EGpxB0vQKgTiZUgQ22
-8Tk9ejJusOFH8HzYriQcDUQLR0bpsjb8IRmaITV8jzj0pxA6LbfdqAli+9rQTuRd
-AvqZ5m5UIElQ/LmvqJp8PuIWn9H4wA==
-=mW/5
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmspUS4ACgkQJNaLcl1U
+h9C41Qf+OkRkj8aRYjNaNkkdTHQOtmQHeXGZd1YlEyoelnh6OAIsd8kaNcZb5hwQ
+y4amC+zmLAjdt+eVtQtRzcfW/DYwtaKjaFYm+CFblbYP11Q/KZTOKgtrUgnK/JgD
+MBIPsT2SWpNzm1J7p4Q63DA0vL/fm15DfO2KmEhYQKlxmNNVKOvSHpVuzmkZTWyG
+m18L42z6aLHAnO0CAdEe/0BedrhM+SkeRIivKLv76rGEQykSxa/dXOUjpqCNCBQJ
+VEJrv2yLMG4bmLDrs5FhF/Z+VkDx/uIkwJO1RCfI63bvs3prsIFls0JTXLwI77qO
+GrE1E2LcYZ7+o1w+Huyu7/fVT3NrMg==
+=wnOV
 -----END PGP SIGNATURE-----
 
---MPilBcLbjrb22ajf--
+--c8A3cuW44xugeNHP--
