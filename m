@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797858033;
-	b=gW8IsNhWI5QZn4I3S9TKR1MFTuVBUAUuWal8P1q56of5QKq5pkkX76klwi4SM2xUPMic
-	 bw3KqLD7dWpGIB9W26Te5r75dHdMgrtjXIKeoPTu1OxQVzLBWGDNV8TKHnYZdpXV8PvmQ
-	 jv7qy/YQKSrRflQ66RQMM5IUbUZap/U72zoNBrZjF/iTx8l7QontsNT4MtTbCykgpFl8g
-	 hvglPGByq7Ds+1op5XHaP1dicvqe2BByWQllUGhMZOetq0GHlLIjS6jcChopgyp1SNkgh
-	 piaEe7vM5fvxp3RBGUeJ4i0v5uSkFEqSjI0HiDhBuku2i5OO3i3OtSSPyStmjoYJRiw==
+	t=1797861107;
+	b=3ezx5gNJwTZGGsXwzhtDk2zRsYtOvUSi9I9/6gUlQ0KZdzq4a54h5YBUrqEiZuo3mZ0x
+	 OuByixnmQZFVQRUUfKSMhgfNtMv6kNOi6vXgYd7FEI3ZE+2EH+LY/bD/JNIdWd9ZzTX5u
+	 bmhTn6jVUnnbTsntnz15Aqg6aNORm/6nFSw35uxzoMkniAGnKsPcU1Ns+ya4X/YNgJxzj
+	 +x/1TdWfGh4yPu3AvTE+dEkjQc2PbqzAOqeeaphy6o9pN8xZx5Rmg4VT5+6QC1bdRU4XY
+	 FPxao+X7/caySsGow4xUYhBEn0rcGSoPtSupnXuz6Ge/YiywN3tpXkfEwRe94FM6DTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861107;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=ovFSPAuQjzHi8MyzQOSARe+ZpYlQ/ejBuyIL8cMLdP0=;
-	b=X2Jh2DBHXuW7lqtBbZDTOqabG0g2s60E34ODZF9PwI4QptRrmn5MxCWYcisdOXDihbXv
-	 foIRRB9jyDvdFzMbumTGpGeZ8MTah2cS7yonaFZgbFbnRtiqK3B4b4Kad40BrXGLN+Lww
-	 LU3ngT0d+hCAoTuJ/75LTBBSdeIzI0BQS3zvgfr0p3qOUsf1rzlpwGAxZQF6IMa9KOYMO
-	 q+6C8cBLHWSt+mSnkKLqIc0AU9op0d31op/5+dkcXMxw9wa7AwIOO4uua86lJdtKKc4aa
-	 /+qFIt+pXRCW71r8uFEgR8Hke14N5qjbP2JWgyUEU1tuqLlgKhiND5xipQqf4vRskWA==
+	bh=Qe93FqlXPd+dhV26bLwL1cIzj8AIK9vLWcSmSQzcNC0=;
+	b=zgJOCB1WiEak/lzkzp7LjCoyStt4tT9A2AcpK1z0JQ7lLuhwco7U5vWUG+hnFyf2z+TY
+	 cLb+I+a9PSEmt1E2T9r8fEOjklo0C3AWzso2nuHGydrSBaP+FGBsdRisODx9z9iHlSjfX
+	 0xFXaqao37d2iyIboN7wHZxsRwozkmWA9yHOpfokRTpJhpyUj+mXHonX5IKvqy0FK8nVS
+	 0HPB005e4DTrDN69IM2KoaAqziProyBp58G8HBlWu7qpp/Ub0rQRT1IPbm0ITVUABcZXc
+	 Lh+CkmbTDaINfhX21PDTyugGFpSlM3MTOyGbbrtMcnI0zTgM5RpVPXBlSXa67sbSZcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buaU9u+E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aiYRI3BR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 898B3606A685;
-	Mon, 21 Dec 2026 13:00:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B31D2606A31A;
+	Mon, 21 Dec 2026 13:51:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buaU9u+E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8A2B1F000D9;
-	Mon, 21 Dec 2026 13:00:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aiYRI3BR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E57A51F000D9;
+	Mon, 21 Dec 2026 13:51:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797858033;
-	bh=ovFSPAuQjzHi8MyzQOSARe+ZpYlQ/ejBuyIL8cMLdP0=;
+	s=k20260515; t=1797861107;
+	bh=Qe93FqlXPd+dhV26bLwL1cIzj8AIK9vLWcSmSQzcNC0=;
 	h=Date:From:To:Cc:Subject;
-	b=buaU9u+EkeZWEc3jxp1NntQJlERSA/GzAVtPC/RZqcdiyfOcizih/SAfzCisYWhhJ
-	 C/PuK9ej2buQE6k8iTqxYzeaMCYpAYRJuL/ZoR0219MzgW2y6aNZpvY5GV02DNM0Aj
-	 h+OKSddLhe8oLW4tWlddVmM6ykpgj2MnzUcbPma50qnMwlfkfd3oRAxcRkMh8rl/+W
-	 GAQkZw7ZUryKZuYPh7+h+Kf9KLCHGuIzezcDCL4khQO6uToO6/oQ1qN6bdGC7lM3Mk
-	 aLdu79XiMoCtR56bfkPle+ue/MHvrZ8gHmDotmEbYG6R05gs3lzHNYZNG6pE4LkdiM
-	 86lOW3MmCh62w==
-Date: Mon, 21 Dec 2026 13:00:29 +0000
+	b=aiYRI3BRe/S5hTY1MIAg1AGvStflCLr2YA2Rs5LnvGdpkf7LCj1uTA+7/znfnhg32
+	 iZzXaB1aEljapoLKeBgqEuxcrg7OiIBFW6dFjaRizzSyqAR+TbW4BsPLSKwAXGQB4D
+	 p6emG0rrwkIo3zskMSDdd0OzVn7fWAh1XLfD0LdyvNdF/mRNY9YLwRl4resODiRrSs
+	 O0qcOw0/LX9FM+LYK2Y/Ie7taw8cNDeP8NapiAphbBqygqKXnF1pdfXmH4aAcN7EUh
+	 d+Ec30FfIaAjDBKlJZ+BaJjcTKhBTN4f70KHNDi0te+xElKMI9KrF/AwM+yNVqMyrt
+	 G73vQQ+uS5nOQ==
+Date: Mon, 21 Dec 2026 13:51:43 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>,
-	CIFS <linux-cifs@vger.kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Peter Graham <petegeeg@gmail.com>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: build failure after merge of the cifs tree
-Message-ID: <ayki7cjQvg3OJMSm@sirena.org.uk>
+To: Arnaldo Carvalho de Melo <arnaldo.melo@gmail.com>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>, Ian Rogers <irogers@google.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Samuel Wu <wusamuel@google.com>, torvalds@linux-foundation.org
+Subject: linux-next: manual merge of the perf tree with the origin tree
+Message-ID: <ayku7_sUEX0rUrjF@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -59,126 +59,143 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="BsBZHYAD4IKn2cWg"
+	protocol="application/pgp-signature"; boundary="V20oANVXmPyNgDEy"
 Content-Disposition: inline
 
 
---BsBZHYAD4IKn2cWg
+--V20oANVXmPyNgDEy
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-After merging the cifs tree, today's linux-next build (x86_64
-allmodconfig) failed like this:
+Today's linux-next merge of the perf tree got a conflict in:
 
-/tmp/next/build/fs/smb/client/file.c:3891:31: error: too few arguments to f=
-unction call, expected 8, have 7
- 3889 |                 if (cifs_find_lock_conflict(cfile, *ppos, len,
-      |                     ~~~~~~~~~~~~~~~~~~~~~~~
- 3890 |                                             server->vals->shared_lo=
-ck_type,
- 3891 |                                             0, NULL, CIFS_READ_OP))
-      |                                                                  ^
-/tmp/next/build/fs/smb/client/file.c:2278:1: note: 'cifs_find_lock_conflict=
-' declared here
- 2278 | cifs_find_lock_conflict(struct cifsFileInfo *cfile, __u64 offset, _=
-_u64 length,
-      | ^                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=
-~~~~~~~~~~~~
- 2279 |                         __u8 type, __u16 flags, fl_owner_t owner,
-      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 2280 |                         struct cifsLockInfo **conf_lock, int rw_che=
-ck)
-      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=
-~~
+  tools/include/uapi/linux/fs.h
 
-Caused by commit
+between commit:
 
-   9c1a2a2baef5a (smb: client: check read caching and mandatory locks in st=
-rict splice_read)
+  3c543b996c1b5 ("tools: Copy KALLSYMS_QUERY_* definitions to linux/fs.h")
 
-interacting with commit
+=66rom the origin tree and commit:
 
-   d7980e3448cd0 (smb: client: compare lock owners in byte-range lock confl=
-ict checks)
+  273241f38d4e7 ("tools headers UAPI: Synchronize linux/fs.h with the kerne=
+l sources")
 
-=66rom Linus' tree.  I have fixed this up as below and can carry as
-needed.
+=66rom the perf tree.  It looks like there's some confusion about how this
+file is intended to be maintained...
 
-=46rom e26066ab5f295654fb9c16d381949dc87018d49f Mon Sep 17 00:00:00 2001
-=46rom: Mark Brown <broonie@kernel.org>
-Date: Mon, 21 Dec 2026 12:58:58 +0000
-Subject: [PATCH] cifs: Fix semantic conflict with Linus' tree
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
 
-/tmp/next/build/fs/smb/client/file.c:3891:31: error: too few arguments to f=
-unction call, expected 8, have 7
- 3889 |                 if (cifs_find_lock_conflict(cfile, *ppos, len,
-      |                     ~~~~~~~~~~~~~~~~~~~~~~~
- 3890 |                                             server->vals->shared_lo=
-ck_type,
- 3891 |                                             0, NULL, CIFS_READ_OP))
-      |                                                                  ^
-/tmp/next/build/fs/smb/client/file.c:2278:1: note: 'cifs_find_lock_conflict=
-' declared here
- 2278 | cifs_find_lock_conflict(struct cifsFileInfo *cfile, __u64 offset, _=
-_u64 length,
-      | ^                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=
-~~~~~~~~~~~~
- 2279 |                         __u8 type, __u16 flags, fl_owner_t owner,
-      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 2280 |                         struct cifsLockInfo **conf_lock, int rw_che=
-ck)
-      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=
-~~
+diff --cc tools/include/uapi/linux/fs.h
+index 302e74ed4c399,a46c33692aa21..0000000000000
+--- a/tools/include/uapi/linux/fs.h
++++ b/tools/include/uapi/linux/fs.h
+@@@ -567,62 -674,16 +674,74 @@@ struct procmap_query=20
+  	__u64 build_id_addr;		/* in */
+  };
+ =20
+ +/* /proc/kallsyms ioctls. -EPERM if the opener cannot see kernel addresse=
+s. */
+ +#define KALLSYMS_QUERY_BY_NAME	_IOC(_IOC_READ | _IOC_WRITE, PROCFS_IOCTL_=
+MAGIC, 48, 0)
+ +#define KALLSYMS_QUERY_BY_ADDR	_IOC(_IOC_READ | _IOC_WRITE, PROCFS_IOCTL_=
+MAGIC, 49, 0)
+ +
+ +enum kallsyms_query_flags {
+ +	/* Match query_name as a prefix. */
+ +	KALLSYMS_QUERY_NAME_PREFIX =3D 0x01,
+ +};
+ +
+ +/*
+ + * Symbol returned by a query. Each buffer pointer and its *_len must bot=
+h be
+ + * set or both be 0. When set, the kernel sets *_len to the string size
+ + * including the NUL, even if the buffer is too small and the ioctl fails=
+ with
+ + * -ENAMETOOLONG. The module name of a vmlinux symbol is "".
+ + */
+ +struct kallsyms_query_sym {
+ +	__u64 sym_addr;		/* out - start address */
+ +	__u64 sym_size;		/* out - bytes to next symbol, 0 if unknown */
+ +	__u64 sym_name;		/* in - user ptr to name buffer, or 0 */
+ +	__u64 sym_name_len;	/* in/out - buffer size / string size */
+ +	__u64 sym_module;	/* in - user ptr to module name buffer, or 0 */
+ +	__u64 sym_module_len;	/* in/out - buffer size / string size */
+ +};
+ +
+ +/*
+ + * Find a symbol by exact name, or by prefix with KALLSYMS_QUERY_NAME_PRE=
+FIX,
+ + * in the entries of /proc/kallsyms, except undefined module symbols. vml=
+inux
+ + * matches come first. A query_module of "vmlinux" selects the core kerne=
+l;
+ + * any other name selects that module's symbol table, excluding freed init
+ + * functions and pseudo-modules ("bpf", "__builtin__*").
+ + *
+ + * Each call returns one match and sets pos to its position, even on
+ + * -ENAMETOOLONG. Start with pos 0 and use pos + 1 for the next match, un=
+til
+ + * -ENOENT. Use pos only with the same query. Matches can be skipped or
+ + * repeated if symbols change between calls.
+ + */
+ +struct kallsyms_query_by_name {
+ +	__u64 size;		/* in - sizeof(struct kallsyms_query_by_name) */
+ +	__u64 query_flags;	/* in - enum kallsyms_query_flags */
+ +	__u64 query_name;	/* in - user ptr to name or prefix */
+ +	__u64 query_module;	/* in - user ptr to "vmlinux", module name, or 0 */
+ +	__u64 pos;		/* in/out - start position / match position */
+ +	__u64 sym;		/* in - user ptr to struct kallsyms_query_sym */
+ +	__u64 sym_len;		/* in - sizeof(struct kallsyms_query_sym) */
+ +};
+ +
+ +/*
+ + * Find the /proc/kallsyms entry that covers query_addr, or return -ENOEN=
+T.
+ + * ftrace trampolines and kprobe pages are not resolved yet.
+ + */
+ +struct kallsyms_query_by_addr {
+ +	__u64 size;		/* in - sizeof(struct kallsyms_query_by_addr) */
+ +	__u64 query_flags;	/* in - must be 0 */
+ +	__u64 query_addr;	/* in - kernel address */
+ +	__u64 sym;		/* in - user ptr to struct kallsyms_query_sym */
+ +	__u64 sym_len;		/* in - sizeof(struct kallsyms_query_sym) */
+ +};
+ +
++ /*
++  * Shutdown the filesystem.
++  */
++ #define FS_IOC_SHUTDOWN _IOR('X', 125, __u32)
++=20
++ /*
++  * Flags for FS_IOC_SHUTDOWN
++  */
++ #define FS_SHUTDOWN_FLAGS_DEFAULT	0x0
++ #define FS_SHUTDOWN_FLAGS_LOGFLUSH	0x1	/* flush log but not data*/
++ #define FS_SHUTDOWN_FLAGS_NOLOGFLUSH	0x2	/* don't flush log nor data */
++=20
+  #endif /* _UAPI_LINUX_FS_H */
 
-Caused by commit
-
-   9c1a2a2baef5a (smb: client: check read caching and mandatory locks in st=
-rict splice_read)
-
-interacting with commit
-
-   d7980e3448cd0 (smb: client: compare lock owners in byte-range lock confl=
-ict checks)
-
-Signed-off-by: Mark Brown <broonie@kernel.org>
----
- fs/smb/client/file.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 5ee49da9b1dfd..1518323515449 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -3888,7 +3888,7 @@ ssize_t cifs_strict_splice_read(struct file *in, loff=
-_t *ppos,
- 		}
- 		if (cifs_find_lock_conflict(cfile, *ppos, len,
- 					    server->vals->shared_lock_type,
--					    0, NULL, CIFS_READ_OP))
-+					    0, NULL, NULL, CIFS_READ_OP))
- 			rc =3D -EACCES;
- 		else
- 			rc =3D filemap_splice_read(in, ppos, pipe, len, flags);
---=20
-2.47.3
-
-
---BsBZHYAD4IKn2cWg
+--V20oANVXmPyNgDEy
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmspIuwACgkQJNaLcl1U
-h9BhEQf+KTqtrq9meQsX+E5QjfdE/Nz96jW7qNb8ur3ZKvUTt87+V6B4RcxUkUbb
-2eYxroRqIjyJOtYBEApj72WKFDWqCIQ5PmWLRgn923VnOFKGWzh1Psss5s/QjH+E
-7g4nGnWm4QsLuRof0FshR9klzN/yJ2HHQiTIkxBgpw/MYUNFlx7785ReCOZ5djqC
-CsvKIDbhVRzzSyqa6X7qnDOI8tVlbwWetR5gZcKcHTIm9kiLdkmUncXkSTW7Q1ns
-nd8gM7zvlM+gWE4DToD/cZklv3LySOIhQpAxYtTrj3yGX7sPIiERO+aGIUgm0UJ7
-IREs5LmBh+VgmbtZ6xGfPZgBsF/JPA==
-=N3II
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmspLu4ACgkQJNaLcl1U
+h9AyQQf+MUP3WgyLdHuCUz1mO4+uXvPuekqLwNSlKXw026KKL/+PfTtWAIFdWmTy
+vACOzs3ziHZnaFMHo9/ZnRWUeM9Zwa2BKEulvK1Vs5t+vB7utpN1Vzus2FcHDktd
+nITZ1MRNbGsVIL4cY97MYdogjGx6yXfwlOFVyjVskLCe1G9HKyfsgGtKn6l24WID
+YIb2tulvz2yp/q2AKWNh4r20WsY7QFU4CC7LCA/yGgkadZ5WkZlHn3T8wls7+VqV
+RRr9cVNkgaB9ZmjodqKduGn6s0TlLEJdm99xlDk7wIXOyBR2LhN51Tgi7ckl3mHM
+JbAk3bG7IlmRHVzRGS+2Z9XMPsjGrw==
+=N/am
 -----END PGP SIGNATURE-----
 
---BsBZHYAD4IKn2cWg--
+--V20oANVXmPyNgDEy--
