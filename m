@@ -1,60 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877608;
-	b=NzZYTtMxQZ2agXU0cGdAVmYYe8T5uP5sqzHo8OtxwhuSI2ITQA01SoVgbIo3tpTiMPoY
-	 gHg/AI1FlGHRYM9alB+E//yxcrBfbrEhgr5paSzqWjlG0pbPYBU7vW0eQSG+cqswwGEpv
-	 w+lEC+Bp5PzZu9iOPzimDaX8OFCRSZii3lef80yKoTYR5sl0CIN+ejyUq0RAPh/yhHljD
-	 QL7FPAjw0uzYkzeHJq7upOKeo8FEcIwfXfM1e6pvXLIOBNx4Zsb3QbbaUwmQ0fAT0WKkI
-	 Fyc85s8DTfTBLwskMrekmN3eyVx4We6zzaJYdAatlGy0sFM525mNqHpC3XzCAPeBPCg==
+	t=1797877747;
+	b=oFeTprCmZSIE/ZBSQdGDHeDFLzspw4ZN8QLYlQ6WWtdhRicyu9F5M/bpf/3rjo+TbuoT
+	 z9cZw3zvkFsH1RQZJkbw34zOz5ox3ryPvz7GbTfK2sYlyRAguN6NUOVHDwP9h427MhIz2
+	 /DRshW2NzQM2OMFCnA1i5ZQsg2qHshyLmWuPUJzmkVDTflk4tQ+iXdC/F8ZVQ/knbkamu
+	 Ms3veZwjACyY9rKBvHzM9E5u5Shs304frkLCpJeoZKeq+TfR3AyggR6LlLCwjE+folTCH
+	 4vlJFQPjbwOsI5xZKAJ10Zj6LCPk7ATCM/NVOCQyLugOEDFlRYHyZ8BohYhTuD9C/4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877608;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=l1MpTQnNQKD1pZdLBCzjpe9zbvatX+8MM1Q4fojrInU=;
-	b=cvpc/c+FwBstzoeT63u89OFXcqOVUeFKJj17cexodJOmZSYC3yp7UqJcCRPBJ5qA6CFZ
-	 8n3PwMDosB9kVU/tCzvjYjWNT1NcX2exczQmJf02tIILQlgObR+wQNCBuMZwZqZ639aqn
-	 gC6w3XV0hXAWaDri2UJtq0EzBBWvf8FaD/C1lt1dHiaK+YTURaTjXSRuQpc6cri2Bn7LK
-	 1wl/cE176rjzAE/onY6bUbqWid7xuUVNmJdnjFdMVO5HG0HUxSwRosY2Hhq3QQQho/s4C
-	 PBy9JymTiphTrOh0xytaPZXqfu+EdFkojFjpkT8U28Y2O824EcaGOsqvVkC+1x21kyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877747;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Qul11lrZUnYIyikpnTb92f+dmRZs0b6MSi4p7TF+u0g=;
+	b=HymumrCYhiDPKpcWgY/3gai5uBYG5LyEQw+44sD4pgmTHc8vCTOucwVsWMIFjooYu7Fs
+	 hnPaFKkyn9v0PcnFeuMAMc0vj6BRDGJXz545nIH5pu1XRvIjYFzqWpqNoLjH/PkpcAIDB
+	 B/GShY/olNodMRYNOanliGCWwMXpBnr4GS51XgsCdEYzl6SWucWdiIcDSV4td9FOQIhsr
+	 IREWX9Vdde62rFPHliHKNfwrMh9FIQLxZFnNqSmg12ZRAaLXFjLBUhcTUQ4Hh7ZGnAo+X
+	 WsD3Wsw/3g9qCcDI+w5D0Gm9WrKCW9m+KUlBiRKdV9uN4KX04pYd4hWtIC+hcV3nhAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hsz/qa/i";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKCXCFPI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3524606B85B;
-	Mon, 21 Dec 2026 18:26:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59040606A69A;
+	Mon, 21 Dec 2026 18:29:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsz/qa/i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E7471F000D9;
-	Mon, 21 Dec 2026 18:26:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKCXCFPI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 903F61F000D9;
+	Mon, 21 Dec 2026 18:29:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797877607;
-	bh=l1MpTQnNQKD1pZdLBCzjpe9zbvatX+8MM1Q4fojrInU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hsz/qa/ifKzm5HcP3G+vYrUwSQsY3ilSrwJ99QijRZBJ8sZ/8JFc2bYKcE1TAMkN0
-	 H+HxL8V67TJEDlESd5ksGoD16aRAAdWQ3yFqatsyg/y879ITjc8BFZU1vpSvXBH6Oe
-	 XjnGBQfML63s4TMY9mLMp8m9ws+lZvJipmUTnbUCvBkfe/SmSBEM0Ko0Ns3usz0oEr
-	 YVxG1+0xVw2GNEmGGIfMRV2EvIRSb8XsbEdVTx0+IdyDYFmAolD37OQmfRrLZBwoYv
-	 qvj1489InLg3rJCSAniRtg/eUbMethwGfexHicIZDTWz8gYbGRj+Ha1q4m1LtdfOqR
-	 qz7onOTiiTKFw==
-Date: Mon, 21 Dec 2026 18:26:42 +0000
-From: Mark Brown <broonie@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Alexander Graf <graf@amazon.com>, Shivank Garg <shivankg@amd.com>,
-	Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>,
-	Ankur Arora <ankur.a.arora@oracle.com>, Greg KH <greg@kroah.com>,
-	Arnd Bergmann <arnd@arndb.de>, Mike Rapoport <rppt@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: Re: linux-next: build failure after merge of the char-misc tree
-Message-ID: <b9fa8b25-862a-4ce2-b91c-30c7b762b966@sirena.org.uk>
-References: <aylRLzGVXHE_k7th@sirena.org.uk>
- <c23ece04-ba9f-4937-9342-91056c189bb8@kernel.org>
+	s=k20260515; t=1797877746;
+	bh=Qul11lrZUnYIyikpnTb92f+dmRZs0b6MSi4p7TF+u0g=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=NKCXCFPIahGnBg8hhVHeBj/f5wti203ZPtWvrd8DDQmWQ9kcgEitvq1qrfGlfVsUs
+	 K5GEf6tIfyh9UZZgklwDCLfoY/UUGGqkggwkYH00negXEkGi1K9yQXAJUpIQCN99I3
+	 Wqx+rF8PMfIoyl2UkMPLmsjlC7d2wOjVTLoB/7E2pzmEbhvZ8sroklRVY7VyK5ZC5C
+	 euOCeR0ZlJZgs6iwrn1Rqp+hKtj9oMXwxYMhtJwMgiLPMMeUWUzEOAwKZabofX0tiD
+	 XUMKAsAAUnjAP88vco107AV8MU+VACVDWNURmLHvQzGFAFky5QkJT+8EGEMxnWjnty
+	 pUDR2AvMmIH2A==
+Message-ID: <9b340baf-4b07-4ab0-aff8-ba48c2b84fb6@kernel.org>
+Date: Mon, 21 Dec 2026 19:29:00 +0100
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -64,57 +51,102 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="iM4NRbX07cyxO/fq"
-Content-Disposition: inline
-In-Reply-To: <c23ece04-ba9f-4937-9342-91056c189bb8@kernel.org>
-X-Cookie: Love IS what it's cracked up to be.
+User-Agent: Mozilla Thunderbird
+Subject: Re: linux-next: build failure after merge of the char-misc tree
+To: Mark Brown <broonie@kernel.org>
+Cc: Alexander Graf <graf@amazon.com>, Shivank Garg <shivankg@amd.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>,
+ Ankur Arora <ankur.a.arora@oracle.com>, Greg KH <greg@kroah.com>,
+ Arnd Bergmann <arnd@arndb.de>, Mike Rapoport <rppt@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+ Linux Next Mailing List <linux-next@vger.kernel.org>
+References: <aylRLzGVXHE_k7th@sirena.org.uk>
+ <c23ece04-ba9f-4937-9342-91056c189bb8@kernel.org>
+ <b9fa8b25-862a-4ce2-b91c-30c7b762b966@sirena.org.uk>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
+ dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
+ QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
+ XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
+ Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
+ PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
+ WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
+ UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
+ jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
+ B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
+ ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
+ AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
+ 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
+ g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
+ ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
+ 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
+ /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
+ jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
+ DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
+ HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
+ 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
+ LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
+ 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
+ VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
+ /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
+ iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
+ 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
+ zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
+ azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
+ FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
+ sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
+ 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
+ EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
+ IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
+ 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
+ Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
+ sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
+ yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
+ 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
+ r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
+ 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
+ CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
+ qIws/H2t
+In-Reply-To: <b9fa8b25-862a-4ce2-b91c-30c7b762b966@sirena.org.uk>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+On 12/21/26 19:26, Mark Brown wrote:
+> On Mon, Dec 21, 2026 at 07:00:01PM +0100, David Hildenbrand (Arm) wrote:
+>> On 12/21/26 17:17, Mark Brown wrote:
+> 
+>>> After merging the char-misc tree, today's linux-next build (x86_64
+>>> allmodconfig) failed like this:
+> 
+>>> /tmp/next/build/drivers/virt/nitro_enclaves/ne_misc_dev.c:4500:8: error: use of undeclared identifier 'PROCESS_PAGES_NON_PREEMPT_BATCH'
+>>>  4500 |                      PROCESS_PAGES_NON_PREEMPT_BATCH);
+>>>       |                      ^
+> 
+>>> Caused by commit
+> 
+>>>   2dba97359cd78 (nitro_enclaves: Add NE_ALLOC_MEMORY ioctl)
+> 
+>>> interacting with commit
+> 
+>>>   ba9ec212f5839 (mm/memory: drop PROCESS_PAGES_NON_PREEMPT_BATCH)
+> 
+>> The merge window just opened. Why are we getting new material into -next that
+>> causes trouble?
+> 
+> Probably worth pointing out that this includes everything people added
+> between whenever I fetched the trees on Friday and when the merge window
+> opened on Sunday.  For -next stats I tend to count the start of the
+> merge window from the run after the merge window opens.  It is a bit
+> late, but not unreasonable for leaf stuff.
 
---iM4NRbX07cyxO/fq
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Well, it's *certainly* too late for me to indicate the conflict in my PR that
+was sent yesterday. Like Linus asked us to.
 
-On Mon, Dec 21, 2026 at 07:00:01PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/21/26 17:17, Mark Brown wrote:
+-- 
+Cheers,
 
-> > After merging the char-misc tree, today's linux-next build (x86_64
-> > allmodconfig) failed like this:
-
-> > /tmp/next/build/drivers/virt/nitro_enclaves/ne_misc_dev.c:4500:8: error: use of undeclared identifier 'PROCESS_PAGES_NON_PREEMPT_BATCH'
-> >  4500 |                      PROCESS_PAGES_NON_PREEMPT_BATCH);
-> >       |                      ^
-
-> > Caused by commit
-
-> >   2dba97359cd78 (nitro_enclaves: Add NE_ALLOC_MEMORY ioctl)
-
-> > interacting with commit
-
-> >   ba9ec212f5839 (mm/memory: drop PROCESS_PAGES_NON_PREEMPT_BATCH)
-
-> The merge window just opened. Why are we getting new material into -next that
-> causes trouble?
-
-Probably worth pointing out that this includes everything people added
-between whenever I fetched the trees on Friday and when the merge window
-opened on Sunday.  For -next stats I tend to count the start of the
-merge window from the run after the merge window opens.  It is a bit
-late, but not unreasonable for leaf stuff.
-
---iM4NRbX07cyxO/fq
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmspb2EACgkQJNaLcl1U
-h9C4dAf/aNBtK6Vg8UsyoYtJLigPNxmyuHjDpDq6jaFgXEXKIKD6HuEzfAFHU/mw
-ug3ibVGwJd9niObUlx1aDynhtLqmS++CYo7RzwmtBL3gyrVbE+uNZvmjRPsCIYMG
-6VNc8nsi7RHVA8lA+OpziupXVpZ6vGKS92h7U/wxRgYhNGB4YwV8RvTFFs9oeNyB
-vNj3hL5gZrOmCS4eSEza+N4JAN0XHo9sIm16bq89V5ql5yoHNlrXeeb2c1pyqgVP
-gzbxuTjUdvWwO1OFr4iu/HIlLGI1ec6DWPncx1PTzwDHd+8++DK3xgLvNiIvHh+q
-5E1dYvY4ekWdCKn+ngg5vJaS8pMpgA==
-=MbVD
------END PGP SIGNATURE-----
-
---iM4NRbX07cyxO/fq--
+David
