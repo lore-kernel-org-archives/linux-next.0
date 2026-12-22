@@ -1,77 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797932322;
-	b=ETMAVpkPZzT0G84zTZ7G/Mq2CjfctaiJ/n+UTlBGa1dE4MuAyq8nGVpcnfZpC4lyyTzX
-	 nAAVPtBcnA+kcrgDXrbe2wL6En8oJtwG7/1eG8s2K3Fm2wFNWH0IVbxuSkOcClkNX8zRm
-	 YkCfsB2DHoiQ0qNXde+BSPvteBCLr8KhJtRcjEcydPwlRPcFVgJoApPojlyX1LkQy6E8v
-	 J8r2SfhVeDwh7cLKthgPBhGIhvc1S8L3TXnzSRHUfwsMLWwx/nYJsp6QB3I9X+RZ6VXu5
-	 ovGy7fw0Rdbd2XxqzVI7yElU+HSf2v8RNLJ1rYGDckQMwe1YcZ3H+pdm7UnjKLbD59Q==
+	t=1797946354;
+	b=QhkdeaMmnD9DKgIoRlrYO3+dWiRLNvwbZkFSycPnd3hnBzCgvWnYwF/ABksbvVs+Lwu3
+	 cCbXU1BKCNv7OS0Krv6J49+/CAauNdJ6MArrGWvytJJlRWwl1MQxQ9/dqLx/12S7vpMGV
+	 SvwLu+LUoAillADYx5Eu6T3AnYcEQo59Neal9B0X3q+J8F34mf61IEqBENogWEW52n7Ag
+	 5/UH4xrcMqhgulY5m87dv2BA1c/V9M/MrmFVcMZvEyxPg6YzIqwvEFdQv5Noeshe+V97e
+	 48ki7AQMKnNnlkBDKUyI2zfvBisJnpDGIfCGTpXpQZyWqxDIn6MRp3+hRZM9ruVZb+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932322;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=mYT+h+MsSnshLdEmQs1RiF0XrStYzUfB7RxBg5vrXg0=;
-	b=mRGxL4yRJJiHqxvj8fDJnnIN5fowmAJRDHVmB5qGxqyXBu4VRX3O6JSsrcfcuH2dzd6y
-	 FiPEJp2sCD68r0qIwG6w4OTfdCDMeVwFyDoulQfQbw4rSw4Me51BvUQWPdSF2XlqDOlkd
-	 6fIWuPN4mM5X3/ga6xQ1H0UTJAhFxqMUXiENhMc09NfHBAmNkuKDRYDunc4QthOFP2TUE
-	 nl4CTvRXz+jNX9hEVz6kqwnwDsWdc361/lbsrGqf8ABYK6CPXzuNU9MtGyLiR992spXaK
-	 mrf0Bb34J2vBNoezvjma/6tk0XJ2OW83824hPYwZW0DbolNhHUg38TFUHzwSiw6pO1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946354;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=Tgo/t3+KczBR2eoUJDI8De3h9ojDQeSNtdqgdMUII+o=;
+	b=E9K681x6VNbwCK0+YM04wUZFcv/yvZCBnOuortZwt/nPTr6qhwiWcsdyULpir4vihTz2
+	 3a50j9YmD7y3CpfT3Sq4cQi4ar7dT/SPOZ+rEj0yL2W6LBedcgKUeBZQZJ5NTnCAcgwsk
+	 eIwoGLZ7m9VeRFJyRH5i6cn3s/oG5JqtibAS9ythDf+3Z3YRK/6vGgEw0xu/T76jY6pW9
+	 0kiqiJGKRG/kF6rRYoRMrdMPeQBac+SB0+ner5r0szzFO0nVgfP5SNdJkZEN2F7l8YghM
+	 WdoErOr4Iz/zMFqpgSmFQny8SeRuOZjbEEXe3ZXFwEYxOl2sjyF4m0LJrP5SBlsMoJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.181
-Received: from mail-vk1-f181.google.com (mail-vk1-f181.google.com [209.85.221.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQdtFUE2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8C7606A333
-	for <linux-next@vger.kernel.org>; Tue, 22 Dec 2026 09:38:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B8C7606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vk1-f181.google.com with SMTP id 71dfb90a1353d-5f1cbc9f25aso173507e0c.2
-        for <linux-next@vger.kernel.org>; Tue, 22 Dec 2026 01:38:41 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797932321; x=1798537121;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mYT+h+MsSnshLdEmQs1RiF0XrStYzUfB7RxBg5vrXg0=;
-        b=kH+Q0tKDMYEZ2Hf1ucTPF/sw7fcw5X0AYFUt6utEzA6hH1vV/IGNFFvfJGitdBwvlQ
-         4x049cDKj8BxwhALe5nrGdCgn8nvyZrEu4JxGsIs7SUEn5W1lg0QrKr/caxui6+pZhIp
-         wUvW6Qf9SshWorAcelWbvQrLd5HSlADpylP9+WHDD/BiKsL8mtb1W1XLSBZdpNVML5Vr
-         /54ItvUFbbXGAFUunPZzmLPF356lW7bVs7u9BLSH2wQ3k7D8dCtDEUuuL5EHMK4AqBqW
-         lgaKYvabQnfkUEKlQb9mibZh3vwYBKUGMmodMRo5FXRm9al5JtQUKBnpG2PEpTk4ydKs
-         Rv6w==
-X-Forwarded-Encrypted: i=1; AL+hErFVghjRMkbyUFAz9OiynYozCSaunCnH4gBOJ4gZdsW53qKS2As/y+9nPlEAJjs4JhRNcrBZY3TjgmFM@vger.kernel.org
-X-Gm-Message-State: AB4q+uGO9U24fBTPmzhgPpLdilGvy/rBJ24cgYSnef546JNuBVN+RKga
-	7Ei+nz+q660Y/dqRtKs48WPdlSM/y0i4jGjnr5TGMayvJcv/4wyAUi587P6+9tLq
-X-Gm-Gg: AZFdTZc68bhBzfXXb7TYTckemA43+12crJwfyOu1GZXYPNBl89FXhx/gdj8onLeOZ0H
-	2FUpRqPdfSzLNjZDfhOeeoUjDymJ5YQ8Aoj/7EtunHRnFjuTQ1321YJOTLYzUIiCLV2w90fm0Zc
-	KHEgYVfvdx0e/cUOJMlT0Da5dQsS1ErQk8P0uYyX7Qce41+bY/Ukl+TdqthPWa8wdSf7bAV39b1
-	/ubztpaKNUwxCcYsnx2LDI0mhYlzML1J/DYv+p5FMWvQ/cZre9NgLPPvZybjfu8137Xg4DDE8cH
-	/ATBFC7kxUt1Vh/HhXzm5QuoC0SCo8rc3sQp5msI8Tzy5dV7RQdmohyzWzZv5pizINvHBEZkNq5
-	PZWNcmtD5P/i75h2qsTLBI1v6eNoYulNrLpIyxWT3DhEWSnPGJTFev8xTMX1nibCZCSzWlsdSK2
-	U1WnAwjsijYI6dVNxjN3kalT3c1MbPY0HJ2cMrAuaXgf7YuY40wUkK7xea0yHahf4IW4TMjRTjk
-	/wvdyeQeLLc8AKytbLFXQeaxg3wnIsZDtQwb2ckLDpdE4cyOEl+lhLa1LhrpI/msvj8vkOKkuVn
-	Vrkq9URIU3xsJmmkSYAVYjF0La7B9Wz+su6liMRGcacMGsI5Pm6dGVkkvg5K4wRmNnIMDW7QpUl
-	BaL5JMQw0u7AfWQ==
-X-Received: by 2002:a05:6123:92:b0:5ef:cbcb:3e68 with SMTP id 71dfb90a1353d-5f1f4be0064mr311283e0c.23.1797932320519;
-        Tue, 22 Dec 2026 01:38:40 -0800 (PST)
-Received: from mail-vs1-f49.google.com (mail-vs1-f49.google.com. [209.85.217.49])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d9014eb3sm2860578e0c.6.2026.12.22.01.38.38
-        for <linux-next@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 01:38:38 -0800 (PST)
-Received: by mail-vs1-f49.google.com with SMTP id ada2fe7eead31-7dd8bc634c0so134132137.3
-        for <linux-next@vger.kernel.org>; Tue, 22 Dec 2026 01:38:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH30rvR4fC5ieikUo7G81vd97bXeqXT/9I9AVEbdrrjhzjrfeTFB3OUSwYWqLc34mtAK+w71g3MQZgB@vger.kernel.org
-X-Received: by 2002:a05:6102:3f0c:b0:7cc:a3a4:2a04 with SMTP id
- ada2fe7eead31-7ddbfe5c9f8mr355529137.3.1797932318230; Tue, 22 Dec 2026
- 01:38:38 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A906C606A31A;
+	Tue, 22 Dec 2026 13:32:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQdtFUE2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5FCB1F000DA;
+	Tue, 22 Dec 2026 13:32:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797946354;
+	bh=Tgo/t3+KczBR2eoUJDI8De3h9ojDQeSNtdqgdMUII+o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hQdtFUE2Ei0aoOSeESEVsGaermgTSCkloBs3NLpxhuL7g78uf1MncpksvAxKthYWg
+	 YgPR7uIvo6X18fvUHknLpV9DX/bo4KWeCceUdT1G1jLWn+fjZynT5b4GvLcvsr/64E
+	 rQ4e5DRYisRGlJUaAtD2pQwuet8SWweULFezEb7r8xJyG1Fep+rEtE365a4Oii9z4n
+	 qjEU8tfoC8n5ZXTGZIuTR7mRsuz/SQiZqjIHQvQMRb1eXrJoZWOZhxPEuUt3WggsnH
+	 LOygHcOdAHKyvqCv/PjZkeLcrkduvZ2IPxi//vU5x+PKWZETHrmVRbgMf86YZkHDCP
+	 tMIRxQb00i+Ug==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id BED9A39F5C47; Tue, 22 Dec 2026 13:32:21 +0000 (GMT)
+Date: Tue, 22 Dec 2026 13:32:21 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: David Airlie <airlied@redhat.com>,
+	Matthew Auld <matthew.auld@intel.com>,
+	Logatharshan Thothiralingam <Logatharshan.Thothiralingam@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	DRI <dri-devel@lists.freedesktop.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: Re: linux-next: build failure after merge of the drm-tip tree
+Message-ID: <7553a6fe-b8b8-4197-9722-cb881f55b713@sirena.org.uk>
+References: <ayk9fVtuh6G5pFE-@sirena.org.uk>
+ <CAMwc25qZ+kBxVbpJFaHzDX6fFXPXo8BCast5OkBitHAa08s-EQ@mail.gmail.com>
+ <DNQP81U048OR.2K5KWHZM9079J@kernel.org>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -81,87 +66,39 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <axbi8Z2liwL0t9Y9@sirena.org.uk>
-In-Reply-To: <axbi8Z2liwL0t9Y9@sirena.org.uk>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Tue, 22 Dec 2026 10:38:26 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdW=PdC1MvoOLUFueMqYg8Ut23ksaLwO79b7P8C0YhfYRw@mail.gmail.com>
-X-Gm-Features: Aa3M54qMMmS8kLuF-ukBXQROSjAtq2Zd3-p0Mq4kEHJTtiVyl_Arzd1S-mQrIW4
-Message-ID: <CAMuHMdW=PdC1MvoOLUFueMqYg8Ut23ksaLwO79b7P8C0YhfYRw@mail.gmail.com>
-Subject: Re: linux-next: manual merge of the usb tree with the qcom tree
-To: Mark Brown <broonie@kernel.org>, arm-soc <soc@kernel.org>
-Cc: Greg KH <greg@kroah.com>, Andy Gross <agross@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Elson Serrao <elson.serrao@oss.qualcomm.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>, 
-	Konrad Dybcio <konradybcio@kernel.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Dveczn6Pfq9yGBFy"
+Content-Disposition: inline
+In-Reply-To: <DNQP81U048OR.2K5KWHZM9079J@kernel.org>
+X-Cookie: Phasers locked on target, Captain.
 
-Hi Mark, soc,
 
-Thanks for your resolution!
+--Dveczn6Pfq9yGBFy
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Mon, 7 Dec 2026 at 17:48, Mark Brown <broonie@kernel.org> wrote:
-> Today's linux-next merge of the usb tree got a conflict in:
->
->   Documentation/devicetree/bindings/soc/qcom/qcom,eud.yaml
->
-> between commits:
->
->   931e632655ccd ("dt-bindings: soc: qcom: eud: Add per-path child nodes for UTMI routing")
->   b990e0cc9a29d ("dt-bindings: soc: qcom: eud: add the QCM2290 EUD")
+On Mon, Dec 21, 2026 at 09:38:31PM +0100, Danilo Krummrich wrote:
+> On Mon Dec 21, 2026 at 9:34 PM CET, David Airlie wrote:
+> > I don't think this problem is in drm-tip, but we get a silent merge
+> > conflict when merging into Linus tree which has to be solved on his
+> > end.
 
-Actually the above two commits conflicted semantically, too, as both
-commits added an "allOf:"-section.
+> I think it was, I checked when I received Mark's mail. AFAICS, it was
+> immidiately fixed by commit eb0220c1e994 ("drm-next merge fix: drop duplicate
+> amdgpu_vm_flush_entities definition") in drm-tip/rerere-cache.
 
-> from the qcom tree and commit:
->
->   7db55c8bd5424 ("dt-bindings: soc: qcom: eud: Add per-path child nodes for UTMI routing")
->
-> from the usb tree.
->
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
+Yeah, I verified that the issue was present in the source tree before
+reporting since it was so obviously a merge issue.
 
-> --- a/Documentation/devicetree/bindings/soc/qcom/qcom,eud.yaml
-> +++ b/Documentation/devicetree/bindings/soc/qcom/qcom,eud.yaml
-> @@@ -145,19 -133,6 +145,18 @@@ allOf
->         properties:
->           ports: false
->
-> - allOf:
-    ^^^^^^
-This indeed has to be removed.
-The duplicate is still present in the qcom tree and in soc/for-next.
+--Dveczn6Pfq9yGBFy
+Content-Type: application/pgp-signature; name="signature.asc"
 
->  +  - if:
->  +      properties:
->  +        compatible:
->  +          contains:
->  +            const: qcom,qcm2290-eud
->  +    then:
->  +      required:
->  +        - qcom,tcsr-reg
->  +    else:
->  +      properties:
->  +        qcom,tcsr-reg: false
->  +
->   additionalProperties: false
->
->   examples:
+-----BEGIN PGP SIGNATURE-----
 
-Gr{oetje,eeting}s,
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayp74QAKCRAv73Ows9A4
+ieYfAP9B75YGnj43PBa3apJ7LGhZ9PanT3roOu9tvj3L8BW5kQD+K39N6F/tqiKe
+5EtJH9gOIxpXjddgyIn7t1IK9ukSRAE=
+=bYB2
+-----END PGP SIGNATURE-----
 
-                        Geert
-
--- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+--Dveczn6Pfq9yGBFy--
