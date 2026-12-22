@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946354;
-	b=QhkdeaMmnD9DKgIoRlrYO3+dWiRLNvwbZkFSycPnd3hnBzCgvWnYwF/ABksbvVs+Lwu3
-	 cCbXU1BKCNv7OS0Krv6J49+/CAauNdJ6MArrGWvytJJlRWwl1MQxQ9/dqLx/12S7vpMGV
-	 SvwLu+LUoAillADYx5Eu6T3AnYcEQo59Neal9B0X3q+J8F34mf61IEqBENogWEW52n7Ag
-	 5/UH4xrcMqhgulY5m87dv2BA1c/V9M/MrmFVcMZvEyxPg6YzIqwvEFdQv5Noeshe+V97e
-	 48ki7AQMKnNnlkBDKUyI2zfvBisJnpDGIfCGTpXpQZyWqxDIn6MRp3+hRZM9ruVZb+A==
+	t=1797960978;
+	b=MbtqTM3AO6MnfPd9lblGs9pROys3/SmximqymknpyDFr5HqiXar0XKuPUSajRnHWtRXB
+	 sUCug29A1bZprpnBc6hTk3Z7eA/HOddYMt/74P2P9E4Wi3WiKZAQKFoMOod9L5/UOpvcY
+	 zEAX/G+c5eiXHz2jex8svKxSBfTWUCmw6Y0Ut32fhzqC9IE+dErW6rzAT42LnhFGhQ1Dc
+	 8BrCzCSCnI+tQZKINFg/utVdFYJgftvmFfTZlWUPXyRfh1B1rbgVZQUxFnqAuUuUGOy4I
+	 hhIs8xp4fbU0LRb2SmDdtz64/zRxzSiWz94/k15zJFlj0KPN5z7Rm/2RF5NqBhuL71A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946354;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=Tgo/t3+KczBR2eoUJDI8De3h9ojDQeSNtdqgdMUII+o=;
-	b=E9K681x6VNbwCK0+YM04wUZFcv/yvZCBnOuortZwt/nPTr6qhwiWcsdyULpir4vihTz2
-	 3a50j9YmD7y3CpfT3Sq4cQi4ar7dT/SPOZ+rEj0yL2W6LBedcgKUeBZQZJ5NTnCAcgwsk
-	 eIwoGLZ7m9VeRFJyRH5i6cn3s/oG5JqtibAS9ythDf+3Z3YRK/6vGgEw0xu/T76jY6pW9
-	 0kiqiJGKRG/kF6rRYoRMrdMPeQBac+SB0+ner5r0szzFO0nVgfP5SNdJkZEN2F7l8YghM
-	 WdoErOr4Iz/zMFqpgSmFQny8SeRuOZjbEEXe3ZXFwEYxOl2sjyF4m0LJrP5SBlsMoJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960978;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=n3RHDFPhy27OVSnLbyf74n0s9Rj+DfmBgR3VtfYM2CE=;
+	b=sIiMu2QMG224DMD3CoF3U5S214fP+YZCJIH+tuN+tpAWwwjlK0g6Qx5lcAeDOroZk6yF
+	 KYOQ5XqDZkTJ5VvB3/3GUDjGx97o1PT6IZNHS0mwF1VrMDVEMC/JHtut09SR8GDd7S/sG
+	 mLPtoP+8N3fc8qYy+dBm4fBMSPsO7/gzpdNU6n8BauUZBZkTnygMi+PYi7J63aIem9KwI
+	 igXsHfS4ii9E/VlI5G/sQbXH6Pu1/e4qQgZYD52yY3v5sTHz7E1sNcYWPkAmjdoIpJFti
+	 Z6WN6YRNIoKz7sFAwSqmEScRTRWvmmndAwRvuzj55X8KZKZ4TZCSGB7XXbomTIcTVlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQdtFUE2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrcdoT+3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A906C606A31A;
-	Tue, 22 Dec 2026 13:32:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E4C606A31A;
+	Tue, 22 Dec 2026 17:36:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQdtFUE2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5FCB1F000DA;
-	Tue, 22 Dec 2026 13:32:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrcdoT+3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4CBE1F000D9;
+	Tue, 22 Dec 2026 17:36:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946354;
-	bh=Tgo/t3+KczBR2eoUJDI8De3h9ojDQeSNtdqgdMUII+o=;
+	s=k20260515; t=1797960978;
+	bh=n3RHDFPhy27OVSnLbyf74n0s9Rj+DfmBgR3VtfYM2CE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hQdtFUE2Ei0aoOSeESEVsGaermgTSCkloBs3NLpxhuL7g78uf1MncpksvAxKthYWg
-	 YgPR7uIvo6X18fvUHknLpV9DX/bo4KWeCceUdT1G1jLWn+fjZynT5b4GvLcvsr/64E
-	 rQ4e5DRYisRGlJUaAtD2pQwuet8SWweULFezEb7r8xJyG1Fep+rEtE365a4Oii9z4n
-	 qjEU8tfoC8n5ZXTGZIuTR7mRsuz/SQiZqjIHQvQMRb1eXrJoZWOZhxPEuUt3WggsnH
-	 LOygHcOdAHKyvqCv/PjZkeLcrkduvZ2IPxi//vU5x+PKWZETHrmVRbgMf86YZkHDCP
-	 tMIRxQb00i+Ug==
-Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id BED9A39F5C47; Tue, 22 Dec 2026 13:32:21 +0000 (GMT)
-Date: Tue, 22 Dec 2026 13:32:21 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: David Airlie <airlied@redhat.com>,
-	Matthew Auld <matthew.auld@intel.com>,
-	Logatharshan Thothiralingam <Logatharshan.Thothiralingam@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	DRI <dri-devel@lists.freedesktop.org>,
+	b=HrcdoT+3uYKQLJHFfqxi52YDXsNXv8kOuyzUoyGd8EYuLz5lCuoALALtSxmhul47u
+	 GmVgQ79rsI7zSgjIcV/31y1Uq/Hb53RimRDx636kMfXe6RJQqf1Fs7PUERqErqeNlk
+	 /8Y90EjTIA+GEZ689UhebpZG1p1e1Bpesw5qyhV1TCAGNDDW8Jaocd1bi77LnNmOLf
+	 nPhJufF9ueDitZcAFB5p+wRctx/Ko4GrSCV4lAQn1zJsScQrOFSUurn7fwDWCQ0zdI
+	 r8IVRcBjKqXstLNz5Pc5Dk6VqAts5ZKXsRg1qSfmqYL4nxUGCqekgiy1rgRcoruURn
+	 qOiPKRAFn5A3A==
+Date: Tue, 22 Dec 2026 10:36:14 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>, Mark Brown <broonie@kernel.org>
+Cc: Greg KH <greg@kroah.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: Re: linux-next: build failure after merge of the drm-tip tree
-Message-ID: <7553a6fe-b8b8-4197-9722-cb881f55b713@sirena.org.uk>
-References: <ayk9fVtuh6G5pFE-@sirena.org.uk>
- <CAMwc25qZ+kBxVbpJFaHzDX6fFXPXo8BCast5OkBitHAa08s-EQ@mail.gmail.com>
- <DNQP81U048OR.2K5KWHZM9079J@kernel.org>
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	"Rafael J. Wysocki" <rafael@kernel.org>
+Subject: Re: linux-next: manual merge of the tty tree with the driver-core
+ tree
+Message-ID: <20261222173614.GA3797562@ax162>
+References: <axwLU9vcC7BlIzTi@sirena.org.uk>
+ <DNPPLVQ5T61Y.15HGFYJZT0NGA@kernel.org>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -66,39 +62,96 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Dveczn6Pfq9yGBFy"
-Content-Disposition: inline
-In-Reply-To: <DNQP81U048OR.2K5KWHZM9079J@kernel.org>
-X-Cookie: Phasers locked on target, Captain.
-
-
---Dveczn6Pfq9yGBFy
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <DNPPLVQ5T61Y.15HGFYJZT0NGA@kernel.org>
 
-On Mon, Dec 21, 2026 at 09:38:31PM +0100, Danilo Krummrich wrote:
-> On Mon Dec 21, 2026 at 9:34 PM CET, David Airlie wrote:
-> > I don't think this problem is in drm-tip, but we get a silent merge
-> > conflict when merging into Linus tree which has to be solved on his
-> > end.
+On Sun, Dec 20, 2026 at 05:43:55PM +0100, Danilo Krummrich wrote:
+> This resolution seems incorrect, please see below.
+> 
+> [...]
+> 
+> > diff --combined rust/kernel/serdev.rs
+> > index fd998b68b74f3,0cd10dedd171a..0000000000000
+> > --- a/rust/kernel/serdev.rs
+> > +++ b/rust/kernel/serdev.rs
+> > @@@ -81,6 -76,7 +76,6 @@@ unsafe impl<T: Driver> driver::Registra
+> >           unsafe {
+> >               (*sdrv.get()).driver.name = name.as_char_ptr();
+> >               (*sdrv.get()).probe = Some(Self::probe_callback);
+> >  -            (*sdrv.get()).remove = Some(Self::remove_callback);
+> >               (*sdrv.get()).driver.of_match_table = of_table;
+> >               (*sdrv.get()).driver.acpi_match_table = acpi_table;
+> >           }
+...
+> I think the correct resolution is to retain Self::remove_callback, so the
+> resolution I came up with is:
+> 
+> diff --cc rust/kernel/serdev.rs
+> index fd998b68b74f,0cd10dedd171..c60a2e9d4738
+> --- a/rust/kernel/serdev.rs
+> +++ b/rust/kernel/serdev.rs
+> @@@ -209,6 -172,24 +172,11 @@@ impl<T: Driver> Adapter<T>
+>           })
+>       }
+> 
+> +     extern "C" fn remove_callback(sdev: *mut bindings::serdev_device) {
+>  -        // SAFETY: The serial device bus only ever calls the remove callback with a valid pointer
+>  -        // to a `struct serdev_device`.
+>  -        //
+>  -        // INVARIANT: `sdev` is valid for the duration of `remove_callback()`.
+>  -        let sdev = unsafe { &*sdev.cast::<Device<device::CoreInternal<'_>>>() };
+>  -
+>  -        // SAFETY: `remove_callback` is only ever called after a successful call to
+>  -        // `probe_callback`, hence it's guaranteed that `Device::set_drvdata()` has been called
+>  -        // and stored a `Pin<KBox<PrivateData<'_, T>>>`.
+>  -        let private_data = unsafe { sdev.as_ref().drvdata_borrow::<PrivateData<'_, T>>() };
+>  -
+>  -        T::unbind(sdev, private_data.driver_data());
+>  -
+>  -        // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to `serdev_device`.
+>  -        unsafe { bindings::serdev_device_pause_rx(sdev.as_raw()) };
+> ++        // SAFETY: `sdev` is guaranteed to be a valid pointer to `serdev_device`.
+> ++        unsafe { bindings::serdev_device_pause_rx(sdev) };
+> +     }
+> +
+>       extern "C" fn receive_buf_callback(
+>           sdev: *mut bindings::serdev_device,
+>           buf: *const u8,
 
-> I think it was, I checked when I received Mark's mail. AFAICS, it was
-> immidiately fixed by commit eb0220c1e994 ("drm-next merge fix: drop duplicate
-> amdgpu_vm_flush_entities definition") in drm-tip/rerere-cache.
+This resolution requires undoing the removal of .remove in the first quoted
+hunk above, right? I see the following/warning error in next-20261221:
 
-Yeah, I verified that the issue was present in the source tree before
-reporting since it was so obviously a merge issue.
+  error: associated function `remove_callback` is never used
+     --> rust/kernel/serdev.rs:174:19
+      |
+  126 | impl<T: Driver> Adapter<T> {
+      | -------------------------- associated function in this implementation
+  ...
+  174 |     extern "C" fn remove_callback(sdev: *mut bindings::serdev_device) {
+      |                   ^^^^^^^^^^^^^^^
+      |
+      = note: `-D dead-code` implied by `-D warnings`
+      = help: to override `-D warnings` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
 
---Dveczn6Pfq9yGBFy
-Content-Type: application/pgp-signature; name="signature.asc"
+  error: aborting due to 1 previous error
 
------BEGIN PGP SIGNATURE-----
+  make[4]: *** [rust/Makefile:839: rust/kernel.o] Error 1
 
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayp74QAKCRAv73Ows9A4
-ieYfAP9B75YGnj43PBa3apJ7LGhZ9PanT3roOu9tvj3L8BW5kQD+K39N6F/tqiKe
-5EtJH9gOIxpXjddgyIn7t1IK9ukSRAE=
-=bYB2
------END PGP SIGNATURE-----
+Applying this resolves it for me.
 
---Dveczn6Pfq9yGBFy--
+diff --git a/rust/kernel/serdev.rs b/rust/kernel/serdev.rs
+index 74a7fbbd4968..c60a2e9d4738 100644
+--- a/rust/kernel/serdev.rs
++++ b/rust/kernel/serdev.rs
+@@ -76,6 +76,7 @@ unsafe fn register(
+         unsafe {
+             (*sdrv.get()).driver.name = name.as_char_ptr();
+             (*sdrv.get()).probe = Some(Self::probe_callback);
++            (*sdrv.get()).remove = Some(Self::remove_callback);
+             (*sdrv.get()).driver.of_match_table = of_table;
+             (*sdrv.get()).driver.acpi_match_table = acpi_table;
+         }
+-- 
+Cheers,
+Nathan
