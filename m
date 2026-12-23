@@ -1,75 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962567;
-	b=IAN/sEjMV9K5CooKhIME4ljxrWwbf//ewHCigUgGPY4/dRX3fQWIffKnjbzvzUoYNgPT
-	 jkNFJ+8himorLE3UDkn+olu5Gopj86dxfM3o8UTU0jW+X/mjmExcZ+T7ptjfNt4LxokHu
-	 0akPzYKv2Q7O2aQIufy7EH34/kKzOStammKI+LWrf9ZF8O32ceMeJl2NhZ3TIIwnkyk0D
-	 GnLRqYi+n2WNlIAPPzjSsdeswy9qrcIGpP+iDGry3I3IeYB2AV21l0gx7/khSkzmSnipC
-	 HhFNVYfM7T2GebeensWHgPCtvuvd1GMLSU/NVLG6HlM/eA+yk2/R8cnijIXiIv8/PDw==
+	t=1797997649;
+	b=c/1CK9lIhDcpDwMDQr7k29MDCOXRAOGgNs+s/clFca3Vz7Cflq8Y42jhEHm0eSvYwWh0
+	 TCezjSlv6YjW87BKL8KGbvRLWe0fkWZLsxwN0a5a60QDaxAstCfVAJgp+Y/BziNOutgKF
+	 xJsArgxTxDwTxt8viyID7nyNYJdYGEoHbOj0EMXgAyhDRw5HurvH1iXVTsgCt6zXB5tPf
+	 R420ml9YA9KqKZXHW8+Q9CLUP9UOlvqQbmWwxlgRJk1sAK7im8TLt1rAbHj/dyUwzkOeB
+	 qgWY0RqiPP1dEADCfj/OEpFiQUp/v//5Md0VzR75wpg+20DYwFNXvPHwDMXeHr5rsCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962567;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=u1EzgeXb9pXUy4b41fHTjyupz8etw3HP6zW6A2APDg4=;
-	b=puA2pdhzMCbLekmrTuSwyOgwmjWhaW9SAJudBjzF7MHskiROiTGiPzuUMOoD9ucBjRYh
-	 9FnZRtqMFbm+bGGhDM6mryaXZWYE/ItqrEqwuJVzZ4hpyNywsQEvJAnoPe2cxEV+ogIkp
-	 kLYWZolj/ShtyuqPgK7e6inlG5y5sxKNbTjyxjpddD1FYgFf8STKpdbONcxL5vUqg4L0Q
-	 339oI7EovLP0+EM7UspVFBp/h9GSe4EnBHn2XUhtEa9+H1OfKDZZ0zGZB3kmeRClK7KGs
-	 iaxU0iqMTGwRuLNMTtMDk2ncFwS0i0ycjPscMy19PJhpH2IPRiEPzMLcdtEDKrG/AUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997649;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/cAuexDXo5SWQ7H9yu0lwrhSTqdbdvykTfXrgDFVU+g=;
+	b=JeaO3naG17Ex+cWOu8hPwTQABeAypTyEg70lMwN4LPIPgGTaDN+v4FNAS3X1L+35M2Gc
+	 lhkd+tt8EkXBhwiHsnuVVM5lhLPHiS7ckRhCYcj3cP60xw5Qmevs0sGJi+wT7zRzh7lE3
+	 ygZs1Y+DmAenvzg6TakunoGQPc+Sgjx0IwNHB2O5eHJNcRMDOJjUg5TFHK24Grz1ijeXU
+	 Gf6Hn2DdAMrXsoC67mkBCAZqQ8UJZGMtmpsjt0RxHaq/FukahrZ1PTYdgs9O19OuYbE2Q
+	 HP6kt9PNrxAjV+zg9yTvaiWb3t5LnVnYLrzC5Q+OJgsZiEU8rxtbMWw7up0bwr4Fuag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVsDstST;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lN9FJEs2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9DF8606A339
-	for <linux-next@vger.kernel.org>; Tue, 22 Dec 2026 18:02:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BC3606A31A;
+	Wed, 23 Dec 2026 03:47:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVsDstST
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48CFF1F000DA;
-	Tue, 22 Dec 2026 18:02:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lN9FJEs2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F081F000D9;
+	Wed, 23 Dec 2026 03:47:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797962567;
-	bh=u1EzgeXb9pXUy4b41fHTjyupz8etw3HP6zW6A2APDg4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fVsDstSTnE3T5WmVkSGth9PsXEhxXkn8U1H2NHqX/3rjAC1bFxeAmoCSnKQnwI2g0
-	 Zi1FGT6glfPRZKoAx+P+2JHgb8L2yToKml3aWn4047PQiPkOBoF1Ny2FusCuF9bicg
-	 iB+sx66eID1aBsyMYnUCCsnMr62n3ainrowLCLxyiN8CNoUXIwx15sWE8+VER1FeUX
-	 fnDJ6zL5oiCk0ONe1cyxXJUh74jKqOsjxzdOKVySFjpmh0mq8C+uSQq6KIdUOCVihf
-	 GxiWFlVU25gxcSh2WQlVpBKNOIf+8KBZudixbYM89nljYxojgrizRP4Ey+1pWFyZZ3
-	 jy3FQEkYsHHWg==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id C78DE198003A;
-	Tue, 22 Dec 2026 13:02:45 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-02.internal (MEProxy); Tue, 22 Dec 2026 13:02:45 -0500
-X-ME-Sender: <xms:Rbsqa91yeAbCPB2V5MiY4xBuSDlfAfgODGG9o8CsrflknyBpkamosw>
-    <xme:Rbsqa-GTIPeJuEFF1agGbnMqmT-P_x5Kr6fuazj-1ZZpBcRHYP3P2VEQJVnAK7K8j
-    z8BcpblYleQBkjY9UV1x_b_d4UfRASrNCzAQgVxDr9CTERdLGMpXg8>
-X-ME-Received: <xmr:Rbsqa0irZReU6xcjBPU-lRnAO6xTtNebVjwEeucgk6LGp1bPpNRyLbv4_pAZx_JreVi1>
-X-ME-Proxy-Cause: dmFkZTEHe/Tn4FWJgxt1afY3gdc79gE1O0Rr09duQ3sDx7AMNYh/bh1tFfeTcVapAZUaXg
-    8AwJKsklQSFLHWCECQa/VB/PcnbK215uSbHFtEXyEhXRhC73pBpxr1qnoSnuJ5nhtQqTlU
-    FHvi0f9Vdl9eN7U0vQi0Oy+MRveGTAd5wiVfwjsCLOlnx4X0CzWwtvlEUzQWlg+t+Ojp/M
-    jtt2thHRbzQETvIZ0DaZuYRAwQ+fqPMR6AQtUgwT4TqyGQV72Jh7EwdYDSXejy/KK6OG9T
-    /dlHYE8lFu8vjSGhYDn22S6+OLxOstiaWny0fwZK/G+WKWc/0bURNQoUWtGe/XKeonm3Jp
-    MqOoAE4eWZL+a4Qy/3pOacDbOs/dxTwpZ3t65X14kkWFDIaWtvDlki0qiycoAJSPHM39nU
-    HVLRd2DbczDMLBedGblG/+ReIAXqAIsceCn3DNZaOsZPEy+hJieVKyFSEH9xF2twFRrnET
-    N2ZBsxjqSqhebj5PauOmOUO4L1/V4964ctCKxtfBzjLOxOaY2o4rEVuDfHFquw7aJZPGuJ
-    fY5drmbs3SWAwiodjo9nAlfYGn3xu7KIJxoE4Pt6E8YeN9vPdMEXM+XVEzvOt9Ywltp70E
-    SlhV1b6U9TuiU8F0vdyZQ0hTdZJ2tYujhriaAvYexqSSFMwc1eVqPZATeg7A
-X-ME-Proxy: <xmx:Rbsqa5CbRIXG32dCTtPS4_jy8EAphY5a6HbKVuzUz5mbjTU_Vov71w>
-    <xmx:Rbsqa-TsfC2ST2vr_VOZyETS9lIdscRNV6Kd7AjAUyHMEtb3Zymybw>
-    <xmx:Rbsqa2WV6edaFUg5XEJqsvX7Ed-NhIWVa9nSOMMd7EoxEmxogWaKbg>
-    <xmx:Rbsqa_cu53CN0laVbQB0qtjoIYXxBp3MgXdV1HBcDIyn42eyjLVHXg>
-    <xmx:Rbsqa6Ke4VFJpNd-P6l4nQCqtTET7LDaMwkBFgV51PoTpa6nHZIQqrHk>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 13:02:43 -0500 (EST)
-Message-ID: <f95b3457-bed0-4604-ba9f-d79b87f2083b@kernel.org>
-Date: Tue, 22 Dec 2026 19:02:42 +0100
+	s=k20260515; t=1797997648;
+	bh=/cAuexDXo5SWQ7H9yu0lwrhSTqdbdvykTfXrgDFVU+g=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=lN9FJEs2EZ+ul2RgFRTATBoPCP+T3y+aVIv1Fql1R/YlygnTdHLUFIx5/pLfen4b3
+	 +R/D1iCKQvY2hUOiy/vZyFJngSnF0JiAmfpzm46h1Xvr7Z3Oib07iNs6sxrxbCgp+3
+	 WtYqATzw5xHF4qCon4KunVJNv5Hq37dwUSuFmUPQQ9ZhZ4TUw+wI2p6uHiL3GNn8hL
+	 Y/EzF+S4vWj6KDh6PTQplE4YW5PY94px8AlZfVBj0re5HdwfgCZlk55jwJJbK8bsci
+	 KCUvT+WE/XkESuWXEX8oAn5K3flBulk7L/33nFsWQuBFC0s1dHCX7ImfG1Ihon/M8b
+	 XlIkbKvK9X9uw==
+Date: Tue, 22 Dec 2026 21:47:27 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Niklas Cassel <cassel@kernel.org>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Mark Brown <broonie@kernel.org>
+Subject: Re: linux-next: manual merge of the pci tree with the origin tree
+Message-ID: <20261223034727.GA3603175@bhelgaas>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -79,40 +62,111 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: linux-next: manual merge of the tty tree with the driver-core
- tree
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: Mark Brown <broonie@kernel.org>, Greg KH <greg@kroah.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
- Linux Next Mailing List <linux-next@vger.kernel.org>,
- Markus Probst <markus.probst@posteo.de>,
- "Rafael J. Wysocki" <rafael@kernel.org>
-References: <axwLU9vcC7BlIzTi@sirena.org.uk>
- <DNPPLVQ5T61Y.15HGFYJZT0NGA@kernel.org> <20261222173614.GA3797562@ax162>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261222173614.GA3797562@ax162>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayVl48E9u5RJTqwQ@sirena.org.uk>
 
-On 12/22/26 6:36 PM, Nathan Chancellor wrote:
-> Applying this resolves it for me.
+[cc->to: Niklas, Sebastian; to->cc: Mark]
+
+On Fri, Dec 18, 2026 at 04:57:07PM +0000, Mark Brown wrote:
+> Hi all,
 > 
-> diff --git a/rust/kernel/serdev.rs b/rust/kernel/serdev.rs
-> index 74a7fbbd4968..c60a2e9d4738 100644
-> --- a/rust/kernel/serdev.rs
-> +++ b/rust/kernel/serdev.rs
-> @@ -76,6 +76,7 @@ unsafe fn register(
->          unsafe {
->              (*sdrv.get()).driver.name = name.as_char_ptr();
->              (*sdrv.get()).probe = Some(Self::probe_callback);
-> +            (*sdrv.get()).remove = Some(Self::remove_callback);
->              (*sdrv.get()).driver.of_match_table = of_table;
->              (*sdrv.get()).driver.acpi_match_table = acpi_table;
->          }
-Yes, this is correct.
+> Today's linux-next merge of the pci tree got a conflict in:
+> 
+>   drivers/pci/controller/dwc/pcie-dw-rockchip.c
+> 
+> between commit:
+> 
+>   8e6f678dfd09b ("PCI: dw-rockchip: Clear stale link down interrupt before unmasking it")
+> 
+> from the origin tree and commits:
+> 
+>   6e7b93e6aa30d ("PCI: dw-rockchip: Add helper function for enhanced LTSSM control mode")
+>   f38ea4f25fd24 ("PCI: dw-rockchip: Add helper function for controller mode")
+>   5a791b38a9b6a ("PCI: dw-rockchip: Add helper function for DLL interrupts")
+> 
+> from the pci tree.
+> 
+> I fixed it up (see below) and can carry the fix as necessary. This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
 
-Thanks,
-Danilo
+I think the resolution in linux-next is correct, but Niklas and
+Sebastian, if you have a minute, can you double-check it?
+
+https://git.kernel.org/linus/8e6f678dfd09b ("PCI: dw-rockchip: Clear
+stale link down interrupt before unmasking it") was merged for v7.4.
+
+The v7.4 upstream rockchip_pcie_rc_reset_root_port() is
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/pci/controller/dwc/pcie-dw-rockchip.c?id=v7.4#n900.
+
+https://git.kernel.org/cgit/linux/kernel/git/pci/pci.git/commit/?id=8e00bdba9fa8
+("PCI: dw-rockchip: Add helper function for DLL interrupts") is queued
+for v7.5 and conflicts with 8e6f678dfd09b.
+
+The next-20261221 resolution in rockchip_pcie_rc_reset_root_port() is:
+https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tree/drivers/pci/controller/dwc/pcie-dw-rockchip.c?id=next-20261221#n988
+
+I *think* it's right, but it does look funny that while most
+PCIE_CLIENT_INTR_MASK_MISC updates are encapsulated in
+rockchip_pcie_unmask_dll_interrupts(), we still have that lonely
+single update at the top of rockchip_pcie_rc_reset_root_port().
+
+> diff --cc drivers/pci/controller/dwc/pcie-dw-rockchip.c
+> index 2ef7ae97eb10b,99fe69bc65a17..0000000000000
+> --- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+> +++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+> @@@ -690,11 -754,31 +754,36 @@@ static void rockchip_pcie_enable_enhanc
+>   {
+>   	u32 val;
+>   
+> - 	rockchip_pcie_writel_apb(rockchip, PCIE_LINK_REQ_RST_NOT_INT,
+> - 				 PCIE_CLIENT_INTR_STATUS_MISC);
+> + 	/* Enable the enhanced control mode of signal app_ltssm_enable */
+> + 	val = FIELD_PREP_WM16(PCIE_LTSSM_ENABLE_ENHANCE, 1);
+> + 	if (delay_link_training_after_reset)
+> + 		val |= FIELD_PREP_WM16(PCIE_LTSSM_APP_DLY2_EN, 1);
+> + 	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_HOT_RESET_CTRL);
+> + }
+>   
+> - 	/* unmask hot reset/link-down reset */
+> + static void rockchip_pcie_set_controller_mode(struct rockchip_pcie *rockchip, u32 mode)
+> + {
+> + 	rockchip_pcie_writel_apb(rockchip, PCIE_CLIENT_SET_MODE(mode),
+> + 				 PCIE_CLIENT_GENERAL_CON);
+> + }
+> + 
+> + static void rockchip_pcie_unmask_dll_interrupts(struct rockchip_pcie *rockchip,
+> + 						bool link_event)
+> + {
+> + 	u32 val;
+> + 
+> ++	/* Clear the stale link-down event latched during reset in RC mode. */
+> ++	if (rockchip->data->mode == DW_PCIE_RC_TYPE)
+> ++		rockchip_pcie_writel_apb(rockchip, PCIE_LINK_REQ_RST_NOT_INT,
+> ++					 PCIE_CLIENT_INTR_STATUS_MISC);
+> ++
+> + 	/* Unmask hot reset/link-down reset event */
+>   	val = FIELD_PREP_WM16(PCIE_LINK_REQ_RST_NOT_INT, 0);
+> + 
+> + 	/* Unmask DLL link up/down event */
+> + 	if (link_event)
+> + 		val |= FIELD_PREP_WM16(PCIE_RDLH_LINK_UP_CHGED, 0);
+> + 
+>   	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_INTR_MASK_MISC);
+>   }
+>   
+> @@@ -957,7 -1033,6 +1040,7 @@@ static int rockchip_pcie_rc_reset_root_
+>   
+>   	/* Ignore errors, the link may come up later */
+>   	dw_pcie_wait_for_link(pci);
+> - 	rockchip_pcie_rc_unmask_link_down(rockchip);
+> ++	rockchip_pcie_unmask_dll_interrupts(rockchip, false);
+>   	dev_dbg(dev, "Root Port reset completed\n");
+>   	return ret;
+>   
+
+
