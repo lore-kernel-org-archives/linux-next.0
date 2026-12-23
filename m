@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997649;
-	b=c/1CK9lIhDcpDwMDQr7k29MDCOXRAOGgNs+s/clFca3Vz7Cflq8Y42jhEHm0eSvYwWh0
-	 TCezjSlv6YjW87BKL8KGbvRLWe0fkWZLsxwN0a5a60QDaxAstCfVAJgp+Y/BziNOutgKF
-	 xJsArgxTxDwTxt8viyID7nyNYJdYGEoHbOj0EMXgAyhDRw5HurvH1iXVTsgCt6zXB5tPf
-	 R420ml9YA9KqKZXHW8+Q9CLUP9UOlvqQbmWwxlgRJk1sAK7im8TLt1rAbHj/dyUwzkOeB
-	 qgWY0RqiPP1dEADCfj/OEpFiQUp/v//5Md0VzR75wpg+20DYwFNXvPHwDMXeHr5rsCw==
+	t=1798050026;
+	b=sfDdMUK3G7Pbssu5yd76x4/8YYsydohdJJXvU5n2lnbt5LhkqwbCxPwYmzlBGnToq/iJ
+	 sMpVV6sYbCLVGRUEpfqzuf6IAwGWIv/NAT3olDPIcdUluiRzMq0xI3UQM3GB3UOUVWp+j
+	 pADNdrkEYNgh5hB5EjN2YUlvxZqg3YFkL8+IkZOW5CqmmMi/bbPFki6vTotVwHcLpg+bh
+	 pmvm39COo5yYQhIWq93NSEmYewFmCvpBT8xl+iu7PP1NMHjaM31GbOemeNVb49HoFi/hn
+	 ZAbvwhnV266johM3PYfYHCN0Xd4yF7rH1OwHGBUfNlAG9//PP4tlAAjcbz1kcdjCpEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798050026;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/cAuexDXo5SWQ7H9yu0lwrhSTqdbdvykTfXrgDFVU+g=;
-	b=JeaO3naG17Ex+cWOu8hPwTQABeAypTyEg70lMwN4LPIPgGTaDN+v4FNAS3X1L+35M2Gc
-	 lhkd+tt8EkXBhwiHsnuVVM5lhLPHiS7ckRhCYcj3cP60xw5Qmevs0sGJi+wT7zRzh7lE3
-	 ygZs1Y+DmAenvzg6TakunoGQPc+Sgjx0IwNHB2O5eHJNcRMDOJjUg5TFHK24Grz1ijeXU
-	 Gf6Hn2DdAMrXsoC67mkBCAZqQ8UJZGMtmpsjt0RxHaq/FukahrZ1PTYdgs9O19OuYbE2Q
-	 HP6kt9PNrxAjV+zg9yTvaiWb3t5LnVnYLrzC5Q+OJgsZiEU8rxtbMWw7up0bwr4Fuag==
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=dCS6refpwflkixvi+kYYhbtlEO+5RFePsefwxa/wtlA=;
+	b=mwNccWgaiez4M71ab730jBD0LDowms2Ip22jbvE378c7s1y17zAzJAMBy3at2LL+TZza
+	 jTx5yXVlhInMrzgh9bW7KFChyGQ8zzZ7U3sIL0K5HDoMMu10/xYdSF3Q9WdUNABAWljxh
+	 pjUUz3LBgUM1/Rd+vugMuUXs4DO0vs3pUYAf8x1TAYPxP1bPi/7JlqmUSVOLs8bxU6G85
+	 Rjh3Jhx3RHki3486clSbEF32Re5IJir9T1L9n/WeLPA3/EbjfpNW4UJWfnTFGrvf6jiFw
+	 iOR3OzVl2u9fRItgD0AFXf/Gd2W39JmC4RJrKHq5GqqdGKAeR6lQ0pobVAVtCqlzlEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lN9FJEs2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nA1Ml4fQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BC3606A31A;
-	Wed, 23 Dec 2026 03:47:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F6A606A31A;
+	Wed, 23 Dec 2026 18:20:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lN9FJEs2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F081F000D9;
-	Wed, 23 Dec 2026 03:47:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nA1Ml4fQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DD391F000D9;
+	Wed, 23 Dec 2026 18:20:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797997648;
-	bh=/cAuexDXo5SWQ7H9yu0lwrhSTqdbdvykTfXrgDFVU+g=;
+	s=k20260515; t=1798050025;
+	bh=dCS6refpwflkixvi+kYYhbtlEO+5RFePsefwxa/wtlA=;
 	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=lN9FJEs2EZ+ul2RgFRTATBoPCP+T3y+aVIv1Fql1R/YlygnTdHLUFIx5/pLfen4b3
-	 +R/D1iCKQvY2hUOiy/vZyFJngSnF0JiAmfpzm46h1Xvr7Z3Oib07iNs6sxrxbCgp+3
-	 WtYqATzw5xHF4qCon4KunVJNv5Hq37dwUSuFmUPQQ9ZhZ4TUw+wI2p6uHiL3GNn8hL
-	 Y/EzF+S4vWj6KDh6PTQplE4YW5PY94px8AlZfVBj0re5HdwfgCZlk55jwJJbK8bsci
-	 KCUvT+WE/XkESuWXEX8oAn5K3flBulk7L/33nFsWQuBFC0s1dHCX7ImfG1Ihon/M8b
-	 XlIkbKvK9X9uw==
-Date: Tue, 22 Dec 2026 21:47:27 -0600
+	b=nA1Ml4fQFAsJAxSZE+2dWP5CP36cBpHlyIUcNW6OlDvrikwcsPT7GzKKDKR42y9Ut
+	 YspIABUdYX0tkWL8ynenRCvKG70ZFXN6yYs3QkNJommR0VQTLbVsfAWxY9OjnZfjeK
+	 kEZ0ITIJES6SyHbWJ1c5qLiWbPMuZGZCprtZbHL68KqjRJ9QAjmP2N9NdSsvpezjHG
+	 JsbbJpfTK6XKC3qT2O2skoY2TNWlv+0Amkvbq5K4m8HjShxrO0jNAAqct/OF2g8rrP
+	 awIdwzDvdVxh9j6Je62KOAXwa1BAYhFQuZk8ZfV0MQ6i6Hg4x3wTFyoY2hFprWEHq3
+	 Ml5XsxyQtL/+Q==
+Date: Wed, 23 Dec 2026 12:20:24 -0600
 From: Bjorn Helgaas <helgaas@kernel.org>
-To: Niklas Cassel <cassel@kernel.org>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
+To: David Matlack <dmatlack@google.com>
+Cc: Mark Brown <broonie@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
 	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Mark Brown <broonie@kernel.org>
-Subject: Re: linux-next: manual merge of the pci tree with the origin tree
-Message-ID: <20261223034727.GA3603175@bhelgaas>
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>
+Subject: Re: linux-next: manual merge of the liveupdate tree with the pci tree
+Message-ID: <20261223182024.GA4042101@bhelgaas>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -62,111 +65,76 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <ayVl48E9u5RJTqwQ@sirena.org.uk>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CALzav=e=uyZ_2n17VvvnPzKoMA1ShyTDMGX2rOUj0E-+LbAk2A@mail.gmail.com>
 
-[cc->to: Niklas, Sebastian; to->cc: Mark]
+On Wed, Dec 09, 2026 at 03:46:08PM -0800, David Matlack wrote:
+> On Tue, Dec 8, 2026 at 7:22 AM Mark Brown <broonie@kernel.org> wrote:
+> >
+> > Hi all,
+> >
+> > Today's linux-next merge of the liveupdate tree got a conflict in:
+> >
+> >   drivers/pci/probe.c
+> >
+> > between commit:
+> >
+> >   a9bc2749955f8 ("PCI: Free device name when pci_setup_device() fails")
+> >
+> > from the pci tree and commit:
+> >
+> >   829409039d8fb ("PCI: liveupdate: Track incoming preserved PCI devices")
+> >
+> > from the liveupdate tree.
+> >
+> > I fixed it up (see below) and can carry the fix as necessary. This
+> > is now fixed as far as linux-next is concerned, but any non trivial
+> > conflicts should be mentioned to your upstream maintainer when your tree
+> > is submitted for merging.  You may also want to consider cooperating
+> > with the maintainer of the conflicting tree to minimise any particularly
+> > complex conflicts.
+> >
+> > diff --cc drivers/pci/probe.c
+> > index adf29201acb9e,222ad696a1581..0000000000000
+> > --- a/drivers/pci/probe.c
+> > +++ b/drivers/pci/probe.c
+> > @@@ -2215,11 -2212,6 +2221,12 @@@ int pci_setup_device(struct pci_dev *de
+> >
+> >         /* We found a fine healthy device, go go go... */
+> >         return 0;
+> >  +
+> >  +free_name:
+> >  +      kfree_const(dev->dev.kobj.name);
+> > ++      pci_liveupdate_cleanup_device(dev);
+> >  +      pci_release_of_node(dev);
+> >  +      return err;
 
-On Fri, Dec 18, 2026 at 04:57:07PM +0000, Mark Brown wrote:
-> Hi all,
+I think this is the wrong order.  I think it should be:
+
+  pci_liveupdate_cleanup_device(dev);
+  kfree_const(dev->dev.kobj.name);
+  pci_release_of_node(dev);
+
+which is the reverse of the initialization order:
+
+  pci_set_of_node(dev);
+  dev_set_name(&dev->dev, ...);
+  pci_liveupdate_setup_device(dev);
+
+In the PCI pull request, I will suggest resolving the conflict with
+pci_liveupdate_cleanup_device() first unless someone suggests
+otherwise.
+
+pci_liveupdate_cleanup_device() does use pci_WARN(), which uses
+dev_name().
+
+> >   }
+> >
+> >   static void pci_configure_mps(struct pci_dev *dev)
 > 
-> Today's linux-next merge of the pci tree got a conflict in:
+> Thanks Mark, this looks right to me.
 > 
->   drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> 
-> between commit:
-> 
->   8e6f678dfd09b ("PCI: dw-rockchip: Clear stale link down interrupt before unmasking it")
-> 
-> from the origin tree and commits:
-> 
->   6e7b93e6aa30d ("PCI: dw-rockchip: Add helper function for enhanced LTSSM control mode")
->   f38ea4f25fd24 ("PCI: dw-rockchip: Add helper function for controller mode")
->   5a791b38a9b6a ("PCI: dw-rockchip: Add helper function for DLL interrupts")
-> 
-> from the pci tree.
-> 
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
-
-I think the resolution in linux-next is correct, but Niklas and
-Sebastian, if you have a minute, can you double-check it?
-
-https://git.kernel.org/linus/8e6f678dfd09b ("PCI: dw-rockchip: Clear
-stale link down interrupt before unmasking it") was merged for v7.4.
-
-The v7.4 upstream rockchip_pcie_rc_reset_root_port() is
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/pci/controller/dwc/pcie-dw-rockchip.c?id=v7.4#n900.
-
-https://git.kernel.org/cgit/linux/kernel/git/pci/pci.git/commit/?id=8e00bdba9fa8
-("PCI: dw-rockchip: Add helper function for DLL interrupts") is queued
-for v7.5 and conflicts with 8e6f678dfd09b.
-
-The next-20261221 resolution in rockchip_pcie_rc_reset_root_port() is:
-https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tree/drivers/pci/controller/dwc/pcie-dw-rockchip.c?id=next-20261221#n988
-
-I *think* it's right, but it does look funny that while most
-PCIE_CLIENT_INTR_MASK_MISC updates are encapsulated in
-rockchip_pcie_unmask_dll_interrupts(), we still have that lonely
-single update at the top of rockchip_pcie_rc_reset_root_port().
-
-> diff --cc drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> index 2ef7ae97eb10b,99fe69bc65a17..0000000000000
-> --- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> +++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> @@@ -690,11 -754,31 +754,36 @@@ static void rockchip_pcie_enable_enhanc
->   {
->   	u32 val;
->   
-> - 	rockchip_pcie_writel_apb(rockchip, PCIE_LINK_REQ_RST_NOT_INT,
-> - 				 PCIE_CLIENT_INTR_STATUS_MISC);
-> + 	/* Enable the enhanced control mode of signal app_ltssm_enable */
-> + 	val = FIELD_PREP_WM16(PCIE_LTSSM_ENABLE_ENHANCE, 1);
-> + 	if (delay_link_training_after_reset)
-> + 		val |= FIELD_PREP_WM16(PCIE_LTSSM_APP_DLY2_EN, 1);
-> + 	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_HOT_RESET_CTRL);
-> + }
->   
-> - 	/* unmask hot reset/link-down reset */
-> + static void rockchip_pcie_set_controller_mode(struct rockchip_pcie *rockchip, u32 mode)
-> + {
-> + 	rockchip_pcie_writel_apb(rockchip, PCIE_CLIENT_SET_MODE(mode),
-> + 				 PCIE_CLIENT_GENERAL_CON);
-> + }
-> + 
-> + static void rockchip_pcie_unmask_dll_interrupts(struct rockchip_pcie *rockchip,
-> + 						bool link_event)
-> + {
-> + 	u32 val;
-> + 
-> ++	/* Clear the stale link-down event latched during reset in RC mode. */
-> ++	if (rockchip->data->mode == DW_PCIE_RC_TYPE)
-> ++		rockchip_pcie_writel_apb(rockchip, PCIE_LINK_REQ_RST_NOT_INT,
-> ++					 PCIE_CLIENT_INTR_STATUS_MISC);
-> ++
-> + 	/* Unmask hot reset/link-down reset event */
->   	val = FIELD_PREP_WM16(PCIE_LINK_REQ_RST_NOT_INT, 0);
-> + 
-> + 	/* Unmask DLL link up/down event */
-> + 	if (link_event)
-> + 		val |= FIELD_PREP_WM16(PCIE_RDLH_LINK_UP_CHGED, 0);
-> + 
->   	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_INTR_MASK_MISC);
->   }
->   
-> @@@ -957,7 -1033,6 +1040,7 @@@ static int rockchip_pcie_rc_reset_root_
->   
->   	/* Ignore errors, the link may come up later */
->   	dw_pcie_wait_for_link(pci);
-> - 	rockchip_pcie_rc_unmask_link_down(rockchip);
-> ++	rockchip_pcie_unmask_dll_interrupts(rockchip, false);
->   	dev_dbg(dev, "Root Port reset completed\n");
->   	return ret;
->   
-
-
+> Bjorn (PCI) and Pasha, Mike, Pratyush (Live Update): How do you want
+> to handle this for 7.5?
