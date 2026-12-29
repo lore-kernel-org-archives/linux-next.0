@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798547924;
-	b=nz0KrZvS5w5UXOkW2/9jkFePU0CIHeJqjv6gvdi5QC/Asqh7tr1kwkdeAe4106b136/d
-	 VCDA35849xTzk3bM7DWhhTgaAmUKOgtADP3zsljQxWZxjyJseGp2NzVRoJKmy/z3nxUDA
-	 nDozooM6liV+DiRWCMw31T6hVIBGyoJSxBinbiGThI1tCvQbIBQvle3/sTlc2rU4++AD5
-	 AyU5fQ7dSRdipjPZnAQZdjio3p7VrQ1SZJlts5PadeXl8qRzCq2LSxvTECjlP4cv+Je/A
-	 tInXG5d6zjBIfCoB2DkoI7BoHhpvhF5Ufhv03IkinFKwulFqYH7rSjEo7ZudT2V3qqA==
+	t=1798549687;
+	b=hVhDybNtHav/PVQn3+UH7At5V7nn0Sn8k5uwwcnYakcYX65ch6VSBgShwhFm15f50B76
+	 u/MJIz/SVmftxp/nGx6xcuLRjPjzdwG/pnCIREG3kCAg1TLBzjN046bUF37ZrMyR6yL/g
+	 Xf8Yl1inGWnA0LDZbtGf9YAFOtW2DNmTVQC4sn4Dn6mzSaRMlFqHDRvV8Lmc/A9+GNNu0
+	 2tRJV9j5VT0RFnuFcWAF7SrxI9taq3sROt0K49ID8MWqDxrZDETqJnqQqYjjlJhPBwCzv
+	 33jnRmdFfOLgDEx4bXmnPiT9mi6l3BhrzkriiGJgTAAvY0AiysXOJMe8GImxoowNPrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798547924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549687;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=YVEFkfxX0B2U5Eh5Rt6SXP9cfc/SrkUnh/sl8G5GNw4=;
-	b=kkdSdlVXhF55SCfoqc2A8wyOxh2eHQp/f8Bew6OjBaKICHh+LYVG0amim34jMH+nxoya
-	 CMO+pFnOBuokVNaYcj15LSgH0GsZO5LmZYC1t7haRUCA7tPZYcEUGgCB9Tks2FoJv+erQ
-	 ediBDKzBh/eRiuej526kmI/dppK4h+DzwLwbetczR25f2JDZwiMHnMZRouk0q2OVJCJdx
-	 fmuM653np35S4TlyAw1UWOTCwK/c56AzVZukShhN1VNDKqY54HPp3vuhHWZMzEfQslyn1
-	 0jY20axM95DrFTOfaX27pbmNGhPTu0273reoeDGh4FlcuwKiUB9du5HXu4RstFoUd3g==
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=CIT4TAAV0IzuKK5YmrBihzCPFKnAwixkaiUjD1GwFtU=;
+	b=r6naoXO5b9xpCFIm9OBtSD+MddnZOT+UI9MEiTNMWFK/G6/xDQmrp6VAOdp4WbgQ2lIE
+	 +vSZ5h9kMLunwDXSKYKs8CYI9MB2m0mkZpVwmz2Yd02jR3hDBhPWXoK9r8tkP/cmSHCZP
+	 dJoVg5AXO9k/tI4E6wYPcDNGqN9P7phdwuKzUZ8nTB1VzyB1CDN7aIqV9nuo0NSK6AERj
+	 mmy5L6y9qOC5fWRZ4QLUQRiV9Z10zOSYQ5CgdGgjIbgccwcI2jiABJlrk955KrS0yZ0NX
+	 Dqn310xh/9BL3gJEh/Eox6m7z3En5yBrMDXOJZ2THZt53FeCRnFCExUM5vfsF9wLbWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hx1Ul8iY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7u30zqe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22574606A31F
-	for <linux-next@vger.kernel.org>; Tue, 29 Dec 2026 12:38:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8CA606A31F;
+	Tue, 29 Dec 2026 13:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hx1Ul8iY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1638F1F000D9;
-	Tue, 29 Dec 2026 12:38:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7u30zqe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EE671F000D9;
+	Tue, 29 Dec 2026 13:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798547923;
-	bh=YVEFkfxX0B2U5Eh5Rt6SXP9cfc/SrkUnh/sl8G5GNw4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hx1Ul8iYC8rtVIIObfvKSTNCcc1M+n298BHgMM0HJ40H8MD90uWoFKy9Pv11qzvX8
-	 1HYxIvJC8PGk2UYR7kI3dw+pZcbc7eGzH9FQ0L2mQ4UoeVBb92rYHU1kb/yEtCIjvu
-	 N9jEUxoMTf88W4KKBJJQg97VLmJZFvOWFzCAdE9arw7odFL45dVh5Lx3l71CTZObVA
-	 LA209rlZdI84E5JeJgDtZlw1qpAS9VBRZliuUYRvDxzDkxKnw6He+wqKohbdSeQaIz
-	 2lW4x8f8enixVDmEQFCmejwaCFgfg4ZgljEwQfR1dU630+Q4L8YN0InKy6Wjy2bBmJ
-	 sAqBmn/GCKa1A==
-Date: Tue, 29 Dec 2026 12:38:40 +0000
+	s=k20260515; t=1798549686;
+	bh=CIT4TAAV0IzuKK5YmrBihzCPFKnAwixkaiUjD1GwFtU=;
+	h=Date:From:To:Cc:Subject;
+	b=h7u30zqewBysiaROSUNDSLdp5LMkyEFmIVIhaKOhVaERx2N0shCF1+667JWszQaA9
+	 Po3DehquSTYwb5zDjrf9vpsp4AqFKpcA/Qoj7r+rJPzpdKVGQUOGweKfh+eoCny9Sb
+	 pzxRB8do2f5hiZN7jf1gmjksXeRrXb77vUs5VsWyA9wC9ds87LextkVMALBjGjskjW
+	 zaFgQBxfn8BsQr36z0dsBV47u/6mIHcPzPtLEB1Opjr8xD8z42bL7yJF7yuuBdLUFi
+	 OsO0dEd4hdY6BE+2pz5c3KMk3BUoLAM9HaGde3Ad3oh/jbN63NpEG+WRmwshdyVx5G
+	 eUyiP/SQ9kuvA==
+Date: Tue, 29 Dec 2026 13:08:02 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: linux-next <linux-next@vger.kernel.org>
-Subject: Re: Update i2c branches
-Message-ID: <05a4c50a-ed67-4ce7-818b-ff52d3eed12b@sirena.org.uk>
-References: <azLnKQED0Qxwnq13@zenone.zhora.eu>
+To: David Sterba <dsterba@suse.cz>
+Cc: Christian Brauner <brauner@kernel.org>, David Sterba <dsterba@suse.com>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: manual merge of the btrfs tree with the origin tree
+Message-ID: <azOwsrA5k75LMphn@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -57,59 +59,100 @@ List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="2loOfeWi6PG3HU8j"
+	protocol="application/pgp-signature"; boundary="VD+v4ZSnIhisiL/0"
 Content-Disposition: inline
-In-Reply-To: <azLnKQED0Qxwnq13@zenone.zhora.eu>
-X-Cookie: <wiggy> bwah, vodka in my mouse
 
 
---2loOfeWi6PG3HU8j
+--VD+v4ZSnIhisiL/0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 28, 2026 at 11:52:55PM +0100, Andi Shyti wrote:
-> Hi Mark,
->=20
-> as I'm introducing a new workflow for I2C maintenance, could you
-> please replace the following branches:
->=20
-> i2c/i2c-fixes
-> i2c/i2c-next
->=20
-> with a single one:
->=20
-> i2c/i2c-next-2
->=20
-> The new branch will contain both fixes and non-fix patches,
-> including those intended for future pull requests. These are
-> identified by the "*-2" suffix.
+Hi all,
 
-What's the goal with this change?  From the point of view of -next this
-is worse, as well as the main -next branch we also publish pending-fixes
-which merges only fixes.  This is then tested by CI systems in addition
-to the main branch, we've had some issues in the past where people sent
-fixes to Linus that had unexpected dependencies on non-fix changes and
-this aims to catch them.
+Today's linux-next merge of the btrfs tree got a conflict in:
 
-It is very common (and TBH helpful) for trees to pre-merge their fixes
-branches but that doesn't preclude also publishing the fixes branch,
-that is very common.  It doesn't cause any problems for -next and keeps
-the pending-fixes coverage for the fixes.
+  fs/btrfs/fs.h
 
---2loOfeWi6PG3HU8j
+between commits:
+
+  66a86e9471ea8 ("Merge tag 'for-7.5-tag' of git://git.kernel.org/pub/scm/l=
+inux/kernel/git/kdave/linux")
+  45677fbe80a65 ("btrfs: zoned: don't wait for a zone finish after a filesy=
+stem error")
+  268b7090038e8 ("btrfs: don't set SB_RDONLY after filesystem errors")
+
+=66rom the origin tree and commit:
+
+  a1629a5ca594c ("btrfs: zoned: don't wait for a zone finish after a filesy=
+stem error")
+
+=66rom the btrfs tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --combined fs/btrfs/fs.h
+index b2efa1f7a69f5,de6ddb4745846..0000000000000
+--- a/fs/btrfs/fs.h
++++ b/fs/btrfs/fs.h
+@@@ -1183,15 -1183,6 +1183,15 @@@ static inline int btrfs_need_cleaner_sl
+  		btrfs_fs_closing(fs_info);
+  }
+ =20
+ +/*
+ + * Set and cleared with SB_RDONLY on mount and remount but set alone afte=
+r an
+ + * error. Use this instead of sb_rdonly() at runtime.
+ + */
+ +static inline bool btrfs_fs_rdonly(const struct btrfs_fs_info *fs_info)
+ +{
+ +	return test_bit(BTRFS_FS_STATE_RO, &fs_info->fs_state);
+ +}
+ +
+  static inline void btrfs_wake_unfinished_drop(struct btrfs_fs_info *fs_in=
+fo)
+  {
+  	clear_and_wake_up_bit(BTRFS_FS_UNFINISHED_DROPS, &fs_info->flags);
+@@@ -1221,12 -1212,15 +1221,12 @@@ static inline bool btrfs_is_shutdown(co
+  static inline void btrfs_force_shutdown(struct btrfs_fs_info *fs_info)
+  {
+  	/*
+ -	 * Here we do not want to use handle_fs_error(), which will mark the fs
+ -	 * read-only.
+ -	 * Some call sites like shutdown ioctl will mark the fs shutdown when
+ -	 * the fs is frozen. But thaw path will handle RO and RW fs
+ -	 * differently.
+ -	 *
+ -	 * So here we only mark the fs error without flipping it RO.
+ +	 * A shutdown isn't an error, so don't use btrfs_handle_fs_error().
+ +	 * BTRFS_FS_STATE_RO doesn't touch SB_RDONLY, so it's fine while the
+ +	 * filesystem is frozen, e.g. for the shutdown ioctl.
+  	 */
+  	WRITE_ONCE(fs_info->fs_error, -EIO);
+ +	set_bit(BTRFS_FS_STATE_RO, &fs_info->fs_state);
+  	clear_and_wake_up_bit(BTRFS_FS_NEED_ZONE_FINISH, &fs_info->flags);
+  	if (!test_and_set_bit(BTRFS_FS_STATE_EMERGENCY_SHUTDOWN, &fs_info->fs_st=
+ate)) {
+  		btrfs_crit(fs_info, "emergency shutdown");
+
+--VD+v4ZSnIhisiL/0
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmszqc8ACgkQJNaLcl1U
-h9DSRAf/VTODN2QU2IM1M+ZZV6V2baVkIcSdPHu7M3MfpcMLfGoEC2hMHuH68siN
-dVY5bYtWU3k+xyF8SKcNWnxGJsOUktScnqWgDQST7gVcGwIChqJFJux4KejSqXgh
-7jiNRW/+5asGjC0vGc1wqOne2YuBQKpz7we13tGFU/2Qa3YtnL4+ypQNyox3gnrh
-gy4mt0VOfl0b06w3BfIvfP75xFAbBENFfWUdqonFuZs36ZocvEBuzwv3OfjXk4hi
-Z2I5994O5V/n6Wtn8Up6J0XDzLdbV8Q1T8gLTBYVWmjGDyF6duhMD0cxXaZUwtJK
-mdcJW34qlFjcu8GwHyZuWR/Z6gpqVA==
-=+woN
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmszsLEACgkQJNaLcl1U
+h9C0ngf/TK6+76o2LRoStaFexnDZzlecfmNZbhSVWD/iXwm1NMyKyAL3aoFdDSPu
+DeJbyfpbxcIP2jgM7KnwHFer/Nu/G6p6JfEBF5Bx4K24o+mCIa+Bvpb3cHJGGdaF
+aY8csgtO4SZKvtKtRh1uxIYTdj2kiELPwABGIOULvRNnV0kYW4MaYLEJ8nWxxCxI
+zILaG+cu0ERks02D/h6BQaYCdUKwZ7hcE8KVFNWIlhi89nYa5MU1M3PuS8/rnPVi
+oUoegrOKrwR2hTd3dPl9IFfc2VTKJ+FI+Y7c5PpJe5iP399yaqUV9mnH2gmRh+U9
+6jKvy88HvWR7ttrPJpisPb3McUPJdA==
+=KE41
 -----END PGP SIGNATURE-----
 
---2loOfeWi6PG3HU8j--
+--VD+v4ZSnIhisiL/0--
