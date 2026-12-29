@@ -1,52 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798555322;
-	b=TMBhzvdNDq51XzIqDeVexIgx8Tjzxw7S7OcQPu+ZjgywGCQGyKggmOCB4u1FJ4/3dEH2
-	 AmS0sGHH3FulD2a7vlsgumZfsFHeFqZAHKc0O4DF9c5Z15mAOSqtI2stsNe+d2++M+ubc
-	 yaB6uJ5FribFoqEr4cWpxXm/1R53l1q9kuDPMiPE2/bjO1IeQIQS8VR75D+XujsTsOmlX
-	 CVoSGLtpbjkdPUKWEyP+Me5AlBZBZmJC4makC8hqc/BxEOg90Fb1nhXWcggj/ahnrYttP
-	 pX6HRoFOKckmheQYEw1mHs+ko0RHUkMVKi25er5R+5NhgjX1S1tdBHPV4J+pwspDLEg==
+	t=1798555694;
+	b=HLb6iBCzCiV+plk/j8BWJuemWZxJeqLWKjuC/zmrXgoCyuHvxz1y0fYxPvaD4gKkTNWR
+	 emH3TwoXGBc9c9VLy0uExwslZ1CNCfVWl9kYhzoXOjNPJrH5dUCxmomoEdOa7rmteTBhB
+	 /r+k/X9CJFJYtwzAEMMXkddbqU930S8rWD+j3a1gc+TeUj5xeNnfVB/R9/h+F7yOyK14E
+	 1ahH7C7KTuQ4dO5XbRGIW6w2tsBQGYYC0eqMB14z1A5pB72EWg3OoxjaUc1leDeWnT3bc
+	 6REx1nKijJxTNdekkInAFB3yIRjuvXZLSkcgjktONOI58bYHp7I5oN9601dht9Lf2Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555322;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=+eRc4sFoFuzpq5hNfcMlBy5hs9kkAVUgkkfz2yVnxFY=;
-	b=t/iLTt+TFQG8F7ITZ9g8YiJSfRcd/ykGjQe15xyLEdNlB32zTIMbklIn9w9QTFKN3vnB
-	 s5DyILfn5i4y9l2mLPpBPApM5F5QUK/ptbbLtIuXYGfDKEpyc3g0/H2Ufv8HzDWliUFBD
-	 5mM95v4Ivk39AU5uFeo9vhlODJLxWe4jOrLXrFh9ef+BjZjU3yxbtsZExZkrimBP47oZJ
-	 DFbbdrfB7tQZbgF1YdUOeBr1UYtTyNyq8whl0TQuY2KDBHSBof0siurVYSS9JdV1EAz8e
-	 yE43LaITU8AvDWLFOfeMqp6DZPx+AHA5i0oTd6TbQus6kFEhUFvzchkGNXcRmDUVWZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555694;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=LiI+P1dgS2ZGNFhiq7hkeQCkofleA6VhcGYpxn694HM=;
+	b=rYbcp9ttbm0K7VUDA7lKw2QczglpL5E7ORfXowVbSvxtrHcCt/EuuoXVhUkvQaIEB4Bn
+	 2WO5LsSy203j6EdLdPfVw9T/PPjWdF20Wr4sZdTHnSgKjzOOjS2cFyZb8uc8p8dmLa5fU
+	 i6oIF6HFi5ACANYgnGrBwOgEA/Q6FaG4RNZrC/0Itzp5UWsMLqAKd1Sm2LabwmBfcvbU/
+	 KSZofrmF/iAodRKu3jjFOtTB57cvy96OokXEocyC3nmQd2T5COEgO5kdjvAzQpbNlui/c
+	 Qs8BmpUd25WmHS/ettMgO6gizteKj1OP7nP4DgdZtZRG/srxqMUbz9r1qIfsPcT66Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNM+Y969;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=SWNxrm1A;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52497606A31F;
-	Tue, 29 Dec 2026 14:42:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7721D606A335
+	for <linux-next@vger.kernel.org>; Tue, 29 Dec 2026 14:48:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7721D606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNM+Y969
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BE7F1F000D9;
-	Tue, 29 Dec 2026 14:42:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798555322;
-	bh=+eRc4sFoFuzpq5hNfcMlBy5hs9kkAVUgkkfz2yVnxFY=;
-	h=Date:From:To:Cc:Subject;
-	b=CNM+Y969hg2in9kbhh46b8I1RBCZhYhwzk3+MODBLh2JQkcx6VL2vTLuKn/zZJkmh
-	 k6wbjM5zQ59jJps6b2IKhO4iTH9oaM6iceoJXvBJUY5vxxImAzAD1N/rGNSQTN2WTJ
-	 i7Fs6eWuH8PZQMSRUmLwybMTkHi5Ocu3c6DZhC7depBwQ66Z+V1s0tbSNEvRNV709W
-	 v34k3a5i8wLzgAF49q6zBPdt7Ez+1BfC/QmcjCBUDsF/Sck93IxfFwLR1hWo5RnrO3
-	 oJTJb25BzE3e/ACTYidWscjGZNJG7sNzgKlP7c/9hU/hjLFvkSOZR8HZutjMUgY23S
-	 UtrJbNV9DWU/Q==
-Date: Tue, 29 Dec 2026 14:41:58 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: manual merge of the pinctrl tree with the origin tree
-Message-ID: <azPGtuf9GptKr93N@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=SWNxrm1A
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bf3936422aso13955625e9.0
+        for <linux-next@vger.kernel.org>; Tue, 29 Dec 2026 06:48:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1798555693; x=1799160493; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LiI+P1dgS2ZGNFhiq7hkeQCkofleA6VhcGYpxn694HM=;
+        b=SWNxrm1ATJKmuJREvx/wl8PthuVxlyGjlLAbXKPd0LuK3SHBWjjRIf6VinLrGQVC5N
+         VlDWxxJHeiJLMsXn59FRLvD1Ccig5zlBkHvYB09hXPTQhPinMF5OC2cvZBv45jS1SwDL
+         Dpk3KVAb+fbIk7WWlgmc/0nCzYq/vYO9XYksaGmMFBAagwx2myYqQXeI0b3DsaCdGXCH
+         tIfdLfroUDWJK7bCUK64Ya6zx2I2MRFGZgyjy/c0g+wcu2vgzlUzLL+jg3QtFeUWYh8a
+         eU5LlTQV5CxjeNIe2e2vk3rKTDWgoL+rXbWp4GDQf/xqgLdgdXSXY1ukCY82kMQwFFic
+         JtkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798555693; x=1799160493;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LiI+P1dgS2ZGNFhiq7hkeQCkofleA6VhcGYpxn694HM=;
+        b=2BnzmfyRoDh/Z4faQnlx7sjzPd5TjrzoudSqhIjukTtSkr9rICgMNBWv7+RKenIkPp
+         I/SEdOqZ3v5sF+TGSpiC0nCua59Me++pRqSQB9RYPU/pEY0zAhdi5o3hXavLJzTEPIF2
+         v4E9vekApx2epF5w6oKpq9fXbxRLW9GHtbkqe+HKJfwE26/MarKHpwn7Ae9hq3EaoOSF
+         c9SmtRh67CHIp+wKEGAx/mf7DLm03vJHlhd+JmKfSAkYVvQZUbCrwEvifHKm8Nr1sCW1
+         YvcJtEs/YPTVJgglKQv13e4+yXsXCGg+OdOTmgsOq2UZXQvCaY8v+dQnDszFFF8RzLZc
+         qmTQ==
+X-Forwarded-Encrypted: i=1; AL+hErF3I2kNHfnqU8NqnbJyOJh0lTHDnU6v1hglS/yqE69aWq3wL1IBEWk/7haN+ZObMszsB9z2z8bbllTV@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpO5JSIkpb7oiu2xdv4tMlO1ce6beloZNMJJPTbs5S9uGdk1UV
+	hf5o7mfcOYQ6KSSYhD4xa6zowz+nB+xzgz2+2bcs1Djt2pbyBiz/Wg46Y1Pt9SDLb2vz7RcpFKE
+	Uo9T9nQ4=
+X-Gm-Gg: AZFdTZc7c7CLZZYUr2f+sqEQRVVok5STXsPDKDlX/+yaoRaB7MgaKaPsMTrnDdyOCFk
+	51EqIzEfZEH4pR7kLxjIpmMnvVoG7tgTO+WJMWZZHY5xaGgZeGq662K5K8d5IR/VWR1EDbdyBrr
+	RB2duzcZSBweo4nfMYVJJMXQIdMTc83RW3T5HieH9JikDfRPXnHFUxiDjvrbgqVT7SxY8mjrh8F
+	jSrAlHImv6eZCKnoJtrQ+RHFV0lWHmOciSb9AMsem4A+cKI5Q9njAXYct1iSxVIftcnYQBbISpy
+	NcYx0S4OjapASYSmKMWqv95e2wXIKp5FL7llc3ujI2jT0zUqn/YCw57+j4PhOupFfCxuxPLXnn6
+	C6YvHWYshGZfh4OJBI9p2t5ETitJjnYb2sbSdjhEZ3vH+oR1PKqeewqCNArTSbYOOYqi1mFxs78
+	zLEQramaodRwvo09C2bgmL9abRtLwtgb9blbM+F4GVu7Hi2cIhmgPHlqEPBFC55HiJ+HyftEffd
+	JW0hrDmIT5JoLW2novfgl8S/JDyjCbpkiGYL5s15Ykf3WuORSRAm06Cg8Wq6j/Q7qZO+uNm2cDx
+	bAHjd+P9rkoNCkmu4IqKF9MsRLlE4UAEqyz6BIQNL1Tfgru4mnwB03H8a0z2EQ==
+X-Received: by 2002:a05:600d:82d1:b0:4bd:bcf1:8f7f with SMTP id 5b1f17b1804b1-4bdcf8d60cbmr383389925e9.19.1798555692952;
+        Tue, 29 Dec 2026 06:48:12 -0800 (PST)
+Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm645317745e9.1.2026.12.29.06.48.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 06:48:12 -0800 (PST)
+Date: Tue, 29 Dec 2026 15:48:11 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>, Vlastimil Babka <vbabka@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+Subject: Re: Missing signoff in the mm-fixes tree
+Message-ID: <azPIK_u29phQE9ZX@tiehlicka>
+References: <azOnkjoNIPv5XgCk@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -56,164 +98,21 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="u4ENiktbceK/JgrB"
-Content-Disposition: inline
-
-
---u4ENiktbceK/JgrB
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <azOnkjoNIPv5XgCk@sirena.org.uk>
 
-Hi all,
+On Tue 29-12-26 12:29:06, Mark Brown wrote:
+> Commit
+> 
+>   cbb1e21336257 ("memcg: wake v1 OOM lock contenders on unlock")
+> 
+> is missing a Signed-off-by from its committer
 
-Today's linux-next merge of the pinctrl tree got a conflict in:
+Fixed:
+ + cbb1e2133625...1e4f656529ea oom/for-next-fixes -> oom/for-next-fixes (forced update)
 
-  Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.y=
-aml
-  drivers/pinctrl/sunxi/pinctrl-sunxi.h
 
-between commit:
-
-  fe510299f4037 ("Merge tag 'pinctrl-v7.5-1' of git://git.kernel.org/pub/sc=
-m/linux/kernel/git/linusw/linux-pinctrl")
-
-=66rom the origin tree and commit:
-
-  0ddc3f619a634 ("Merge branch 'devel' into for-next")
-
-=66rom the pinctrl tree, both of which are merge resolutions which is a
-bit of a red flag.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --combined Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-=
-a523-pinctrl.yaml
-index 651c11de1447b,d7d0ba32ced4d..0000000000000
---- a/Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinct=
-rl.yaml
-+++ b/Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinct=
-rl.yaml
-@@@ -4,7 -4,7 +4,7 @@@
-  $id: http://devicetree.org/schemas/pinctrl/allwinner,sun55i-a523-pinctrl.=
-yaml#
-  $schema: http://devicetree.org/meta-schemas/core.yaml#
- =20
- -title: Allwinner A523 & A733 Pin Controller
- +title: Allwinner A523, A733 & V861 Pin Controller
- =20
-  maintainers:
-    - Andre Przywara <andre.przywara@arm.com>
-@@@ -26,8 -26,6 +26,8 @@@ properties
- =20
-    compatible:
-      enum:
- +      - allwinner,sun252i-v861-pinctrl
- +      - allwinner,sun252i-v861-r-pinctrl
-        - allwinner,sun55i-a523-pinctrl
-        - allwinner,sun55i-a523-r-pinctrl
-        - allwinner,sun60i-a733-pinctrl
-@@@ -37,8 -35,8 +37,8 @@@
-      maxItems: 1
- =20
-    interrupts:
- -    minItems: 2
- -    maxItems: 11
- +    minItems: 1
- +    maxItems: 10
-      description:
-        One interrupt per external interrupt bank supported on the
-        controller, sorted by bank number ascending order.
-@@@ -64,8 -62,8 +64,8 @@@
-        Debouncing periods in microseconds, one period per interrupt
-        bank found in the controller
-      $ref: /schemas/types.yaml#/definitions/uint32-array
- -    minItems: 2
- -    maxItems: 11
- +    minItems: 1
- +    maxItems: 10
- =20
-  patternProperties:
-    # It's pretty scary, but the basic idea is that:
-@@@ -135,10 -133,8 +135,10 @@@ allOf
-      then:
-        properties:
-          interrupts:
- -          minItems: 11
- -          maxItems: 11
- +          minItems: 10
- +          maxItems: 10
- +        input-debounce:
- +          minItems: 2
- =20
-    - if:
-        properties:
-@@@ -152,32 -148,6 +152,32 @@@
-          interrupts:
-            minItems: 2
-            maxItems: 2
- +        input-debounce:
- +          minItems: 2
- +
- +  - if:
- +      properties:
- +        compatible:
- +          const: allwinner,sun252i-v861-pinctrl
- +    then:
- +      properties:
- +        interrupts:
- +          minItems: 7
- +          maxItems: 7
- +        input-debounce:
- +          minItems: 7
- +          maxItems: 7
- +
- +  - if:
- +      properties:
- +        compatible:
- +          const: allwinner,sun252i-v861-r-pinctrl
- +    then:
- +      properties:
- +        interrupts:
- +          maxItems: 1
- +        input-debounce:
- +          maxItems: 1
- =20
-  additionalProperties: false
- =20
-diff --combined drivers/pinctrl/sunxi/pinctrl-sunxi.h
-index 0ae82bc3a4d61,6a2d38806332f..0000000000000
---- a/drivers/pinctrl/sunxi/pinctrl-sunxi.h
-+++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
-@@@ -268,7 -268,7 +268,7 @@@ static inline u32 sunxi_irq_base_reg(co
-  		       A733_IRQ_REGS_OFFSET;
- =20
-  	return (pctl->desc->irq_reg_base ?: IRQ_REGS_OFFSET) +
- -		hw_bank * IRQ_MEM_SIZE;
- +	       hw_bank * IRQ_MEM_SIZE;
-  }
- =20
-  static inline u32 sunxi_irq_cfg_reg(const struct sunxi_pinctrl *pctl,
-
---u4ENiktbceK/JgrB
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmszxrUACgkQJNaLcl1U
-h9BJGAf/QceGRDcVU7I9OQp3Jltbd4PoUgt91HQ5X1EXxRa4dfjcYVFOiO/L5W87
-/cqedDRLInGNPTVb+zN1qtONVyYN5m0Y7LhlAhv3Py6KCOpeuQoVB9iocWt/nzIj
-hypm3y04UaWHNmRx4J71wMQS3WO8cUGeogqNSJRR/sMgnRZJ0TVuy1dpmkfDqxmY
-1uQRvcV6S6QX9FuvJRKyU/ZCwZNg/DY0Bf9lvCiamT3sC3dM37LYK7aQmpnFxXGU
-l+ou+hPHof0TUIbnj/Tgh8i8cQ6SlsSQjVq9VW6GNtRSRQ0p2mFh2ORGysHfJTTk
-Mfs4+6UT24iTvBD8jblX71jqzoGpVQ==
-=Bc62
------END PGP SIGNATURE-----
-
---u4ENiktbceK/JgrB--
+-- 
+Michal Hocko
+SUSE Labs
