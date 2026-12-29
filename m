@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498379;
-	b=GN++X9hQ6//D4laKuaX/bT5D9bwagZ/1gc81gU5dg4AIF+QLIe0ILrexm1E7PqziEpie
-	 rwLxFW4qrWyE9Wtz8RVJVr7sT1kvyQB+TVxa4uD7OSAs1eHHGjzBTviIUr7bttIQMlZ45
-	 /pG/Yhbi9GF3/rw1+37IqLPP7JWfOhL5E5nZ7zIjNiHrJo1ZrCtJGVXKe96gBLrla/sxc
-	 6U6KFcfJi45IS6+t/csgo40cMkQZkRFquOmTUGV1eKIDeHzTmWP5uDyTn77y+TSmBfMwX
-	 +2+fFaFygqtpw3UBYqkuldAFmlr3T7sBqCkep7oGNp1y+VY0YcHvWLv9lPTDcmRkHNA==
+	t=1798547248;
+	b=zfjW1EKvjdpgMTjpOXNoJnKU/V821uEmLHQV410yMw7p/vDLipMr6H/8dkgyq9uvvOyp
+	 Sphf4lorH7BKvrHPdYA3wwHaolGOj8oFdDSAI+12HpmxpWyJVfkvqzc7XsF8JH761Zlr8
+	 9dRkS4CdLAJKIm1NdsCcLCn2Y6Wm7GRVTc5dElP5VDa8Y5F8Veda+RiPsMKoq0cDyoUze
+	 VG6sikGddD3INxjES3VMFXREvCX3CAsTOC4XpD6hoBZ7PO6LqJwxcKHuIyGI+H82TsZ0h
+	 9wlyWby4+zw7uz0QFtDvTGDm3nqsDa5EimKJVWvNGWDPxwHWSmVelIM9DKjoSDmoVJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547248;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=jTdgMaj+m72For98Ay1NPxEAnHPBk4qP5vd6Jw0Lzew=;
-	b=AoR5sMGc0h04tkfh7ClrqEhQ3eFcU5Tik3bkIFi59c96L7dmgBSbqIKJ8XibUVKS8zjp
-	 DgO2VRD6dgym8ztFh3dEa7fW/my6pLNCCUzNA6tYmZQp5YOXHziqdaouhw2Mnob+qJAs9
-	 5UMdv42kxOuuymCLqg7SFpN1/1uHIr/+iOg0guGLhp6RiKvHnQaZJjY5qa6reef0Zt9y0
-	 0vszchdjLB5ldVvdvyfw6MfpT3wr6djSZ07aOBdBCGxDWuRE5MoqiXWkkq9YFxQKP9/1W
-	 unrTLHn/Q90pUI3V4fsRRj3rZTU1aVLt/tnZrsUVQSbEZzhZt9nPqY/3aknEuF/eNUA==
+	bh=1/3LMbbxJIPf7E7DFQbt57C+NA6hF7oDfWTCmtBCGPI=;
+	b=cEqfKl5peYRFqaldF6DNBXMpCoUABmCS9tnRy7uID07PARpBysUx4WE0zYxyS+Ac6eIs
+	 p3d7+ZsZ0PP99UmU7zBES1XM9mhsSWdat6PHrv6Q4iqMkww1HLURqDs/0i7Qlt2L2Vp0h
+	 uRleWDvHMLl/B2VIaNcOCTd+gLm9IwaSCfZTc1NouNeiiVmvnq3h+pzrjF8yVn0RESxi6
+	 TyF68WsCreo2z/pCSNulIZZyepkc2KFXrgjdyYOG8rdEyEJQYbrp7CnN0ZKuvUQOiGzPw
+	 T6CB/+D8b3fe5M7lndIfcT+KKe6zDMkbEv29Caz7Hu6laGxvfEjzjd8cdxA4vH2yhEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EPB4Nbpy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fniX0vae;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1F6606A31F
-	for <linux-next@vger.kernel.org>; Mon, 28 Dec 2026 22:52:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF2C606A31F;
+	Tue, 29 Dec 2026 12:27:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EPB4Nbpy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D35A1F000D9;
-	Mon, 28 Dec 2026 22:52:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fniX0vae
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92BD61F000D9;
+	Tue, 29 Dec 2026 12:27:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798498379;
-	bh=jTdgMaj+m72For98Ay1NPxEAnHPBk4qP5vd6Jw0Lzew=;
+	s=k20260515; t=1798547248;
+	bh=1/3LMbbxJIPf7E7DFQbt57C+NA6hF7oDfWTCmtBCGPI=;
 	h=Date:From:To:Cc:Subject;
-	b=EPB4Nbpyi/mJcsZoJ15f9FHNQvMGHY95HK4Ixv6oQzYOVzdHRTenS3cqR1NC1BsQi
-	 wlR0Gnwq3eu1Wv8LP2X07nmBMdSqb+JyRR63cG2x9eolZmQMWXF6yZMPVvAqwdsp6O
-	 2VB9K55QBKavksAUtCv1KkEgSPQVcIARHOGfS+hWjQMvKeYF2qmpjpzr8HkRgM+IzP
-	 X7aS/R53lWg+MavlnQ9/MYyMdMRkAzbhRNt+ufo6IS5obyGZZsmWG1xrZf04XhQ8Ma
-	 /pMkNpMRo+gEbeiKT59B/uU/w1naWO+7L+XB+zl3xWFKnFlotUZeScR0ZMLHS4Sksq
-	 2QvX8DCzmSrnw==
-Date: Mon, 28 Dec 2026 23:52:55 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-next <linux-next@vger.kernel.org>, 
-	Andi Shyti <andi.shyti@kernel.org>
-Subject: Update i2c branches
-Message-ID: <azLnKQED0Qxwnq13@zenone.zhora.eu>
+	b=fniX0vae6UWWYxTcLA/UgzNa03yJN/xossLfMCJba7qeOpXnqtuVpO+zW57I4vmno
+	 RVbrNvAQV6cnEnaAKLijlB+Ca/lQnVEMSuwC0xTthHUPkSz3MUW0jUMalx7OQxg25N
+	 iec1hcSC3hqu2G6fVgs9LQuMydg8iIL0YEJqJtBK6ZErphPB6bqIjUrio+DETlDbvh
+	 qXil/qdbRynYnPBz41yjhkw6U3sA8nNOla0bsL+Ed0XaH+dQozAHLW3+/YcjQreXDg
+	 zWvELxpP9crqUxzaT/2teNxY6JwZWA4nw3643I7vpmD8AFVvQgNe1diPf00CfzVHFq
+	 yMJALado99AKQ==
+Date: Tue, 29 Dec 2026 12:27:24 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+Subject: Missing signoff in the block tree
+Message-ID: <azOnLG6sTPud5bDM@sirena.org.uk>
 X-Mailing-List: linux-next@vger.kernel.org
 List-Id: <linux-next.vger.kernel.org>
 List-Post: <mailto:linux-next@vger.kernel.org>
@@ -55,24 +54,34 @@ List-Unsubscribe: <mailto:linux-next+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-next+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="TILOfkC2qyvuNqmp"
+Content-Disposition: inline
+
+
+--TILOfkC2qyvuNqmp
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-Hi Mark,
+Commit
 
-as I'm introducing a new workflow for I2C maintenance, could you
-please replace the following branches:
+  053203ff7e4de ("io_uring/kbuf: add consumption alignment for incremental buffers")
 
-i2c/i2c-fixes
-i2c/i2c-next
+is missing a Signed-off-by from its author
 
-with a single one:
+--TILOfkC2qyvuNqmp
+Content-Type: application/pgp-signature; name="signature.asc"
 
-i2c/i2c-next-2
+-----BEGIN PGP SIGNATURE-----
 
-The new branch will contain both fixes and non-fix patches,
-including those intended for future pull requests. These are
-identified by the "*-2" suffix.
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmszpysACgkQJNaLcl1U
+h9Dragf9HzHBtY21nyZXynDa66lrMuhlHeWTBK+fOmjiO9ySxVSvLE4md4965PHU
++r46JxldPsgv+zIUfW99BNtJ2uRVfzvpxtVje0NI/G+SMp3X3qFsqmCZvEQrm9K7
+gpFI/EPLfa8f0fnsP2tEKPpw6Kc03HV6rceYNXx+HFQCp5eOpGqNUKkVHjLAIA3E
+YSCaPaEKJ714G5UDiu5v4L6PdzF0N1YG6NDTBmHb2Oa/K6WCGRjzlIVXi3qeKdYs
+mJYSLIw8cJJS9bV24ViV/pt9KMzoEWzDrKIbiBeIGy7Qu8GnvJ25+/qEbMT2Cip0
+uESTpkXEPb5mD42EqXwLJRs/u3ifrw==
+=qHV4
+-----END PGP SIGNATURE-----
 
-Thanks,
-Andi
+--TILOfkC2qyvuNqmp--
